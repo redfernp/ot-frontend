@@ -454,28 +454,28 @@ export const bookmakers: Record<string, Bookmaker> = {
     tagline: "A broad mid-sized sportsbook with strong payments, good support signals and mixed app feedback.",
     established: "2001",
     license: "UKGC, MGA",
-    minDeposit: "\u00a330",
+    minDeposit: "\u00a310",
     payout: "1 to 5 business days",
     payments: ["Visa", "Mastercard", "PayPal", "Trustly", "Paysafecard", "Skrill", "Neteller", "Bank Transfer"],
     bonus: {
-      headline: "Up to \u00a330 in Sports & Casino Bonuses",
+      headline: "Bet \u00a310, Get \u00a320 in Free Bets",
       code: "No code",
       cta: "Claim NetBet offer",
-      terms: "\u00a330 single or combo to qualify. \u00a315 in free bets and \u00a315 in free spins for casino and vegas once the first bet is settled. New customers only. Free bets valid for 3 days. Free spins valid for 30 days. 40x playthrough for free spins. T&Cs apply. 18+.",
-      wagering: "Free spins 40x",
-      expiry: "3 days free bets",
+      terms: "New UK customers only. Activate the welcome offer under Sports Quests before betting. Bet \u00a310+ at minimum odds of 1/1 (2.00), including at least one football selection. Horse Racing excluded. Receive 4 x \u00a35 Free Bets upon settlement and claim. Free Bets valid for 7 days. 18+. Full T&Cs apply.",
+      wagering: "1x qualifying bet",
+      expiry: "7 days",
     },
     pros: [
       "Broad sports coverage for a mid-sized UK operator",
       "Good payment variety including PayPal and bank options",
       "Positive Trustpilot sentiment compared with many rivals",
-      "Useful split sports-and-casino bonus for mixed-product users",
+      "Separate sports and casino welcome offers, each from a \u00a310 stake",
     ],
     cons: [
-      "Free bet expiry is very short",
+      "Sports offer needs a football selection and excludes horse racing",
       "Live streaming is not a clear strength",
       "App feedback is weaker than the sportsbook itself",
-      "Offer requires a larger qualifying stake than many rivals",
+      "Free bets arrive as 4 x \u00a35 tokens rather than one larger bet",
     ],
     scores: [
       { label: "Odds quality", value: 4.3 },
@@ -494,7 +494,7 @@ export const bookmakers: Record<string, Bookmaker> = {
       {
         id: "offer-analysis",
         title: "Welcome offer analysis",
-        body: `<p>The Oddstips-listed NetBet offer is split between &pound;15 in free bets and &pound;15 in free spins after a &pound;30 qualifying single or combo. That is more demanding than a &pound;10 bet-and-get offer, but the split can suit users who already want sports and casino value.</p><p>The key weakness is expiry: the free bets are listed as valid for only 3 days. Do not claim the offer unless you know exactly which sports bet you want to place next.</p>`,
+        body: `<p>NetBet has two separate welcome offers for new UK customers, and they cannot be combined.</p><p><strong>Sports: Bet &pound;10, Get &pound;20 in Free Bets.</strong> New UK customers only. Activate the welcome offer under Sports Quests before betting. Bet &pound;10+ at minimum odds of 1/1 (2.00), including at least one football selection. Horse Racing excluded. Receive 4 x &pound;5 Free Bets upon settlement and claim. Free Bets valid for 7 days. 18+. Full T&Cs apply.</p><p><strong>Casino: Bet &pound;10, Get 100 Free Spins.</strong> New UK customers only. Minimum &pound;10 deposit. Opt in via Quests and wager &pound;10+ on any slot. 100 Free Spins on Big Bass Splash, valued at &pound;0.10 per spin. Winnings paid as cash with no wagering requirements. Maximum winnings of &pound;100. 18+. Full T&Cs apply.</p><p>For Oddstips readers the sports offer is the one to take. The football selection rule suits our tips, but the 4 x &pound;5 split and 7-day expiry mean you should plan four smaller bets rather than one big one.</p>`,
       },
       {
         id: "markets",
@@ -519,7 +519,7 @@ export const bookmakers: Record<string, Bookmaker> = {
       },
       {
         q: "What is the NetBet welcome offer?",
-        a: "The Oddstips-listed offer is up to \u00a330 in sports and casino bonuses after a \u00a330 qualifying single or combo.",
+        a: "New UK customers can bet \u00a310 and get \u00a320 in free bets (4 x \u00a35) on sports, or take a separate casino offer of 100 free spins. The two offers cannot be combined. Full terms are in the offer section above.",
       },
       {
         q: "Is NetBet good for live streaming?",
@@ -527,10 +527,10 @@ export const bookmakers: Record<string, Bookmaker> = {
       },
       {
         q: "Who should choose NetBet?",
-        a: "NetBet suits bettors who want a broad sportsbook, good payment choice and a split sports/casino offer.",
+        a: "NetBet suits bettors who want a broad sportsbook, good payment choice and a simple \u00a310 bet-and-get sports offer.",
       },
     ],
-    verdict: `NetBet earns a 4.3 because it is reliable in the middle of the pack: broad, practical and payment-friendly, but not best in class for app quality or live streaming. The short free-bet expiry is the main offer drawback. Compare it with larger welcome offers on our <a href="/free-bets/">free bets page</a>.`,
+    verdict: `NetBet earns a 4.3 because it is reliable in the middle of the pack: broad, practical and payment-friendly, but not best in class for app quality or live streaming. The sports offer is a straightforward &pound;10 bet-and-get, though the free bets come as four &pound;5 tokens. Compare it with larger welcome offers on our <a href="/free-bets/">free bets page</a>.`,
   },
 
   "10bet": {
