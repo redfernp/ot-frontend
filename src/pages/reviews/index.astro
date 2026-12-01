@@ -29,7 +29,7 @@ const canonical = `${publicSiteOrigin()}/reviews/`;
 
   <ul class="review-grid">
     {sortedReviews.map((bookmaker) => (
-      <li class="review-card" style={`--brand-color:${bookmaker.color}`}>
+      <li class="review-card" style={`--brand-color:${bookmaker.color}${bookmaker.ink ? `;--brand-text:${bookmaker.ink}` : ""}`}>
         <a class="review-card-link" href={`/reviews/${bookmaker.slug}/`}>
           <span class="brand">{bookmaker.brand}</span>
           <div class="rating-row">
@@ -88,7 +88,7 @@ const canonical = `${publicSiteOrigin()}/reviews/`;
   }
 
   .brand {
-    color: var(--brand-color, var(--ot-brand-blue));
+    color: var(--brand-text, var(--brand-color, var(--ot-brand-blue)));
     font-size: 1.1rem;
     font-weight: 900;
   }

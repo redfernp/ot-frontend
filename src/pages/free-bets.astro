@@ -60,6 +60,24 @@ const offers = [
     terms: "#Ad - 18+ New UK Customers Only. Bet £10+ on any sportsbook markets at odds of evens (2.00) or greater. No cash out. Get 50% back of your first day’s losses (from first bet settlement until 23:59) as a Free Bet up to £25, valid for 1 day. Min. 3 bets on different events required, with 2 bets being at least 50% of your largest stake. Place at least 1 bet of £10+ at odds 2.00+ to receive a £5 Free Bet even if your account is up or losses are under £5. T&Cs Apply. GambleAware.org",
   },
   {
+    slug: "pricedup",
+    brand: "Pricedup",
+    headline: "Bet £20 Get £20 in Free Bets",
+    badge: "Daily Price Boosts",
+    color: "#F2C300",
+    light: true,
+    logoSrc: "/partner-logos/pricedup.svg",
+    reviewHref: "/reviews/pricedup/",
+    offerHref: "/go/pricedup/",
+    cta: "Get Free Bets",
+    description: "A simple 100% match for racing and football bettors: use code bet20, bet £20 at evens or bigger and get four £5 free bets.",
+    customer: "18+ New UK customers",
+    qualifying: "Use promo code bet20, opt in and bet £20+ at min odds of evens (2.00), pre-game only",
+    reward: "£20 in Free Bets (4 x £5)",
+    expiry: "Free bets expire after 24 hours",
+    terms: "#Ad - 18+. New customers only. Must use promo code bet20. Opt in required. Minimum bet of £20 on any selections. Min odds of evens (2.00). Pre-game only. Free bet awarded upon settlement. Free bet split into 4 x £5 Free Bets. Free bet expiry 24 hours. Other free bet terms apply. Maximum pay-outs apply. GamCare.org.uk | UK only. Full T&Cs apply.",
+  },
+  {
     slug: "spreadex",
     brand: "Spreadex",
     headline: "Bet £10, Get £60 in Free Bets",
@@ -194,7 +212,7 @@ const faqs = [
     </div>
     <div class="offer-grid">
       {offers.map((offer) => (
-        <article class="offer-card" id={offer.slug} style={`--offer-bg:${offer.color}`}>
+        <article class:list={["offer-card", { "offer-card--light": "light" in offer && offer.light }]} id={offer.slug} style={`--offer-bg:${offer.color}`}>
           <div class="offer-card-inner">
             <header class="offer-card-head">
               <img class="bookmaker-logo" src={offer.logoSrc} alt={`${offer.brand} logo`} decoding="async" />
@@ -488,6 +506,20 @@ const faqs = [
     margin: 0;
     overflow-wrap: anywhere;
   }
+
+  /* Light brand colours (Pricedup yellow): dark text instead of white. */
+  .offer-card--light,
+  .offer-card--light h3,
+  .offer-card--light .review-link,
+  .offer-card--light .terms,
+  .offer-card--light .offer-description,
+  .offer-card--light .check-mark,
+  .offer-card--light .stars,
+  .offer-card--light .offer-meta dd { color: #111; }
+  .offer-card--light .review-link:hover { color: #333; }
+  .offer-card--light .offer-meta dt { color: rgba(0, 0, 0, 0.7); }
+  .offer-card--light .offer-meta { background: rgba(0, 0, 0, 0.06); border-color: rgba(0, 0, 0, 0.18); }
+  .offer-card--light .offer-meta div { border-color: rgba(0, 0, 0, 0.14); }
 
   @media (max-width: 720px) {
     .offer-grid {

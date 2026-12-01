@@ -46,6 +46,14 @@ export const affiliateLinks: Record<string, AffiliateLink> = {
     destination: "https://banners.livepartners.com/view.php?z=72193",
     brand: "NetBet",
   },
+  "pricedup": {
+    destination: "https://priceduplinks.com/wugfmauyk",
+    brand: "Pricedup",
+  },
+  "priceduptandcs": {
+    destination: "https://priceduplinks.com/wjdbwhe64",
+    brand: "Pricedup",
+  },
   "10bet": {
     destination: "https://track.10bet.com/C.ashx?btag=a_52705b_6192c_&affid=1680674&siteid=52705&adid=6192&c=",
     brand: "10Bet",

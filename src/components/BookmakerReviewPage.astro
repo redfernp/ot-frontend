@@ -6,6 +6,8 @@ export type Bookmaker = {
   slug: string;
   brand: string;
   color: string;
+  // Text colour on top of `color`, for light brand colours (white is the default).
+  ink?: string;
   offerHref?: string;
   rating: number;
   tagline: string;
@@ -60,7 +62,7 @@ const reviewBreadcrumbs = [
 </nav>
 
 <article class="review">
-  <section class="hero" style={`--brand-color:${bookmaker.color}`}>
+  <section class="hero" style={`--brand-color:${bookmaker.color}${bookmaker.ink ? `;--brand-ink:${bookmaker.ink}` : ""}`}>
     <div class="hero-main">
       <div class="logo">{bookmaker.brand}</div>
       <div class="hero-text">
@@ -244,7 +246,7 @@ const reviewBreadcrumbs = [
     align-items: center;
     background: var(--brand-color, var(--ot-ink-2));
     border-radius: 12px;
-    color: #fff;
+    color: var(--brand-ink, #fff);
     display: inline-flex;
     flex: 0 0 auto;
     font-size: clamp(0.9rem, 2vw, 1.05rem);

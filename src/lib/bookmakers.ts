@@ -270,6 +270,98 @@ export const bookmakers: Record<string, Bookmaker> = {
     verdict: `QuinnBet earns a 4.4 because it has a clear niche: racing, UK and Ireland coverage, and ongoing promotions. The welcome offer is useful but not beginner-simple, so it suits bettors who are happy to plan their first day carefully. For easier bet-and-get options, compare the rest of our <a href="/free-bets/">free bets list</a>.`,
   },
 
+  pricedup: {
+    slug: "pricedup",
+    brand: "Pricedup",
+    color: "#F2C300",
+    ink: "#111111",
+    offerHref: "/go/pricedup/",
+    rating: 4.4,
+    tagline: "A racing-led UK bookmaker built around daily #PricedUpPushes price boosts and a simple bet-and-get offer.",
+    established: "2024 (operator Off Course Bookmakers Limited)",
+    license: "UKGC (account 1776)",
+    minDeposit: "£10",
+    payout: "Up to 5 working days (card withdrawals often much faster)",
+    payments: ["Visa", "Mastercard", "Apple Pay", "Bank Transfer"],
+    bonus: {
+      headline: "Bet £20 Get £20 in Free Bets",
+      code: "bet20",
+      cta: "Claim Pricedup offer",
+      terms: "18+. New customers only. Must use promo code bet20. Opt in required. Minimum bet of £20 on any selections. Min odds of evens (2.00). Pre-game only. Free bet awarded upon settlement. Free bet split into 4 x £5 Free Bets. Free bet expiry 24 hours. Other free bet terms apply. Maximum pay-outs apply. GamCare.org.uk | UK only. Full T&Cs apply.",
+      wagering: "None on free bet stake",
+      expiry: "24 hours",
+    },
+    pros: [
+      "Daily #PricedUpPushes boosts on racing and football",
+      "Simple 100% bet-and-get welcome offer with a clear code",
+      "Card withdrawals often arrive quickly in reviewers' tests",
+      "UK and Irish racing streams reported by most reviewers",
+      "Bet builder, acca boosts and iOS and Android apps",
+    ],
+    cons: [
+      "Free bets expire 24 hours after they are credited",
+      "No Best Odds Guaranteed on racing",
+      "No PayPal or e-wallets for deposits or withdrawals",
+      "Customer funds are not protected in the event of insolvency",
+      "Low Trustpilot score (about 1.9/5), mostly over ID checks and withdrawals",
+      "No phone support",
+    ],
+    scores: [
+      { label: "Odds quality", value: 4.4 },
+      { label: "Market depth", value: 4.1 },
+      { label: "Welcome offer", value: 4.5 },
+      { label: "Mobile app", value: 4.3 },
+      { label: "Customer support", value: 3.8 },
+      { label: "Banking", value: 4.0 },
+    ],
+    sections: [
+      {
+        id: "quick-verdict",
+        title: "Quick verdict",
+        body: `<p>Pricedup is a young brand with an old head behind it. The name only dates from 2024, but the operator, Off Course Bookmakers Limited in Hove, has been taking bets for decades, and it shows in how racing sits at the centre of the site.</p><p>The pitch is simple: sharper prices on the races and matches people actually bet on, pushed out every day under the #PricedUpPushes banner. If you mostly back horses and Premier League sides and like a boosted price, it earns a place in your app folder. If you want PayPal or Best Odds Guaranteed, look elsewhere.</p>`,
+      },
+      {
+        id: "offer-analysis",
+        title: "Welcome offer analysis",
+        body: `<p>New customers get &pound;20 in free bets for a &pound;20 qualifying bet, which makes it a straight 100% match. Enter the code <strong>bet20</strong> when you sign up, opt in, then place &pound;20 on anything at evens (2.00) or bigger before the event starts. Once that bet settles, win or lose, four &pound;5 free bets appear in your account.</p><p>The catch is the clock. Those free bets last 24 hours, so claim the offer when you already have a busy day of racing or football lined up. Splitting the reward into four tokens is useful, though: you can spread them across a few selections instead of putting it all on one.</p>`,
+      },
+      {
+        id: "markets",
+        title: "Sports, odds and features",
+        body: `<p>Horse racing is the main event, with UK and Irish meetings covered in depth. Most reviewers report live racing streams, although a couple did not find them, so check the app before relying on them. Football is the other big pillar, with a bet builder, acca boosts and the daily price pushes on popular matches.</p><p>Beyond those two, you get the usual mix of tennis, golf, darts, cricket and other sports, but the depth thins out quickly. Pricedup is a specialist rather than a do-everything sportsbook.</p>`,
+      },
+      {
+        id: "app",
+        title: "App and in-play betting",
+        body: `<p>Pricedup has apps for iOS and Android plus a mobile site. Reviewers describe them as clean and quick to navigate, with the boosted prices easy to find. In-play is there for football and the bigger events, though it is not the strongest part of the product.</p>`,
+      },
+      {
+        id: "payments",
+        title: "Payments, safety and support",
+        body: `<p>Pricedup is licensed by the UK Gambling Commission (account 1776), so UK rules on age checks, safer gambling tools and complaints apply. Customer funds are not protected if the company goes bust, which is common for smaller bookmakers but worth knowing.</p><p>You can deposit from &pound;10 by Visa, Mastercard, Apple Pay or bank transfer. There is no PayPal or e-wallet option. Official withdrawal times run to five working days, but several testers saw card withdrawals arrive within an hour. Most of the low Trustpilot reviews are about ID checks holding up withdrawals, so have your documents ready. Support runs through live chat and email, with no phone line; reported hours vary between reviews, so check the app for the current times.</p>`,
+      },
+    ],
+    faqs: [
+      {
+        q: "Is Pricedup a legit bookmaker?",
+        a: "Yes. Pricedup is run by Off Course Bookmakers Limited and holds a UK Gambling Commission licence (account 1776).",
+      },
+      {
+        q: "What is the Pricedup promo code?",
+        a: "Use bet20 when you register. Bet £20 at evens or bigger before the event starts and you get four £5 free bets once it settles.",
+      },
+      {
+        q: "How long do Pricedup free bets last?",
+        a: "24 hours from when they are credited, so use them quickly.",
+      },
+      {
+        q: "Can I use PayPal at Pricedup?",
+        a: "No. Deposits and withdrawals use Visa, Mastercard, Apple Pay or bank transfer.",
+      },
+    ],
+    verdict: `Pricedup scores 4.4 for doing a few things well: daily boosted prices, strong racing coverage and a welcome offer that is easy to understand. The 24-hour free bet expiry, missing Best Odds Guaranteed and narrow banking hold it back. Compare it with the rest of our <a href="/free-bets/">free bets list</a> before you sign up.`,
+  },
+
   spreadex: {
     slug: "spreadex",
     brand: "Spreadex",

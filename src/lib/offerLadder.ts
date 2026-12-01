@@ -4,11 +4,13 @@
 //
 // Offer copy (headline, terms, link) comes from bookmakers.ts, so terms stay in one place.
 // LADDER_ORDER sets the ranking. Betfred is pinned at #1; reorder the rest by hand.
+// Pricedup is held at #4 until their partner fee is paid (Paul, 1 Dec 2026): do not move it
+// up on clicks. Once paid it goes to #3 for a week, then reorder by clicks as usual.
 // Every offer shows its full terms (UK ad rules: significant terms must be visible).
 import { bookmakers } from "@/lib/bookmakers";
 
 const PINNED_FIRST = "betfred";
-export const LADDER_ORDER = ["betfred", "betway", "quinnbet", "spreadex", "betwright", "netbet", "10bet"];
+export const LADDER_ORDER = ["betfred", "betway", "quinnbet", "pricedup", "spreadex", "betwright", "netbet", "10bet"];
 
 const LOGOS: Record<string, string> = {
   betfred: "https://www.everytip.co.uk/wp-content/uploads/2018/06/betfred-154x40.png",
@@ -18,6 +20,7 @@ const LOGOS: Record<string, string> = {
   betwright: "https://www.everytip.co.uk/wp-content/uploads/2025/04/betwright-logo-light-400px.png",
   netbet: "https://www.everytip.co.uk/wp-content/uploads/2018/04/NetBet_Logo-2CRev-48px.png",
   "10bet": "https://www.everytip.co.uk/wp-content/uploads/2019/07/new-10bet-150x40-logo.jpg",
+  pricedup: "/partner-logos/pricedup.svg",
 };
 
 const escape = (value: string | undefined) =>
@@ -43,7 +46,7 @@ export function renderOfferLadder({ heading = "Today's Top 3 Betting Offers", lo
   const shown = Math.min(count, all.length);
   const row = ({ key, bookie }: (typeof all)[number], rank: number, part: "top" | "more") => {
     const logo = LOGOS[key];
-    return `<li class="ot-ladder__row" style="--ladder-brand:${escape(bookie.color)}">`
+    return `<li class="ot-ladder__row" style="--ladder-brand:${escape(bookie.color)}${bookie.ink ? `;--ladder-ink:${escape(bookie.ink)}` : ""}">`
       + `<span class="ot-ladder__rank">${rank}</span>`
       + `<span class="ot-ladder__logo">${logo ? `<img src="${escape(logo)}" alt="${escape(bookie.brand)}" loading="lazy" width="138" height="40">` : `<b>${escape(bookie.brand)}</b>`}</span>`
       + `<div class="ot-ladder__copy"><h3>${escape(bookie.bonus.headline)}</h3><p>#Ad - ${escape(bookie.bonus.terms)}</p></div>`
