@@ -302,8 +302,6 @@ export const bookmakers: Record<string, Bookmaker> = {
       "Free bets expire 24 hours after they are credited",
       "No Best Odds Guaranteed on racing",
       "No PayPal or e-wallets for deposits or withdrawals",
-      "Customer funds are not protected in the event of insolvency",
-      "Low Trustpilot score (about 1.9/5), mostly over ID checks and withdrawals",
       "No phone support",
     ],
     scores: [
