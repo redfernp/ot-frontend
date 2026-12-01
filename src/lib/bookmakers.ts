@@ -276,12 +276,12 @@ export const bookmakers: Record<string, Bookmaker> = {
     color: "#F2C300",
     ink: "#111111",
     offerHref: "/go/pricedup/",
-    rating: 4.4,
-    tagline: "A racing-led UK bookmaker built around daily #PricedUpPushes price boosts and a simple bet-and-get offer.",
+    rating: 4.5,
+    tagline: "A racing-led UK bookmaker with Best Odds Guaranteed, daily #PricedUpPushes price boosts and a simple bet-and-get offer.",
     established: "2024 (operator Off Course Bookmakers Limited)",
     license: "UKGC (account 1776)",
     minDeposit: "£10",
-    payout: "Up to 5 working days (card withdrawals often much faster)",
+    payout: "Up to 5 working days",
     payments: ["Visa", "Mastercard", "Apple Pay", "Bank Transfer"],
     bonus: {
       headline: "Bet £20 Get £20 in Free Bets",
@@ -292,31 +292,32 @@ export const bookmakers: Record<string, Bookmaker> = {
       expiry: "24 hours",
     },
     pros: [
+      "Best Odds Guaranteed on UK and Irish racing, recently introduced for new and existing customers",
       "Daily #PricedUpPushes boosts on racing and football",
       "Simple 100% bet-and-get welcome offer with a clear code",
-      "Card withdrawals often arrive quickly in reviewers' tests",
-      "UK and Irish racing streams reported by most reviewers",
-      "Bet builder, acca boosts and iOS and Android apps",
+      "Bet builder and acca boosts for football",
+      "iOS and Android apps plus a mobile site",
     ],
     cons: [
       "Free bets expire 24 hours after they are credited",
-      "No Best Odds Guaranteed on racing",
       "No PayPal or e-wallets for deposits or withdrawals",
       "No phone support",
+      "Fewer markets on sports outside racing and football",
     ],
     scores: [
-      { label: "Odds quality", value: 4.4 },
+      { label: "Horse racing", value: 4.7 },
+      { label: "Odds quality", value: 4.5 },
       { label: "Market depth", value: 4.1 },
       { label: "Welcome offer", value: 4.5 },
       { label: "Mobile app", value: 4.3 },
-      { label: "Customer support", value: 3.8 },
+      { label: "Customer support", value: 3.9 },
       { label: "Banking", value: 4.0 },
     ],
     sections: [
       {
         id: "quick-verdict",
         title: "Quick verdict",
-        body: `<p>Pricedup is a young brand with an old head behind it. The name only dates from 2024, but the operator, Off Course Bookmakers Limited in Hove, has been taking bets for decades, and it shows in how racing sits at the centre of the site.</p><p>The pitch is simple: sharper prices on the races and matches people actually bet on, pushed out every day under the #PricedUpPushes banner. If you mostly back horses and Premier League sides and like a boosted price, it earns a place in your app folder. If you want PayPal or Best Odds Guaranteed, look elsewhere.</p>`,
+        body: `<p>Pricedup is a young brand with an old head behind it. The name only dates from 2024, but the operator, Off Course Bookmakers Limited in Hove, has been taking bets for decades, and it shows in how racing sits at the centre of the site.</p><p>Pricedup has recently introduced Best Odds Guaranteed on UK and Irish racing. Put that together with the daily #PricedUpPushes price boosts and it is a great bookmaker to have in your app folder, especially if horse racing is your main bet. If you need PayPal, look elsewhere.</p>`,
       },
       {
         id: "offer-analysis",
@@ -324,19 +325,24 @@ export const bookmakers: Record<string, Bookmaker> = {
         body: `<p>New customers get &pound;20 in free bets for a &pound;20 qualifying bet, which makes it a straight 100% match. Enter the code <strong>bet20</strong> when you sign up, opt in, then place &pound;20 on anything at evens (2.00) or bigger before the event starts. Once that bet settles, win or lose, four &pound;5 free bets appear in your account.</p><p>The catch is the clock. Those free bets last 24 hours, so claim the offer when you already have a busy day of racing or football lined up. Splitting the reward into four tokens is useful, though: you can spread them across a few selections instead of putting it all on one.</p>`,
       },
       {
+        id: "racing",
+        title: "Horse racing and Best Odds Guaranteed",
+        body: `<p>Racing is where Pricedup is strongest, and it has recently got better. Pricedup now offers Best Odds Guaranteed on UK and Irish racing: take a price on the day of the race, and if the starting price is bigger, you are paid at the bigger odds. Together with the daily #PricedUpPushes boosts, that makes Pricedup a great bookmaker to have, especially for horse racing.</p><p>The Best Odds Guaranteed terms in short:</p><ul><li>UK and Irish racing, singles only, on race winner markets</li><li>Bets placed from 10am UK time on the day of the race</li><li>Each way bets are included</li><li>Not available on boosted selections, free bets, Tote or pari-mutuel bets, extra place races, or derivative markets such as match bets, betting without, specials and each way extra</li><li>If a Rule 4 deduction applies, you are paid at the bigger odds after the deduction</li><li>Maximum extra winnings of &pound;250 per race and &pound;1,000 per day</li><li>Open to new and existing customers</li></ul>`,
+      },
+      {
         id: "markets",
-        title: "Sports, odds and features",
-        body: `<p>Horse racing is the main event, with UK and Irish meetings covered in depth. Most reviewers report live racing streams, although a couple did not find them, so check the app before relying on them. Football is the other big pillar, with a bet builder, acca boosts and the daily price pushes on popular matches.</p><p>Beyond those two, you get the usual mix of tennis, golf, darts, cricket and other sports, but the depth thins out quickly. Pricedup is a specialist rather than a do-everything sportsbook.</p>`,
+        title: "Football and other sports",
+        body: `<p>Football is the other big pillar, with a bet builder, acca boosts and #PricedUpPushes boosts on popular matches. Beyond racing and football you get tennis, golf, darts, cricket and the other usual sports, but the depth thins out quickly. Pricedup is a specialist rather than a do-everything sportsbook.</p>`,
       },
       {
         id: "app",
         title: "App and in-play betting",
-        body: `<p>Pricedup has apps for iOS and Android plus a mobile site. Reviewers describe them as clean and quick to navigate, with the boosted prices easy to find. In-play is there for football and the bigger events, though it is not the strongest part of the product.</p>`,
+        body: `<p>Pricedup has apps for iOS and Android plus a mobile site. They are clean and quick to find your way around, with the boosted prices easy to spot. In-play is there for football and the bigger events, though it is not the strongest part of the product.</p>`,
       },
       {
         id: "payments",
         title: "Payments, safety and support",
-        body: `<p>Pricedup is licensed by the UK Gambling Commission (account 1776), so UK rules on age checks, safer gambling tools and complaints apply. Customer funds are not protected if the company goes bust, which is common for smaller bookmakers but worth knowing.</p><p>You can deposit from &pound;10 by Visa, Mastercard, Apple Pay or bank transfer. There is no PayPal or e-wallet option. Official withdrawal times run to five working days, but several testers saw card withdrawals arrive within an hour. Most of the low Trustpilot reviews are about ID checks holding up withdrawals, so have your documents ready. Support runs through live chat and email, with no phone line; reported hours vary between reviews, so check the app for the current times.</p>`,
+        body: `<p>Pricedup is licensed by the UK Gambling Commission (account 1776), so UK rules on age checks, safer gambling tools and complaints apply.</p><p>You can deposit from &pound;10 by Visa, Mastercard, Apple Pay or bank transfer. There is no PayPal or e-wallet option. Withdrawals take up to five working days. As with any UK bookmaker, you may be asked for ID before your first withdrawal, so have your documents ready. Support runs through live chat and email, with no phone line.</p>`,
       },
     ],
     faqs: [
@@ -349,6 +355,10 @@ export const bookmakers: Record<string, Bookmaker> = {
         a: "Use bet20 when you register. Bet £20 at evens or bigger before the event starts and you get four £5 free bets once it settles.",
       },
       {
+        q: "Does Pricedup offer Best Odds Guaranteed?",
+        a: "Yes. Pricedup has recently introduced Best Odds Guaranteed on UK and Irish horse racing singles placed from 10am on race day, for new and existing customers. Extra winnings are capped at £250 per race and £1,000 per day.",
+      },
+      {
         q: "How long do Pricedup free bets last?",
         a: "24 hours from when they are credited, so use them quickly.",
       },
@@ -357,7 +367,7 @@ export const bookmakers: Record<string, Bookmaker> = {
         a: "No. Deposits and withdrawals use Visa, Mastercard, Apple Pay or bank transfer.",
       },
     ],
-    verdict: `Pricedup scores 4.4 for doing a few things well: daily boosted prices, strong racing coverage and a welcome offer that is easy to understand. The 24-hour free bet expiry, missing Best Odds Guaranteed and narrow banking hold it back. Compare it with the rest of our <a href="/free-bets/">free bets list</a> before you sign up.`,
+    verdict: `Pricedup scores 4.5 thanks to strong racing, newly added Best Odds Guaranteed, daily #PricedUpPushes boosts and a welcome offer that is easy to understand. For horse racing fans it is a great bookmaker to have. The 24-hour free bet expiry and narrow banking hold it back. Compare it with the rest of our <a href="/free-bets/">free bets list</a> before you sign up.`,
   },
 
   spreadex: {
