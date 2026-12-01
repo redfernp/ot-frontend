@@ -40,24 +40,39 @@ type LadderOptions = {
   count?: number;
 };
 
+type LadderOffer = ReturnType<typeof ladderOffers>[number];
+
+function ladderRow({ key, bookie }: LadderOffer, rank: number | string, location: string, headline = bookie.bonus.headline) {
+  const logo = LOGOS[key];
+  return `<li class="ot-ladder__row" style="--ladder-brand:${escape(bookie.color)}${bookie.ink ? `;--ladder-ink:${escape(bookie.ink)}` : ""}">`
+    + `<span class="ot-ladder__rank">${escape(String(rank))}</span>`
+    + `<span class="ot-ladder__logo">${logo ? `<img src="${escape(logo)}" alt="${escape(bookie.brand)}" loading="lazy" width="138" height="40">` : `<b>${escape(bookie.brand)}</b>`}</span>`
+    + `<div class="ot-ladder__copy"><h3>${escape(headline)}</h3><p>#Ad - ${escape(bookie.bonus.terms)}</p></div>`
+    + `<a class="ot-ladder__cta" href="${escape(bookie.offerHref)}" rel="nofollow sponsored" data-affiliate-location="${escape(location)}">Claim with ${escape(bookie.brand)}</a></li>`;
+}
+
 // HTML string, so it can go into WordPress page content as well as Astro templates.
 export function renderOfferLadder({ heading = "Today's Top 3 Betting Offers", location, count = 3 }: LadderOptions) {
   const all = ladderOffers();
   const shown = Math.min(count, all.length);
-  const row = ({ key, bookie }: (typeof all)[number], rank: number, part: "top" | "more") => {
-    const logo = LOGOS[key];
-    return `<li class="ot-ladder__row" style="--ladder-brand:${escape(bookie.color)}${bookie.ink ? `;--ladder-ink:${escape(bookie.ink)}` : ""}">`
-      + `<span class="ot-ladder__rank">${rank}</span>`
-      + `<span class="ot-ladder__logo">${logo ? `<img src="${escape(logo)}" alt="${escape(bookie.brand)}" loading="lazy" width="138" height="40">` : `<b>${escape(bookie.brand)}</b>`}</span>`
-      + `<div class="ot-ladder__copy"><h3>${escape(bookie.bonus.headline)}</h3><p>#Ad - ${escape(bookie.bonus.terms)}</p></div>`
-      + `<a class="ot-ladder__cta" href="${escape(bookie.offerHref)}" rel="nofollow sponsored" data-affiliate-location="${escape(location)}_${part}">Claim with ${escape(bookie.brand)}</a></li>`;
-  };
-  const top = all.slice(0, shown).map((offer, i) => row(offer, i + 1, "top")).join("");
-  const more = all.slice(shown).map((offer, i) => row(offer, shown + i + 1, "more")).join("");
+  const top = all.slice(0, shown).map((offer, i) => ladderRow(offer, i + 1, `${location}_top`)).join("");
+  const more = all.slice(shown).map((offer, i) => ladderRow(offer, shown + i + 1, `${location}_more`)).join("");
   return `<section class="ot-ladder" aria-label="${escape(heading)}">`
     + `<div class="ot-ladder__head"><h2>${escape(heading)}</h2><p>New customers only · 18+ · T&amp;Cs apply</p></div>`
     + `<ol class="ot-ladder__list">${top}</ol>`
     + (more ? `<details class="ot-ladder__more"><summary><span class="ot-ladder__show">View all ${all.length} offers</span><span class="ot-ladder__hide">Show top ${shown} only</span></summary><ol class="ot-ladder__list" start="${shown + 1}">${more}</ol></details>` : "")
+    + `<p class="ot-ladder__foot">18+ · BeGambleAware.org · GamCare.org.uk · Please gamble responsibly</p></section>`;
+}
+
+// One partner's offer in the ladder card style, for pages about a single partner (news posts),
+// where the Top 3 block would be off-topic. Works for any key in bookmakers.ts with an offer.
+export function renderSingleOffer({ key, heading, location, headline }: { key: string; heading: string; location: string; headline?: string }) {
+  const offer = ladderOffers().find((o) => o.key === key)
+    ?? (bookmakers[key]?.bonus?.terms && bookmakers[key].offerHref ? { key, bookie: bookmakers[key] } : undefined);
+  if (!offer) return "";
+  return `<section class="ot-ladder ot-ladder--single" aria-label="${escape(heading)}">`
+    + `<div class="ot-ladder__head"><h2>${escape(heading)}</h2><p>Welcome offer for new customers · 18+ · T&amp;Cs apply</p></div>`
+    + `<ul class="ot-ladder__list">${ladderRow(offer, "★", location, headline)}</ul>`
     + `<p class="ot-ladder__foot">18+ · BeGambleAware.org · GamCare.org.uk · Please gamble responsibly</p></section>`;
 }
 

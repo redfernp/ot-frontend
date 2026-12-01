@@ -1,0 +1,117 @@
+---
+// Partner news post: Pricedup joins Oddstips (1 December 2026).
+// Static page, so it carries only the Pricedup offer card, not the Top 3 ladder.
+// The first Pricedup link is their permanent followed homepage link (no tracking,
+// no nofollow). Every offer link goes through the tracked /go/pricedup/ redirect.
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import JsonLd from "@/components/JsonLd.astro";
+import { bookmakers } from "@/lib/bookmakers";
+import { renderSingleOffer } from "@/lib/offerLadder";
+import { publicSiteOrigin } from "@/lib/cmsContent";
+import { absoluteUrl, breadcrumbNode } from "@/lib/schema";
+
+const pricedup = bookmakers.pricedup;
+const path = "/pricedup-joins-oddstips/";
+const canonical = `${publicSiteOrigin()}${path}`;
+const title = "Pricedup Joins Oddstips: Boosted Prices and Best Odds Guaranteed";
+const description = "Pricedup is now an Oddstips bookmaker partner: daily #PricedUpPushes boosts, Best Odds Guaranteed on UK and Irish racing and Jamie O'Hara's weekly Premier League picks.";
+const published = "2026-12-01";
+
+const crumbs = [
+  { label: "Home", href: "/" },
+  { label: "Bookmaker reviews", href: "/reviews/" },
+  { label: "Pricedup joins Oddstips" },
+];
+
+const article = {
+  "@type": "NewsArticle",
+  "@id": `${absoluteUrl(path)}#article`,
+  headline: title,
+  description,
+  datePublished: published,
+  dateModified: published,
+  mainEntityOfPage: absoluteUrl(path),
+  image: absoluteUrl("/partner-logos/pricedup.svg"),
+  author: { "@type": "Person", name: "JP", jobTitle: "Chief Editor, Oddstips" },
+  publisher: { "@type": "Organization", name: "Oddstips", url: absoluteUrl("/") },
+};
+
+const offerCard = renderSingleOffer({
+  key: "pricedup",
+  heading: "New to Pricedup?",
+  headline: "Bet £20 Get £20 in Free Bets with code bet20",
+  location: "news_pricedup_card",
+});
+---
+
+<BaseLayout title={`${title} - Oddstips`} description={description} canonical={canonical}>
+  <JsonLd nodes={[breadcrumbNode(crumbs, path), article]} />
+
+  <nav class="breadcrumbs" aria-label="Breadcrumb">
+    <a href="/">Home</a>
+    <span class="sep">/</span>
+    <a href="/reviews/">Bookmaker reviews</a>
+    <span class="sep">/</span>
+    <span aria-current="page">Pricedup joins Oddstips</span>
+  </nav>
+
+  <article class="news">
+    <header>
+      <p class="eyebrow">Partner news</p>
+      <h1>Price boosts, Best Odds Guaranteed and Jamie O'Hara: Pricedup joins Oddstips</h1>
+      <p class="byline">By JP, Chief Editor, Oddstips · Published <time datetime={published}>1 December 2026</time></p>
+    </header>
+
+    <a class="partner-banner" href={pricedup.offerHref} rel="nofollow sponsored" data-affiliate-location="news_pricedup_banner">
+      <span class="partner-banner__logo"><img src="/partner-logos/pricedup.svg" alt="Pricedup" width="220" height="48" /></span>
+    </a>
+
+    <div class="news-body">
+      <p>Racing fans who like to take a price that beats the rest of the market should meet <a href="https://pricedup.bet/">Pricedup</a>, the newest bookmaker partner here at Oddstips.</p>
+
+      <p>Pricedup is a UK-licensed bookmaker with one clear aim: push the price. Each day its #PricedUpPushes boosts take the key races and matches and lift the odds above the standard market, and on Saturdays there is a boosted racing double as well.</p>
+
+      <p>On top of that, Pricedup has recently introduced Best Odds Guaranteed on UK and Irish racing. Put that alongside the daily boosts and it is a great bookie to have in your app folder, especially if horse racing is your main bet.</p>
+
+      <p>There is something for football fans too. Jamie O'Hara, the former Spurs and Pompey midfielder, writes a weekly Premier League column for Pricedup called "Five Games, Five Calls".</p>
+
+      <p>We have been through the whole sportsbook in our <a href="/reviews/pricedup/">Pricedup review</a>, which scores it {pricedup.rating} out of 5. The welcome offer and the price boosts stand out, and the review also covers the gaps, so you know what to expect before you sign up.</p>
+
+      <blockquote>
+        <p>"Pricedup were quick and easy to work with right from the start," said JP, Chief Editor of Oddstips.co.uk. "Their daily boosts are just what our racing and football readers are looking for."</p>
+      </blockquote>
+
+      <p>Want to give them a go? <a href={pricedup.offerHref} rel="nofollow sponsored" data-affiliate-location="news_pricedup_text">Bet £20 and get £20 in free bets with code bet20</a>. The full terms are in the offer box below.</p>
+    </div>
+
+    <Fragment set:html={offerCard} />
+
+    <p class="responsible">Please gamble responsibly. 18+ · <a href="https://www.begambleaware.org/" rel="noopener">BeGambleAware.org</a> · <a href="/go/priceduptandcs/" rel="nofollow sponsored" data-affiliate-location="news_pricedup_tandcs">Pricedup full T&amp;Cs</a></p>
+  </article>
+</BaseLayout>
+
+<style>
+  .breadcrumbs { color: var(--ot-muted); font-size: 0.85rem; margin: 0 auto 1rem; max-width: 760px; }
+  .breadcrumbs a { color: var(--ot-ink-2); text-decoration: none; }
+  .breadcrumbs .sep { margin: 0 0.35rem; }
+  .news { margin: 0 auto; max-width: 760px; }
+  .eyebrow { color: var(--ot-green); font-size: 0.8rem; font-weight: 800; letter-spacing: 0.08em; margin: 0 0 0.4rem; text-transform: uppercase; }
+  .news h1 { color: var(--ot-ink); font-size: clamp(1.7rem, 4vw, 2.4rem); line-height: 1.15; margin: 0 0 0.6rem; }
+  .byline { color: var(--ot-muted); font-size: 0.9rem; margin: 0 0 1.25rem; }
+  .partner-banner {
+    align-items: center;
+    background: #131419;
+    border-radius: var(--ot-radius, 8px);
+    display: flex;
+    justify-content: center;
+    margin: 0 0 1.5rem;
+    padding: 2.5rem 1rem;
+  }
+  .partner-banner__logo { background: #F2C300; border-radius: 8px; display: block; padding: 16px 28px; }
+  .partner-banner__logo img { display: block; height: auto; max-width: 100%; width: 220px; }
+  .news-body p { color: var(--ot-text); font-size: 1.05rem; line-height: 1.7; margin: 0 0 1.1rem; }
+  .news-body a { color: var(--ot-green); font-weight: 700; }
+  blockquote { border-left: 4px solid #F2C300; margin: 1.5rem 0; padding: 0.25rem 0 0.25rem 1.1rem; }
+  blockquote p { font-style: italic; }
+  .responsible { color: var(--ot-muted); font-size: 0.85rem; text-align: center; }
+</style>
