@@ -196,12 +196,12 @@ export const bookmakers: Record<string, Bookmaker> = {
     payout: "Same day to 3 business days",
     payments: ["Visa", "Mastercard", "Apple Pay", "Revolut", "Instant Bank Transfer"],
     bonus: {
-      headline: "Get 50% Back In Free Bets Up To \u00a325",
+      headline: "Up to \u00a325 in Free Bets",
       code: "No code",
       cta: "Claim QuinnBet offer",
-      terms: "18+ New UK Customers Only. Bet \u00a310+ on any sportsbook markets at odds of evens (2.00) or greater. No cash out. Get 50% back of your first day's losses as a Free Bet up to \u00a325, valid for 1 day. Min. 3 bets on different events required, with 2 bets being at least 50% of your largest stake. T&Cs apply.",
+      terms: "18+ New UK Customers Only. Bet \u00a310+ on any sportsbook markets at odds of evens (2.00) or greater. No cash out. Get up to \u00a325 back on your first day's losses (from first bet settlement until 23:59) as a Free Bet, valid for 7 days. Min. 3 bets on different events required, with 2 bets being at least 50% of your largest stake. Place at least 1 bet of \u00a310+ at odds 2.00+ to receive a \u00a35 Free Bet, even if your account is up or losses are under \u00a35. T&Cs Apply. Gamble Responsibly.",
       wagering: "No wagering on free bet stake",
-      expiry: "1 day",
+      expiry: "7 days",
     },
     pros: [
       "Strong horse racing focus with useful existing-customer promotions",
@@ -231,7 +231,7 @@ export const bookmakers: Record<string, Bookmaker> = {
       {
         id: "offer-analysis",
         title: "Welcome offer analysis",
-        body: `<p>The QuinnBet welcome offer refunds 50% of first-day losses as a free bet up to &pound;25. That is different from a standard bet-and-get offer: you need to understand the loss-back calculation, the minimum number of bets and the stake distribution rule.</p><p>The upside is that QuinnBet also includes a minimum-value route where eligible customers can receive a smaller free bet even if the account finishes up or losses are low. Read the full terms before making your first-day plan.</p>`,
+        body: `<p>The QuinnBet welcome offer gives you up to &pound;25 back on your first day's losses as a free bet, valid for 7 days. That is different from a standard bet-and-get offer: you need to understand the loss-back calculation, the minimum number of bets and the stake distribution rule.</p><p>The upside is that QuinnBet also includes a minimum-value route where eligible customers can receive a smaller free bet even if the account finishes up or losses are low. Read the full terms before making your first-day plan.</p>`,
       },
       {
         id: "markets",
@@ -256,7 +256,7 @@ export const bookmakers: Record<string, Bookmaker> = {
       },
       {
         q: "How does the QuinnBet welcome offer work?",
-        a: "It is a loss-back offer: eligible new customers can receive 50% of first-day losses back as a free bet up to \u00a325, subject to the bet count and stake rules.",
+        a: "It is a loss-back offer: eligible new customers can get up to \u00a325 of first-day losses back as a free bet, subject to the bet count and stake rules.",
       },
       {
         q: "Is QuinnBet good for horse racing?",
