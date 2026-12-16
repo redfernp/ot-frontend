@@ -207,7 +207,7 @@ const crumbs = [
 
   {fx.builder && legGroups.length > 0 && (
     <section class="ot-list" aria-labelledby="builder">
-      <h2 id="builder">Build your own bet</h2>
+      <h2 id="builder">Build your own bet <CheckPrice location="match-builder" /></h2>
       <p>
         Tick the legs you fancy to see how likely they are to come in together.
         {" "}<a href="/how-we-pick/#pricing">How we price a builder</a>
@@ -221,7 +221,6 @@ const crumbs = [
                 <th scope="col">Combination</th>
                 <th scope="col">Our chance</th>
                 <th scope="col">Our price</th>
-                <th scope="col">Check price</th>
               </tr>
             </thead>
             <tbody>
@@ -230,7 +229,6 @@ const crumbs = [
                   <th scope="row">{e.legs.join(" and ")}</th>
                   <td><MarketChance p={e.p} /></td>
                   <td>{e.fair.toFixed(2)}</td>
-                  <td><CheckPrice location="match-builder-example" /></td>
                 </tr>
               ))}
             </tbody>
@@ -268,7 +266,6 @@ const crumbs = [
               <strong id="ot-slip-fair">&ndash;</strong>
               <span>Our price</span>
             </div>
-            <CheckPrice location="match-builder-slip" />
             <p class="ot-slip-vs" id="ot-slip-vs"></p>
           </div>
           <p class="ot-slip-warn" id="ot-slip-warn" hidden></p>
@@ -394,13 +391,12 @@ const crumbs = [
       <div class="ot-prob-grid">
         {groups.map((g) => (
           <table class="ot-stats ot-market">
-            <caption>{g.name}</caption>
+            <caption><span class="ot-group">{g.name}<CheckPrice location="match-market" /></span></caption>
             <thead>
               <tr>
                 <th scope="col">Selection</th>
                 <th scope="col">Our chance</th>
                 <th scope="col">Our price</th>
-                <th scope="col">Check price</th>
               </tr>
             </thead>
             <tbody>
@@ -409,7 +405,6 @@ const crumbs = [
                   <th scope="row">{r.selection}</th>
                   <td><MarketChance p={r.prob} /></td>
                   <td class="ot-fair">{r.prob > 0 ? (r.price ?? 1 / r.prob).toFixed(2) : "N/A"}</td>
-                  <td><CheckPrice location="match-market" /></td>
                 </tr>
               ))}
             </tbody>
@@ -418,7 +413,7 @@ const crumbs = [
       </div>
       {fx.top_scores && fx.top_scores.length > 0 && (
         <>
-          <h3 id="score">{fx.home} v {fx.away} correct score prediction</h3>
+          <h3 id="score" class="ot-group">{fx.home} v {fx.away} correct score prediction <CheckPrice location="match-score" /></h3>
           <p>
             Our most likely scoreline is
             {" "}<strong>{fx.home} {fx.top_scores[0].score.split("-")[0]}
@@ -430,7 +425,7 @@ const crumbs = [
           <table class="ot-probs">
             <thead>
               <tr><th scope="col">Score</th><th scope="col">Our chance</th>
-                <th scope="col">Our price</th><th scope="col">Check price</th></tr>
+                <th scope="col">Our price</th></tr>
             </thead>
             <tbody>
               {fx.top_scores.map((s) => (
@@ -441,7 +436,6 @@ const crumbs = [
                   </th>
                   <td><MarketChance p={s.p} /></td>
                   <td>{(s.price ?? 1 / s.p).toFixed(2)}</td>
-                  <td><CheckPrice location="match-score" /></td>
                 </tr>
               ))}
             </tbody>
@@ -461,7 +455,7 @@ const crumbs = [
       </p>
       {playerMarkets.map((market) => (
         <details class="ot-players">
-          <summary>{market}</summary>
+          <summary>{market} <CheckPrice location="match-player" /></summary>
           <table class="ot-probs" aria-label={market}>
             <thead>
               <tr>
@@ -703,6 +697,10 @@ const crumbs = [
 </script>
 
 <style>
+  .ot-group { display: flex; justify-content: space-between; align-items: baseline; gap: .3rem .75rem; flex-wrap: wrap; }
+  #builder { flex-wrap: wrap; }
+  #builder :global(a), .ot-players summary :global(a) { margin-left: auto; }
+  .ot-players summary :global(a) { float: right; padding: 0; }
   .ot-players { border-bottom: 1px solid var(--ot-border); }
   .ot-players summary { padding: .8rem 0; font-weight: 700; cursor: pointer; }
   .ot-players small { display: block; color: var(--ot-muted); margin-top: .2rem; }
