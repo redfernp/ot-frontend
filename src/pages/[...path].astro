@@ -59,7 +59,7 @@ export async function getStaticPaths() {
     getPages(500).catch(() => []),
   ]);
 
-  const seen = new Set<string>();
+  const seen = new Set<string>(["football-1x2-tips"]);
   const paths: Array<{ params: { path: string }; props: RouteProps }> = [];
 
   function add(path: string | undefined | null, props: RouteProps) {

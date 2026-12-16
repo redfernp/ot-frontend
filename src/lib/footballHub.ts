@@ -11,7 +11,7 @@ import { loadSnapshot, postsForCategory } from "@/lib/snapshot";
 //
 // Now the build decides what "today" shows: league tips for today's London
 // date, ranked so the major leagues lead, first PAGE_SIZE rows in the HTML and
-// the rest on /football/page/N/. Other dates are prebuilt as fragments under
+// the rest on /football-1x2-tips/page/N/. Other dates are prebuilt as fragments under
 // /data/football/{date}/ that the date rail fetches on click, so nothing is
 // shipped hidden.
 // -----------------------------------------------------------------------------
@@ -164,7 +164,7 @@ function footballPosts(): Promise<WpPost[]> {
 }
 
 // League (non-international) tips for one London match day, ranked. The same
-// list feeds the hub, /football/page/N/ and the date fragment, so all three
+// list feeds the hub, /football-1x2-tips/page/N/ and the date fragment, so all three
 // always agree on order.
 export async function getLeagueTipsForDate(isoDate: string): Promise<WpPost[]> {
   const posts = await footballPosts();
@@ -192,5 +192,5 @@ export function pageCount(total: number): number {
 }
 
 export function pagePath(page: number): string {
-  return page <= 1 ? "/football/" : `/football/page/${page}/`;
+  return page <= 1 ? "/football-1x2-tips/" : `/football-1x2-tips/page/${page}/`;
 }

@@ -175,7 +175,17 @@ const wpMainNav = await getMenu("main-navigation");
 const primaryNav: NavItem[] =
   wpMainNav && wpMainNav.menuItems.length > 0
     ? buildNavFromMenu(wpMainNav.menuItems)
-    : FALLBACK_NAV;
+    : FALLBACK_NAV.map(item => ({ ...item }));
+
+// The 1x2 list is a local route, independent of the WordPress menu.
+const football = primaryNav.find(item => /^\/football\/?$/.test(item.href) || /^football( tips)?$/i.test(item.label));
+if (football) {
+  const links = football.children ?? (football.href === "#" ? [] : [{ label: football.label, href: football.href }]);
+  if (!links.some(link => link.href === "/football-1x2-tips/")) {
+    links.splice(1, 0, { label: "1X2 Tips", href: "/football-1x2-tips/" });
+  }
+  football.children = links;
+}
 
 // GA4 measurement ID. Set PUBLIC_GA4_ID in Cloudflare Pages env (e.g. G-XXXXXXX).
 // When unset (e.g. in dev), the gtag snippet is omitted entirely and the
