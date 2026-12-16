@@ -3,6 +3,7 @@ import datetime
 import math
 
 from market_anchor import consensus
+import extra_markets
 
 
 def decimal(raw):
@@ -20,7 +21,7 @@ def group(market, selection, line):
         return "Goals Over/Under", (f"Over {line}", f"Under {line}"), f"{selection.title()} {line}"
     if market == "btts":
         return "Both Teams To Score", ("Yes", "No"), selection.title()
-    return None
+    return extra_markets.comparison(market, selection, line)
 
 
 def snapshot(tip, odds, price, timestamp):

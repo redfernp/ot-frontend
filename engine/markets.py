@@ -115,14 +115,56 @@ def m_goals(match, sel, line):
     return _ou(t, line, sel == "over")
 
 
+def _pair(match, keys):
+    a, b = _need(match, *keys)
+    if min(a, b) < 0:
+        raise Unsettleable("counts not recorded")
+    return a, b
+
+
+HT = ("ht_goals_team_a", "ht_goals_team_b")
+SH = ("goals_2hg_team_a", "goals_2hg_team_b")
+CORNERS = ("team_a_corners", "team_b_corners")
+
+
+def _result_rule(keys):
+    def settle(match, sel, line=None):
+        a, b = _pair(match, keys)
+        return WON if sel == ("home" if a > b else "away" if b > a else "draw") else LOST
+    return settle
+
+
 def m_ht_goals(match, sel, line):
-    a, b = _need(match, "ht_goals_team_a", "ht_goals_team_b")
-    return _ou(a + b, line, sel == "over")
+    return _ou(sum(_pair(match, HT)), line, sel == "over")
+
+
+def m_sh_goals(match, sel, line):
+    return _ou(sum(_pair(match, SH)), line, sel == "over")
 
 
 def m_corners(match, sel, line):
-    a, b = _need(match, "team_a_corners", "team_b_corners")
-    return _ou(a + b, line, sel == "over")
+    return _ou(sum(_pair(match, CORNERS)), line, sel == "over")
+
+
+def m_first_team(match, sel, line=None):
+    h, a = _pair(match, ("homeGoalCount", "awayGoalCount"))
+    if h == 0 or a == 0:
+        first = "home" if h else "away" if a else "none"
+    else:
+        # Use the awarded team, including own goals. Never guess a tie.
+        def earliest(side, count):
+            times = match.get(side + "Goals_timings") or match.get(side + "Goals")
+            if not isinstance(times, list) or len(times) != count:
+                raise Unsettleable("missing goal times")
+            minutes = [_minute(t) for t in times]
+            if any(not 0 <= t < 1000 for t in minutes):
+                raise Unsettleable("invalid goal time")
+            return min(minutes)
+        x, y = earliest("home", h), earliest("away", a)
+        if x == y:
+            raise Unsettleable("ambiguous first goal")
+        first = "home" if x < y else "away"
+    return WON if sel == first else LOST
 
 
 def m_cards(match, sel, line):
@@ -229,6 +271,11 @@ RULES = {
     "btts": m_btts,
     "goals": m_goals,
     "ht_goals": m_ht_goals,
+    "sh_goals": m_sh_goals,
+    "ht_result": _result_rule(HT),
+    "sh_result": _result_rule(SH),
+    "corner_result": _result_rule(CORNERS),
+    "first_team": m_first_team,
     "corners": m_corners,
     "cards": m_cards,
     "correct_score": m_correct_score,

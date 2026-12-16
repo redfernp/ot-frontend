@@ -36,6 +36,7 @@ import os
 import sys
 
 import calibrate
+import extra_markets
 import footystats
 import fit_anchor
 import markets
@@ -119,6 +120,9 @@ def run(season_id, verbose=True):
     for day, fx, raw_grid, grid in walk_forward(season_id, played):
         raw = model.markets_from_grid(raw_grid)
         probs = model.markets_from_grid(grid)
+        quoted = extra_markets.quoted(fx, fx.get("odds_comparison"))
+        raw.update(quoted)
+        probs.update(quoted)
 
         # Calibration over everything we price, before any selection.
         for key, field in pipeline.ODDS_FIELD.items():

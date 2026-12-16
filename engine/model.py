@@ -149,7 +149,13 @@ def markets_from_grid(m):
         ("double_chance", "X2", None): float(m[x <= y].sum()),
         ("double_chance", "12", None): float(m[x != y].sum()),
     }
-    for line in (1.5, 2.5, 3.5):
+    out["win_to_nil", "home", None] = float(m[(x > 0) & (y == 0)].sum())
+    out["win_to_nil", "away", None] = float(m[(y > 0) & (x == 0)].sum())
+    # Exchangeable goal order conditional on the final score.
+    out["first_team", "home", None] = float((m * x / np.maximum(tot, 1)).sum())
+    out["first_team", "away", None] = float((m * y / np.maximum(tot, 1)).sum())
+    out["first_team", "none", None] = float(m[0, 0])
+    for line in (.5, 1.5, 2.5, 3.5, 4.5):
         out[("goals", "over", line)] = float(m[tot > line].sum())
         out[("goals", "under", line)] = float(m[tot < line].sum())
     return out

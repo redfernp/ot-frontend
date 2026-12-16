@@ -26,6 +26,7 @@ import sys
 
 import calibrate
 import closing
+import extra_markets
 import footystats
 import insight
 import model
@@ -56,6 +57,7 @@ BANKER_MIN_ODDS = 1.25
 BUILDERS_PER_MATCH = 1
 
 ODDS_FIELD = {
+    **extra_markets.FIELDS,
     ("1x2", "home", None): "odds_ft_1", ("1x2", "draw", None): "odds_ft_x",
     ("1x2", "away", None): "odds_ft_2",
     ("btts", "yes", None): "odds_btts_yes", ("btts", "no", None): "odds_btts_no",
@@ -77,7 +79,7 @@ def label(market, selection, line, home, away):
         return PRETTY[key] % {"home": home, "away": away}
     if market == "goals":
         return "%s %s goals" % (selection.capitalize(), line)
-    return "%s %s %s" % (market, selection, line or "")
+    return extra_markets.label(market, selection, line, home, away)
 
 
 def load_leagues():
@@ -88,8 +90,8 @@ def load_leagues():
 def candidates(probs, fixture):
     out = []
     for key, field in ODDS_FIELD.items():
-        odds = fixture.get(field)
-        if not odds or float(odds) > MAX_ODDS:
+        odds = closing.decimal(fixture.get(field))
+        if key not in probs or not odds or odds > MAX_ODDS:
             continue
         out.append({"market": key[0], "selection": key[1], "line": key[2],
                     "p": probs[key], "odds": float(odds)})
@@ -236,6 +238,7 @@ def run(hours=48, only_season=None, dry_run=False, verbose=True):
             unanchored = model.markets_from_grid(original)
             grid, anchor_info = market_anchor.apply(original, odds, lg["tier"], weights)
             probs = model.markets_from_grid(grid)
+            probs.update(extra_markets.quoted(fx, odds))
             # Expected goals are read back off the corrected grid rather than
             # taken from the fit, or the projected score printed at the top of
             # the page would belong to a different distribution than the rest.
@@ -248,7 +251,7 @@ def run(hours=48, only_season=None, dry_run=False, verbose=True):
             # Built once and shared: the builder quotes rows out of this, so
             # the two must be the same object, not two calls that could drift.
             prob_table = insight.probability_table(
-                grid, fx.get("home_name"), fx.get("away_name"))
+                grid, fx.get("home_name"), fx.get("away_name"), probs)
 
             home_t, away_t = teams.get(fx["homeID"], {}), teams.get(fx["awayID"], {})
             corners = corner_expectation(home_t, away_t, season)
@@ -279,6 +282,8 @@ def run(hours=48, only_season=None, dry_run=False, verbose=True):
                     c["market"], c["selection"], c["line"], h_src, a_src,
                     fx.get("home_name"), fx.get("away_name"))
                 key = c["market"], c["selection"], c["line"]
+                if not t["stat_line"]:
+                    t["stat_line"] = extra_markets.venue_stat(key, fx, done)
                 closing.publish(t, odds, ODDS_FIELD[key], observed_at)
                 t["line_history"]["model_before_anchor"] = unanchored.get(key)
                 ledger[t["id"]] = t
@@ -346,7 +351,7 @@ def run(hours=48, only_season=None, dry_run=False, verbose=True):
                 "rationale": (insight.rationale(
                     {"label": label(main["market"], main["selection"], main["line"],
                                     fx.get("home_name"), fx.get("away_name")),
-                     "prob": main["p"]},
+                     "prob": main["p"], "market": main["market"], "stat_line": tips[0]["stat_line"]},
                     grid, lam[0], lam[1], h_src, a_src,
                     fx.get("home_name"), fx.get("away_name")) if main else None),
                 "tips": tips,

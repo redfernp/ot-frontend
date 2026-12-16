@@ -12,6 +12,7 @@ sentence does not appear.
 import numpy as np
 
 import model
+import extra_markets
 
 
 def _n(team, key):
@@ -41,7 +42,7 @@ def price_row(group, selection, p):
             "price": round(1 / float(p), 2) if p > 0 else None}
 
 
-def probability_table(grid, home, away):
+def probability_table(grid, home, away, probs=None):
     """Every market we price, not only the one we tipped.
 
     Published in full so a reader considering a bet we did not tip can still
@@ -61,17 +62,19 @@ def probability_table(grid, home, away):
         ("Match result", "%s to win" % away, P(x < y)),
         ("Double chance", "%s or draw" % home, P(x >= y)),
         ("Double chance", "%s or draw" % away, P(x <= y)),
+        ("Double chance", "Either team to win", P(x != y)),
         ("Both teams to score", "Yes", P((x > 0) & (y > 0))),
         ("Both teams to score", "No", P((x == 0) | (y == 0))),
         ("Win to nil", "%s to win to nil" % home, P((x > y) & (y == 0))),
         ("Win to nil", "%s to win to nil" % away, P((y > x) & (x == 0))),
     ]
-    for line in (1.5, 2.5, 3.5, 4.5):
+    for line in (.5, 1.5, 2.5, 3.5, 4.5):
         out.append(("Total goals", "Over %s goals" % line, P(tot > line)))
         out.append(("Total goals", "Under %s goals" % line, P(tot < line)))
     for n in (1, 2, 3):
         out.append(("Team goals", "%s to score %d+" % (home, n), P(x >= n)))
         out.append(("Team goals", "%s to score %d+" % (away, n), P(y >= n)))
+    out.extend(extra_markets.rows(probs or model.markets_from_grid(grid), home, away))
     return [price_row(*row) for row in out]
 
 
@@ -81,11 +84,11 @@ def rationale(pick, grid, lam_home, lam_away, hs, as_, home, away):
     Deliberately plain. Every sentence is tied to a figure the reader can see
     elsewhere on the page, so nothing here is decoration.
     """
-    parts = []
-    parts.append(
-        "Our model expects %s %.2f goals and %s %.2f, from %s's home scoring "
-        "rate against %s's away defence and the reverse."
-        % (home, lam_home, away, lam_away, home, away))
+    if pick.get("market") in extra_markets.GROUPS and pick["market"] != "first_team":
+        rating = "We give this pick a %.0f%% chance." % (100 * pick["prob"])
+        return " ".join(filter(None, (pick.get("stat_line"), rating)))
+    parts = ["Our score grid gives %s %.2f expected goals and %s %.2f."
+             % (home, lam_home, away, lam_away)]
 
     xh, xa = _n(hs, "xg_for_avg_home"), _n(as_, "xg_for_avg_away")
     dh, da = _n(hs, "xg_against_avg_home"), _n(as_, "xg_against_avg_away")
