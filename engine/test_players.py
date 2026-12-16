@@ -62,3 +62,9 @@ class PlayerTest(unittest.TestCase):
             props = players.build(model.score_grid(1.3, 1.2), {2: {17489: p}}, [fx]*15, fx)
             self.assertEqual(len(props["rows"]), 3)
             self.assertTrue(all(r["expected_minutes"] == expected for r in props["rows"]))
+
+    def test_display_name(self):
+        p = dict(id=986483, known_as="Jules Ahoka Jules")
+        self.assertEqual(players.display_name(p), "Jules Ahoka")
+        self.assertEqual(players.display_name(dict(p, known_as="Updated Name")), "Updated Name")
+        self.assertEqual(players.display_name(dict(p, id=1)), p["known_as"])

@@ -65,6 +65,15 @@ def rate(player, event, priors):
     return (count + PRIOR_MINUTES * prior) / (player["minutes_played_overall"] + PRIOR_MINUTES)
 
 
+def display_name(player):
+    name = player.get("known_as") or player.get("full_name")
+    # Both feed fields repeat the first name for this player. Keep genuine
+    # repeated names elsewhere and let any upstream correction take precedence.
+    if player["id"] == 986483 and name == "Jules Ahoka Jules":
+        return "Jules Ahoka"
+    return name
+
+
 def build(grid, squads_by_id, done, fx):
     priors = position_rates(squads_by_id)
     rows = []
@@ -80,7 +89,7 @@ def build(grid, squads_by_id, done, fx):
         for player in squad.values():
             apps = player.get("appearances_overall") or 0
             minutes = player.get("minutes_played_overall") or 0
-            name = player.get("known_as") or player.get("full_name")
+            name = display_name(player)
             if not name or not eligible(player):
                 continue
             duration = min(90., max(MIN_STARTER_MINUTES, minutes / apps))
