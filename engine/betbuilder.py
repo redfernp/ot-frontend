@@ -9,10 +9,8 @@ multiplication than it actually is.
 Reading the combination straight off the joint grid handles correlation for
 free, because every leg is a region of the same distribution.
 
-What we cannot do: price it. The feed carries no bet builder odds, and a
-bookmaker's builder price includes a much larger margin than a single market.
-So we publish the fair price our model implies, say plainly that the bookmaker
-will be shorter, and track strike rate rather than profit.
+We show our own price for the combination. The feed carries no builder
+quotes, so we track strike rate only.
 """
 import itertools
 import json
@@ -46,6 +44,17 @@ LEG_SPECS = [
     ("team_total", "home_over", 1.5, lambda x, y, t: x > 1.5),
     ("team_total", "away_under", 1.5, lambda x, y, t: y < 1.5),
     ("team_total", "away_over", 1.5, lambda x, y, t: y > 1.5),
+    ("winning_margin", "home", 2, lambda x, y, t: x - y >= 2),
+    ("winning_margin", "home", 3, lambda x, y, t: x - y >= 3),
+    ("winning_margin", "away", 2, lambda x, y, t: y - x >= 2),
+    ("winning_margin", "away", 3, lambda x, y, t: y - x >= 3),
+    ("goal_range", "0-1", None, lambda x, y, t: t <= 1),
+    ("goal_range", "2-3", None, lambda x, y, t: (t >= 2) & (t <= 3)),
+    ("goal_range", "4+", None, lambda x, y, t: t >= 4),
+    ("team_total", "home_under", 0.5, lambda x, y, t: x < 0.5),
+    ("team_total", "away_under", 0.5, lambda x, y, t: y < 0.5),
+    ("team_total", "home_under", 2.5, lambda x, y, t: x < 2.5),
+    ("team_total", "away_under", 2.5, lambda x, y, t: y < 2.5),
 ]
 
 # Odd/even is deliberately absent too. It survives the dead-leg test because it
@@ -78,6 +87,7 @@ MAX_CONDITIONAL = 0.90
 # group by side, so "home to score 2+" and "away under 1.5" can sit in the same
 # builder while two home-team legs cannot.
 _GROUPS = {"1x2": "result", "double_chance": "result", "win_to_nil": "result",
+           "winning_margin": "result", "goal_range": "goals",
            "btts": "btts", "goals": "goals", "odd_even": "goals"}
 
 
@@ -116,6 +126,10 @@ def label(leg, home, away):
         return "Both teams to score" if s == "yes" else "Both teams to score: no"
     if m == "goals":
         return "%s %s goals" % (s.capitalize(), line)
+    if m == "winning_margin":
+        return "%s to win by %d or more goals" % (home if s == "home" else away, line)
+    if m == "goal_range":
+        return {"0-1": "0 to 1 goals", "2-3": "2 to 3 goals", "4+": "4 or more goals"}[s]
     if m == "odd_even":
         return "%s total goals" % s.capitalize()
     if m == "win_to_nil":
@@ -131,7 +145,12 @@ def label(leg, home, away):
 
 def build(grid, home, away, max_legs=3, top=3):
     """Best builders for one match, the ones correlation most favours first."""
-    legs = legs_for(grid)
+    # Keep one published candidate per event. For example, 4+ goals and
+    # over 3.5 have identical masks. The interactive builder offers both.
+    unique = {}
+    for leg in legs_for(grid):
+        unique.setdefault(leg["mask"].tobytes(), leg)
+    legs = list(unique.values())
     found = []
     for size in (2, max_legs) if max_legs > 2 else (2,):
         for combo in itertools.combinations(legs, size):
@@ -279,6 +298,21 @@ def web_legs(home, away):
         ("Win to nil", "Home"))
     add("Clean sheets", "%s to win to nil" % away, {"k": "wtn", "s": "a"},
         ("Win to nil", "Away"))
+    for side, name in (("h", home), ("a", away)):
+        for margin in (2, 3):
+            add("Winning margin", f"{name} to win by {margin} or more goals",
+                {"k": "margin", "s": side, "n": margin})
+
+    for low, high, text in ((0, 1, "0 to 1"), (2, 3, "2 to 3"), (4, None, "4 or more")):
+        spec = {"k": "range", "n": low}
+        if high is not None:
+            spec["max"] = high
+        add("Goal ranges", f"{text} goals", spec)
+
+    for side, name in (("h", home), ("a", away)):
+        for line in (0.5, 2.5):
+            add("Team goals", f"{name} under {line} goals",
+                {"k": "tm", "s": side, "o": 0, "n": line})
     return legs
 
 
@@ -311,6 +345,12 @@ def _mask(grid, spec):
         m = ((x > 0) & (y > 0)) if spec["v"] else ((x == 0) | (y == 0))
     elif k == "tot":
         m = t > spec["n"] if spec["o"] else t < spec["n"]
+    elif k == "margin":
+        m = (x - y if spec["s"] == "h" else y - x) >= spec["n"]
+    elif k == "range":
+        m = t >= spec["n"]
+        if "max" in spec:
+            m &= t <= spec["max"]
     elif k == "tm":
         side = x if spec["s"] == "h" else y
         m = side > spec["n"] if spec["o"] else side < spec["n"]
@@ -398,7 +438,7 @@ def web_payload(grid, home, away):
     legs = web_legs(home, away)
     for leg in legs:
         leg.pop("row", None)
-        leg["p"] = round(_region(g, leg["spec"]), 4)
+        leg["p"] = round(_region(g, leg["spec"]), 8)
     return {
         "scale": WEB_SCALE,
         "size": int(flat.shape[0]),

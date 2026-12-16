@@ -232,9 +232,9 @@ export function allFixtures(): Fixture[] {
 export function statPackFixtures(daysBack = 30): Fixture[] {
   const floor = Date.now() / 1000 - daysBack * 86400;
   const seen = new Set<number>();
-  // Frozen fixtures keep their original ledger and page data. Apply only
-  // separately regenerated match copy, keyed by fixture ID.
-  const copy = readJson<Record<string, Pick<Fixture, "stats_brief" | "card_stat">>>(
+  // Keep archived fixtures intact. Extra legs use their original score grid.
+  type Supplement = Pick<Fixture, "stats_brief" | "card_stat"> & { extra_legs?: GridLeg[] };
+  const copy = readJson<Record<string, Supplement>>(
     path.join(ENGINE, "archived-match-copy.json"),
   );
   const preview = import.meta.env.DEV && process.env.OT_PREVIEW_FIXTURE
@@ -247,7 +247,13 @@ export function statPackFixtures(daysBack = 30): Fixture[] {
     if (seen.has(f.match_id)) return false;   // a fixture re-priced on two days
     seen.add(f.match_id);
     return true;
-  }).map(f => ({ ...f, ...copy?.[f.match_id] }));
+  }).map(f => {
+    const { extra_legs, ...text } = copy?.[f.match_id] ?? {};
+    if (!extra_legs || !f.builder) return { ...f, ...text };
+    const ids = new Set(f.builder.legs.map(l => l.id));
+    const legs = [...f.builder.legs, ...extra_legs.filter(l => !ids.has(l.id))];
+    return { ...f, ...text, builder: { ...f.builder, legs } };
+  });
 }
 
 export function matchSlug(fx: { home: string; away: string; match_id: number }): string {

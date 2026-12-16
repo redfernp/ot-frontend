@@ -74,8 +74,8 @@ const topScoreCover = Math.round(
 );
 const legGroups: { name: string; legs: GridLeg[] }[] = [];
 for (const leg of fx.builder?.legs ?? []) {
-  const last = legGroups[legGroups.length - 1];
-  if (last && last.name === leg.group) last.legs.push(leg);
+  const group = legGroups.find((g) => g.name === leg.group);
+  if (group) group.legs.push(leg);
   else legGroups.push({ name: leg.group, legs: [leg] });
 }
 
@@ -579,7 +579,7 @@ const crumbs = [
   const warnEl = document.getElementById("ot-slip-warn");
   const clearBtn = document.getElementById("ot-clear");
 
-  type Spec = { k: string; v?: string | number; o?: number; n?: number; s?: string };
+  type Spec = { k: string; max?: number; v?: string | number; o?: number; n?: number; s?: string };
   type Leg = { id: string; label: string; slip: string; p: number; spec: Spec };
 
   if (node && form && list && empty && out && fairEl && chanceEl && vsEl && warnEl && clearBtn) {
@@ -605,6 +605,8 @@ const crumbs = [
           case "dc": return sp.v === "1X" ? x >= y : sp.v === "X2" ? x <= y : x !== y;
           case "btts": return sp.v ? x > 0 && y > 0 : x === 0 || y === 0;
           case "tot": return sp.o ? total > (sp.n as number) : total < (sp.n as number);
+          case "margin": return (sp.s === "h" ? x - y : y - x) >= (sp.n as number);
+          case "range": return total >= (sp.n as number) && (sp.max === undefined || total <= sp.max);
           case "tm": {
             const g = sp.s === "h" ? x : y;
             return sp.o ? g > (sp.n as number) : g < (sp.n as number);
@@ -655,7 +657,9 @@ const crumbs = [
           return;
         }
 
-        const p = joint(chosen.map((l) => l.spec));
+        // A single leg uses its grid marginal before cell rounding, just like
+        // the market table. Multiple legs always use the joint region.
+        const p = chosen.length === 1 ? chosen[0].p : joint(chosen.map((l) => l.spec));
 
         if (!(p > 0.00005)) {
           // Clear the figures as well as hiding them. Leaving the last price

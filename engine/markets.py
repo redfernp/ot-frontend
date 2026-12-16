@@ -227,10 +227,26 @@ def m_odd_even(match, sel, line=None):
     return WON if ((total % 2 == 1) == (sel == "odd")) else LOST
 
 
+def m_winning_margin(match, sel, line):
+    h, a = _pair(match, ("homeGoalCount", "awayGoalCount"))
+    if sel not in ("home", "away") or line not in (2, 3):
+        raise Unsettleable("unknown winning margin")
+    margin = h - a if sel == "home" else a - h
+    return WON if margin >= line else LOST
+
+
+def m_goal_range(match, sel, line=None):
+    total = sum(_pair(match, ("homeGoalCount", "awayGoalCount")))
+    if sel not in ("0-1", "2-3", "4+"):
+        raise Unsettleable("unknown goal range")
+    band = "0-1" if total <= 1 else "2-3" if total <= 3 else "4+"
+    return WON if sel == band else LOST
+
+
 def m_team_total(match, sel, line):
     """One team's goals against a line. sel is home_over, away_under, etc."""
     side, direction = sel.split("_")
-    h, a = _need(match, "homeGoalCount", "awayGoalCount")
+    h, a = _pair(match, ("homeGoalCount", "awayGoalCount"))
     return _ou(h if side == "home" else a, line, direction == "over")
 
 
@@ -264,6 +280,8 @@ RULES = {
     "win_to_nil": m_win_to_nil,
     "dnb": m_dnb,
     "odd_even": m_odd_even,
+    "winning_margin": m_winning_margin,
+    "goal_range": m_goal_range,
     "team_total": m_team_total,
     "team_score": m_team_score,
     "1x2": m_1x2,

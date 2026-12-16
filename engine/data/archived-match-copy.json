@@ -30,6 +30,143 @@
         }
       }
     ],
-    "card_stat": "At least one side failed to score in 5 of Tottenham Hotspur's 6 away games."
+    "card_stat": "At least one side failed to score in 5 of Tottenham Hotspur's 6 away games.",
+    "extra_legs": [
+      {
+        "id": "l26",
+        "group": "Winning margin",
+        "label": "Hull City to win by 2 or more goals",
+        "slip": "Hull City to win by 2 or more goals",
+        "spec": {
+          "k": "margin",
+          "s": "h",
+          "n": 2
+        },
+        "p": 0.19049914
+      },
+      {
+        "id": "l27",
+        "group": "Winning margin",
+        "label": "Hull City to win by 3 or more goals",
+        "slip": "Hull City to win by 3 or more goals",
+        "spec": {
+          "k": "margin",
+          "s": "h",
+          "n": 3
+        },
+        "p": 0.06405338
+      },
+      {
+        "id": "l28",
+        "group": "Winning margin",
+        "label": "Tottenham Hotspur to win by 2 or more goals",
+        "slip": "Tottenham Hotspur to win by 2 or more goals",
+        "spec": {
+          "k": "margin",
+          "s": "a",
+          "n": 2
+        },
+        "p": 0.0830345
+      },
+      {
+        "id": "l29",
+        "group": "Winning margin",
+        "label": "Tottenham Hotspur to win by 3 or more goals",
+        "slip": "Tottenham Hotspur to win by 3 or more goals",
+        "spec": {
+          "k": "margin",
+          "s": "a",
+          "n": 3
+        },
+        "p": 0.02027012
+      },
+      {
+        "id": "l30",
+        "group": "Goal ranges",
+        "label": "0 to 1 goals",
+        "slip": "0 to 1 goals",
+        "spec": {
+          "k": "range",
+          "n": 0,
+          "max": 1
+        },
+        "p": 0.4063
+      },
+      {
+        "id": "l31",
+        "group": "Goal ranges",
+        "label": "2 to 3 goals",
+        "slip": "2 to 3 goals",
+        "spec": {
+          "k": "range",
+          "n": 2,
+          "max": 3
+        },
+        "p": 0.45406972
+      },
+      {
+        "id": "l32",
+        "group": "Goal ranges",
+        "label": "4 or more goals",
+        "slip": "4 or more goals",
+        "spec": {
+          "k": "range",
+          "n": 4
+        },
+        "p": 0.1396
+      },
+      {
+        "id": "l33",
+        "group": "Team goals",
+        "label": "Hull City under 0.5 goals",
+        "slip": "Hull City under 0.5 goals",
+        "spec": {
+          "k": "tm",
+          "s": "h",
+          "o": 0,
+          "n": 0.5
+        },
+        "p": 0.31954792
+      },
+      {
+        "id": "l34",
+        "group": "Team goals",
+        "label": "Hull City under 2.5 goals",
+        "slip": "Hull City under 2.5 goals",
+        "spec": {
+          "k": "tm",
+          "s": "h",
+          "o": 0,
+          "n": 2.5
+        },
+        "p": 0.88554831
+      },
+      {
+        "id": "l35",
+        "group": "Team goals",
+        "label": "Tottenham Hotspur under 0.5 goals",
+        "slip": "Tottenham Hotspur under 0.5 goals",
+        "spec": {
+          "k": "tm",
+          "s": "a",
+          "o": 0,
+          "n": 0.5
+        },
+        "p": 0.4496557
+      },
+      {
+        "id": "l36",
+        "group": "Team goals",
+        "label": "Tottenham Hotspur under 2.5 goals",
+        "slip": "Tottenham Hotspur under 2.5 goals",
+        "spec": {
+          "k": "tm",
+          "s": "a",
+          "o": 0,
+          "n": 2.5
+        },
+        "p": 0.9492997
+      }
+    ]
   }
 }
