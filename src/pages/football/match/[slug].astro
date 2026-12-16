@@ -93,10 +93,14 @@ const jumpLinks = ([
   groups.length > 0 && { href: "#probs", label: "Every market" },
   groups.length > 0 && fx.top_scores && fx.top_scores.length > 0
     && { href: "#score", label: "Correct score" },
+  fx.player_props?.rows.length && { href: "#players", label: "Player picks" },
   fx.profile && fx.profile.length > 0
     && { href: "#profile", label: "What to expect" },
 ] as (false | 0 | undefined | { href: string; label: string })[])
   .filter(Boolean) as { href: string; label: string }[];
+
+const playerRows = fx.player_props?.rows ?? [];
+const playerMarkets = [...new Set(playerRows.map((row) => row.group))];
 
 const crumbs = [
   { label: "Home", href: "/" },
@@ -447,6 +451,43 @@ const crumbs = [
     </section>
   )}
 
+  {fx.player_props && playerMarkets.length > 0 && (
+    <section class="ot-list" aria-labelledby="players">
+      <h2 id="players">Player picks</h2>
+      <p>{fx.player_props.condition}</p>
+      <p class="ot-note">
+        We include players with at least 450 minutes and an average of 60 minutes
+        or more per appearance. These are our estimates for this match.
+      </p>
+      {playerMarkets.map((market) => (
+        <details class="ot-players">
+          <summary>{market}</summary>
+          <table class="ot-probs" aria-label={market}>
+            <thead>
+              <tr>
+                <th scope="col">Player</th>
+                <th scope="col">Our chance</th>
+                <th scope="col">Our price</th>
+              </tr>
+            </thead>
+            <tbody>
+              {playerRows.filter(row => row.group === market).map(row => (
+                <tr>
+                  <th scope="row">
+                    {row.selection}
+                    <small>{fx[row.side]} &middot; {row.minutes.toLocaleString("en-GB")} min</small>
+                  </th>
+                  <td><MarketChance p={row.prob} /></td>
+                  <td>{row.price?.toFixed(2)}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </details>
+      ))}
+    </section>
+  )}
+
   {fx.profile && fx.profile.length > 0 && (
     <section class="ot-list" aria-labelledby="profile">
       <h2 id="profile">What kind of game to expect</h2>
@@ -662,6 +703,11 @@ const crumbs = [
 </script>
 
 <style>
+  .ot-players { border-bottom: 1px solid var(--ot-border); }
+  .ot-players summary { padding: .8rem 0; font-weight: 700; cursor: pointer; }
+  .ot-players small { display: block; color: var(--ot-muted); margin-top: .2rem; }
+  .ot-players .ot-probs tr > :nth-child(2) { width: 22%; text-align: right; }
+
   .ot-short { padding-left: 1.15rem; line-height: 1.55; max-width: 62ch; }
   .ot-short li + li { margin-top: .55rem; }
   .ot-short li::marker { color: var(--ot-green); }
