@@ -231,12 +231,17 @@ export function allFixtures(): Fixture[] {
 export function statPackFixtures(daysBack = 30): Fixture[] {
   const floor = Date.now() / 1000 - daysBack * 86400;
   const seen = new Set<number>();
+  // Frozen fixtures keep their original ledger and page data. Apply only
+  // separately regenerated match copy, keyed by fixture ID.
+  const copy = readJson<Record<string, Pick<Fixture, "stats_brief">>>(
+    path.join(ENGINE, "archived-match-copy.json"),
+  );
   return allFixtures().filter((f) => {
     if (!f.stat_pack || f.kickoff_unix < floor) return false;
     if (seen.has(f.match_id)) return false;   // a fixture re-priced on two days
     seen.add(f.match_id);
     return true;
-  });
+  }).map(f => ({ ...f, ...copy?.[f.match_id] }));
 }
 
 export function matchSlug(fx: { home: string; away: string; match_id: number }): string {

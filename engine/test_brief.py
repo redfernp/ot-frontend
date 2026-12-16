@@ -13,7 +13,11 @@ class BriefTest(unittest.TestCase):
 
     def test_existing_fixture(self):
         result = statpack.stats_brief(self.pack, self.fx["match_id"], self.fx["tips"][0])
-        self.assertEqual(result, self.fx["stats_brief"])
+        archive = Path(__file__).parent / "data/archived-match-copy.json"
+        saved = json.loads(archive.read_text())[str(self.fx["match_id"])]
+        self.assertEqual(result, saved["stats_brief"])
+        self.assertIn("score more", result[0]["text"])
+        self.assertIn("Hull City", result[2]["text"])
         self.assertEqual([r["bar"]["type"] for r in result], ["split", "target", "record"])
         for i in range(3):
             self.assertEqual(len({statpack.stats_brief(self.pack, mid)[i]["text"]

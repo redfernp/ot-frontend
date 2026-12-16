@@ -298,6 +298,58 @@ def intro_stat(pack):
     return pack["note"]
 
 
+def _record_lines(name, side, w, d, losses):
+    n = w + d + losses
+    games = f"{n} {side} games"
+    if n in (w, d, losses):
+        verb = "won" if w else "drawn" if d else "lost"
+        result = "wins" if w else "draws" if d else "defeats"
+        return [f"{name} have {verb} all {games}.",
+                f"Every {side} game has ended the same way for {name}, with {n} {result} from {n}.",
+                f"{n} straight {side} {result} for {name}."]
+    if losses == 0:
+        return [f"{name} have yet to lose in {games}, drawing {d} of them.",
+                f"Nobody has beaten {name} in {games}, though {d} ended level.",
+                f"{name} are unbeaten in {games}, with {d} ending level."]
+    if w == 0:
+        return [f"{name} are still looking for a win after {games}, having lost {losses}.",
+                f"{name} have gone {games} without a win, drawing {d}.",
+                f"A draw is the best {name} have managed in {games}. They have lost {losses}."]
+    if d == max(w, d, losses):
+        return [f"{name} keep sharing the points, drawing {d} of {games}.",
+                f"Draws are the usual result for {name}, with {d} in {games}.",
+                f"Neither side could find a winner in {d} of {name}'s {games}."]
+    if w > losses:
+        return [f"{name} usually take all three points, winning {w} of {games}.",
+                f"{name} have won {w} of {games} and lost just {losses}.",
+                f"Opponents have taken points off {name} in only {n-w} of {games}."]
+    return [f"{name} have come away empty-handed in {losses} of {games}.",
+            f"Points have been hard to come by for {name}, beaten in {losses} of {games}.",
+            f"{name} have picked up points in only {n-losses} of {games}."]
+
+
+def _gap_lines(label, high, low, a, b):
+    if label == "Possession":
+        return [f"{high} see more of the ball than {low}, averaging {a:g}% possession against {b:g}%.",
+                f"{low} spend more time without the ball, averaging {b:g}% possession to {high}'s {a:g}%.",
+                f"{high} keep the ball for longer, with {a:g}% possession compared with {b:g}% for {low}."]
+    if label == "Goals scored per game":
+        return [f"{high} score more often than {low}, averaging {a:g} goals a game to {b:g}.",
+                f"{low} find goals harder to come by, scoring {b:g} per game against {high}'s {a:g}.",
+                f"{high} are the higher scorers, with {a:g} goals per game compared with {b:g} for {low}."]
+    if label == "Goals conceded per game":
+        return [f"{low} have been harder to score against, letting in {b:g} a game to {high}'s {a:g}.",
+                f"{high} give away more goals, conceding {a:g} per match compared with {low}'s {b:g}.",
+                f"{low} have the tighter defence, conceding {b:g} goals a game against {a:g} for {high}."]
+    if label == "Shots on target per game":
+        return [f"{high} test the keeper more often, with {a:g} shots on target per game to {low}'s {b:g}.",
+                f"{low} hit the target less often than {high}, averaging {b:g} shots on goal against {a:g}.",
+                f"{high} put more shots on target, averaging {a:g} per match compared with {b:g} for {low}."]
+    return [f"{high} win more corners than {low}, averaging {a:g} a game to {b:g}.",
+            f"{low} get fewer corners, with {b:g} per match against {high}'s {a:g}.",
+            f"{high} lead the corner count by {a-b:.1f} per game compared with {low}."]
+
+
 def stats_brief(pack, match_id, tip=None):
     """Rank differences by multiples of the minimum gap for that measure."""
     if not pack or min(pack.get("home_matches") or 0, pack.get("away_matches") or 0) < 5:
@@ -329,14 +381,22 @@ def stats_brief(pack, match_id, tip=None):
             continue
         if unit == " goals" and "first_team" in used:
             continue
-        if unit == "%":
-            texts = [f"{home} average {h:g}% possession at home and {away} {a:g}% away.",
-                     f"Possession averages {h:g}% for {home} at home, against {a:g}% for {away} on the road.",
-                     f"At home, {home} have had {h:g}% of the ball. Away, {away} have had {a:g}%."]
-        else:
-            texts = [f"At home, {home} average {h:g}{unit} a match compared with {a:g} for {away} away.",
-                     f"{home} average {h:g}{unit} per home game. {away} average {a:g} away.",
-                     f"Across their away games, {away} average {a:g}{unit} per match against {home}'s {h:g} at home."]
+        high, low = (home, away) if h > a else (away, home)
+        a1, b1 = max(h, a), min(h, a)
+        texts = _gap_lines(label, high, low, a1, b1)
+        if label in ("Possession", "Shots on target per game"):
+            scoring = rows.get("Goals scored per game", {})
+            gh, ga = scoring.get("home_raw"), scoring.get("away_raw")
+            if (gh is not None and ga is not None and min(gh, ga) >= 0
+                    and (h-a)*(gh-ga) < 0 and abs(gh-ga) + 1e-9 >= .6
+                    and "first_team" not in used):
+                more, fewer = max(gh, ga), min(gh, ga)
+                action = "have more of the ball" if unit == "%" else "hit the target more often"
+                texts = [
+                    f"{low} score more often ({more:g} goals a game to {fewer:g}) even though {high} {action}.",
+                    f"{high} {action}, but {low} score more goals per game ({more:g} to {fewer:g}).",
+                    f"{high} {action}, yet it is {low} who score more, averaging {more:g} goals against {fewer:g} per game."]
+                label = "contrast"
         add(abs(h-a)/threshold, label, texts, dict(type="split", home=h, away=a,
                                                     unit="%" if unit == "%" else ""))
 
@@ -346,10 +406,17 @@ def stats_brief(pack, match_id, tip=None):
         expected = rows.get("Expected goals per game", {}).get(side + "_raw")
         if (actual is not None and expected is not None and expected > 0 and actual >= 0
                 and abs(actual-expected) + 1e-9 >= .4):
-            add(abs(actual-expected)/.4, "finishing", [
-                f"In {n} {side} games, {name} have averaged {actual:.2f} goals against {expected:.2f} expected per game.",
-                f"{name} have scored {actual:.2f} per game from chances worth {expected:.2f} expected goals across {n} {side} matches.",
-                f"Chances for {name} averaged {expected:.2f} expected goals per match over {n} {side} games. They scored {actual:.2f} per game."],
+            if actual < expected:
+                texts = [
+                    f"{name} are scoring less than their chances suggest, averaging {actual:.2f} goals from {expected:.2f} expected in {n} {side} games.",
+                    f"{name} have fallen short in front of goal over {n} {side} matches, scoring {actual:.2f} per game against {expected:.2f} expected.",
+                    f"{name} have created chances worth {expected:.2f} goals per game but averaged just {actual:.2f} goals in {n} {side} games."]
+            else:
+                texts = [
+                    f"{name} are scoring more than their chances suggest, with {actual:.2f} goals per game against {expected:.2f} expected over {n} {side} matches.",
+                    f"{name} have made the most of their chances in {n} {side} games, averaging {actual:.2f} goals from {expected:.2f} expected.",
+                    f"{name} have beaten their expected tally by {actual-expected:.2f} goals per match across {n} {side} games."]
+            add(abs(actual-expected)/.4, "finishing", texts,
                 dict(type="target", side=side, actual=actual, expected=expected))
         record = rows.get("Won / drawn / lost", {}).get(side + "_raw")
         if not record or used.intersection({"1x2", "double_chance", "win_to_nil"}):
@@ -357,14 +424,12 @@ def stats_brief(pack, match_id, tip=None):
         w, d, l = record
         if min(record) < 0 or sum(record) != n or (min(w, l) > 0 and max(record)/n < 2/3):
             continue
-        tally = ", ".join(f"{v} {word}" if v == 1 else f"{v} {plural}" for v, word, plural in
-                          [(w, "win", "wins"), (d, "draw", "draws"), (l, "loss", "losses")])
-        add(max(1, max(record)/n*1.5, 1.25 if min(w, l) == 0 else 0), "record", [
-            f"{name} have won {w}, drawn {d} and lost {l} of their {n} {side} games.",
-            f"From {n} {side} matches, {name} have recorded {tally}.",
-            f"After {n} {side} games, the record for {name} stands at {tally}."],
+        add(max(1, max(record)/n*1.5, 1.25 if min(w, l) == 0 else 0), "record",
+            _record_lines(name, side, w, d, l),
             dict(type="record", side=side, wins=w, draws=d, losses=l))
 
+    if any(kind == "contrast" for _, kind, _ in choices):
+        choices = [item for item in choices if item[1] != "Goals scored per game"]
     chosen = {}
     for _, kind, item in sorted(choices, key=lambda c: -c[0]):
         if kind in ("Goals scored per game", "finishing") and (
