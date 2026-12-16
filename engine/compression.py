@@ -5,6 +5,8 @@ from pathlib import Path
 
 import numpy as np
 
+import betbuilder
+import market_anchor
 import calibrate
 import footystats
 import model
@@ -21,7 +23,20 @@ def summary(market, predictions):
                 favourite=float(errors[x >= .6].mean()), outsider=float(errors[x <= .2].mean()))
 
 
-def audit(match=footystats.match, league=None, transform=None):
+def anchored(grid, odds, fx, weights):
+    g, info = market_anchor.apply(grid, odds, fx["tier"], weights)
+    if fx["home"] in ("Manchester City", "Hull City"):
+        win = {"k": "res", "v": "a" if fx["home"] == "Hull City" else "h"}
+        over = {"k": "tot", "o": True, "n": 2.5}
+        joint = betbuilder._region(g, win, over)
+        product = betbuilder._region(g, win) * betbuilder._region(g, over)
+        print(fx["home"], info, "expected goals", model.expected_goals(g),
+              "scores", model.correct_scores(g, 3), "win and over 2.5",
+              "joint", joint, 1/joint, "independent", product, 1/product)
+    return g
+
+
+def audit(match=footystats.match, league=None):
     if league is None:
         def league(sid):
             return footystats.get("league-matches", season_id=sid)["data"]
@@ -32,8 +47,8 @@ def audit(match=footystats.match, league=None, transform=None):
     cutoff = datetime.datetime(2026, 12, 14, 12, tzinfo=datetime.UTC).timestamp()
     fits, market = {}, []
     variants = {k: [] for k in ("published", "calibrated", "raw", "no ridge")}
-    if transform:
-        variants["anchored"] = []
+    weights = market_anchor.load()
+    variants["anchored"] = []
     for day in (14, 15, 16):
         path = folder / f"2026-12-{day}.json"
         for fx in json.loads(path.read_text(encoding="utf8"))["fixtures"]:
@@ -56,8 +71,7 @@ def audit(match=footystats.match, league=None, transform=None):
             variants["calibrated"].append(result(grid))
             variants["raw"].append(result(raw))
             variants["no ridge"].append(result(unpenalised.grid(*teams)))
-            if transform:
-                variants["anchored"].append(result(transform(grid, odds, fx)))
+            variants["anchored"].append(result(anchored(grid, odds, fx, weights)))
             if fx["home"] in ("Manchester City", "Hull City"):
                 print(fx["home"], "history", [sum(t in (m["homeID"], m["awayID"])
                       for m in rows if m["date_unix"] < cutoff and m["status"] == "complete")

@@ -28,6 +28,7 @@ import calibrate
 import footystats
 import insight
 import model
+import market_anchor
 import betbuilder
 import match_profile
 import statpack
@@ -178,6 +179,7 @@ def run(hours=48, only_season=None, dry_run=False, verbose=True):
     # Fitted by the backtest on settled results. None early on, which means no
     # correction rather than a guessed one.
     cal = calibrate.load()
+    weights = market_anchor.load()
     if verbose:
         print(calibrate.describe(cal))
     if only_season:
@@ -218,11 +220,13 @@ def run(hours=48, only_season=None, dry_run=False, verbose=True):
             raw_grid = dc.grid(fx["homeID"], fx["awayID"])
             if raw_grid is None:
                 continue
-            # The confidence correction is applied once, here, to the grid.
-            # Everything below reads off this one object, so every market, the
-            # probability table and the reader's own bet builder are corrected
-            # and agree with each other without any of them having to know.
-            grid = calibrate.apply_grid(raw_grid, cal)
+            # League rows usually omit comparison prices. Fetch once before
+            # deriving any selections, including same-match combinations.
+            odds = fx.get("odds_comparison")
+            if not odds:
+                odds = footystats.match(fx["id"]).get("odds_comparison")
+            grid, anchor_info = market_anchor.apply(
+                calibrate.apply_grid(raw_grid, cal), odds, lg["tier"], weights)
             probs = model.markets_from_grid(grid)
             # Expected goals are read back off the corrected grid rather than
             # taken from the fit, or the projected score printed at the top of
@@ -304,6 +308,7 @@ def run(hours=48, only_season=None, dry_run=False, verbose=True):
                 "kickoff": datetime.datetime.fromtimestamp(fx["date_unix"], datetime.UTC)
                                    .isoformat(timespec="seconds"),
                 "kickoff_unix": fx["date_unix"],
+                "anchor": anchor_info,
                 "expected_goals": {"home": round(lam[0], 2), "away": round(lam[1], 2)},
                 # Six rather than three: "correct score prediction" is a real
                 # query and three rows is not an answer to it.

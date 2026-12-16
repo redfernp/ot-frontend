@@ -37,6 +37,7 @@ import sys
 
 import calibrate
 import footystats
+import fit_anchor
 import markets
 import model
 import pipeline
@@ -55,7 +56,7 @@ def _month(unix):
     return datetime.datetime.fromtimestamp(unix, datetime.UTC).strftime("%Y-%m")
 
 
-def run(season_id, verbose=True):
+def walk_forward(season_id, played):
     rows = footystats.get("league-matches", season_id=season_id)["data"]
     done = sorted([m for m in rows if m.get("status") == "complete"
                    and m.get("homeGoalCount") is not None],
@@ -63,9 +64,6 @@ def run(season_id, verbose=True):
     if len(done) <= BURN_IN:
         raise SystemExit("season %s has only %d completed matches" % (season_id, len(done)))
 
-    bets = []
-    preds, preds_raw = [], []   # corrected and uncorrected, to show the effect
-    played = []                 # (grid, home goals, away goals) already settled
     days = sorted({datetime.datetime.fromtimestamp(m["date_unix"], datetime.UTC).date()
                    for m in done})
 
@@ -92,47 +90,72 @@ def run(season_id, verbose=True):
                 continue
             day_played.append((raw_grid, fx["homeGoalCount"], fx["awayGoalCount"]))
             grid = calibrate.apply_grid(raw_grid, params)
-            raw = model.markets_from_grid(raw_grid)
-            probs = model.markets_from_grid(grid)
+            yield day, fx, raw_grid, grid
+        # Only now, with the day played, may its results inform the fit.
+        played.extend(day_played)
 
-            # Calibration over everything we price, before any selection.
-            for key, field in pipeline.ODDS_FIELD.items():
-                p = probs.get(key)
-                if p is None:
-                    continue
-                try:
-                    res = markets.settle_one(key[0], fx, key[1], key[2])
-                except Exception:
-                    continue
-                if res in (markets.VOID, markets.PUSH):
-                    continue
-                won = 1 if res == markets.WON else 0
-                preds.append((float(p), won))
-                preds_raw.append((float(raw[key]), won))
 
-            cands = pipeline.candidates(probs, fx)
-            _, main = pipeline.pick_two(cands)
-            if main is None:
+def anchor_backtest(seasons, cutoff):
+    tiers = {lg["previous_season_id"]: lg["tier"] for lg in pipeline.load_leagues()}
+    samples = []
+    counts = {}
+    for sid in seasons:
+        if sid in counts or sid not in tiers:
+            raise ValueError("Expected distinct previous season IDs in leagues.json")
+        counts[sid] = 0
+        for _, fx, _, grid in walk_forward(sid, []):
+            odds = footystats.match(fx["id"]).get("odds_comparison")
+            row = fit_anchor.sample(fx, grid, odds, tiers[sid])
+            if row:
+                samples.append(row)
+                counts[sid] += 1
+    return dict(seasons=counts, **fit_anchor.evaluate(samples, cutoff))
+
+
+def run(season_id, verbose=True):
+    bets = []
+    preds, preds_raw = [], []   # corrected and uncorrected, to show the effect
+    played = []                 # (grid, home goals, away goals) already settled
+    for day, fx, raw_grid, grid in walk_forward(season_id, played):
+        raw = model.markets_from_grid(raw_grid)
+        probs = model.markets_from_grid(grid)
+
+        # Calibration over everything we price, before any selection.
+        for key, field in pipeline.ODDS_FIELD.items():
+            p = probs.get(key)
+            if p is None:
                 continue
             try:
-                res = markets.settle_one(main["market"], fx, main["selection"], main["line"])
+                res = markets.settle_one(key[0], fx, key[1], key[2])
             except Exception:
                 continue
             if res in (markets.VOID, markets.PUSH):
                 continue
-            pl = markets.profit(res, main["odds"], STAKE)
-            bets.append({
-                "month": _month(fx["date_unix"]),
-                "market": main["market"],
-                "selection": main["selection"],
-                "line": main["line"],
-                "price": main["odds"],
-                "model_prob": round(main["p"], 4),
-                "result": res,
-                "profit": round(pl, 2),
-            })
-        # Only now, with the day played, may its results inform the fit.
-        played.extend(day_played)
+            won = 1 if res == markets.WON else 0
+            preds.append((float(p), won))
+            preds_raw.append((float(raw[key]), won))
+
+        cands = pipeline.candidates(probs, fx)
+        _, main = pipeline.pick_two(cands)
+        if main is None:
+            continue
+        try:
+            res = markets.settle_one(main["market"], fx, main["selection"], main["line"])
+        except Exception:
+            continue
+        if res in (markets.VOID, markets.PUSH):
+            continue
+        pl = markets.profit(res, main["odds"], STAKE)
+        bets.append({
+            "month": _month(fx["date_unix"]),
+            "market": main["market"],
+            "selection": main["selection"],
+            "line": main["line"],
+            "price": main["odds"],
+            "model_prob": round(main["p"], 4),
+            "result": res,
+            "profit": round(pl, 2),
+        })
         if verbose:
             print("  %s: %d bets so far" % (day, len(bets)), end="\r")
 
@@ -205,9 +228,19 @@ def _market_key(bet):
 
 def main(argv=None):
     ap = argparse.ArgumentParser(description="Walk-forward backtest.")
-    ap.add_argument("--season", required=True)
-    ap.add_argument("--out", default=OUT)
+    mode = ap.add_mutually_exclusive_group(required=True)
+    mode.add_argument("--season")
+    mode.add_argument("--anchor", type=int, nargs="+", help="Previous season IDs for the anchor fit")
+    ap.add_argument("--cutoff", default="2026-03-01", help="First UTC day of anchor holdout")
+    ap.add_argument("--out")
     args = ap.parse_args(argv)
+    if args.anchor:
+        doc = anchor_backtest(args.anchor, args.cutoff)
+        print(json.dumps(doc, indent=2))
+        if args.out:
+            store.save_day(args.out, doc)
+        return 0
+    args.out = args.out or OUT
     doc = run(args.season)
     store.save_day(args.out, doc)
     o = doc["overall"]
