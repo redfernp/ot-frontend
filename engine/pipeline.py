@@ -25,6 +25,7 @@ import os
 import sys
 
 import calibrate
+import closing
 import footystats
 import insight
 import model
@@ -186,6 +187,7 @@ def run(hours=48, only_season=None, dry_run=False, verbose=True):
         leagues = [l for l in leagues if str(l["current_season_id"]) == str(only_season)]
 
     published = []
+    ledger = {}
     skipped = []
 
     for lg in leagues:
@@ -224,9 +226,13 @@ def run(hours=48, only_season=None, dry_run=False, verbose=True):
             # deriving any selections, including same-match combinations.
             odds = fx.get("odds_comparison")
             if not odds:
-                odds = footystats.match(fx["id"]).get("odds_comparison")
-            grid, anchor_info = market_anchor.apply(
-                calibrate.apply_grid(raw_grid, cal), odds, lg["tier"], weights)
+                detail = footystats.match(fx["id"])
+                odds = detail.get("odds_comparison")
+                fx = {**fx, **{k: detail[k] for k in ODDS_FIELD.values() if k in detail}}
+            observed_at = datetime.datetime.now(datetime.UTC).isoformat(timespec="seconds")
+            original = calibrate.apply_grid(raw_grid, cal)
+            unanchored = model.markets_from_grid(original)
+            grid, anchor_info = market_anchor.apply(original, odds, lg["tier"], weights)
             probs = model.markets_from_grid(grid)
             # Expected goals are read back off the corrected grid rather than
             # taken from the fit, or the projected score printed at the top of
@@ -270,7 +276,11 @@ def run(hours=48, only_season=None, dry_run=False, verbose=True):
                 t["stat_line"] = statpack.headline(
                     c["market"], c["selection"], c["line"], h_src, a_src,
                     fx.get("home_name"), fx.get("away_name"))
-                return t
+                key = c["market"], c["selection"], c["line"]
+                closing.publish(t, odds, ODDS_FIELD[key], observed_at)
+                t["line_history"]["model_before_anchor"] = unanchored.get(key)
+                ledger[t["id"]] = t
+                return closing.page_tip(t, c["p"])
 
             # The main bet goes on the match page, so it is always published.
             # The confidence pick is only a candidate: it enters the ledger
@@ -300,7 +310,9 @@ def run(hours=48, only_season=None, dry_run=False, verbose=True):
                 bt["stat_line"] = statpack.builder_headline(
                     bt["selection"], h_src, a_src,
                     fx.get("home_name"), fx.get("away_name"))
-                tips.append(bt)
+                closing.publish(bt, odds, None, observed_at)
+                ledger[bt["id"]] = bt
+                tips.append(closing.page_tip(bt))
 
             published.append({
                 "match_id": fx["id"], "competition": lg["name"], "tier": lg["tier"],
@@ -312,7 +324,7 @@ def run(hours=48, only_season=None, dry_run=False, verbose=True):
                 "expected_goals": {"home": round(lam[0], 2), "away": round(lam[1], 2)},
                 # Six rather than three: "correct score prediction" is a real
                 # query and three rows is not an answer to it.
-                "top_scores": [{"score": s, "p": round(p, 4)}
+                "top_scores": [{"score": s, "p": round(p, 4), "price": round(1 / p, 2)}
                                for s, p in model.correct_scores(grid, 6)],
                 "profile": match_profile.build(home_t, away_t, season,
                                              lam[0], lam[1], corners),
@@ -327,6 +339,7 @@ def run(hours=48, only_season=None, dry_run=False, verbose=True):
                 # weighing a bet we did not pick still gets our number for it,
                 # and it costs nothing: the grid already holds it.
                 "probabilities": prob_table,
+                "pricing": insight.PRICING,
                 "rationale": (insight.rationale(
                     {"label": label(main["market"], main["selection"], main["line"],
                                     fx.get("home_name"), fx.get("away_name")),
@@ -337,7 +350,7 @@ def run(hours=48, only_season=None, dry_run=False, verbose=True):
                 "builders": builders,
                 "banker_candidates": [
                     _tip(c, "banker") for c in best_per_market(cands_all)
-                    if c["odds"] >= BANKER_MIN_ODDS],
+                    if c["odds"] >= BANKER_MIN_ODDS and c is not main],
             })
 
     # Bankers are a daily list, so choose them within each kickoff date rather
@@ -367,7 +380,7 @@ def run(hours=48, only_season=None, dry_run=False, verbose=True):
         day = fx["kickoff"][:10]
         byday.setdefault(day, []).append(fx)
     for day, fixtures in byday.items():
-        store.add_tips(day, [t for fx in fixtures for t in fx["tips"]])
+        store.add_tips(day, [ledger[t["id"]] for fx in fixtures for t in fx["tips"]])
         os.makedirs(FIXTURES_DIR, exist_ok=True)
         store.save_day(os.path.join(FIXTURES_DIR, "%s.json" % day),
                        {"date": day, "fixtures": fixtures})

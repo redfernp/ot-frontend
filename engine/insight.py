@@ -26,6 +26,21 @@ def _n(team, key):
     return None if v in (None, "", -1) else v
 
 
+PRICING = {
+    "label": "Our price",
+    "check": {"label": "Check price at Betfred", "href": "/go/betfred/", "rel": "nofollow",
+              "data-affiliate-location": "match-market"},
+    "explanation": ("We use the bookmakers' consensus and our own model to estimate how likely "
+                    "each outcome is. Our score grid gives us the prices for correct scores "
+                    "and combinations in the bet builder."),
+}
+
+
+def price_row(group, selection, p):
+    return {"group": group, "selection": selection, "prob": round(float(p), 8),
+            "price": round(1 / float(p), 2) if p > 0 else None}
+
+
 def probability_table(grid, home, away):
     """Every market we price, not only the one we tipped.
 
@@ -39,7 +54,7 @@ def probability_table(grid, home, away):
     g = np.arange(grid.shape[0])
     x, y = np.meshgrid(g, g, indexing="ij")
     tot = x + y
-    P = lambda m: round(float(grid[m].sum()), 4)
+    P = lambda m: float(grid[m].sum())
     out = [
         ("Match result", "%s to win" % home, P(x > y)),
         ("Match result", "Draw", P(x == y)),
@@ -57,7 +72,7 @@ def probability_table(grid, home, away):
     for n in (1, 2, 3):
         out.append(("Team goals", "%s to score %d+" % (home, n), P(x >= n)))
         out.append(("Team goals", "%s to score %d+" % (away, n), P(y >= n)))
-    return [{"group": g_, "selection": s, "prob": p} for g_, s, p in out]
+    return [price_row(*row) for row in out]
 
 
 def rationale(pick, grid, lam_home, lam_away, hs, as_, home, away):

@@ -16,6 +16,7 @@ import argparse
 import datetime
 import sys
 
+import closing
 import footystats
 import markets
 import record
@@ -76,6 +77,7 @@ def run(dry_run=False, grace_min=DEFAULT_GRACE_MIN, verbose=True):
                 if verbose:
                     print("  %s %s: %s" % (match_id, tip["market"], exc))
                 continue
+            closing.settle(tip, data)
             tip["status"] = "settled"
             tip["result"] = outcome
             tip["settled_at"] = now.isoformat(timespec="seconds")
