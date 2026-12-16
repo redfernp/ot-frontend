@@ -186,7 +186,9 @@ const crumbs = [
             <MarketChance p={t.model_prob} /> &middot; Our price {tipPrice(t)} &middot;{" "}
             <CheckPrice location="match-tip" />
           </p>
-          {t.stat_line && <p class="ot-stat-line">{t.stat_line}</p>}
+          {(t === headline ? fx.card_stat : t.stat_line) && (
+            <p class="ot-stat-line">{t === headline ? fx.card_stat : t.stat_line}</p>
+          )}
         </div>
       ))}
       {fx.tips.some((t) => t.price_source === "model_fair") && (

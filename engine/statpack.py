@@ -439,6 +439,91 @@ def stats_brief(pack, match_id, tip=None):
     return list(chosen.values())[:3] if len(chosen) >= 2 else []
 
 
+def card_stat(pack, tip):
+    """Rank distinct evidence for the pick by how strongly each venue supports it."""
+    if not pack or not tip:
+        return None
+    rows = {r["label"]: r for section in pack["sections"] for r in section["rows"]}
+    choices = []
+    m, sel, line = tip["market"], tip["selection"], tip.get("line")
+    if m == "bet_builder":
+        return None
+    for side in ("home", "away"):
+        n, name = pack[side + "_matches"], pack[side]
+        if not n or n < 5:
+            continue
+
+        def get(label):
+            return rows.get(label, {}).get(side + "_raw")
+
+        def count(hits, event):
+            if hits is not None and n/2 < hits <= n:
+                owner = "their " if event.startswith(name + " ") else f"{name}'s "
+                choices.append((hits/n, n, f"{event} in {hits} of {owner}{n} {side} games."))
+
+        def average(a, b, unit):
+            if a is None or b is None or line is None:
+                return
+            total = round(a + b, 2)
+            gap = (total - line) * (1 if sel == "over" else -1)
+            if gap > 0:
+                choices.append((min(1, .5 + gap / (2 * line)), n,
+                                f"{name}'s {n} {side} games have averaged {total:g} {unit}."))
+
+        if m == "goals":
+            both = get("Both teams scored")
+            if both is not None:
+                if sel == "under":
+                    count(n-both, "At least one side failed to score")
+                else:
+                    count(both, "Both teams scored")
+            average(get("Goals scored per game"), get("Goals conceded per game"), "goals per game")
+        elif m == "corners":
+            average(get("Corners won per game"), get("Corners conceded per game"), "corners per match")
+        elif m == "btts":
+            if sel == "no":
+                count(get("Clean sheets"), f"{name} kept a clean sheet")
+            else:
+                count(get("Over 2.5 goals"), "There were at least three goals")
+        elif m in ("1x2", "win_to_nil", "double_chance", "first_team", "corner_result"):
+            favoured = {"1X": "home", "X2": "away"}.get(sel, sel)
+            if favoured in ("home", "away"):
+                if m == "corner_result":
+                    won, lost = get("Corners won per game"), get("Corners conceded per game")
+                    if won is not None and lost is not None and (won > lost if favoured == side else lost > won):
+                        choices.append((abs(won-lost), n,
+                                        f"{name} average {won:g} corners for and {lost:g} against in {n} {side} games."))
+                elif m == "first_team":
+                    if side == favoured and get("Failed to score") is not None:
+                        count(n-get("Failed to score"), f"{name} scored")
+                elif m == "win_to_nil":
+                    if side == favoured and get("Won / drawn / lost"):
+                        count(get("Won / drawn / lost")[0], f"{name} won")
+                elif side == favoured:
+                    first = get("Scored first")
+                    if first and first > 50:
+                        choices.append((first/100, n, f"{name} opened the scoring in {first:g}% of their {n} {side} matches."))
+                    count(get("Clean sheets"), f"{name} kept a clean sheet")
+                else:
+                    count(get("Failed to score"), f"{name} failed to score")
+            elif sel in ("draw", "none"):
+                over = get("Over 2.5 goals")
+                if over is not None:
+                    count(n-over, "There were fewer than three goals")
+            elif sel == "12" and get("Won / drawn / lost"):
+                count(n-get("Won / drawn / lost")[1], "There was a winner")
+        elif m in ("ht_result", "sh_result", "ht_goals", "sh_goals"):
+            if sel in ("under", "draw"):
+                count(get("Half-time clean sheets") if m.startswith("ht") else get("Clean sheets"),
+                      f"{name} kept a first-half clean sheet" if m.startswith("ht") else f"{name} kept a clean sheet")
+            elif sel == "over":
+                count(get("Over 2.5 goals"), "There were at least three goals")
+            elif side == sel and get("Won / drawn / lost"):
+                count(get("Won / drawn / lost")[0], f"{name} won at full time")
+    return next((text for _, _, text in sorted(choices, reverse=True)
+                 if text != tip.get("stat_line")), None)
+
+
 def headline(market, selection, line, home_t, away_t, home, away):
     """One sentence for a listing row: the single strongest countable fact.
 

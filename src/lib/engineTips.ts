@@ -185,6 +185,7 @@ export type MarketRow = { group: string; selection: string; prob: number; price?
 export type Fixture = {
   stats_brief?: BriefItem[];
   intro_stat?: string;
+  card_stat?: string | null;
   player_props?: { condition: string; rows: (MarketRow & {
     side: "home" | "away"; minutes: number; appearances: number; events: number;
   })[] } | null;
@@ -233,7 +234,7 @@ export function statPackFixtures(daysBack = 30): Fixture[] {
   const seen = new Set<number>();
   // Frozen fixtures keep their original ledger and page data. Apply only
   // separately regenerated match copy, keyed by fixture ID.
-  const copy = readJson<Record<string, Pick<Fixture, "stats_brief">>>(
+  const copy = readJson<Record<string, Pick<Fixture, "stats_brief" | "card_stat">>>(
     path.join(ENGINE, "archived-match-copy.json"),
   );
   return allFixtures().filter((f) => {
