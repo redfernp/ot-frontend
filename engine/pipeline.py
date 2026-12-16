@@ -33,6 +33,7 @@ import market_anchor
 import betbuilder
 import match_profile
 import statpack
+import players
 import store
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -218,6 +219,7 @@ def run(hours=48, only_season=None, dry_run=False, verbose=True):
         teams = {t["id"]: t for t in footystats.get("league-teams", season_id=sid, include="stats")["data"]}
         season = footystats.get("league-season", season_id=sid)["data"]
 
+        squads = players.squads(sid)
         for fx in upcoming:
             raw_grid = dc.grid(fx["homeID"], fx["awayID"])
             if raw_grid is None:
@@ -340,6 +342,7 @@ def run(hours=48, only_season=None, dry_run=False, verbose=True):
                 # and it costs nothing: the grid already holds it.
                 "probabilities": prob_table,
                 "pricing": insight.PRICING,
+                "player_props": players.build(grid, squads, done, fx),
                 "rationale": (insight.rationale(
                     {"label": label(main["market"], main["selection"], main["line"],
                                     fx.get("home_name"), fx.get("away_name")),

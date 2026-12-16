@@ -153,6 +153,18 @@ def m_first_scorer(match, sel, line=None):
     return WON if int(sel) == first else LOST
 
 
+def m_player_card(match, sel, line=None):
+    if not match.get("card_timings_recorded"):
+        raise Unsettleable("no card detail")
+    for team in ("team_a", "team_b"):
+        events = match.get(team + "_card_details")
+        if not isinstance(events, list) or len(events) < (match.get(team + "_cards_num") or 0):
+            raise Unsettleable("incomplete card detail")
+        if any(str(event.get("player_id")) == str(sel) for event in events):
+            return WON
+    return LOST
+
+
 def m_win_to_nil(match, sel, line=None):
     h, a = _need(match, "homeGoalCount", "awayGoalCount")
     win, conceded = (h > a, a) if sel == "home" else (a > h, h)
@@ -222,6 +234,7 @@ RULES = {
     "correct_score": m_correct_score,
     "anytime_scorer": m_anytime_scorer,
     "first_scorer": m_first_scorer,
+    "player_card": m_player_card,
 }
 
 
