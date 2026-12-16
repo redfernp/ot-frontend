@@ -29,7 +29,44 @@ def squads(season_id):
         page += 1
 
 
+MIN_MINUTES = 450
+MIN_AVERAGE = 60
+PRIOR_MINUTES = 900
+
+
+def eligible(player):
+    apps = player.get("appearances_overall") or 0
+    minutes = player.get("minutes_played_overall") or 0
+    return (apps > 0 and minutes >= MIN_MINUTES and minutes >= MIN_AVERAGE * apps
+            and bool(player.get("position")))
+
+
+def position_rates(squads_by_id):
+    """Pool events per minute in the same competition and role, including zeros."""
+    totals = defaultdict(lambda: [0, 0])
+    for squad in squads_by_id.values():
+        for player in squad.values():
+            if not eligible(player):
+                continue
+            for event in ("goals_overall", "cards_overall"):
+                count = player.get(event)
+                if count is not None and count >= 0:
+                    pair = totals[player["position"], event]
+                    pair[0] += count
+                    pair[1] += player["minutes_played_overall"]
+    return {key: events / minutes for key, (events, minutes) in totals.items()}
+
+
+def rate(player, event, priors):
+    prior = priors.get((player["position"], event))
+    count = player.get(event)
+    if prior is None or count is None or count < 0:
+        return 0.
+    return (count + PRIOR_MINUTES * prior) / (player["minutes_played_overall"] + PRIOR_MINUTES)
+
+
 def build(grid, squads_by_id, done, fx):
+    priors = position_rates(squads_by_id)
     rows = []
     x, y = np.indices(grid.shape)
     total = x + y
@@ -44,31 +81,33 @@ def build(grid, squads_by_id, done, fx):
             apps = player.get("appearances_overall") or 0
             minutes = player.get("minutes_played_overall") or 0
             name = player.get("known_as") or player.get("full_name")
-            if apps <= 0 or minutes <= 0 or not name:
+            if not name or not eligible(player):
                 continue
             duration = min(90., minutes / apps)
             fraction = duration / 90
             scored = player.get("goals_overall") or 0
             cards = player.get("cards_overall") or 0
             estimates = []
-            if scored > 0:
+            goal_rate = rate(player, "goals_overall", priors)
+            card_rate = rate(player, "cards_overall", priors)
+            if goal_rate > 0 and team_goals > 0:
                 # A starter competes with the rest of the team's usual scoring
                 # rate while on the pitch. Goal times are uniform given the score.
-                rate = 90 * scored / minutes
-                share = rate / (rate + (team_goals - scored) / matches)
+                share = 90 * goal_rate / (90 * goal_rate + (team_goals - scored) / matches)
                 anytime = 1 - (1 - share*fraction)**goals
                 first = share * goals / np.maximum(total, 1) * (1 - (1-fraction)**total)
                 estimates.extend([
                     ("anytime_scorer", "Anytime goalscorer", float((grid * anytime).sum())),
                     ("first_scorer", "First goalscorer", float((grid * first).sum())),
                 ])
-            if cards > 0:
+            if card_rate > 0:
                 estimates.append(("player_card", "Player to be carded",
-                                  -math.expm1(-cards * duration / minutes)))
+                                  -math.expm1(-card_rate * duration)))
             for market, label, p in estimates:
                 if p > 0:
                     rows.append(dict(insight.price_row(label, name, p), market=market,
-                                     player_id=player["id"], side=side,
+                                     player_id=player["id"], side=side, minutes=minutes,
+                                     position=player["position"],
                                      start_rate=round(min(1., apps / matches), 4),
                                      expected_minutes=round(duration, 1),
                                      appearances=apps, events=cards if market == "player_card" else scored))
