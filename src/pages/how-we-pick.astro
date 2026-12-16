@@ -34,7 +34,7 @@ const faq = {
       name: "How are OddsTips football tips produced?",
       acceptedAnswer: {
         "@type": "Answer",
-        text: "A statistical model estimates the chance of every possible scoreline in a match, fitted on completed matches in that competition with recent games weighted more heavily. We use market prices alongside the model. Correct scores and bet builders come from the same score grid. Selections are made by a fixed rule, not chosen by hand each day.",
+        text: "A statistical model estimates the chance of every possible scoreline in a match, fitted on completed matches in that competition with recent games weighted more heavily. We use market prices alongside the model. Correct scores and the score legs in a bet builder share one grid. The interactive builder can also include one separately priced corner selection. Selections are made by a fixed rule, not chosen by hand each day.",
       },
     },
     {
@@ -85,7 +85,7 @@ const faq = {
       we use the teams' results, giving recent games more weight.
     </p>
     <p>
-      Correct scores and bet builders come from that grid. Our price is the
+      Correct scores and score-based builder legs come from that grid. Our price is the
       chance expressed as decimal odds. For example, a 40% chance gives a
       price of 2.50. Check the current odds with your bookmaker.
     </p>
@@ -95,9 +95,17 @@ const faq = {
       and card rates for that position.
     </p>
     <p>
-      For a builder we add up the chances of the scores where every leg wins.
+      For a builder we add up the chances of the scores where every score leg wins.
       For example, a 2-1 home win counts for both a home win and over 2.5 goals.
       {" "}<a href="/bet-builder-tips/">The arithmetic is set out here</a>.
+    </p>
+    <p>
+      You can add one corner pick to a builder on a match page. Across 1,838
+      settled matches we found little link between corners and the score or
+      result. We therefore treat them as independent for this estimate.
+      We remove the margin from the corner market and multiply the chance of
+      your corner pick by the chance of all your score picks landing together.
+      Two corner picks can depend on each other, so we limit the builder to one.
     </p>
   </section>
 

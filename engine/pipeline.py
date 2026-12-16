@@ -340,7 +340,7 @@ def run(hours=48, only_season=None, dry_run=False, verbose=True):
                 # the only place the builder is rendered and the grid is the
                 # largest thing in this payload.
                 "builder": (betbuilder.web_payload(
-                    grid, fx.get("home_name"), fx.get("away_name"))
+                    grid, fx.get("home_name"), fx.get("away_name"), probs)
                     if pack else None),
                 # Every market we price, not just the one we tipped. A reader
                 # weighing a bet we did not pick still gets our number for it,

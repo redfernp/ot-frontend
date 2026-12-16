@@ -1,5 +1,6 @@
 import unittest
 
+import betbuilder
 import closing
 import extra_markets
 import insight
@@ -80,3 +81,21 @@ class ExtraMarketsTest(unittest.TestCase):
         legs = [dict(market="1x2", selection="home")]
         self.assertEqual(statpack.builder_headline(legs, h, a, "Alpha", "Beta"),
                          "Alpha won in 6 of their 8 home games.")
+
+    def test_in_page_corner_prices(self):
+        odds = {"Corners": {"Over 8.5": {"a": 1.5}, "Under 8.5": {"a": 2.5}},
+                "Corners 1X2": {"Home": {"a": 2}, "Draw": {"a": 6}, "Away": {"a": 3}}}
+        probs = model.markets_from_grid(self.grid)
+        probs.update(extra_markets.quoted(self.fx, odds))
+        web = betbuilder.web_payload(self.grid, "A", "B", probs)
+        corners = {leg["label"]: leg["p"] for leg in web["legs"] if leg["spec"]["k"] == "corner"}
+        self.assertEqual(len(corners), 10)
+        self.assertAlmostEqual(corners["Over 8.5 corners"], .625)
+        self.assertAlmostEqual(corners["A to win more corners"], .5)
+        self.assertAlmostEqual(corners["B to win more corners"], 1/3)
+        table = {r["selection"]: r["prob"] for r in insight.probability_table(self.grid, "A", "B", probs)}
+        for label, p in corners.items():
+            self.assertEqual(p, table[label])
+            self.assertNotIn("7.5", label)
+        self.assertFalse(any("corner" in spec[0] for spec in betbuilder.LEG_SPECS))
+        self.assertEqual(betbuilder.corner_legs(extra_markets.quoted({}, {}), "A", "B"), [])

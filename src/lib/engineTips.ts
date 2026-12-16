@@ -273,7 +273,7 @@ export type GridLeg = {
   label: string;
   /** Has to stand alone in the bet slip, where "Yes" means nothing. */
   slip: string;
-  /** A region of the score grid, evaluated in the browser. */
+  /** A score region or a separately priced corner selection. */
   spec: Record<string, string | number>;
   /** This leg on its own. Matches the published probability table wherever
    *  the leg is a row in it, so one ticked leg never contradicts the table. */

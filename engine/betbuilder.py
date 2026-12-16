@@ -1,6 +1,7 @@
 """Bet builder suggestions, priced off the joint score grid.
 
-Every leg of a bet builder sits in the same match, so the legs are correlated.
+Published builders use score legs only. The interactive builder can add one
+separately priced corner selection after evaluating the score legs.
 Most tipster sites price a builder by multiplying the legs together as if they
 were independent. That is wrong, and not by a little: on a real grid, "under 3.5
 goals and both teams to score" comes out 44% more likely under naive
@@ -17,6 +18,7 @@ import json
 
 import numpy as np
 
+import extra_markets
 import model
 
 # Legs are regions of the grid. Draw is left out: builders are built around a
@@ -243,9 +245,8 @@ WEB_SCALE = 1000000      # grid cells shipped as integer parts per million
 def web_legs(home, away):
     """Leg definitions for the in-page builder, with a spec the page can test.
 
-    Goals markets only. Cards, corners and players are not on this grid, and a
-    builder that silently multiplied them in would be exactly the error this
-    feature exists to avoid.
+    Only full-time score legs belong here. Corner legs carry their own
+    margin-free probability and never enter the score grid.
     """
     legs = []
 
@@ -422,7 +423,23 @@ def web_examples(grid, legs, count=EXAMPLE_COUNT):
     return out[:count]
 
 
-def web_payload(grid, home, away):
+def corner_legs(probs, home, away):
+    """Use only the complete, margin-free groups shared with the market table."""
+    keys = [("corners", direction, line) for line in (8.5, 9.5, 10.5, 11.5)
+            for direction in ("over", "under")]
+    keys.extend(("corner_result", side, None) for side in ("home", "away"))
+    legs = []
+    for key in keys:
+        p = probs.get(key)
+        if p is None or not 0 < p < 1:
+            continue
+        label = extra_markets.label(*key, home, away)
+        legs.append({"id": "c%d" % len(legs), "group": "Corners", "label": label,
+                     "slip": label, "spec": {"k": "corner"}, "p": round(float(p), 8)})
+    return legs
+
+
+def web_payload(grid, home, away, probs=None):
     """Grid and legs, small enough to sit in the page.
 
     The grid arrives already corrected, so nothing here has to know about the
@@ -443,6 +460,6 @@ def web_payload(grid, home, away):
         "scale": WEB_SCALE,
         "size": int(flat.shape[0]),
         "grid": [int(v) for v in flat.reshape(-1)],
-        "legs": legs,
+        "legs": legs + corner_legs(probs or {}, home, away),
         "examples": web_examples(g, legs),
     }

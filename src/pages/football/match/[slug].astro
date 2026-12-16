@@ -244,9 +244,17 @@ const crumbs = [
           {legGroups.map((g) => (
             <fieldset>
               <legend>{g.name}</legend>
+              {g.name === "Corners" && (
+                <label class="ot-leg">
+                  <input type="radio" name="corner" value="" checked />
+                  <span class="ot-leg-name">No corner selection</span>
+                </label>
+              )}
               {g.legs.map((leg) => (
                 <label class="ot-leg">
-                  <input type="checkbox" value={leg.id} />
+                  {leg.spec.k === "corner"
+                    ? <input type="radio" name="corner" value={leg.id} />
+                    : <input type="checkbox" value={leg.id} />}
                   <span class="ot-leg-name">{leg.label}</span>
                   <span class="ot-leg-p">{Math.round(leg.p * 100)}%</span>
                 </label>
@@ -290,7 +298,10 @@ const crumbs = [
       </noscript>
 
       <p class="ot-note">
-        This builder covers goals and results. Corners, cards and player picks are separate markets.
+        {legGroups.some(g => g.name === "Corners") && (
+          <>You can add one corner selection to your score picks.{" "}</>
+        )}
+        Cards, half-time markets and players are separate picks.
       </p>
     </section>
   )}
@@ -557,17 +568,8 @@ const crumbs = [
 </script>
 
 <script>
-  // Prices any combination of legs in the page, off the joint grid of
-  // scorelines the server shipped with it. No request goes back to us, and
-  // nothing here is an approximation: a bet builder is a region of that grid,
-  // so adding up the cells where every chosen leg holds is the exact answer.
-  //
-  // The grid arrives already carrying the model's confidence correction, so
-  // there is nothing to apply here and no way for this to drift out of step
-  // with the tables above it. One ticked leg reads what its row reads.
-  //
-  // The alternative, multiplying the legs, treats them as independent. In one
-  // football match they never are, which is what the comparison line shows.
+  // Score legs share a joint grid. One optional corner selection is
+  // priced separately from its margin-free market.
   const node = document.getElementById("ot-builder-data");
   const form = document.getElementById("ot-legs") as HTMLFormElement | null;
   const list = document.getElementById("ot-slip-legs");
@@ -657,11 +659,13 @@ const crumbs = [
           return;
         }
 
-        // A single leg uses its grid marginal before cell rounding, just like
-        // the market table. Multiple legs always use the joint region.
-        const p = chosen.length === 1 ? chosen[0].p : joint(chosen.map((l) => l.spec));
+        const score = chosen.filter(l => l.spec.k !== "corner");
+        const corner = chosen.find(l => l.spec.k === "corner");
+        const scoreP = score.length === 0 ? 1
+          : score.length === 1 ? score[0].p : joint(score.map(l => l.spec));
+        const p = scoreP * (corner?.p ?? 1);
 
-        if (!(p > 0.00005)) {
+        if (!(p > 0)) {
           // Clear the figures as well as hiding them. Leaving the last price
           // sitting in the DOM behind the message is how a stale number ends
           // up on screen the next time someone changes this.
@@ -679,13 +683,13 @@ const crumbs = [
         const fill = document.getElementById("ot-slip-bar");
         if (fill) fill.style.width = (p * 100) + "%";
 
-        if (chosen.length > 1) {
-          const naive = chosen.reduce((acc, l) => acc * l.p, 1);
-          const diff = Math.round((naive / p - 1) * 100);
+        if (score.length > 1) {
+          const naive = score.reduce((acc, l) => acc * l.p, 1);
+          const diff = Math.round((naive / scoreP - 1) * 100);
           vsEl.hidden = false;
           vsEl.textContent = Math.abs(diff) < 2
-            ? "Multiplying these legs happens to give about the same answer here."
-            : "These legs are " + (diff > 0 ? "less" : "more") + " likely to land together than multiplication suggests.";
+            ? "Multiplying the score legs happens to give about the same answer here."
+            : "The score legs are " + (diff > 0 ? "less" : "more") + " likely to land together than multiplication suggests.";
         } else {
           vsEl.hidden = true;
         }
@@ -693,8 +697,7 @@ const crumbs = [
 
       form.addEventListener("change", update);
       clearBtn.addEventListener("click", () => {
-        form.querySelectorAll<HTMLInputElement>("input:checked")
-          .forEach((i) => { i.checked = false; });
+        form.reset();
         update();
       });
       update();
