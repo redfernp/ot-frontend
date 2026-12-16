@@ -1,3 +1,4 @@
+import { BEST_BETS_HUB } from "@/lib/strongTips";
 import { affiliateLinks } from "@/lib/affiliateLinks";
 // astro:env schema (see astro.config.mjs). Using these imports rather than
 // import.meta.env ensures the values are available to the SSR worker at
@@ -71,6 +72,11 @@ export function rewriteCmsLink(url?: string | null) {
   return url;
 }
 
+// Menu links and editorial links can outlive the old WordPress page.
+function footballPath(path: string) {
+  return path.replace(/^\/football-best-bets-today\/?(?=[?#]|$)/, BEST_BETS_HUB);
+}
+
 // WP menu items return absolute URLs to the Cloudways origin. For internal
 // links we want relative paths so they survive any future domain change
 // without rewriting. External URLs (e.g. affiliate links) stay absolute.
@@ -83,10 +89,10 @@ export function cmsLinkToPath(url?: string | null) {
     const parsed = new URL(url);
 
     if (knownCmsOrigins().has(parsed.origin)) {
-      return `${parsed.pathname}${parsed.search}${parsed.hash}`;
+      return footballPath(`${parsed.pathname}${parsed.search}${parsed.hash}`);
     }
   } catch {
-    return url;
+    return footballPath(url);
   }
 
   return url;
@@ -127,7 +133,8 @@ function rewriteCmsLinksInHtml(html: string) {
     if (origin === target) continue;
     out = out.split(origin).join(target);
   }
-  return out;
+  return out.replace(/(\bhref\s*=\s*["'])([^"']*\/football-best-bets-today\/?(?:[?#][^"']*)?)(?=["'])/gi,
+    (_, prefix, url) => prefix + (cmsLinkToPath(url) ?? url));
 }
 
 // Single-call rewriter for WP-authored HTML content. Handles:
