@@ -141,6 +141,20 @@ def best_per_market(cands):
     return list(best.values())
 
 
+def hub_picks(fixture):
+    """Keep the strongest row per hub market alongside the daily fixture.
+    These are already priced rows, separate from the settled tips record.
+    """
+    if not fixture.get("stat_pack"):
+        return []
+    groups = {"Double chance", "Team goals", "Win to nil", "Corners", "Anytime goalscorer"}
+    rows = fixture["probabilities"] + (fixture.get("player_props") or {}).get("rows", [])
+    return best_per_market(
+        {"market": row["group"], "selection": row["selection"], "p": row["prob"]}
+        for row in rows if row["group"] in groups and 0 < row["prob"] < 1
+    )
+
+
 def pick_bankers(published, count=BANKER_COUNT):
     """The day's strongest selections across every fixture.
 
@@ -374,6 +388,7 @@ def run(hours=48, only_season=None, dry_run=False, verbose=True):
                     n_bankers += 1
     for fx in published:
         fx.pop("banker_candidates", None)
+        fx["hub_picks"] = hub_picks(fx)
         first = next((t for t in fx["tips"] if t["role"] == "main"), None)
         first = first or next((t for t in fx["tips"] if t["role"] == "banker"), None)
         first = first or next(iter(fx["tips"]), None)

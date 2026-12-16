@@ -1,8 +1,10 @@
 ---
-// "Today's strongest tips" band: six cards linking to the football tips pages
+// "Today's strongest tips" band: cards linking to the football tips pages
 // (correct score, 1X2, goals, BTTS, acca), each showing today's top pick and
 // its Power Rating when the plugin's export is current. Used on the homepage
 // and the football hub.
+import { latestBankers, latestBuilders, matchSlug, type Fixture } from "@/lib/engineTips";
+import { londonDateKey, londonTodayIso } from "@/lib/footballHub";
 import { cmsLinkToPath } from "@/lib/cmsContent";
 import { BEST_BETS_HUB, BEST_BETS_LIST_ID, isCurrent, loadStrongTips, STRONG_TIP_PAGES } from "@/lib/strongTips";
 
@@ -13,17 +15,26 @@ type Props = {
   tone?: "dark" | "light";
   // On the Best Bets hub itself: market names as labels, 1X2 links down the page.
   hub?: boolean;
+  matches?: Fixture[];
 };
 
-const { heading = "Today's Strongest Football Tips", eyebrow = "Backed by our tips model", tone = "dark", hub = false } = Astro.props;
+const { heading = "Today's Strongest Football Tips", eyebrow = "Backed by our tips model", tone = "dark", hub = false, matches } = Astro.props;
 
 const data = await loadStrongTips();
-const current = isCurrent(data) ? data : null;
+const today = londonTodayIso();
+const current = isCurrent(data) && (!matches || data.date === today) ? data : null;
 
-const cards = STRONG_TIP_PAGES.map((entry) => {
+const regular = STRONG_TIP_PAGES.map((entry) => {
   const page = hub && entry.href === BEST_BETS_HUB
     ? { ...entry, label: "Match Result", href: `#${BEST_BETS_LIST_ID}` }
     : entry;
+  if (matches && !current?.markets?.[page.market]?.tips?.length) {
+    const top = page.market === "builder" ? latestBuilders()?.builders[0]
+      : page.market === "banker" ? latestBankers()?.bankers[0] : null;
+    if (top && londonDateKey(new Date(top.kickoff)) === today) {
+      return { ...page, pick: `${top.home} v ${top.away}`, sub: top.evidence, power: null, tipHref: null };
+    }
+  }
   if (!current) return { ...page, pick: null, sub: null, power: null, tipHref: null };
   if (page.market === "acca") {
     const acca = current.accas?.all;
@@ -48,6 +59,26 @@ const cards = STRONG_TIP_PAGES.map((entry) => {
   };
 });
 
+// Only the football hub adds match-page markets. A probability is not a Power Rating.
+const markets = ["Double chance", "Team goals", "Win to nil", "Corners", "Anytime goalscorer"];
+const extra = matches ? markets.flatMap(market => {
+  let best: { fixture: Fixture; selection: string; p: number } | undefined;
+  for (const fixture of matches) {
+    const pick = fixture.hub_picks?.find(row => row.market === market);
+    if (pick && (!best || pick.p > best.p)) best = { fixture, ...pick };
+  }
+  if (!best) return [];
+  const { fixture, selection, p } = best;
+  const href = `/football/match/${matchSlug(fixture)}/`;
+  const condition = market === "Anytime goalscorer" ? " if he starts" : "";
+  return [{
+    market, label: market, href, tipHref: href, power: null, blurb: "",
+    pick: `${fixture.home} v ${fixture.away}`,
+    sub: `${selection}${condition} (${Math.round(p * 100)}%)`,
+  }];
+}) : [];
+const cards = [...regular, ...extra];
+
 const band = (power: number) => (power >= 75 ? "high" : power >= 50 ? "mid" : "low");
 ---
 
@@ -55,7 +86,7 @@ const band = (power: number) => (power >= 75 ? "high" : power >= 50 ? "mid" : "l
   <header class="strong-head">
     <p class="strong-eyebrow">{eyebrow}</p>
     <h2 id="strong-band-heading">{heading}</h2>
-    <p class="strong-lede">Our highest-rated picks of the day, backed by xG and form data and updated every morning.</p>
+    <p class="strong-lede">{matches ? "Our top selection for each bet type available today." : "Our highest-rated picks of the day, backed by xG and form data and updated every morning."}</p>
   </header>
 
   <div class="strong-grid">
@@ -78,7 +109,7 @@ const band = (power: number) => (power >= 75 ? "high" : power >= 50 ? "mid" : "l
         ) : (
           <span class="strong-blurb">{card.blurb}</span>
         )}
-        <a class="strong-cta" href={card.href}>See all tips <span aria-hidden="true">&rarr;</span></a>
+        <a class="strong-cta" href={card.href}>{markets.includes(card.market) ? "See match" : "See all tips"} <span aria-hidden="true">&rarr;</span></a>
       </div>
     ))}
   </div>

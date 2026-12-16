@@ -203,6 +203,7 @@ export type Fixture = {
   stat_pack: StatPack | null;
   builder?: GridBuilder | null;
   probabilities: MarketRow[];
+  hub_picks?: { market: string; selection: string; p: number }[];
   rationale: string | null;
   tips: EngineTip[];
 };
