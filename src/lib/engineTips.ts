@@ -237,7 +237,12 @@ export function statPackFixtures(daysBack = 30): Fixture[] {
   const copy = readJson<Record<string, Pick<Fixture, "stats_brief" | "card_stat">>>(
     path.join(ENGINE, "archived-match-copy.json"),
   );
-  return allFixtures().filter((f) => {
+  const preview = import.meta.env.DEV && process.env.OT_PREVIEW_FIXTURE
+    ? readJson<Fixture>(process.env.OT_PREVIEW_FIXTURE)
+    : null;
+  const fixtures = allFixtures();
+  if (preview) fixtures.unshift(preview);
+  return fixtures.filter((f) => {
     if (!f.stat_pack || f.kickoff_unix < floor) return false;
     if (seen.has(f.match_id)) return false;   // a fixture re-priced on two days
     seen.add(f.match_id);
