@@ -6,6 +6,7 @@ import insight
 import markets
 import model
 import pipeline
+import statpack
 
 
 class ExtraMarketsTest(unittest.TestCase):
@@ -56,3 +57,26 @@ class ExtraMarketsTest(unittest.TestCase):
             markets.settle_one("first_team", self.fx, "home")
         with self.assertRaises(markets.Unsettleable):
             markets.settle_one("corners", self.fx, "under", 9.5)
+
+    def test_support_is_checked_per_venue(self):
+        fixture = dict(homeID=1, awayID=2, home_name="Sunderland", away_name="Palace", date_unix=2)
+        def games(home, away, wins):
+            return [dict(homeID=home, awayID=away, date_unix=1, status="complete",
+                         team_a_corners=5, team_b_corners=4 if i < wins else 3) for i in range(7)]
+        key = ("corners", "over", 8.5)
+        home = games(1, 3, 2)
+        text = extra_markets.venue_stat(key, fixture, home + games(3, 2, 6))
+        self.assertNotIn("Sunderland", text)
+        self.assertIn("6 of 7", text)
+        self.assertIsNone(extra_markets.venue_stat(key, fixture, home + games(3, 2, 3)))
+
+    def test_headline_rejects_counterevidence(self):
+        h = dict(seasonMatchesPlayed_home=8, seasonOver25Num_home=4, seasonWinsNum_home=6)
+        a = dict(seasonMatchesPlayed_away=7, seasonOver25Num_away=2, seasonLossesNum_away=0)
+        self.assertIsNone(statpack.headline("goals", "over", 2.5, h, a, "Alpha", "Beta"))
+        text = statpack.headline("goals", "under", 2.5, h, a, "Alpha", "Beta")
+        self.assertIn("5 of Beta", text)
+        self.assertNotIn("Alpha", text)
+        legs = [dict(market="1x2", selection="home")]
+        self.assertEqual(statpack.builder_headline(legs, h, a, "Alpha", "Beta"),
+                         "Alpha won in 6 of their 8 home games.")

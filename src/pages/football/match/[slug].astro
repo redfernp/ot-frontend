@@ -146,7 +146,7 @@ const crumbs = [
           {top && <li>The most likely score is <strong>{top.score}</strong> ({Math.round(top.p * 100)}%){closeScores && (
             <>{top.p === next.p ? ", level with " : ", just ahead of "}<strong>{next.score}</strong> ({Math.round(next.p * 100)}%)</>
           )}.</li>}
-          <li>{headline?.stat_line || fx.intro_stat || pack.note}</li>
+          {(headline?.stat_line || fx.intro_stat) && <li>{headline?.stat_line || fx.intro_stat}</li>}
         </ul>
       </div>
 

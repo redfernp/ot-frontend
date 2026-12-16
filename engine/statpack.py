@@ -275,19 +275,6 @@ def build(home_t, away_t, home_name, away_name, home_source=None, away_source=No
 
 # ------------------------------------------------- the one-line reason
 
-def _pair(home_t, away_t, stem_home, stem_away=None):
-    stem_away = stem_away or stem_home
-    return (_v(home_t, stem_home + "_home"), _v(away_t, stem_away + "_away"))
-
-
-def _lost(losses, played, where):
-    """"lost 0 of 7 away" reads like a mistake. Unbeaten is the same fact said
-    the way a person would say it."""
-    if losses == 0:
-        return "are unbeaten in %d %s" % (played, where)
-    return "have lost %d of %d %s" % (losses, played, where)
-
-
 def intro_stat(pack):
     """Neutral context for fixtures without a supported tip statistic."""
     for section in pack["sections"]:
@@ -506,122 +493,70 @@ def card_stat(pack, tip):
                     count(get("Clean sheets"), f"{name} kept a clean sheet")
                 else:
                     count(get("Failed to score"), f"{name} failed to score")
-            elif sel in ("draw", "none"):
+            elif (m, sel) in (("1x2", "draw"), ("first_team", "none")):
                 over = get("Over 2.5 goals")
                 if over is not None:
                     count(n-over, "There were fewer than three goals")
             elif sel == "12" and get("Won / drawn / lost"):
                 count(n-get("Won / drawn / lost")[1], "There was a winner")
-        elif m in ("ht_result", "sh_result", "ht_goals", "sh_goals"):
-            if sel in ("under", "draw"):
-                count(get("Half-time clean sheets") if m.startswith("ht") else get("Clean sheets"),
-                      f"{name} kept a first-half clean sheet" if m.startswith("ht") else f"{name} kept a clean sheet")
-            elif sel == "over":
-                count(get("Over 2.5 goals"), "There were at least three goals")
-            elif side == sel and get("Won / drawn / lost"):
-                count(get("Won / drawn / lost")[0], f"{name} won at full time")
+        elif m == "ht_goals" and sel == "under":
+            count(get("Half-time clean sheets"), f"{name} kept a first-half clean sheet")
+        elif m == "ht_result" and sel == side:
+            lead = get("Leading at half time")
+            if lead and lead > 50:
+                choices.append((lead/100, n, f"{name} led at half time in {lead:g}% of their {n} {side} games."))
     return next((text for _, _, text in sorted(choices, reverse=True)
                  if text != tip.get("stat_line")), None)
 
 
+MIN_SUPPORT = 0.5
+
+
 def headline(market, selection, line, home_t, away_t, home, away):
-    """One sentence for a listing row: the single strongest countable fact.
-
-    Returns None when the feed cannot support a sentence. The caller falls back
-    to the plain selection label rather than inventing a reason, which is the
-    whole point: a generated justification that is not tied to a number is
-    exactly the thing that makes tipster copy worthless.
-
-    For a single tip the sentence is printed whatever it says, including when
-    the raw record cuts against the model. The reader is better served by that
-    than by silence, and the page never labels it "why we like it".
-    """
+    """Only cite venue records where a majority support the selection."""
     return _headline(market, selection, line, home_t, away_t, home, away)[0]
 
 
 def _headline(market, selection, line, home_t, away_t, home, away):
-    """(sentence, support) where support is the share of the quoted games that
-    went the way of the selection. Used only to choose between a builder's
-    legs; a single tip prints its sentence regardless."""
-    hp = _v(home_t, "seasonMatchesPlayed_home")
-    ap = _v(away_t, "seasonMatchesPlayed_away")
-    if not hp or not ap:
-        return None, 0.0
+    facts = []
+    for side, team, name in (("home", home_t, home), ("away", away_t, away)):
+        def get(stem):
+            return _v(team, stem + "_" + side)
 
-    if market == "goals":
-        tag = {1.5: "15", 2.5: "25", 3.5: "35"}.get(line)
-        if not tag:
-            return None, 0.0
-        h, a = _pair(home_t, away_t, "seasonOver%sNum" % tag)
-        if h is None or a is None:
-            return None, 0.0
-        if selection == "under":
-            h, a = hp - h, ap - a
-            word = "stayed under %s" % line
+        n = get("seasonMatchesPlayed")
+        if not n or n < 1:
+            continue
+        if market == "goals" and line in (1.5, 2.5, 3.5):
+            hits = get(f"seasonOver{int(line*10)}Num")
+            if selection == "under" and hits is not None:
+                hits = n - hits
+            event = f"There were {selection} {line} goals"
+        elif market == "btts":
+            hits = get("seasonBTTS")
+            event = "Both teams scored"
+            if selection == "no" and hits is not None:
+                hits = n - hits
+                event = "At least one side failed to score"
+        elif market == "1x2":
+            if selection == "draw":
+                hits, event = get("seasonDrawsNum"), "The teams finished level"
+            elif selection == side:
+                hits, event = get("seasonWinsNum"), f"{name} won"
+            else:
+                hits, event = get("seasonLossesNum"), f"{name} lost"
+        elif market == "win_to_nil":
+            if selection == side:
+                hits, event = get("seasonCS"), f"{name} kept a clean sheet"
+            else:
+                hits, event = get("seasonFTS"), f"{name} failed to score"
         else:
-            word = "gone over %s" % line
-        return (("%s's home games have %s in %d of %d, %s's away games in %d of %d."
-                 % (home, word, h, hp, away, a, ap)),
-                (h / hp + a / ap) / 2)
-
-    if market == "btts":
-        h, a = _pair(home_t, away_t, "seasonBTTS")
-        if h is None or a is None:
-            return None, 0.0
-        if selection == "no":
-            return (("One side has failed to score in %d of %s's %d at home and "
-                     "%d of %s's %d away."
-                     % (hp - h, home, hp, ap - a, away, ap)),
-                    ((hp - h) / hp + (ap - a) / ap) / 2)
-        return (("Both teams have scored in %d of %s's %d at home and %d of "
-                 "%s's %d away." % (h, home, hp, a, away, ap)),
-                (h / hp + a / ap) / 2)
-
-    if market == "1x2":
-        hw = _v(home_t, "seasonWinsNum_home")
-        aw = _v(away_t, "seasonWinsNum_away")
-        al = _v(away_t, "seasonLossesNum_away")
-        hl = _v(home_t, "seasonLossesNum_home")
-        if selection == "home" and None not in (hw, al):
-            return ("%s have won %d of %d at home; %s %s." % (
-                home, hw, hp, away, _lost(al, ap, "away")),
-                (hw / hp + al / ap) / 2)
-        if selection == "away" and None not in (aw, hl):
-            return ("%s have won %d of %d away; %s %s." % (
-                away, aw, ap, home, _lost(hl, hp, "at home")),
-                (aw / ap + hl / hp) / 2)
-        if selection == "draw":
-            hd = _v(home_t, "seasonDrawsNum_home")
-            ad = _v(away_t, "seasonDrawsNum_away")
-            if None not in (hd, ad):
-                return (("%s have drawn %d of %d at home and %s %d of %d away."
-                         % (home, hd, hp, away, ad, ap)),
-                        (hd / hp + ad / ap) / 2)
-        return None, 0.0
-
-    if market == "win_to_nil":
-        cs = _v(home_t if selection == "home" else away_t,
-                "seasonCS_home" if selection == "home" else "seasonCS_away")
-        fts = _v(away_t if selection == "home" else home_t,
-                 "seasonFTS_away" if selection == "home" else "seasonFTS_home")
-        side, other = (home, away) if selection == "home" else (away, home)
-        np_, op = (hp, ap) if selection == "home" else (ap, hp)
-        if None not in (cs, fts):
-            blank = ("have failed to score in %d of %d" % (fts, op) if fts
-                     else "have scored in all %d" % op)
-            return (("%s have kept %d clean sheets in %d; %s %s."
-                     % (side, cs, np_, other, blank)),
-                    (cs / np_ + fts / op) / 2)
-        return None, 0.0
-
-    return None, 0.0
-
-
-# A builder leg is only worth quoting if the games behind it actually went that
-# way more often than not. Below this we print nothing: a builder that says
-# "Espanyol to win" above a line reading "Espanyol have won 1 of 7 at home" is
-# worse than no line at all.
-MIN_SUPPORT = 0.5
+            continue
+        if hits is not None and MIN_SUPPORT < hits/n <= 1:
+            owner = "their" if event.startswith(name + " ") else f"{name}'s"
+            facts.append((hits/n, f"{event} in {hits} of {owner} {n} {side} games."))
+    if not facts:
+        return None, 0.
+    return " ".join(text for _, text in facts), sum(p for p, _ in facts)/len(facts)
 
 
 def builder_headline(legs, home_t, away_t, home, away):

@@ -100,7 +100,7 @@ def venue_stat(key, fixture, done):
                 results.append(markets.settle_one(market, match, side, line))
             except markets.Unsettleable:
                 continue
-        if results:
+        if results and results.count(markets.WON) > len(results) / 2:
             name = fixture[venue + "_name"]
             facts.append(f"{results.count(markets.WON)} of {len(results)} games for {name} {where}")
     if not facts:
