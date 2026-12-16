@@ -29,15 +29,15 @@ def squads(season_id):
         page += 1
 
 
-MIN_MINUTES = 450
-MIN_AVERAGE = 60
+MIN_MINUTES = 270
+MIN_STARTER_MINUTES = 75
 PRIOR_MINUTES = 900
 
 
 def eligible(player):
     apps = player.get("appearances_overall") or 0
     minutes = player.get("minutes_played_overall") or 0
-    return (apps > 0 and minutes >= MIN_MINUTES and minutes >= MIN_AVERAGE * apps
+    return (apps > 0 and minutes >= MIN_MINUTES
             and bool(player.get("position")))
 
 
@@ -83,7 +83,7 @@ def build(grid, squads_by_id, done, fx):
             name = player.get("known_as") or player.get("full_name")
             if not name or not eligible(player):
                 continue
-            duration = min(90., minutes / apps)
+            duration = min(90., max(MIN_STARTER_MINUTES, minutes / apps))
             fraction = duration / 90
             scored = player.get("goals_overall") or 0
             cards = player.get("cards_overall") or 0

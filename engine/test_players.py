@@ -1,3 +1,4 @@
+import math
 import unittest
 from unittest.mock import patch
 
@@ -20,9 +21,9 @@ class PlayerTest(unittest.TestCase):
         props = players.build(grid, squads, [fx]*16, fx)
         rows = {r["market"]: r for r in props["rows"]}
         self.assertEqual(len(props["rows"]), 3)
-        self.assertEqual(rows["player_card"]["expected_minutes"], 60)
+        self.assertEqual(rows["player_card"]["expected_minutes"], 75)
         self.assertEqual(rows["player_card"]["start_rate"], .5)
-        self.assertAlmostEqual(rows["player_card"]["prob"], .11750310)
+        self.assertAlmostEqual(rows["player_card"]["prob"], 1 - math.exp(-75/480))
         self.assertLess(rows["first_scorer"]["prob"], rows["anytime_scorer"]["prob"])
         self.assertIsNone(players.build(grid, {}, [fx], fx))
         self.assertIsNone(players.build(grid, squads, [], fx))
@@ -31,9 +32,9 @@ class PlayerTest(unittest.TestCase):
         def player(minutes, apps, events, position="Forward"):
             return dict(minutes_played_overall=minutes, appearances_overall=apps,
                         position=position, goals_overall=events, cards_overall=events)
-        for minutes, apps in [(12, 1), (25, 1), (449, 5), (599, 10)]:
+        for minutes, apps in [(12, 1), (25, 1), (269, 5)]:
             self.assertFalse(players.eligible(player(minutes, apps, 1)))
-        self.assertTrue(players.eligible(player(600, 10, 0)))
+        self.assertTrue(players.eligible(player(270, 10, 0)))
         a, b = player(450, 6, 5), player(1350, 15, 1)
         priors = players.position_rates({1: {1: a, 2: player(12, 1, 1)},
                                          2: {3: b, 4: player(900, 10, 0, "Defender")}})
@@ -51,3 +52,13 @@ class PlayerTest(unittest.TestCase):
         del match["team_b_card_details"]
         with self.assertRaises(markets.Unsettleable):
             markets.settle_one("player_card", match, 12)
+
+    def test_starter_duration(self):
+        fx = dict(homeID=1, awayID=2)
+        for minutes, apps, expected in [(404, 7, 75), (270, 10, 75), (820, 10, 82), (930, 10, 90)]:
+            p = dict(id=17489, full_name="Jean-Philippe Mateta", position="Forward",
+                     minutes_played_overall=minutes, appearances_overall=apps,
+                     goals_overall=5, cards_overall=1)
+            props = players.build(model.score_grid(1.3, 1.2), {2: {17489: p}}, [fx]*15, fx)
+            self.assertEqual(len(props["rows"]), 3)
+            self.assertTrue(all(r["expected_minutes"] == expected for r in props["rows"]))
