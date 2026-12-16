@@ -1,0 +1,41 @@
+# PROPOSAL, not active. Rename to settle-tips.yml to turn it on, and add
+# FOOTYSTATS_API_KEY as a repository secret first.
+#
+# Settles finished matches and commits the updated ledger. The commit is what
+# triggers the Cloudflare Pages build, so the record block on the site updates
+# without WordPress being involved at all.
+name: Settle tips
+
+on:
+  schedule:
+    # Every hour. UK football finishes across a wide spread on Saturdays, and
+    # the job is cheap: one API call per match that still has pending tips.
+    - cron: "15 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: settle-tips
+  cancel-in-progress: false
+
+jobs:
+  settle:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Settle
+        env:
+          FOOTYSTATS_API_KEY: ${{ secrets.FOOTYSTATS_API_KEY }}
+        run: python engine/settle.py
+      - name: Commit if anything changed
+        run: |
+          git config user.name "oddstips-bot"
+          git config user.email "oddstips-bot@users.noreply.github.com"
+          git add engine/data
+          git diff --staged --quiet || git commit -m "Settle tips $(date -u +%Y-%m-%dT%H:%MZ)"
+          git push

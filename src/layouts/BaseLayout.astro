@@ -359,6 +359,8 @@ const ga4Id = PUBLIC_GA4_ID;
             <li><a href="/free-bets/">Free bets</a></li>
             <li><a href="/reviews/">Bookmaker reviews</a></li>
             <li><a href="/about/">About</a></li>
+            <li><a href="/our-record/">Our record</a></li>
+            <li><a href="/how-we-pick/">How we pick</a></li>
             <li><a href="/responsible-gambling/">Responsible gambling</a></li>
           </ul>
         </div>
@@ -418,6 +420,12 @@ const ga4Id = PUBLIC_GA4_ID;
   }
 
   * { box-sizing: border-box; }
+
+  /* Anchor links jumped instantly with no transition. Respects the user's
+     reduced-motion setting rather than forcing the animation on everyone. */
+  @media (prefers-reduced-motion: no-preference) {
+    html { scroll-behavior: smooth; }
+  }
 
   body {
     margin: 0;

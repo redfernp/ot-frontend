@@ -1,0 +1,231 @@
+---
+// Bet Builder Tips. Targets "bet builder tips" (1,600/mo, KD 43), ten times the
+// volume of the banker term. The head term "bet builder" carries a £7.00 CPC.
+//
+// The angle is arithmetic, not a claim about edge. Every leg of a builder sits
+// in the same match, so the legs are correlated. Most tipster sites price a
+// builder by multiplying the legs as if they were independent, which on a real
+// grid is wrong by up to 100%. We read the combination off the joint score
+// grid, so correlation is handled for free.
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import JsonLd from "@/components/JsonLd.astro";
+import { publicSiteOrigin } from "@/lib/cmsContent";
+import { absoluteUrl, breadcrumbNode } from "@/lib/schema";
+import {
+  latestBuilders, builderRecord, settledBuilders, kickoffLabel,
+} from "@/lib/engineTips";
+
+const path = "/bet-builder-tips/";
+const canonical = `${publicSiteOrigin()}${path}`;
+const title = "Bet Builder Tips Today | Correlation-Priced Football Builders";
+const description =
+  "Today's football bet builder tips, priced off a joint score model so correlated legs are handled properly. Every builder we publish is settled and shown, win or lose.";
+
+const today = latestBuilders();
+const record = builderRecord();
+const settled = settledBuilders(15);
+
+const crumbs = [
+  { label: "Home", href: "/" },
+  { label: "Football", href: "/football/" },
+  { label: "Bet Builder Tips" },
+];
+
+const faq = {
+  "@type": "FAQPage",
+  "@id": `${absoluteUrl(path)}#faq`,
+  mainEntity: [
+    {
+      "@type": "Question",
+      name: "What is a bet builder?",
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: "A bet builder combines several selections from the same match into one bet, for example a team to win plus over 2.5 goals. Every leg must win for the bet to pay. Bookmakers also call it a same game multi or same game parlay.",
+      },
+    },
+    {
+      "@type": "Question",
+      name: "Why can you not just multiply the legs together?",
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: "Because legs in the same match are correlated. Both teams to score and over 2.5 goals tend to happen together, so multiplying them understates the true chance. Under 3.5 goals and both teams to score pull against each other, so multiplying them overstates it, on a real match by as much as 44 per cent. We read every combination off one joint score grid, which handles correlation automatically.",
+      },
+    },
+    {
+      "@type": "Question",
+      name: "Why do you show a fair price instead of the bookmaker's price?",
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: "Our data feed does not carry bet builder prices. The fair price is what our model says the combination is worth. A bookmaker's builder price will be shorter, because builder margins are much larger than single market margins. For that reason we report strike rate on these rather than profit and loss, which would be meaningless against our own odds.",
+      },
+    },
+  ],
+};
+---
+
+<BaseLayout title={title} description={description} canonical={canonical}>
+  <JsonLd nodes={[breadcrumbNode(crumbs, path), faq]} />
+
+  <section class="ot-hero">
+    <nav class="ot-crumbs" aria-label="Breadcrumb">
+      {crumbs.map((c, i) => (
+        <span>
+          {c.href ? <a href={c.href}>{c.label}</a> : <span>{c.label}</span>}
+          {i < crumbs.length - 1 && <span aria-hidden="true"> / </span>}
+        </span>
+      ))}
+    </nav>
+    <h1>Bet Builder Tips</h1>
+    <p class="ot-sub">
+      One builder per match, priced off a joint score model so that correlated
+      legs are handled properly instead of multiplied together. Every builder we
+      publish is settled and shown below.
+    </p>
+  </section>
+
+  {today && today.builders.length > 0 ? (
+    <section class="ot-list" aria-labelledby="todays-builders">
+      <h2 id="todays-builders">Today's bet builders</h2>
+      <div class="ot-builders">
+        {today.builders.map((b) => (
+          <article class="ot-builder">
+            <p class="ot-fixture">
+              {b.home} v {b.away}
+              <span class="ot-meta">{b.competition} &middot; {kickoffLabel(b.kickoff)}</span>
+            </p>
+            <ul class="ot-legs">
+              {b.evidence.split(" + ").map((leg) => <li>{leg}</li>)}
+            </ul>
+            <div class="ot-builder-foot">
+              <span class="ot-price">{b.price.toFixed(2)}</span>
+              <span class="ot-prob">{Math.round(b.model_prob * 100)}% chance</span>
+              {b.correlation_effect > 3 && (
+                <span class="ot-corr" title="How much multiplying the legs together would have understated this">
+                  +{Math.round(b.correlation_effect)}% vs multiplying the legs
+                </span>
+              )}
+            </div>
+            {b.stat_line && <p class="ot-stat-line">{b.stat_line}</p>}
+          </article>
+        ))}
+      </div>
+      <p class="ot-note">
+        The price shown is our model's fair price. Your bookmaker's builder
+        price will be shorter, because builder margins are larger than single
+        market margins. Always check before you bet.
+      </p>
+    </section>
+  ) : (
+    <section class="ot-list">
+      <h2>Today's bet builders</h2>
+      <p>Today's builders are not published yet. Check back shortly.</p>
+    </section>
+  )}
+
+  <section class="ot-list" aria-labelledby="why">
+    <h2 id="why">Why multiplying the legs is wrong</h2>
+    <p>
+      Every leg of a bet builder sits in the same match, so the legs move
+      together. Most tipster sites price a builder by multiplying its legs as if
+      they were independent. On a real match grid that is wrong in both
+      directions, and by a lot:
+    </p>
+    <table class="ot-settled">
+      <thead>
+        <tr><th>Combination</th><th>Multiplied</th><th>Actual</th><th>Error</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Over 2.5 goals and both teams to score</td><td>53.7%</td><td>64.3%</td><td class="ot-up">understated 17%</td></tr>
+        <tr><td>Under 3.5 goals and both teams to score</td><td>33.6%</td><td>23.3%</td><td class="ot-down">overstated 44%</td></tr>
+        <tr><td>Away win and under 2.5 goals</td><td>7.6%</td><td>5.9%</td><td class="ot-down">overstated 29%</td></tr>
+      </tbody>
+    </table>
+    <p class="ot-note">
+      Figures from a single real fixture grid, Crystal Palace against Manchester
+      United, 13 December 2026.
+    </p>
+    <p>
+      That second row matters most. "Under 3.5 goals and both teams to score"
+      looks like a sensible, cautious builder, and it is the one naive pricing
+      flatters most. We read every combination off one joint grid, so the number
+      we show is the number the model actually believes.
+    </p>
+  </section>
+
+  <section class="ot-list" aria-labelledby="record">
+    <h2 id="record">Our bet builder record</h2>
+    <p class="ot-note">
+      This is the builders' own record. Every tip we publish across the site,
+      with the profit and loss month by month, is on
+      {" "}<a href="/our-record/">our record page</a>.
+    </p>
+    {record && record.settled > 0 ? (
+      <>
+        <div class="ot-record">
+          <div><strong>{record.settled}</strong><span>settled</span></div>
+          <div><strong>{record.won}-{record.lost}</strong><span>won / lost</span></div>
+          <div><strong>{record.strike_rate}%</strong><span>strike rate</span></div>
+        </div>
+        {settled.length > 0 && (
+          <table class="ot-settled">
+            <thead><tr><th>Fixture</th><th>Builder</th><th>Result</th></tr></thead>
+            <tbody>
+              {settled.map((t) => (
+                <tr>
+                  <td>{t.home} v {t.away}</td>
+                  <td>{t.evidence}</td>
+                  <td class={t.result === "won" ? "ot-up" : t.result === "lost" ? "ot-down" : ""}>{t.result}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        )}
+        <p class="ot-note">
+          Strike rate only. We do not show profit and loss on builders because
+          we do not have the bookmaker's builder price, and a return calculated
+          against our own fair odds would tell you nothing.
+        </p>
+      </>
+    ) : (
+      <p>
+        No builders have been settled yet. This fills in automatically as
+        results come in, and it shows every builder we publish, not a chosen few.
+      </p>
+    )}
+    <p class="ot-note">
+      18+. Please gamble responsibly. <a href="https://www.begambleaware.org/" rel="nofollow noopener" target="_blank">BeGambleAware.org</a>
+    </p>
+  </section>
+</BaseLayout>
+
+<style>
+  .ot-hero { background: var(--ot-ink); color: #fff; padding: 2rem 1.25rem; border-radius: 8px; }
+  .ot-hero h1 { margin: .5rem 0 .5rem; font-size: clamp(1.9rem, 4vw, 2.6rem); }
+  .ot-sub { margin: 0; max-width: 62ch; opacity: .92; }
+  .ot-crumbs { font-size: .8rem; opacity: .8; }
+  .ot-crumbs a { color: #fff; }
+  .ot-list { margin: 2rem 0; }
+  .ot-builders { display: grid; gap: .75rem; grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr)); }
+  .ot-builder { background: var(--ot-surface); border: 1px solid var(--ot-border);
+    border-radius: 8px; padding: 1.25rem; }
+  .ot-fixture { margin: 0 0 .5rem; font-weight: 700; }
+  .ot-meta { display: block; font-weight: 400; font-size: .78rem; color: var(--ot-muted); }
+  .ot-legs { margin: .5rem 0 .75rem; padding-left: 1.1rem; }
+  .ot-legs li { color: var(--ot-green); font-weight: 600; margin-bottom: .2rem; }
+  .ot-builder-foot { display: flex; flex-wrap: wrap; gap: .5rem; align-items: baseline; }
+  .ot-price { background: var(--ot-green); color: #fff; border-radius: 4px; padding: .15rem .5rem; font-weight: 700; }
+  .ot-prob { font-size: .85rem; color: var(--ot-muted); }
+  .ot-corr { font-size: .75rem; background: var(--ot-bg); border: 1px solid var(--ot-border);
+    border-radius: 4px; padding: .1rem .4rem; color: var(--ot-ink-2); }
+  .ot-record { display: grid; grid-template-columns: repeat(auto-fit, minmax(8rem, 1fr)); gap: .75rem; }
+  .ot-record div { background: var(--ot-surface); border: 1px solid var(--ot-border);
+    border-radius: 8px; padding: 1rem; text-align: center; }
+  .ot-record strong { display: block; font-size: 1.5rem; }
+  .ot-record span { font-size: .78rem; color: var(--ot-muted); }
+  .ot-up { color: var(--ot-green); }
+  .ot-down { color: var(--ot-danger); }
+  .ot-settled { width: 100%; border-collapse: collapse; margin-top: 1rem; font-size: .9rem; }
+  .ot-settled th, .ot-settled td { text-align: left; padding: .5rem; border-bottom: 1px solid var(--ot-border); }
+  .ot-note { font-size: .82rem; color: var(--ot-muted); }
+  .ot-stat-line { margin: .6rem 0 0; font-size: .88rem; color: var(--ot-ink-2); }
+</style>

@@ -1,0 +1,227 @@
+---
+// Banker Bet of the Day. Targets "banker bet of the day" (KD 30) and "banker of
+// the day" (KD 25), both winnable, where "best bets today" sits at KD 76 against
+// Pickswise and Sporting Life. Distinct from /football-best-bets-today/: that is
+// the full daily board, this is a short list with the reasoning and the record.
+//
+// The record block is the point of the page. It is also the reason the copy must
+// never claim an edge: the engine settles every one of these publicly, so a
+// claim we cannot support gets disproved in public within weeks.
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import JsonLd from "@/components/JsonLd.astro";
+import { publicSiteOrigin } from "@/lib/cmsContent";
+import { absoluteUrl, breadcrumbNode } from "@/lib/schema";
+import {
+  latestBankers, bankerRecord, settledBankers, kickoffLabel,
+} from "@/lib/engineTips";
+
+const path = "/banker-bet-of-the-day/";
+const canonical = `${publicSiteOrigin()}${path}`;
+const title = "Banker Bet of the Day | Today's Strongest Football Selections";
+const description =
+  "Our statistical model's strongest football selections for today, with the reasoning behind each one and the full settled record of every banker we have published.";
+
+const today = latestBankers();
+const record = bankerRecord();
+const settled = settledBankers(20);
+
+const crumbs = [
+  { label: "Home", href: "/" },
+  { label: "Football", href: "/football/" },
+  { label: "Banker Bet of the Day" },
+];
+
+const faq = {
+  "@type": "FAQPage",
+  "@id": `${absoluteUrl(path)}#faq`,
+  mainEntity: [
+    {
+      "@type": "Question",
+      name: "What is a banker bet?",
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: "A banker is the selection you are most confident in on a given day, usually a short price. It is the bet you would build an accumulator around. A banker is not a certainty, and no bet is.",
+      },
+    },
+    {
+      "@type": "Question",
+      name: "How is the banker bet of the day chosen?",
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: "Every fixture is priced from a Dixon-Coles score probability model fitted on that season's completed matches. The selections with the highest model probability across the day's fixtures become the bankers, capped at one per market so the list is not three versions of the same bet.",
+      },
+    },
+    {
+      "@type": "Question",
+      name: "Do these bets beat the bookmaker?",
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: "No, and we do not claim they do. We backtested the model over two full seasons and the bookmakers' prices were better calibrated than our model in every market we tested. We publish the selections, the reasoning and the settled record, and let you judge.",
+      },
+    },
+  ],
+};
+---
+
+<BaseLayout title={title} description={description} canonical={canonical}>
+  <JsonLd nodes={[breadcrumbNode(crumbs, path), faq]} />
+
+  <section class="ot-hero">
+    <nav class="ot-crumbs" aria-label="Breadcrumb">
+      {crumbs.map((c, i) => (
+        <span>
+          {c.href ? <a href={c.href}>{c.label}</a> : <span>{c.label}</span>}
+          {i < crumbs.length - 1 && <span aria-hidden="true"> / </span>}
+        </span>
+      ))}
+    </nav>
+    <h1>Banker Bet of the Day</h1>
+    <p class="ot-sub">
+      The strongest football selections our model can find today, one per market,
+      with the reasoning behind each. Every banker we publish is settled and
+      shown below, win or lose.
+    </p>
+  </section>
+
+  {today && today.bankers.length > 0 ? (
+    <section class="ot-list" aria-labelledby="todays-bankers">
+      <h2 id="todays-bankers">Today's bankers</h2>
+      <ol class="ot-bankers">
+        {today.bankers.map((t, i) => (
+          <li class="ot-banker">
+            <span class="ot-rank">{i + 1}</span>
+            <div class="ot-banker-body">
+              <p class="ot-fixture">
+                {t.home} v {t.away}
+                <span class="ot-meta">{t.competition} &middot; {kickoffLabel(t.kickoff)}</span>
+              </p>
+              <p class="ot-pick">{t.evidence}</p>
+              <p class="ot-nums">
+                <span class="ot-price">{t.price.toFixed(2)}</span>
+                <span class="ot-prob">Model probability {Math.round(t.model_prob * 100)}%</span>
+              </p>
+              {t.stat_line && <p class="ot-stat-line">{t.stat_line}</p>}
+            </div>
+          </li>
+        ))}
+      </ol>
+      <p class="ot-note">
+        Prices are the latest we have from our data feed and will move. Always
+        check the price before you bet.
+      </p>
+    </section>
+  ) : (
+    <section class="ot-list">
+      <h2>Today's bankers</h2>
+      <p>
+        Today's selections are not published yet. They go up once the day's
+        fixtures have been priced. Check back shortly.
+      </p>
+    </section>
+  )}
+
+  <section class="ot-list" aria-labelledby="record">
+    <h2 id="record">Our banker record</h2>
+    <p class="ot-note">
+      This is the banker list's own record. Every tip we publish across the
+      site, with the profit and loss month by month, is on
+      {" "}<a href="/our-record/">our record page</a>.
+    </p>
+    {record && record.settled > 0 ? (
+      <>
+        <div class="ot-record">
+          <div><strong>{record.settled}</strong><span>settled</span></div>
+          <div><strong>{record.won}-{record.lost}</strong><span>won / lost</span></div>
+          <div><strong>{record.strike_rate}%</strong><span>strike rate</span></div>
+          <div class={record.profit >= 0 ? "ot-up" : "ot-down"}>
+            <strong>{record.profit >= 0 ? "+" : ""}{record.profit}</strong>
+            <span>units, £1 level stakes</span>
+          </div>
+        </div>
+        {settled.length > 0 && (
+          <table class="ot-settled">
+            <thead>
+              <tr><th>Fixture</th><th>Selection</th><th>Price</th><th>Result</th></tr>
+            </thead>
+            <tbody>
+              {settled.map((t) => (
+                <tr>
+                  <td>{t.home} v {t.away}</td>
+                  <td>{t.evidence}</td>
+                  <td>{t.price.toFixed(2)}</td>
+                  <td class={t.result === "won" ? "ot-up" : t.result === "lost" ? "ot-down" : ""}>
+                    {t.result}
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        )}
+      </>
+    ) : (
+      <p>
+        No bankers have been settled yet. This table fills in automatically as
+        results come in, and it shows every selection we publish, not a chosen
+        few.
+      </p>
+    )}
+  </section>
+
+  <section class="ot-list" aria-labelledby="how">
+    <h2 id="how">How we pick them</h2>
+    <p>
+      Every fixture is priced from a single score probability model, a
+      Dixon-Coles grid fitted on that season's completed matches. Because match
+      result, both teams to score and the goals lines are all read off the same
+      grid, the selections cannot contradict each other.
+    </p>
+    <p>
+      The bankers are the highest model probabilities across the whole day,
+      capped at one per market. Without that cap the list would be three
+      versions of the same goals line, because that genuinely is the most likely
+      outcome in most matches.
+    </p>
+    <p>
+      <strong>We do not claim to beat the bookmaker.</strong> We backtested this
+      model over two full seasons, 765 fixtures, and the bookmakers' prices were
+      better calibrated than our model in every market we tested. What we offer
+      is a consistent method, the reasoning in the open, and a settled record
+      that includes the losers. Most tipsters show you neither.
+    </p>
+    <p class="ot-note">
+      18+. Please gamble responsibly. <a href="https://www.begambleaware.org/" rel="nofollow noopener" target="_blank">BeGambleAware.org</a>
+    </p>
+  </section>
+</BaseLayout>
+
+<style>
+  .ot-hero { background: var(--ot-ink); color: #fff; padding: 2rem 1.25rem; border-radius: 8px; }
+  .ot-hero h1 { margin: .5rem 0 .5rem; font-size: clamp(1.9rem, 4vw, 2.6rem); }
+  .ot-sub { margin: 0; max-width: 60ch; opacity: .92; }
+  .ot-crumbs { font-size: .8rem; opacity: .8; }
+  .ot-crumbs a { color: #fff; }
+  .ot-list { margin: 2rem 0; }
+  .ot-bankers { list-style: none; margin: 0; padding: 0; display: grid; gap: .75rem; }
+  .ot-banker { display: flex; gap: 1rem; align-items: flex-start; background: var(--ot-surface);
+    border: 1px solid var(--ot-border); border-radius: 8px; padding: 1.25rem; }
+  .ot-rank { flex: 0 0 2rem; height: 2rem; border-radius: 50%; background: var(--ot-ink);
+    color: #fff; display: grid; place-items: center; font-weight: 700; }
+  .ot-banker-body { flex: 1 1 auto; }
+  .ot-fixture { margin: 0 0 .25rem; font-weight: 700; }
+  .ot-meta { display: block; font-weight: 400; font-size: .8rem; color: var(--ot-muted); }
+  .ot-pick { margin: .25rem 0; color: var(--ot-green); font-weight: 700; font-size: 1.05rem; }
+  .ot-nums { margin: 0; display: flex; gap: .75rem; align-items: baseline; }
+  .ot-price { background: var(--ot-green); color: #fff; border-radius: 4px; padding: .15rem .5rem; font-weight: 700; }
+  .ot-prob { font-size: .85rem; color: var(--ot-muted); }
+  .ot-record { display: grid; grid-template-columns: repeat(auto-fit, minmax(8rem, 1fr)); gap: .75rem; }
+  .ot-record div { background: var(--ot-surface); border: 1px solid var(--ot-border);
+    border-radius: 8px; padding: 1rem; text-align: center; }
+  .ot-record strong { display: block; font-size: 1.5rem; }
+  .ot-record span { font-size: .78rem; color: var(--ot-muted); }
+  .ot-up { color: var(--ot-green); }
+  .ot-down { color: var(--ot-danger); }
+  .ot-settled { width: 100%; border-collapse: collapse; margin-top: 1rem; font-size: .9rem; }
+  .ot-settled th, .ot-settled td { text-align: left; padding: .5rem; border-bottom: 1px solid var(--ot-border); }
+  .ot-note { font-size: .82rem; color: var(--ot-muted); }
+  .ot-stat-line { margin: .4rem 0 0; font-size: .88rem; color: var(--ot-ink-2); }
+</style>

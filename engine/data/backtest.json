@@ -1,0 +1,263 @@
+{
+ "generated_at": "2026-12-14T12:20:07+00:00",
+ "season_id": "15050",
+ "stake": 10.0,
+ "overall": {
+  "bets": 291,
+  "won": 148,
+  "lost": 143,
+  "strike_rate": 50.9,
+  "average_odds": 1.78,
+  "staked": 2910.0,
+  "profit": -316.2,
+  "roi": -10.9
+ },
+ "by_month": {
+  "2025-10": {
+   "bets": 10,
+   "won": 4,
+   "lost": 6,
+   "strike_rate": 40.0,
+   "average_odds": 1.91,
+   "staked": 100.0,
+   "profit": -17.4,
+   "roi": -17.4
+  },
+  "2025-11": {
+   "bets": 39,
+   "won": 18,
+   "lost": 21,
+   "strike_rate": 46.2,
+   "average_odds": 1.87,
+   "staked": 390.0,
+   "profit": -62.4,
+   "roi": -16.0
+  },
+  "2025-12": {
+   "bets": 52,
+   "won": 23,
+   "lost": 29,
+   "strike_rate": 44.2,
+   "average_odds": 1.81,
+   "staked": 520.0,
+   "profit": -121.5,
+   "roi": -23.4
+  },
+  "2026-01": {
+   "bets": 49,
+   "won": 24,
+   "lost": 25,
+   "strike_rate": 49.0,
+   "average_odds": 1.72,
+   "staked": 490.0,
+   "profit": -71.1,
+   "roi": -14.5
+  },
+  "2026-02": {
+   "bets": 41,
+   "won": 24,
+   "lost": 17,
+   "strike_rate": 58.5,
+   "average_odds": 1.75,
+   "staked": 410.0,
+   "profit": 12.8,
+   "roi": 3.1
+  },
+  "2026-03": {
+   "bets": 31,
+   "won": 16,
+   "lost": 15,
+   "strike_rate": 51.6,
+   "average_odds": 1.74,
+   "staked": 310.0,
+   "profit": -42.5,
+   "roi": -13.7
+  },
+  "2026-04": {
+   "bets": 29,
+   "won": 14,
+   "lost": 15,
+   "strike_rate": 48.3,
+   "average_odds": 1.79,
+   "staked": 290.0,
+   "profit": -48.4,
+   "roi": -16.7
+  },
+  "2026-05": {
+   "bets": 40,
+   "won": 25,
+   "lost": 15,
+   "strike_rate": 62.5,
+   "average_odds": 1.78,
+   "staked": 400.0,
+   "profit": 34.3,
+   "roi": 8.6
+  }
+ },
+ "by_market": {
+  "1x2": {
+   "bets": 35,
+   "won": 16,
+   "lost": 19,
+   "strike_rate": 45.7,
+   "average_odds": 1.85,
+   "staked": 350.0,
+   "profit": -66.1,
+   "roi": -18.9
+  },
+  "btts": {
+   "bets": 76,
+   "won": 43,
+   "lost": 33,
+   "strike_rate": 56.6,
+   "average_odds": 1.67,
+   "staked": 760.0,
+   "profit": -39.4,
+   "roi": -5.2
+  },
+  "goals 2.5": {
+   "bets": 131,
+   "won": 55,
+   "lost": 76,
+   "strike_rate": 42.0,
+   "average_odds": 1.87,
+   "staked": 1310.0,
+   "profit": -293.2,
+   "roi": -22.4
+  },
+  "goals 3.5": {
+   "bets": 49,
+   "won": 34,
+   "lost": 15,
+   "strike_rate": 69.4,
+   "average_odds": 1.66,
+   "staked": 490.0,
+   "profit": 82.5,
+   "roi": 16.8
+  }
+ },
+ "calibration": {
+  "rows": [
+   {
+    "band": "0-20%",
+    "n": 217,
+    "predicted": 16.1,
+    "actual": 19.8,
+    "gap": 3.7
+   },
+   {
+    "band": "20-30%",
+    "n": 665,
+    "predicted": 25.3,
+    "actual": 26.6,
+    "gap": 1.3
+   },
+   {
+    "band": "30-40%",
+    "n": 464,
+    "predicted": 34.8,
+    "actual": 37.3,
+    "gap": 2.5
+   },
+   {
+    "band": "40-50%",
+    "n": 629,
+    "predicted": 45.2,
+    "actual": 46.3,
+    "gap": 1.0
+   },
+   {
+    "band": "50-60%",
+    "n": 594,
+    "predicted": 54.7,
+    "actual": 53.2,
+    "gap": -1.5
+   },
+   {
+    "band": "60-70%",
+    "n": 308,
+    "predicted": 64.7,
+    "actual": 59.4,
+    "gap": -5.3
+   },
+   {
+    "band": "70-80%",
+    "n": 309,
+    "predicted": 75.2,
+    "actual": 72.8,
+    "gap": -2.3
+   },
+   {
+    "band": "80-90%",
+    "n": 114,
+    "predicted": 83.0,
+    "actual": 80.7,
+    "gap": -2.3
+   }
+  ],
+  "predictions": 3300,
+  "mean_predicted": 45.5,
+  "mean_actual": 45.5,
+  "rms_error": 2.45,
+  "corrected": true,
+  "uncorrected_rows": [
+   {
+    "band": "0-20%",
+    "n": 227,
+    "predicted": 16.0,
+    "actual": 21.6,
+    "gap": 5.6
+   },
+   {
+    "band": "20-30%",
+    "n": 643,
+    "predicted": 25.2,
+    "actual": 26.9,
+    "gap": 1.7
+   },
+   {
+    "band": "30-40%",
+    "n": 480,
+    "predicted": 34.5,
+    "actual": 35.8,
+    "gap": 1.3
+   },
+   {
+    "band": "40-50%",
+    "n": 625,
+    "predicted": 45.2,
+    "actual": 47.2,
+    "gap": 2.0
+   },
+   {
+    "band": "50-60%",
+    "n": 591,
+    "predicted": 54.7,
+    "actual": 52.1,
+    "gap": -2.6
+   },
+   {
+    "band": "60-70%",
+    "n": 301,
+    "predicted": 64.8,
+    "actual": 60.1,
+    "gap": -4.7
+   },
+   {
+    "band": "70-80%",
+    "n": 318,
+    "predicted": 75.2,
+    "actual": 72.6,
+    "gap": -2.6
+   },
+   {
+    "band": "80-90%",
+    "n": 115,
+    "predicted": 83.1,
+    "actual": 79.1,
+    "gap": -3.9
+   }
+  ],
+  "uncorrected_rms_error": 2.85
+ }
+}
