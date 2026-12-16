@@ -7,6 +7,9 @@
 // guess costs, and what is on the page instead. Nothing on it narrates how
 // the site was built or second-guesses its own numbers in front of the
 // reader; caveats that matter are stated once, plainly, and left alone.
+import StatsBrief from "@/components/StatsBrief.astro";
+import MarketChance from "@/components/MarketChance.astro";
+import CheckPrice from "@/components/CheckPrice.astro";
 import BaseLayout from "@/layouts/BaseLayout.astro";
 import JsonLd from "@/components/JsonLd.astro";
 import { publicSiteOrigin } from "@/lib/cmsContent";
@@ -33,6 +36,11 @@ const headline = fx.tips.find((t) => t.role === "main")
   ?? fx.tips.find((t) => t.role === "banker")
   ?? fx.tips[0] ?? null;
 
+const [top, next] = fx.top_scores ?? [];
+const closeScores = top && next && Math.abs(top.p - next.p) <= .020000001;
+const tipPrice = (tip: Fixture["tips"][number]) =>
+  (fx.pricing || tip.price_source === "model_fair" ? tip.price : 1 / tip.model_prob).toFixed(2);
+
 const roleLabel: Record<string, string> = {
   main: "Main bet",
   banker: "Banker of the day",
@@ -44,7 +52,7 @@ const description = headline
   : `${fx.home} v ${fx.away}: full stat pack and our probability for every market.`;
 
 // Group the probability table for display without losing its order.
-const groups: { name: string; rows: { selection: string; prob: number }[] }[] = [];
+const groups: { name: string; rows: Fixture["probabilities"] }[] = [];
 for (const row of fx.probabilities ?? []) {
   const last = groups[groups.length - 1];
   if (last && last.name === row.group) last.rows.push(row);
@@ -126,22 +134,16 @@ const crumbs = [
   <section class="ot-list ot-intro">
     <div class="ot-intro-grid">
       <div>
-        {headline ? (
-          <p class="ot-lede">
-            Our model makes {fx.home} v {fx.away}
-            {" "}<strong>{headline.evidence}</strong>, at
-            {" "}{Math.round(headline.model_prob * 100)}%, from a projected
-            score of {fx.home} {fx.expected_goals.home} and
-            {" "}{fx.away} {fx.expected_goals.away}.
-          </p>
-        ) : (
-          <p class="ot-lede">
-            Our model projects {fx.home} {fx.expected_goals.home} and
-            {" "}{fx.away} {fx.expected_goals.away}. We are not tipping this
-            one, because nothing on it clears the price we would want.
-          </p>
-        )}
-        {headline?.stat_line && <p>{headline.stat_line}</p>}
+        <h2>In short</h2>
+        <ul class="ot-short">
+          <li>{headline ? (
+            <>Our tip is <strong>{headline.evidence}</strong> with a {Math.round(headline.model_prob * 100)}% chance.</>
+          ) : "We have no tip on this match."}</li>
+          {top && <li>The most likely score is <strong>{top.score}</strong> ({Math.round(top.p * 100)}%){closeScores && (
+            <>{top.p === next.p ? ", level with " : ", just ahead of "}<strong>{next.score}</strong> ({Math.round(next.p * 100)}%)</>
+          )}.</li>}
+          <li>{headline?.stat_line || fx.intro_stat || pack.note}</li>
+        </ul>
       </div>
 
       <aside class="ot-verdict">
@@ -157,9 +159,7 @@ const crumbs = [
             <p class="ot-verdict-label">{roleLabel[headline.role ?? ""] ?? "Our tip"}</p>
             <p class="ot-verdict-bet">{headline.evidence}</p>
             <p class="ot-verdict-figs">
-              {headline.price_source === "model_fair"
-                ? <>fair price {headline.price.toFixed(2)}</>
-                : <>{headline.price.toFixed(2)}</>}
+              Our price {tipPrice(headline)}
               <span> &middot; </span>{Math.round(headline.model_prob * 100)}% chance
             </p>
           </div>
@@ -179,20 +179,15 @@ const crumbs = [
           <p class="ot-role">{roleLabel[t.role ?? ""] ?? "Tip"}</p>
           <p class="ot-pick">{t.evidence}</p>
           <p class="ot-figs">
-            {t.price_source === "model_fair"
-              ? <>fair price {t.price.toFixed(2)}</>
-              : <>{t.price.toFixed(2)}</>}
-            <span> &middot; </span>
-            <span>{Math.round(t.model_prob * 100)}% chance</span>
+            <MarketChance p={t.model_prob} /> &middot; Our price {tipPrice(t)} &middot;{" "}
+            <CheckPrice location="match-tip" />
           </p>
           {t.stat_line && <p class="ot-stat-line">{t.stat_line}</p>}
         </div>
       ))}
       {fx.tips.some((t) => t.price_source === "model_fair") && (
         <p class="ot-note">
-          Builder odds here are our own fair price, before any margin. Your
-          bookmaker will price the same legs shorter. We count builders
-          towards our strike rate only, never towards profit.
+          We count bet builders towards our strike rate only.
         </p>
       )}
       {fx.rationale && (
@@ -210,10 +205,8 @@ const crumbs = [
     <section class="ot-list" aria-labelledby="builder">
       <h2 id="builder">Build your own bet</h2>
       <p>
-        Tick the legs you fancy and we price the whole thing off one grid,
-        not by multiplying the legs.
-        {" "}<a href="/how-we-pick/">Why that matters</a>. On this match it is
-        worth this much:
+        Tick the legs you fancy to see how likely they are to come in together.
+        {" "}<a href="/how-we-pick/#pricing">How we price a builder</a>
       </p>
 
       {fx.builder.examples && fx.builder.examples.length > 0 && (
@@ -223,18 +216,17 @@ const crumbs = [
               <tr>
                 <th scope="col">Combination</th>
                 <th scope="col">Our chance</th>
-                <th scope="col">Our fair price</th>
-                <th scope="col">Legs multiplied</th>
+                <th scope="col">Our price</th>
+                <th scope="col">Check price</th>
               </tr>
             </thead>
             <tbody>
               {fx.builder.examples.map((e) => (
                 <tr>
                   <th scope="row">{e.legs.join(" and ")}</th>
-                  <td>{Math.round(e.p * 100)}%</td>
+                  <td><MarketChance p={e.p} /></td>
                   <td>{e.fair.toFixed(2)}</td>
-                  <td>{e.naive_fair.toFixed(2)}
-                    {" "}({Math.round((1 / e.naive_fair) * 100)}%)</td>
+                  <td><CheckPrice location="match-builder-example" /></td>
                 </tr>
               ))}
             </tbody>
@@ -266,11 +258,13 @@ const crumbs = [
             Nothing picked yet. Tick a leg to start.
           </p>
           <div class="ot-slip-out" id="ot-slip-out" aria-live="polite" hidden>
+            <p class="ot-slip-chance" id="ot-slip-chance"></p>
+            <span class="ot-live-bar" aria-hidden="true"><i id="ot-slip-bar"></i></span>
             <div class="ot-slip-price">
               <strong id="ot-slip-fair">&ndash;</strong>
-              <span>our fair price</span>
+              <span>Our price</span>
             </div>
-            <p class="ot-slip-chance" id="ot-slip-chance"></p>
+            <CheckPrice location="match-builder-slip" />
             <p class="ot-slip-vs" id="ot-slip-vs"></p>
           </div>
           <p class="ot-slip-warn" id="ot-slip-warn" hidden></p>
@@ -293,15 +287,14 @@ const crumbs = [
       </noscript>
 
       <p class="ot-note">
-        Goals markets only. Cards, corners and players are not part of this
-        model, and a builder that quietly multiplied them in would be making
-        the exact mistake this is here to avoid.
+        This builder covers goals and results. Corners, cards and player picks are separate markets.
       </p>
     </section>
   )}
 
   <section class="ot-list" aria-labelledby="statpack">
     <h2 id="statpack">{fx.home} v {fx.away} stats</h2>
+    {fx.stats_brief?.length ? <StatsBrief items={fx.stats_brief} home={fx.home} away={fx.away} /> : null}
     <p class="ot-note">{pack.note}</p>
     {pack.source?.home && (
       <p class="ot-note">
@@ -391,38 +384,34 @@ const crumbs = [
     <section class="ot-list" aria-labelledby="probs">
       <h2 id="probs">{fx.home} v {fx.away} odds for every market</h2>
       <p>
-        Longer odds than our price, the bet is worth a look. Shorter, leave it
-        alone.
+        The bars show how likely we think each selection is.
+        {" "}<a href="/how-we-pick/#pricing">How we price a market</a>
       </p>
       <div class="ot-prob-grid">
         {groups.map((g) => (
-          <table class="ot-stats">
+          <table class="ot-stats ot-market">
             <caption>{g.name}</caption>
             <thead>
               <tr>
-                <th scope="col">&nbsp;</th>
+                <th scope="col">Selection</th>
                 <th scope="col">Our chance</th>
-                <th scope="col">Fair price</th>
+                <th scope="col">Our price</th>
+                <th scope="col">Check price</th>
               </tr>
             </thead>
             <tbody>
               {g.rows.map((r) => (
                 <tr>
                   <th scope="row">{r.selection}</th>
-                  <td>{Math.round(r.prob * 100)}%</td>
-                  <td class="ot-fair">{r.prob > 0 ? (1 / r.prob).toFixed(2) : "\u2013"}</td>
+                  <td><MarketChance p={r.prob} /></td>
+                  <td class="ot-fair">{r.prob > 0 ? (r.price ?? 1 / r.prob).toFixed(2) : "N/A"}</td>
+                  <td><CheckPrice location="match-market" /></td>
                 </tr>
               ))}
             </tbody>
           </table>
         ))}
       </div>
-      <p class="ot-note">
-        Fair price is before the bookmaker's cut, so every price you are
-        offered is shorter.
-        {" "}<a href="/how-we-pick/">How we price a market</a>.
-      </p>
-
       {fx.top_scores && fx.top_scores.length > 0 && (
         <>
           <h3 id="score">{fx.home} v {fx.away} correct score prediction</h3>
@@ -437,7 +426,7 @@ const crumbs = [
           <table class="ot-probs">
             <thead>
               <tr><th scope="col">Score</th><th scope="col">Our chance</th>
-                <th scope="col">Fair price</th></tr>
+                <th scope="col">Our price</th><th scope="col">Check price</th></tr>
             </thead>
             <tbody>
               {fx.top_scores.map((s) => (
@@ -446,8 +435,9 @@ const crumbs = [
                     {fx.home} {s.score.split("-")[0]} {fx.away}
                     {" "}{s.score.split("-")[1]}
                   </th>
-                  <td>{Math.round(s.p * 100)}%</td>
-                  <td>{(1 / s.p).toFixed(2)}</td>
+                  <td><MarketChance p={s.p} /></td>
+                  <td>{(s.price ?? 1 / s.p).toFixed(2)}</td>
+                  <td><CheckPrice location="match-score" /></td>
                 </tr>
               ))}
             </tbody>
@@ -645,6 +635,8 @@ const crumbs = [
 
         fairEl.textContent = price(p);
         chanceEl.textContent = "We make that " + pct(p) + " likely.";
+        const fill = document.getElementById("ot-slip-bar");
+        if (fill) fill.style.width = (p * 100) + "%";
 
         if (chosen.length > 1) {
           const naive = chosen.reduce((acc, l) => acc * l.p, 1);
@@ -652,8 +644,7 @@ const crumbs = [
           vsEl.hidden = false;
           vsEl.textContent = Math.abs(diff) < 2
             ? "Multiplying these legs happens to give about the same answer here."
-            : "Multiply the legs and you get " + price(naive) + ", which makes this look "
-              + Math.abs(diff) + "% " + (diff > 0 ? "more" : "less") + " likely than it is.";
+            : "These legs are " + (diff > 0 ? "less" : "more") + " likely to land together than multiplication suggests.";
         } else {
           vsEl.hidden = true;
         }
@@ -671,6 +662,12 @@ const crumbs = [
 </script>
 
 <style>
+  .ot-short { padding-left: 1.15rem; line-height: 1.55; max-width: 62ch; }
+  .ot-short li + li { margin-top: .55rem; }
+  .ot-short li::marker { color: var(--ot-green); }
+  .ot-live-bar { display: block; height: .4rem; margin: .25rem 0 .75rem; background: var(--ot-border); }
+  .ot-live-bar i { display: block; height: 100%; background: var(--ot-green); }
+
   .ot-hero { background: var(--ot-ink); color: #fff; padding: 2rem 1.25rem; border-radius: 8px; }
   .ot-hero h1 { margin: .5rem 0 .5rem; font-size: clamp(1.6rem, 3.6vw, 2.4rem); }
   .ot-sub { margin: 0; opacity: .92; font-size: .95rem; }
@@ -754,6 +751,14 @@ const crumbs = [
   .ot-timing-table tbody td:nth-child(2), .ot-timing-table tbody td:nth-child(3) { width: 38%; }
   .ot-prob-grid { display: grid; gap: 0 1.5rem;
     grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); }
+  .ot-prob-grid:has(.ot-market) { grid-template-columns: repeat(auto-fit, minmax(min(100%, 28rem), 1fr)); }
+  .ot-market th, .ot-market td, .ot-probs th, .ot-probs td { overflow-wrap: anywhere; }
+  .ot-stats.ot-market tr > :is(th,td):nth-child(2),
+  .ot-stats.ot-market tr > :is(th,td):nth-child(3) { width: 18%; }
+  .ot-market tr > :last-child, .ot-probs tr > :last-child { width: 26%; text-align: right; }
+  @media (max-width: 34rem) {
+    .ot-list .ot-market :is(th,td), .ot-list .ot-probs :is(th,td) { padding: .5rem .18rem; }
+  }
   .ot-fair { color: var(--ot-muted); width: 4.5rem; }
   /* .ot-probs carried no styles at all, so the odds, correct-score and
      worked-example tables rendered as browser default: no header, no rules,

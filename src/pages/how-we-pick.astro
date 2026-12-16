@@ -17,7 +17,7 @@ const path = "/how-we-pick/";
 const canonical = `${publicSiteOrigin()}${path}`;
 const title = "How We Pick Our Football Tips | OddsTips Methodology";
 const description =
-  "How our football tips are made: one score model per match, every market read off the same grid, every tip settled automatically against the official result. What we publish, what we hold back, and why.";
+  "How our football tips are made: team stats, match probabilities and automatic settlement against the official result. What we publish, what we hold back, and why.";
 
 const bt = backtest();
 const crumbs = [
@@ -34,7 +34,7 @@ const faq = {
       name: "How are OddsTips football tips produced?",
       acceptedAnswer: {
         "@type": "Answer",
-        text: "A statistical model estimates the chance of every possible scoreline in a match, fitted on completed matches in that competition with recent games weighted more heavily. Every market we publish is read off that same grid, so the tips can never contradict each other. Selections are made by a fixed rule, not chosen by hand each day.",
+        text: "A statistical model estimates the chance of every possible scoreline in a match, fitted on completed matches in that competition with recent games weighted more heavily. We use market prices alongside the model. Correct scores and bet builders come from the same score grid. Selections are made by a fixed rule, not chosen by hand each day.",
       },
     },
     {
@@ -77,26 +77,26 @@ const faq = {
   </section>
 
   <section class="ot-list">
-    <h2>One model per match, every market off the same grid</h2>
+    <h2 id="pricing">How we price a match</h2>
     <p>
-      For each fixture we estimate how likely every possible scoreline is: 0-0,
-      1-0, 2-1 and the rest. The estimate comes from how many goals each side
-      scores and concedes, measured separately at home and away, fitted on
-      completed matches in that competition. Recent matches count for more than
-      old ones.
+      We combine the bookmakers' consensus with our own model. We remove the
+      margin from the average odds and use the result and total goals prices
+      to set the chances in our score grid. When those prices are missing,
+      we use the teams' results, giving recent games more weight.
     </p>
     <p>
-      Every market we publish is then read off that one grid. Both teams to
-      score, over 2.5 goals, the match result and a bet builder all come from
-      the same set of scoreline probabilities. That is why our tips cannot
-      contradict each other: we can never tip under 2.5 goals on one page and
-      both teams to score at a confident price on another, because the single
-      grid will not allow both.
+      Correct scores and bet builders come from that grid. Our price is the
+      chance expressed as decimal odds. For example, a 40% chance gives a
+      price of 2.50. Check the current odds with your bookmaker.
     </p>
     <p>
-      It also means a bet builder is priced properly. Legs in the same match are
-      correlated, and multiplying them together, which is what most sites do,
-      is wrong by as much as 44% on a real fixture.
+      We use separate prices for halves and corners. Player estimates assume
+      the player starts and take account of minutes played and typical scoring
+      and card rates for that position.
+    </p>
+    <p>
+      For a builder we add up the chances of the scores where every leg wins.
+      For example, a 2-1 home win counts for both a home win and over 2.5 goals.
       {" "}<a href="/bet-builder-tips/">The arithmetic is set out here</a>.
     </p>
   </section>
@@ -138,26 +138,16 @@ const faq = {
 
       <dt>We check our own numbers and correct them</dt>
       <dd>
-        A model can be right on average and wrong in a pattern. Ours was: it
-        ran overconfident on favourites and underconfident on outsiders, and
-        the two cancelled out in the average so nothing looked amiss. We
-        measure that against results and correct it. It matters because a fair
-        price is one divided by a probability, so an overconfident number
-        prints a price that is too short and would have us calling a bad price
-        value. The correction is applied once, to the distribution of
-        scorelines every market on a match is read from, which is why our
-        number for a bet never contradicts our number for a bet that contains
-        it. What it was worth is published on
+        We compare predictions with results across different probability bands.
+        For example, selections rated at 60% should win about six times in ten
+        over a large sample. See
         {" "}<a href="/our-record/">our record</a>.
       </dd>
 
       <dt>We drop what fails the test, even when it would sell</dt>
       <dd>
-        Card markets are not published: in testing, knowing which teams were
-        playing made card predictions about 3% worse than simply using the
-        league average, because the referee drives cards and is not known before
-        the team sheets. Penalties tested the same way and were dropped for the
-        same reason. We test a market before it goes on the site, not after.
+        We leave team card totals and penalties out of the tips. Estimates
+        for individual players to receive a card are separate from those totals.
       </dd>
 
       <dt>No leg goes in a builder to lengthen the price</dt>
@@ -169,17 +159,6 @@ const faq = {
         because there is no football reason we could put in front of you for it.
       </dd>
 
-      <dt>Every price we publish is a fair price</dt>
-      <dd>
-        A fair price is the one that would be on offer if the bookmaker took no
-        cut: our probability turned into odds, and nothing added. Every price
-        you are actually offered is shorter than that, and the difference is the
-        bookmaker's margin. It is why we publish our number for every market on
-        a match rather than only the one we tipped: if your bookmaker is longer
-        than our price the bet is worth a look, and if they are shorter it is
-        not, whatever anyone's tip says. It is also why a model can price
-        matches accurately and still lose money at the counter.
-      </dd>
     </dl>
   </section>
 
@@ -238,9 +217,7 @@ const faq = {
         is a return of {bt.overall.roi}%.
       </p>
       <p>
-        In other words, the model prices matches accurately and still loses the
-        bookmaker's margin. We think saying so is worth more than a claim we
-        cannot support.
+        These figures describe the version tested over that season.
         {" "}<a href="/our-record/">The full figures, month by month, are here</a>.
       </p>
     </section>

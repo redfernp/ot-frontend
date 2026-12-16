@@ -288,6 +288,92 @@ def _lost(losses, played, where):
     return "have lost %d of %d %s" % (losses, played, where)
 
 
+def intro_stat(pack):
+    """Neutral context for fixtures without a supported tip statistic."""
+    for section in pack["sections"]:
+        for row in section["rows"]:
+            if row["label"] == "Shots per game" and row["home"] and row["away"]:
+                return (f"{pack['home']} average {row['home']} shots per game at home "
+                        f"and {pack['away']} {row['away']} away.")
+    return pack["note"]
+
+
+def stats_brief(pack, match_id, tip=None):
+    """Rank differences by multiples of the minimum gap for that measure."""
+    if not pack or min(pack.get("home_matches") or 0, pack.get("away_matches") or 0) < 5:
+        return []
+    rows = {r["label"]: r for section in pack["sections"] for r in section["rows"]}
+    choices = []
+    home, away = pack["home"], pack["away"]
+    tip = tip or {}
+    used = {tip.get("market")} if tip.get("stat_line") else set()
+    if "bet_builder" in used:
+        used.update(leg["market"] for leg in tip["selection"])
+
+    def add(rank, kind, texts, bar):
+        index = (int(match_id) + sum(map(ord, kind))) % len(texts)
+        choices.append((rank, kind, {"text": texts[index], "bar": bar}))
+
+    for label, threshold, unit in (
+            ("Possession", 10, "%"), ("Goals scored per game", .6, " goals"),
+            ("Shots on target per game", 2, " shots on target"),
+            ("Corners won per game", 2, " corners"),
+            ("Goals conceded per game", .6, " goals conceded")):
+        row = rows.get(label, {})
+        h, a = row.get("home_raw"), row.get("away_raw")
+        if h is None or a is None or min(h, a) < 0 or abs(h-a) + 1e-9 < threshold:
+            continue
+        if unit == "%" and (min(h, a) == 0 or max(h, a) > 100):
+            continue
+        if unit == " corners" and used.intersection({"corner_result", "corners"}):
+            continue
+        if unit == " goals" and "first_team" in used:
+            continue
+        if unit == "%":
+            texts = [f"{home} average {h:g}% possession at home and {away} {a:g}% away.",
+                     f"Possession averages {h:g}% for {home} at home, against {a:g}% for {away} on the road.",
+                     f"At home, {home} have had {h:g}% of the ball. Away, {away} have had {a:g}%."]
+        else:
+            texts = [f"At home, {home} average {h:g}{unit} a match compared with {a:g} for {away} away.",
+                     f"{home} average {h:g}{unit} per home game. {away} average {a:g} away.",
+                     f"Across their away games, {away} average {a:g}{unit} per match against {home}'s {h:g} at home."]
+        add(abs(h-a)/threshold, label, texts, dict(type="split", home=h, away=a,
+                                                    unit="%" if unit == "%" else ""))
+
+    for side in ("home", "away"):
+        name, n = pack[side], pack[side + "_matches"]
+        actual = rows.get("Goals scored per game", {}).get(side + "_raw")
+        expected = rows.get("Expected goals per game", {}).get(side + "_raw")
+        if (actual is not None and expected is not None and expected > 0 and actual >= 0
+                and abs(actual-expected) + 1e-9 >= .4):
+            add(abs(actual-expected)/.4, "finishing", [
+                f"In {n} {side} games, {name} have averaged {actual:.2f} goals against {expected:.2f} expected per game.",
+                f"{name} have scored {actual:.2f} per game from chances worth {expected:.2f} expected goals across {n} {side} matches.",
+                f"Chances for {name} averaged {expected:.2f} expected goals per match over {n} {side} games. They scored {actual:.2f} per game."],
+                dict(type="target", side=side, actual=actual, expected=expected))
+        record = rows.get("Won / drawn / lost", {}).get(side + "_raw")
+        if not record or used.intersection({"1x2", "double_chance", "win_to_nil"}):
+            continue
+        w, d, l = record
+        if min(record) < 0 or sum(record) != n or (min(w, l) > 0 and max(record)/n < 2/3):
+            continue
+        tally = ", ".join(f"{v} {word}" if v == 1 else f"{v} {plural}" for v, word, plural in
+                          [(w, "win", "wins"), (d, "draw", "draws"), (l, "loss", "losses")])
+        add(max(1, max(record)/n*1.5, 1.25 if min(w, l) == 0 else 0), "record", [
+            f"{name} have won {w}, drawn {d} and lost {l} of their {n} {side} games.",
+            f"From {n} {side} matches, {name} have recorded {tally}.",
+            f"After {n} {side} games, the record for {name} stands at {tally}."],
+            dict(type="record", side=side, wins=w, draws=d, losses=l))
+
+    chosen = {}
+    for _, kind, item in sorted(choices, key=lambda c: -c[0]):
+        if kind in ("Goals scored per game", "finishing") and (
+                "finishing" in chosen or "Goals scored per game" in chosen):
+            continue
+        chosen.setdefault(kind, item)
+    return list(chosen.values())[:3] if len(chosen) >= 2 else []
+
+
 def headline(market, selection, line, home_t, away_t, home, away):
     """One sentence for a listing row: the single strongest countable fact.
 

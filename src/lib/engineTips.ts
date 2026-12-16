@@ -173,7 +173,22 @@ export type EngineTip = BankerTip & {
   price_source?: string;
 };
 
+export type BriefItem = {
+  text: string;
+  bar?: { type: "split"; home: number; away: number; unit: string }
+    | { type: "target"; side: "home" | "away"; actual: number; expected: number }
+    | { type: "record"; side: "home" | "away"; wins: number; draws: number; losses: number };
+};
+
+export type MarketRow = { group: string; selection: string; prob: number; price?: number };
+
 export type Fixture = {
+  stats_brief?: BriefItem[];
+  intro_stat?: string;
+  player_props?: { condition: string; rows: (MarketRow & {
+    side: "home" | "away"; minutes: number; appearances: number; events: number;
+  })[] } | null;
+  pricing?: { label: string; explanation: string };
   match_id: number;
   competition: string;
   tier: number;
@@ -182,11 +197,11 @@ export type Fixture = {
   kickoff: string;
   kickoff_unix: number;
   expected_goals: { home: number; away: number };
-  top_scores: { score: string; p: number }[];
+  top_scores: { score: string; p: number; price?: number }[];
   profile: { label: string; value: string | null; detail: string }[];
   stat_pack: StatPack | null;
   builder?: GridBuilder | null;
-  probabilities: { group: string; selection: string; prob: number }[];
+  probabilities: MarketRow[];
   rationale: string | null;
   tips: EngineTip[];
 };

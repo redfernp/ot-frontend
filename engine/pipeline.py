@@ -374,6 +374,12 @@ def run(hours=48, only_season=None, dry_run=False, verbose=True):
                     n_bankers += 1
     for fx in published:
         fx.pop("banker_candidates", None)
+        first = next((t for t in fx["tips"] if t["role"] == "main"), None)
+        first = first or next((t for t in fx["tips"] if t["role"] == "banker"), None)
+        first = first or next(iter(fx["tips"]), None)
+        fx["stats_brief"] = statpack.stats_brief(fx["stat_pack"], fx["match_id"], first)
+        if fx["stat_pack"] and not (first and first.get("stat_line")):
+            fx["intro_stat"] = statpack.intro_stat(fx["stat_pack"])
 
     if verbose:
         print("fixtures priced: %d, bankers: %d" % (len(published), n_bankers))

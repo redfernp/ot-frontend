@@ -66,6 +66,36 @@
      "detail": "Hull City at home, Tottenham Hotspur on the road"
     }
    ],
+   "stats_brief": [
+    {
+     "text": "Hull City average 34% possession at home and Tottenham Hotspur 63% away.",
+     "bar": {
+      "type": "split",
+      "home": 34.0,
+      "away": 63.0,
+      "unit": "%"
+     }
+    },
+    {
+     "text": "Tottenham Hotspur have scored 0.83 per game from chances worth 1.34 expected goals across 6 away matches.",
+     "bar": {
+      "type": "target",
+      "side": "away",
+      "actual": 0.83,
+      "expected": 1.34
+     }
+    },
+    {
+     "text": "After 7 home games, the record for Hull City stands at 2 wins, 5 draws, 0 losses.",
+     "bar": {
+      "type": "record",
+      "side": "home",
+      "wins": 2,
+      "draws": 5,
+      "losses": 0
+     }
+    }
+   ],
    "stat_pack": {
     "home": "Hull City",
     "away": "Tottenham Hotspur",

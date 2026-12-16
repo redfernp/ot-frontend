@@ -1,0 +1,14 @@
+---
+interface Props { p: number }
+const { p } = Astro.props;
+---
+<span class="chance">
+  {p > 0 && p < .005 ? "<1" : p < 1 && p > .995 ? ">99" : Math.round(p * 100)}%
+  <span aria-hidden="true"><i style={{ width: p * 100 + "%" }}></i></span>
+</span>
+<style>
+  .chance { display: inline-grid; min-width: 3.2rem; gap: .24rem; font-weight: 700;
+    color: var(--ot-ink); font-variant-numeric: tabular-nums; vertical-align: middle; }
+  .chance span { display: block; background: var(--ot-border); height: .34rem; border-radius: 5px; }
+  i { display: block; height: 100%; background: var(--ot-green); border-radius: inherit; }
+</style>

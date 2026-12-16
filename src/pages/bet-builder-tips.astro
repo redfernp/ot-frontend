@@ -53,10 +53,10 @@ const faq = {
     },
     {
       "@type": "Question",
-      name: "Why do you show a fair price instead of the bookmaker's price?",
+      name: "How do you price a bet builder?",
       acceptedAnswer: {
         "@type": "Answer",
-        text: "Our data feed does not carry bet builder prices. The fair price is what our model says the combination is worth. A bookmaker's builder price will be shorter, because builder margins are much larger than single market margins. For that reason we report strike rate on these rather than profit and loss, which would be meaningless against our own odds.",
+        text: "We add up the chances of the scorelines where all the legs win and convert that probability into decimal odds. We do not receive bookmaker prices for these combinations, so we track their strike rate only.",
       },
     },
   ],
@@ -97,7 +97,7 @@ const faq = {
               {b.evidence.split(" + ").map((leg) => <li>{leg}</li>)}
             </ul>
             <div class="ot-builder-foot">
-              <span class="ot-price">{b.price.toFixed(2)}</span>
+              <span class="ot-price">Our price {b.price.toFixed(2)}</span>
               <span class="ot-prob">{Math.round(b.model_prob * 100)}% chance</span>
               {b.correlation_effect > 3 && (
                 <span class="ot-corr" title="How much multiplying the legs together would have understated this">
@@ -110,9 +110,9 @@ const faq = {
         ))}
       </div>
       <p class="ot-note">
-        The price shown is our model's fair price. Your bookmaker's builder
-        price will be shorter, because builder margins are larger than single
-        market margins. Always check before you bet.
+        Our price comes from the scorelines where every leg wins.
+        Check the current odds with your bookmaker.
+        {" "}<a href="/how-we-pick/#pricing">How we price a match</a>.
       </p>
     </section>
   ) : (
@@ -183,7 +183,7 @@ const faq = {
         <p class="ot-note">
           Strike rate only. We do not show profit and loss on builders because
           we do not have the bookmaker's builder price, and a return calculated
-          against our own fair odds would tell you nothing.
+          against our own prices would tell you nothing.
         </p>
       </>
     ) : (
