@@ -133,6 +133,19 @@ function rewriteCmsLinksInHtml(html: string) {
     if (origin === target) continue;
     out = out.split(origin).join(target);
   }
+  // The old football hub served the match result list. Only migrate links
+  // to that hub, leaving named guides and other sports at their own URLs.
+  if (/1x2/i.test(out)) {
+    out = out.replace(/<a\b([^>]*)>([\s\S]*?)<\/a>/gi, (anchor, attrs: string, body: string) => {
+      if (!/1x2/i.test(body.replace(/<[^>]*>/g, ""))) return anchor;
+      const updated = attrs.replace(/(\s+href\s*=\s*)(["'])(.*?)\2/i, (original, prefix, quote, url) => {
+        const path = cmsLinkToPath(url);
+        if (!path || !/^\/football\/?(?:[?#]|$)/.test(path)) return original;
+        return prefix + quote + path.replace(/^\/football\/?/, "/football-1x2-tips/") + quote;
+      });
+      return `<a${updated}>${body}</a>`;
+    });
+  }
   return out.replace(/(\bhref\s*=\s*["'])([^"']*\/football-best-bets-today\/?(?:[?#][^"']*)?)(?=["'])/gi,
     (_, prefix, url) => prefix + (cmsLinkToPath(url) ?? url));
 }

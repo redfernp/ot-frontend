@@ -8,6 +8,7 @@ import OfferBanner from "@/components/OfferBanner.astro";
 import BaseLayout from "@/layouts/BaseLayout.astro";
 import TipListSection from "@/components/TipListSection.astro";
 import { placeholderInternationalTips, placeholderRelatedTips } from "@/lib/relatedTips";
+import { getCategory } from "@/lib/graphql";
 import { getCategorySeoCopy } from "@/lib/categorySeoCopy";
 import { rewriteCmsHtml } from "@/lib/cmsContent";
 import JsonLd from "@/components/JsonLd.astro";
@@ -25,9 +26,19 @@ import {
 import { WPGRAPHQL_ENDPOINT } from "astro:env/server";
 
 export const prerender = true;
-const title = "Football 1x2 Betting Tips & Predictions";
+const heading = "Football 1x2 Betting Tips & Predictions";
+const description = "Find our expert Football 1x2 Betting Tips & Predictions on Oddstips.co.uk today. See the latest odds for every match.";
 const hasWpGraphQL = Boolean(WPGRAPHQL_ENDPOINT);
-const copy = getCategorySeoCopy("football-1x2-tips");
+// The football category still owns the 1x2 copy. Never substitute preview
+// text for an empty field in a configured WordPress build.
+const category = hasWpGraphQL ? await getCategory("football", 1) : null;
+if (hasWpGraphQL && !category) {
+  throw new Error("Cannot build the 1x2 page without the football category in the WordPress snapshot.");
+}
+const copy = category ? {
+  top: category.categoryTopSeoText?.categoryTopSeoText,
+  bottom: category.categoryBottomSeoText?.categoryBottomSeoText,
+} : getCategorySeoCopy("football-1x2-tips");
 const heroLede = rewriteCmsHtml(copy.top || "");
 const bottomSeo = rewriteCmsHtml(copy.bottom || "");
 
@@ -53,7 +64,7 @@ const availableDates = (
 const schemaNodes = [
   breadcrumbNode([{ label: "Home", href: "/" }, { label: "Football", href: "/football/" }, { label: "1x2 Tips" }], Astro.url.pathname),
   collectionPageNode({
-    name: title,
+    name: heading,
     path: Astro.url.pathname,
     // Exactly the tips visible in the HTML, in page order.
     posts: [...internationalPosts, ...leagueTips.slice(0, PAGE_SIZE)],
@@ -63,7 +74,7 @@ const schemaNodes = [
 ];
 ---
 
-<BaseLayout title={title} description={heroLede.replace(/<[^>]+>/g, "")}>
+<BaseLayout title={heading + " | OddsTips"} description={description}>
 <JsonLd nodes={schemaNodes} />
 
 <nav class="breadcrumbs" aria-label="Breadcrumb">
@@ -76,7 +87,7 @@ const schemaNodes = [
 
 <HubHero
   eyebrow="Football 1x2 betting"
-  heading={title}
+  heading={heading}
   ledeHtml={heroLede}
 />
 
