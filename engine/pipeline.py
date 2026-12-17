@@ -29,6 +29,7 @@ import closing
 import extra_markets
 import footystats
 import insight
+import international
 import model
 import market_anchor
 import betbuilder
@@ -431,13 +432,24 @@ def run(hours=48, only_season=None, dry_run=False, verbose=True):
         elif not first and fx["stat_pack"]:
             fx["intro_stat"] = statpack.intro_stat(fx["stat_pack"])
 
+    # International results come from several seasons. Never send these
+    # games through the club model, builder, banker or player paths.
+    national, national_tips = [], []
+    if not only_season or not leagues:
+        for fixture, tip in international.scan(season_matches, now, only_season):
+            national.append(fixture)
+            if tip:
+                national_tips.append(tip)
+        if not dry_run:
+            international.save(FIXTURES_DIR, national, national_tips, now, only_season)
     if verbose:
+        print("national team previews: %d" % len(national))
         print("fixtures priced: %d, bankers: %d" % (len(published), n_bankers))
         for name, why in skipped:
             print("  skipped %s: %s" % (name, why))
 
     if dry_run:
-        return published
+        return published + national
 
     byday = {}
     for fx in published:
@@ -460,7 +472,7 @@ def run(hours=48, only_season=None, dry_run=False, verbose=True):
                        {"date": day, "bankers": day_bankers})
     if verbose and byday:
         print("wrote %s" % ", ".join(sorted(byday)))
-    return published
+    return published + national
 
 
 def main(argv=None):

@@ -47,7 +47,9 @@ const roleLabel: Record<string, string> = {
   builder: "Bet builder",
 };
 
-const description = headline
+const description = fx.international
+  ? `${fx.home} v ${fx.away} in the ${fx.competition}. Compare recent international form and see the chances implied by bookmaker prices after removing the margin.`
+  : headline
   ? `${fx.home} v ${fx.away} prediction: ${headline.evidence}. Full stat pack, our probability for every market, and the reasoning behind the pick.`
   : `${fx.home} v ${fx.away}: full stat pack and our probability for every market.`;
 
@@ -90,7 +92,7 @@ const jumpLinks = ([
   { href: "#statpack", label: "Stats" },
   (pack.timing.home || pack.timing.away)
     && { href: "#timing", label: "Goal timings" },
-  groups.length > 0 && { href: "#probs", label: "Every market" },
+  groups.length > 0 && { href: "#probs", label: fx.international ? "Markets" : "Every market" },
   groups.length > 0 && fx.top_scores && fx.top_scores.length > 0
     && { href: "#score", label: "Correct score" },
   fx.player_props?.rows.length && { href: "#players", label: "Player picks" },
@@ -147,6 +149,7 @@ const crumbs = [
           <li>{headline ? (
             <>Our tip is <strong>{headline.evidence}</strong> with a {Math.round(headline.model_prob * 100)}% chance.</>
           ) : "We have no tip on this match."}</li>
+          {fx.international && <li>Prices cover 90 minutes plus stoppage time. Extra time and penalties do not count.</li>}
           {top && <li>The most likely score is <strong>{top.score}</strong> ({Math.round(top.p * 100)}%){closeScores && (
             <>{top.p === next.p ? ", level with " : ", just ahead of "}<strong>{next.score}</strong> ({Math.round(next.p * 100)}%)</>
           )}.</li>}
@@ -155,6 +158,18 @@ const crumbs = [
       </div>
 
       <aside class="ot-verdict">
+        {fx.international && (
+          <>
+            <p class="ot-verdict-label">International form</p>
+            <table class="ot-verdict-score">
+              <tbody>
+                <tr><th scope="row">{fx.home}</th><td>{pack.home_matches} games</td></tr>
+                <tr><th scope="row">{fx.away}</th><td>{pack.away_matches} games</td></tr>
+              </tbody>
+            </table>
+          </>
+        )}
+        {fx.expected_goals && <>
         <p class="ot-verdict-label">Projected score</p>
         <table class="ot-verdict-score">
           <tbody>
@@ -162,6 +177,7 @@ const crumbs = [
             <tr><th scope="row">{fx.away}</th><td>{fx.expected_goals.away}</td></tr>
           </tbody>
         </table>
+        </>}
         {headline && (
           <div class="ot-verdict-pick">
             <p class="ot-verdict-label">{roleLabel[headline.role ?? ""] ?? "Our tip"}</p>
@@ -337,8 +353,8 @@ const crumbs = [
         <thead>
           <tr>
             <th scope="col">&nbsp;</th>
-            <th scope="col">{pack.home} (home)</th>
-            <th scope="col">{pack.away} (away)</th>
+            <th scope="col">{pack.home}{!fx.international && " (home)"}</th>
+            <th scope="col">{pack.away}{!fx.international && " (away)"}</th>
           </tr>
         </thead>
         <tbody>
@@ -400,11 +416,14 @@ const crumbs = [
 
   {groups.length > 0 && (
     <section class="ot-list" aria-labelledby="probs">
-      <h2 id="probs">{fx.home} v {fx.away} odds for every market</h2>
-      <p>
+      <h2 id="probs">{fx.home} v {fx.away} odds{!fx.international && " for every market"}</h2>
+      {fx.international ? (
+        <p>We average the available bookmaker prices for each outcome and remove the margin.
+          The bars show the resulting chances. Recent results are shown for context and do not change the prices.</p>
+      ) : <p>
         The bars show how likely we think each selection is.
         {" "}<a href="/how-we-pick/#pricing">How we price a market</a>
-      </p>
+      </p>}
       <div class="ot-prob-grid">
         {groups.map((g) => (
           <table class="ot-stats ot-market">
@@ -514,12 +533,12 @@ const crumbs = [
   )}
 
   <section class="ot-list">
-    <p class="ot-note">
+    {(!fx.international || headline) && <p class="ot-note">
       Every tip on this page is settled automatically and counted in
       {" "}<a href="/our-record/">our published record</a>, win or lose.
       {" "}<a href="/how-we-pick/">How we pick</a> sets out the method and the
       rules it follows.
-    </p>
+    </p>}
     <p class="ot-note">
       18+. Please gamble responsibly.
       {" "}<a href="https://www.begambleaware.org/" rel="nofollow noopener" target="_blank">BeGambleAware.org</a>

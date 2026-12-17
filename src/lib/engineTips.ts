@@ -183,6 +183,7 @@ export type BriefItem = {
 export type MarketRow = { group: string; selection: string; prob: number; price?: number };
 
 export type Fixture = {
+  international?: boolean;
   league_page?: string | null;
   country?: string;
   stats_brief?: BriefItem[];
@@ -194,12 +195,12 @@ export type Fixture = {
   pricing?: { label: string; explanation: string };
   match_id: number;
   competition: string;
-  tier: number;
+  tier?: number;
   home: string;
   away: string;
   kickoff: string;
   kickoff_unix: number;
-  expected_goals: { home: number; away: number };
+  expected_goals?: { home: number; away: number };
   top_scores: { score: string; p: number; price?: number }[];
   profile: { label: string; value: string | null; detail: string }[];
   stat_pack: StatPack | null;
