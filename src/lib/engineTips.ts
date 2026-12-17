@@ -183,6 +183,8 @@ export type BriefItem = {
 export type MarketRow = { group: string; selection: string; prob: number; price?: number };
 
 export type Fixture = {
+  league_page?: string | null;
+  country?: string;
   stats_brief?: BriefItem[];
   intro_stat?: string;
   card_stat?: string | null;

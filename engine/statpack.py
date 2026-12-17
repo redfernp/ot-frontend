@@ -48,7 +48,7 @@ THIN_SAMPLE = 5
 
 def _leagues():
     with open(LEAGUES, encoding="utf-8") as fh:
-        return json.load(fh)["leagues"]
+        return [lg for lg in json.load(fh)["leagues"] if not lg.get("deferred")]
 
 
 def _domestic_season_ids():

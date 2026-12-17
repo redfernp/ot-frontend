@@ -105,6 +105,10 @@ const playerMarkets = [...new Set(playerRows.map((row) => row.group))];
 const crumbs = [
   { label: "Home", href: "/" },
   { label: "Football", href: "/football/" },
+  ...(fx.league_page ? [{
+    label: fx.league_page.split("/").filter(Boolean).length === 2 ? fx.country || fx.competition : fx.competition,
+    href: fx.league_page,
+  }] : []),
   { label: `${fx.home} v ${fx.away}` },
 ];
 ---

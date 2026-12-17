@@ -84,7 +84,35 @@ def label(market, selection, line, home, away):
 
 def load_leagues():
     with open(LEAGUES, encoding="utf-8") as fh:
-        return json.load(fh)["leagues"]
+        return [lg for lg in json.load(fh)["leagues"] if not lg.get("deferred")]
+
+
+def season_matches(sid):
+    response = footystats.get("league-matches", season_id=sid)
+    rows = list(response["data"])
+    for page in range(2, int((response.get("pager") or {}).get("max_page", 1)) + 1):
+        rows.extend(footystats.get("league-matches", season_id=sid, page=page)["data"])
+    return rows
+
+
+def priced(fixture):
+    return all(closing.decimal(fixture.get(k)) for k in ("odds_ft_1", "odds_ft_x", "odds_ft_2"))
+
+
+def anchor_quotes(fx, odds):
+    """Use complete feed lines when the book-by-book comparison is missing.
+    Never pass the fallback to closing-line capture as a named bookmaker.
+    """
+    quotes = dict(odds) if isinstance(odds, dict) else {}
+    for market, fields in (
+        ("FT Result", {"Home": "odds_ft_1", "Draw": "odds_ft_x", "Away": "odds_ft_2"}),
+        ("Goals Over/Under", {"Under 2.5": "odds_ft_under25", "Over 2.5": "odds_ft_over25"}),
+    ):
+        if market_anchor.consensus(quotes.get(market), tuple(fields))[1]:
+            continue
+        if all(closing.decimal(fx.get(k)) for k in fields.values()):
+            quotes[market] = {label: {"feed": fx[key]} for label, key in fields.items()}
+    return quotes
 
 
 def candidates(probs, fixture):
@@ -210,13 +238,13 @@ def run(hours=48, only_season=None, dry_run=False, verbose=True):
     for lg in leagues:
         sid = lg["current_season_id"]
         try:
-            rows = footystats.get("league-matches", season_id=sid)["data"]
+            rows = season_matches(sid)
         except SystemExit:
             skipped.append((lg["name"], "feed error"))
             continue
 
         upcoming = [m for m in rows
-                    if m.get("status") != "complete"
+                    if m.get("status") == "incomplete" and priced(m)
                     and now.timestamp() <= m["date_unix"] <= until.timestamp()]
         if not upcoming:
             continue
@@ -247,10 +275,12 @@ def run(hours=48, only_season=None, dry_run=False, verbose=True):
                 detail = footystats.match(fx["id"])
                 odds = detail.get("odds_comparison")
                 fx = {**fx, **{k: detail[k] for k in ODDS_FIELD.values() if k in detail}}
+            if not priced(fx):
+                continue
             observed_at = datetime.datetime.now(datetime.UTC).isoformat(timespec="seconds")
             original = calibrate.apply_grid(raw_grid, cal)
             unanchored = model.markets_from_grid(original)
-            grid, anchor_info = market_anchor.apply(original, odds, lg["tier"], weights)
+            grid, anchor_info = market_anchor.apply(original, anchor_quotes(fx, odds), lg["tier"], weights)
             probs = model.markets_from_grid(grid)
             probs.update(extra_markets.quoted(fx, odds))
             # Expected goals are read back off the corrected grid rather than
@@ -274,7 +304,7 @@ def run(hours=48, only_season=None, dry_run=False, verbose=True):
             # European ties are read off the clubs' domestic form rather than
             # a handful of continental games.
             pack = None
-            if statpack.is_big_game(lg["name"], fx["homeID"], fx["awayID"]):
+            if lg.get("page") or statpack.is_big_game(lg["name"], fx["homeID"], fx["awayID"]):
                 h_src, h_from = statpack.resolve(fx["homeID"], home_t, lg["name"])
                 a_src, a_from = statpack.resolve(fx["awayID"], away_t, lg["name"])
                 pack = statpack.build(h_src, a_src, fx.get("home_name"),
@@ -342,6 +372,8 @@ def run(hours=48, only_season=None, dry_run=False, verbose=True):
                                    .isoformat(timespec="seconds"),
                 "kickoff_unix": fx["date_unix"],
                 "anchor": anchor_info,
+                "league_page": lg.get("page"),
+                "country": lg["country"],
                 "expected_goals": {"home": round(lam[0], 2), "away": round(lam[1], 2)},
                 # Six rather than three: "correct score prediction" is a real
                 # query and three rows is not an answer to it.
