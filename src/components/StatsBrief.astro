@@ -1,0 +1,59 @@
+---
+import type { BriefItem } from "@/lib/engineTips";
+interface Props { items: BriefItem[]; home: string; away: string }
+const { items, home, away } = Astro.props;
+---
+<h3>The stats in brief</h3>
+<ul class="brief">
+  {items.map(({ text, bar }) => (
+    <li>
+      <span>{text}</span>
+      {bar?.type === "split" && (
+        <div>
+          <div class="track" aria-hidden="true">
+            <i class="home" style={{ flex: bar.home }}></i>
+            <i class="away" style={{ flex: bar.away }}></i>
+          </div>
+          <small><span>{home} {bar.home}{bar.unit}</span><span>{away} {bar.away}{bar.unit}</span></small>
+        </div>
+      )}
+      {bar?.type === "target" && (
+        <div>
+          <div class="track" aria-hidden="true">
+            <i class={bar.side} style={{ width: (100 * bar.actual / Math.max(bar.actual, bar.expected)) + "%" }}></i>
+            <b style={{ left: (100 * bar.expected / Math.max(bar.actual, bar.expected)) + "%" }}></b>
+          </div>
+          <small><span>Scored {bar.actual.toFixed(2)}</span><span>Expected {bar.expected.toFixed(2)}</span></small>
+        </div>
+      )}
+      {bar?.type === "record" && (
+        <div>
+          <div class="track" aria-hidden="true">
+            <i class={bar.side} style={{ flex: bar.wins }}></i>
+            <i class="draw" style={{ flex: bar.draws }}></i>
+            <i class="loss" style={{ flex: bar.losses }}></i>
+          </div>
+          <small><span>W {bar.wins}</span><span>D {bar.draws}</span><span>L {bar.losses}</span></small>
+        </div>
+      )}
+    </li>
+  ))}
+</ul>
+<style>
+  .brief { list-style: none; padding: 0; margin: .5rem 0 1.5rem; }
+  li { display: grid; grid-template-columns: minmax(0, 1fr) minmax(15rem, 30%);
+    align-items: center; gap: 1.5rem; padding: .9rem 0; border-bottom: 1px solid var(--ot-border); }
+  .track { display: flex; position: relative; height: .55rem; background: var(--ot-border); border-radius: .2rem; }
+  i:first-child { border-radius: .2rem 0 0 .2rem; }
+  i:last-child { border-radius: 0 .2rem .2rem 0; }
+  .home { background: var(--ot-green); }
+  .away { background: #6554bb; }
+  .draw { background: #d9b560; }
+  .loss { background: #697586; }
+  b { position: absolute; top: -.2rem; bottom: -.2rem; width: 3px; transform: translateX(-100%);
+    background: var(--ot-ink); box-shadow: 0 0 0 1px var(--ot-surface); }
+  small { display: flex; gap: .6rem; justify-content: space-between; font-size: .79rem;
+    color: var(--ot-ink-2); margin-top: .35rem; font-variant-numeric: tabular-nums; }
+  small span:last-child { text-align: right; }
+  @media (max-width: 42rem) { li { grid-template-columns: 1fr; gap: .75rem; } }
+</style>

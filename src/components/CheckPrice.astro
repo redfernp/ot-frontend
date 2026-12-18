@@ -1,0 +1,12 @@
+---
+import { bookmakers } from "@/lib/bookmakers";
+interface Props { location: string }
+const { location } = Astro.props;
+---
+<a href={bookmakers.betfred.offerHref} rel="nofollow" data-affiliate-location={location}>
+  Check price at Betfred
+</a>
+<style>
+  a { display: inline-block; font-size: .79rem; line-height: 1.35; font-weight: 600;
+    color: var(--ot-green); text-underline-offset: .15em; padding: .2rem 0; }
+</style>

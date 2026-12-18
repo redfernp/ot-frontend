@@ -1,0 +1,269 @@
+---
+// How We Pick: the methodology page.
+//
+// The line this page walks: describe the shape of the method and every honesty
+// rule it follows, without publishing the tuning constants. That is not
+// evasion, and the page says so outright. The parameters would not help a
+// reader judge us; the record would, and the record is published in full. A
+// page that hid the record and boasted about the maths would be the dishonest
+// version of this, which is roughly what the rest of the sector publishes.
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import JsonLd from "@/components/JsonLd.astro";
+import { publicSiteOrigin } from "@/lib/cmsContent";
+import { absoluteUrl, breadcrumbNode } from "@/lib/schema";
+import { backtest } from "@/lib/engineTips";
+
+const path = "/how-we-pick/";
+const canonical = `${publicSiteOrigin()}${path}`;
+const title = "How We Pick Our Football Tips | OddsTips Methodology";
+const description =
+  "How our football tips are made: team stats, match probabilities and automatic settlement against the official result. What we publish, what we hold back, and why.";
+
+const bt = backtest();
+const crumbs = [
+  { label: "Home", href: "/" },
+  { label: "How We Pick" },
+];
+
+const faq = {
+  "@type": "FAQPage",
+  "@id": `${absoluteUrl(path)}#faq`,
+  mainEntity: [
+    {
+      "@type": "Question",
+      name: "How are OddsTips football tips produced?",
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: "A statistical model estimates the chance of every possible scoreline in a match, fitted on completed matches in that competition with recent games weighted more heavily. We use market prices alongside the model. Correct scores and the score legs in a bet builder share one grid. The interactive builder can also include one separately priced corner selection. Selections are made by a fixed rule, not chosen by hand each day.",
+      },
+    },
+    {
+      "@type": "Question",
+      name: "Why do you not publish the full model?",
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: "We publish the shape of the method, every rule that governs honesty, and the complete record of what it produced. We hold back the tuning constants. Those numbers would not help you judge whether our tips are any good; the settled record does that, and it is published in full including the losses.",
+      },
+    },
+    {
+      "@type": "Question",
+      name: "How are tips settled?",
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: "Automatically, from the official match result, using settlement rules written once and applied to every tip. A tip is written into the ledger before kick-off and updated in place when the result arrives. Nothing is settled by hand, so no tip can quietly disappear after it loses.",
+      },
+    },
+  ],
+};
+---
+
+<BaseLayout title={title} description={description} canonical={canonical}>
+  <JsonLd nodes={[breadcrumbNode(crumbs, path), faq]} />
+
+  <section class="ot-hero">
+    <nav class="ot-crumbs" aria-label="Breadcrumb">
+      {crumbs.map((c, i) => (
+        <span>
+          {c.href ? <a href={c.href}>{c.label}</a> : <span>{c.label}</span>}
+          {i < crumbs.length - 1 && <span aria-hidden="true"> / </span>}
+        </span>
+      ))}
+    </nav>
+    <h1>How We Pick</h1>
+    <p class="ot-sub">
+      What the model does, what rules keep it honest, and what we deliberately
+      do not publish.
+    </p>
+  </section>
+
+  <section class="ot-list">
+    <h2 id="pricing">How we price a match</h2>
+    <p>
+      We combine the bookmakers' consensus with our own model. We remove the
+      margin from the average odds and use the result and total goals prices
+      to set the chances in our score grid. When those prices are missing,
+      we use the teams' results, giving recent games more weight.
+    </p>
+    <p>
+      Correct scores and score-based builder legs come from that grid. Our price is the
+      chance expressed as decimal odds. For example, a 40% chance gives a
+      price of 2.50. Check the current odds with your bookmaker.
+    </p>
+    <p>
+      We use separate prices for halves and corners. Player estimates assume
+      the player starts and take account of minutes played and typical scoring
+      and card rates for that position.
+    </p>
+    <p>
+      For a builder we add up the chances of the scores where every score leg wins.
+      For example, a 2-1 home win counts for both a home win and over 2.5 goals.
+      {" "}<a href="/bet-builder-tips/">The arithmetic is set out here</a>.
+    </p>
+    <p>
+      You can add one corner pick to a builder on a match page. Across 1,838
+      settled matches we found little link between corners and the score or
+      result. We therefore treat them as independent for this estimate.
+      We remove the margin from the corner market and multiply the chance of
+      your corner pick by the chance of all your score picks landing together.
+      Two corner picks can depend on each other, so we limit the builder to one.
+    </p>
+  </section>
+
+  <section class="ot-list">
+    <h2>The rules that keep it honest</h2>
+    <dl class="ot-rules">
+      <dt>The model never sees the answer</dt>
+      <dd>
+        When we test the method, it is refitted before each matchday on matches
+        played strictly before that day. Fit a model on a whole season and then
+        "predict" that season and the record looks far better than it is. That
+        is how most published backtests are produced, and it is why ours is
+        worse than most published backtests.
+      </dd>
+
+      <dt>Thin data means no tip</dt>
+      <dd>
+        A competition is not priced at all until enough matches have been
+        completed in it. Early-season numbers from a handful of games are noise,
+        and a tip built on noise is worse than no tip.
+      </dd>
+
+      <dt>Home form against away form, never the blend</dt>
+      <dd>
+        A home side is read on its home record and the visitors on their away
+        record. One Premier League side this season creates 2.02 expected goals
+        a game at home and 1.30 away. Quoting the 1.61 blend for both fixtures
+        flatters one and libels the other. Almost every tipster site quotes the
+        blend.
+      </dd>
+
+      <dt>If we cannot settle it, we do not tip it</dt>
+      <dd>
+        Every market we publish has a written settlement rule that runs against
+        the official result. A market we could not settle automatically would be
+        a market we could settle conveniently, so we do not offer one.
+      </dd>
+
+      <dt>We check our own numbers and correct them</dt>
+      <dd>
+        We compare predictions with results across different probability bands.
+        For example, selections rated at 60% should win about six times in ten
+        over a large sample. See
+        {" "}<a href="/our-record/">our record</a>.
+      </dd>
+
+      <dt>We drop what fails the test, even when it would sell</dt>
+      <dd>
+        We leave team card totals and penalties out of the tips. Estimates
+        for individual players to receive a card are separate from those totals.
+      </dd>
+
+      <dt>No leg goes in a builder to lengthen the price</dt>
+      <dd>
+        Each leg has to change the bet. If a leg is already close to certain
+        given the other legs, it adds nothing except a longer-looking price, and
+        it is removed. Odd or even total goals is excluded for exactly this
+        reason: it survives the arithmetic test and fails the one that matters,
+        because there is no football reason we could put in front of you for it.
+      </dd>
+
+    </dl>
+  </section>
+
+  <section class="ot-list">
+    <h2>What we do not publish, and why</h2>
+    <p>
+      We do not publish the tuning constants: how fast old matches lose weight,
+      how hard team ratings are pulled back towards the league average, or the
+      thresholds a selection has to clear to be published. Those are ours.
+    </p>
+    <p>
+      We would rather say that plainly than dress it up. The honest argument for
+      holding them back is not that they are a secret worth guarding; it is that
+      they would not help you. Knowing our decay constant tells you nothing
+      about whether our tips are any good. The settled record tells you exactly
+      that, and
+      {" "}<a href="/our-record/">it is published in full</a>, including the
+      months that lost money and the figure most sites would never print.
+    </p>
+    <p>
+      Be suspicious of the reverse: a site that talks at length about its
+      algorithm and never shows you what the algorithm actually returned.
+    </p>
+  </section>
+
+  <section class="ot-list">
+    <h2>How a tip is recorded and settled</h2>
+    <ol class="ot-steps">
+      <li>
+        The selection is written into the ledger before kick-off, with the
+        market, the price and the probability the model gave it.
+      </li>
+      <li>
+        After the match, the settlement rule for that market runs against the
+        official result and marks it won, lost or void.
+      </li>
+      <li>
+        The entry is updated in place. It is never deleted, and the record page
+        counts every settled tip rather than a chosen subset.
+      </li>
+      <li>
+        Bet builders count towards the strike rate but not towards profit,
+        because we price those ourselves and a return measured against our own
+        odds would mean nothing.
+      </li>
+    </ol>
+  </section>
+
+  {bt && (
+    <section class="ot-list">
+      <h2>What the testing actually showed</h2>
+      <p>
+        Over a full Premier League season, run forward week by week, the rule
+        produced {bt.overall.bets} bets at a {bt.overall.strike_rate}% strike
+        rate and average odds of {bt.overall.average_odds}. At level stakes that
+        is a return of {bt.overall.roi}%.
+      </p>
+      <p>
+        These figures describe the version tested over that season.
+        {" "}<a href="/our-record/">The full figures, month by month, are here</a>.
+      </p>
+    </section>
+  )}
+
+  <section class="ot-list">
+    <h2>Who writes this, and how we are paid</h2>
+    <p>
+      Tips are produced by the model and published under JP, Chief Editor at
+      OddsTips, who is responsible for what appears on the site.
+    </p>
+    <p>
+      We are paid by bookmakers through affiliate links. If you open an account
+      through a link here we may receive a commission, at no cost to you. That
+      arrangement does not touch the tips: selections are made by a fixed rule
+      from the model, before any bookmaker is attached to them, and the record
+      counts every one of them whatever the result.
+    </p>
+    <p class="ot-note">
+      18+. Please gamble responsibly. Betting tips are opinions, not
+      guarantees, and no tipping method makes losing impossible.
+      {" "}<a href="https://www.begambleaware.org/" rel="nofollow noopener" target="_blank">BeGambleAware.org</a>
+    </p>
+  </section>
+</BaseLayout>
+
+<style>
+  .ot-hero { background: var(--ot-ink); color: #fff; padding: 2rem 1.25rem; border-radius: 8px; }
+  .ot-hero h1 { margin: .5rem 0 .5rem; font-size: clamp(1.9rem, 4vw, 2.6rem); }
+  .ot-sub { margin: 0; max-width: 62ch; opacity: .92; }
+  .ot-crumbs { font-size: .8rem; opacity: .8; }
+  .ot-crumbs a { color: #fff; }
+  .ot-list { margin: 2rem 0; }
+  .ot-list p { max-width: 68ch; }
+  .ot-rules { margin: 1rem 0; }
+  .ot-rules dt { font-weight: 700; margin-top: 1.1rem; }
+  .ot-rules dd { margin: .3rem 0 0; max-width: 68ch; color: var(--ot-ink-2); }
+  .ot-steps { max-width: 68ch; }
+  .ot-steps li { margin-bottom: .5rem; }
+  .ot-note { font-size: .82rem; color: var(--ot-muted); }
+</style>

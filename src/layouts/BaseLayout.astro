@@ -175,7 +175,23 @@ const wpMainNav = await getMenu("main-navigation");
 const primaryNav: NavItem[] =
   wpMainNav && wpMainNav.menuItems.length > 0
     ? buildNavFromMenu(wpMainNav.menuItems)
-    : FALLBACK_NAV;
+    : FALLBACK_NAV.map(item => ({ ...item }));
+
+// The 1x2 list is a local route, independent of the WordPress menu.
+const football = primaryNav.find(item =>
+  /^\/football\/?$/.test(item.href) || /^football( betting)?( tips)?$/i.test(item.label) ||
+  item.children?.some(link => link.href === "/football/")
+);
+if (football) {
+  const links = football.children ?? (football.href === "#" ? [] : [{ label: football.label, href: football.href }]);
+  // The old best bets menu item and the parent can resolve to the same hub.
+  const others = links.filter(link => !/^\/football\/?$/.test(link.href));
+  others.unshift({ label: "Football Tips", href: "/football/" });
+  if (!others.some(link => link.href === "/football-1x2-tips/")) {
+    others.splice(1, 0, { label: "1X2 Tips", href: "/football-1x2-tips/" });
+  }
+  football.children = others;
+}
 
 // GA4 measurement ID. Set PUBLIC_GA4_ID in Cloudflare Pages env (e.g. G-XXXXXXX).
 // When unset (e.g. in dev), the gtag snippet is omitted entirely and the
@@ -359,6 +375,8 @@ const ga4Id = PUBLIC_GA4_ID;
             <li><a href="/free-bets/">Free bets</a></li>
             <li><a href="/reviews/">Bookmaker reviews</a></li>
             <li><a href="/about/">About</a></li>
+            <li><a href="/our-record/">Our record</a></li>
+            <li><a href="/how-we-pick/">How we pick</a></li>
             <li><a href="/responsible-gambling/">Responsible gambling</a></li>
           </ul>
         </div>
@@ -418,6 +436,12 @@ const ga4Id = PUBLIC_GA4_ID;
   }
 
   * { box-sizing: border-box; }
+
+  /* Anchor links jumped instantly with no transition. Respects the user's
+     reduced-motion setting rather than forcing the animation on everyone. */
+  @media (prefers-reduced-motion: no-preference) {
+    html { scroll-behavior: smooth; }
+  }
 
   body {
     margin: 0;

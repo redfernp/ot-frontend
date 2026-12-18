@@ -2,7 +2,6 @@
 import BaseLayout from "@/layouts/BaseLayout.astro";
 import CategoryListPage from "@/components/CategoryListPage.astro";
 import CategoryTipsPage from "@/components/CategoryTipsPage.astro";
-import FootballHubPage from "@/components/FootballHubPage.astro";
 import GenericPage from "@/components/GenericPage.astro";
 import TennisHubPage from "@/components/TennisHubPage.astro";
 import TipPostPage from "@/components/TipPostPage.astro";
@@ -59,7 +58,9 @@ export async function getStaticPaths() {
     getPages(500).catch(() => []),
   ]);
 
-  const seen = new Set<string>();
+  // Reserve local routes and the retired WP page so a static file cannot
+  // shadow its redirect or enter the sitemap while it is still published.
+  const seen = new Set<string>(["football", "football-1x2-tips", "football-best-bets-today"]);
   const paths: Array<{ params: { path: string }; props: RouteProps }> = [];
 
   function add(path: string | undefined | null, props: RouteProps) {
@@ -75,7 +76,7 @@ export async function getStaticPaths() {
   // direct posts. Other category paths are built when they have current tips
   // or meaningful evergreen SEO copy; hardcoding these hubs additionally
   // guarantees the critical sport landing URLs are always built.
-  ["football", "tennis", "cricket", "basketball", "darts", "snooker"].forEach((slug) => {
+  ["tennis", "cricket", "basketball", "darts", "snooker"].forEach((slug) => {
     add(slug, { kind: "category", slug });
   });
 
@@ -83,8 +84,7 @@ export async function getStaticPaths() {
   categories.forEach((cat) => add(cat.uri, { kind: "category", slug: cat.slug, uri: cat.uri }));
 
   // Pagination for categories whose tip list runs past one page:
-  // {category}/page/2/, /3/ ... The football hub has its own /football/page/N/
-  // route (src/pages/football/page/[page].astro), so it's skipped here.
+  // {category}/page/2/, /3/ ... The 1x2 page owns its own pagination.
   const categoryRoutes = paths.filter((entry) => entry.props.kind === "category");
   for (const entry of categoryRoutes) {
     const slug = entry.props.slug;
@@ -195,8 +195,6 @@ if (unresolved && WPGRAPHQL_ENDPOINT) {
     <GenericPage page={page} />
   ) : post ? (
     <TipPostPage post={post} relatedPosts={relatedPosts} />
-  ) : category && categorySlug === "football" ? (
-    <FootballHubPage category={category} />
   ) : category && simpleSportHubSlugs.has(categorySlug) ? (
     <TennisHubPage category={category} />
   ) : category ? (

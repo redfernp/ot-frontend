@@ -1,0 +1,741 @@
+{
+ "date": "2026-12-16",
+ "tips": [
+  {
+   "id": "t_8744596_goals_2p5_under",
+   "published_at": "2026-12-14T08:10:26+00:00",
+   "match_id": 8744596,
+   "season_id": 17111,
+   "competition": "England League Cup",
+   "tier": 1,
+   "home": "Liverpool",
+   "away": "AFC Bournemouth",
+   "kickoff": "2026-12-16T20:00:00+00:00",
+   "kickoff_unix": 1797451200,
+   "market": "goals",
+   "selection": "under",
+   "line": 2.5,
+   "price": 2.03,
+   "model_prob": 0.5379,
+   "edge": 0.0453,
+   "evidence": "Under 2.5 goals",
+   "status": "pending",
+   "result": null,
+   "settled_at": null,
+   "profit": null,
+   "note": null,
+   "role": "main",
+   "stat_line": null
+  },
+  {
+   "id": "t_8744596_bet_builder_builder",
+   "published_at": "2026-12-14T08:10:26+00:00",
+   "match_id": 8744596,
+   "season_id": 17111,
+   "competition": "England League Cup",
+   "tier": 1,
+   "home": "Liverpool",
+   "away": "AFC Bournemouth",
+   "kickoff": "2026-12-16T20:00:00+00:00",
+   "kickoff_unix": 1797451200,
+   "market": "bet_builder",
+   "selection": [
+    {
+     "market": "1x2",
+     "selection": "home",
+     "line": null
+    },
+    {
+     "market": "goals",
+     "selection": "over",
+     "line": 1.5
+    },
+    {
+     "market": "team_total",
+     "selection": "away_under",
+     "line": 1.5
+    }
+   ],
+   "line": null,
+   "price": 4.01,
+   "model_prob": 0.2496,
+   "edge": 0.0002,
+   "evidence": "Liverpool to win + Over 1.5 goals + AFC Bournemouth under 1.5 goals",
+   "status": "pending",
+   "result": null,
+   "settled_at": null,
+   "profit": null,
+   "note": null,
+   "price_source": "model_fair",
+   "role": "builder",
+   "naive_prob": 0.1873,
+   "leg_detail": [
+    {
+     "label": "Liverpool to win",
+     "prob": 0.402,
+     "adds": 1.28
+    },
+    {
+     "label": "Over 1.5 goals",
+     "prob": 0.7065,
+     "adds": 1.27
+    },
+    {
+     "label": "AFC Bournemouth under 1.5 goals",
+     "prob": 0.6596,
+     "adds": 0.51
+    }
+   ],
+   "correlation_effect": 33.2,
+   "stat_line": null
+  },
+  {
+   "id": "t_8744598_1x2_home",
+   "published_at": "2026-12-14T08:10:26+00:00",
+   "match_id": 8744598,
+   "season_id": 17111,
+   "competition": "England League Cup",
+   "tier": 1,
+   "home": "Crystal Palace",
+   "away": "Sunderland",
+   "kickoff": "2026-12-16T19:30:00+00:00",
+   "kickoff_unix": 1797449400,
+   "market": "1x2",
+   "selection": "home",
+   "line": null,
+   "price": 2.01,
+   "model_prob": 0.5565,
+   "edge": 0.059,
+   "evidence": "Crystal Palace to win",
+   "status": "pending",
+   "result": null,
+   "settled_at": null,
+   "profit": null,
+   "note": null,
+   "role": "main",
+   "stat_line": null
+  },
+  {
+   "id": "t_8744598_bet_builder_builder",
+   "published_at": "2026-12-14T08:10:26+00:00",
+   "match_id": 8744598,
+   "season_id": 17111,
+   "competition": "England League Cup",
+   "tier": 1,
+   "home": "Crystal Palace",
+   "away": "Sunderland",
+   "kickoff": "2026-12-16T19:30:00+00:00",
+   "kickoff_unix": 1797449400,
+   "market": "bet_builder",
+   "selection": [
+    {
+     "market": "1x2",
+     "selection": "home",
+     "line": null
+    },
+    {
+     "market": "btts",
+     "selection": "no",
+     "line": null
+    },
+    {
+     "market": "goals",
+     "selection": "over",
+     "line": 1.5
+    }
+   ],
+   "line": null,
+   "price": 5.03,
+   "model_prob": 0.1987,
+   "edge": -0.0001,
+   "evidence": "Crystal Palace to win + Both teams to score: no + Over 1.5 goals",
+   "status": "pending",
+   "result": null,
+   "settled_at": null,
+   "profit": null,
+   "note": null,
+   "price_source": "model_fair",
+   "role": "builder",
+   "naive_prob": 0.2112,
+   "leg_detail": [
+    {
+     "label": "Crystal Palace to win",
+     "prob": 0.5565,
+     "adds": 0.91
+    },
+    {
+     "label": "Both teams to score: no",
+     "prob": 0.5411,
+     "adds": 2.61
+    },
+    {
+     "label": "Over 1.5 goals",
+     "prob": 0.7016,
+     "adds": 2.11
+    }
+   ],
+   "correlation_effect": -5.9,
+   "stat_line": null
+  },
+  {
+   "id": "t_8744598_1x2_home",
+   "published_at": "2026-12-14T08:10:26+00:00",
+   "match_id": 8744598,
+   "season_id": 17111,
+   "competition": "England League Cup",
+   "tier": 1,
+   "home": "Crystal Palace",
+   "away": "Sunderland",
+   "kickoff": "2026-12-16T19:30:00+00:00",
+   "kickoff_unix": 1797449400,
+   "market": "1x2",
+   "selection": "home",
+   "line": null,
+   "price": 2.01,
+   "model_prob": 0.5565,
+   "edge": 0.059,
+   "evidence": "Crystal Palace to win",
+   "status": "pending",
+   "result": null,
+   "settled_at": null,
+   "profit": null,
+   "note": null,
+   "role": "banker",
+   "stat_line": null
+  },
+  {
+   "id": "t_8603772_btts_yes",
+   "published_at": "2026-12-14T08:11:03+00:00",
+   "match_id": 8603772,
+   "season_id": 17356,
+   "competition": "Greece Super League",
+   "tier": 2,
+   "home": "Atromitos",
+   "away": "AEK Athens",
+   "kickoff": "2026-12-16T17:00:00+00:00",
+   "kickoff_unix": 1797440400,
+   "market": "btts",
+   "selection": "yes",
+   "line": null,
+   "price": 1.73,
+   "model_prob": 0.5532,
+   "edge": -0.0248,
+   "evidence": "Both teams to score",
+   "status": "pending",
+   "result": null,
+   "settled_at": null,
+   "profit": null,
+   "note": null,
+   "role": "main",
+   "stat_line": "Both teams have scored in 4 of Atromitos's 6 at home and 3 of AEK Athens's 5 away."
+  },
+  {
+   "id": "t_8603772_bet_builder_builder",
+   "published_at": "2026-12-14T08:11:03+00:00",
+   "match_id": 8603772,
+   "season_id": 17356,
+   "competition": "Greece Super League",
+   "tier": 2,
+   "home": "Atromitos",
+   "away": "AEK Athens",
+   "kickoff": "2026-12-16T17:00:00+00:00",
+   "kickoff_unix": 1797440400,
+   "market": "bet_builder",
+   "selection": [
+    {
+     "market": "1x2",
+     "selection": "away",
+     "line": null
+    },
+    {
+     "market": "goals",
+     "selection": "over",
+     "line": 1.5
+    },
+    {
+     "market": "team_total",
+     "selection": "home_under",
+     "line": 1.5
+    }
+   ],
+   "line": null,
+   "price": 2.55,
+   "model_prob": 0.3918,
+   "edge": -0.0004,
+   "evidence": "AEK Athens to win + Over 1.5 goals + Atromitos under 1.5 goals",
+   "status": "pending",
+   "result": null,
+   "settled_at": null,
+   "profit": null,
+   "note": null,
+   "price_source": "model_fair",
+   "role": "builder",
+   "naive_prob": 0.3101,
+   "leg_detail": [
+    {
+     "label": "AEK Athens to win",
+     "prob": 0.5351,
+     "adds": 0.64
+    },
+    {
+     "label": "Over 1.5 goals",
+     "prob": 0.7926,
+     "adds": 0.46
+    },
+    {
+     "label": "Atromitos under 1.5 goals",
+     "prob": 0.7314,
+     "adds": 0.33
+    }
+   ],
+   "correlation_effect": 26.3,
+   "stat_line": "Atromitos's home games have gone over 1.5 in 6 of 6, AEK Athens's away games in 4 of 5."
+  },
+  {
+   "id": "t_8550511_goals_2p5_under",
+   "published_at": "2026-12-14T08:11:08+00:00",
+   "match_id": 8550511,
+   "season_id": 17112,
+   "competition": "Poland Ekstraklasa",
+   "tier": 2,
+   "home": "Jagiellonia Białystok",
+   "away": "Pogoń Szczecin",
+   "kickoff": "2026-12-16T19:00:00+00:00",
+   "kickoff_unix": 1797447600,
+   "market": "goals",
+   "selection": "under",
+   "line": 2.5,
+   "price": 2.2,
+   "model_prob": 0.5835,
+   "edge": 0.129,
+   "evidence": "Under 2.5 goals",
+   "status": "pending",
+   "result": null,
+   "settled_at": null,
+   "profit": null,
+   "note": null,
+   "role": "main",
+   "stat_line": "Jagiellonia Białystok's home games have stayed under 2.5 in 4 of 8, Pogoń Szczecin's away games in 4 of 8."
+  },
+  {
+   "id": "t_8550511_bet_builder_builder",
+   "published_at": "2026-12-14T08:11:08+00:00",
+   "match_id": 8550511,
+   "season_id": 17112,
+   "competition": "Poland Ekstraklasa",
+   "tier": 2,
+   "home": "Jagiellonia Białystok",
+   "away": "Pogoń Szczecin",
+   "kickoff": "2026-12-16T19:00:00+00:00",
+   "kickoff_unix": 1797447600,
+   "market": "bet_builder",
+   "selection": [
+    {
+     "market": "1x2",
+     "selection": "home",
+     "line": null
+    },
+    {
+     "market": "goals",
+     "selection": "over",
+     "line": 1.5
+    },
+    {
+     "market": "team_total",
+     "selection": "away_under",
+     "line": 1.5
+    }
+   ],
+   "line": null,
+   "price": 3.88,
+   "model_prob": 0.2579,
+   "edge": 0.0002,
+   "evidence": "Jagiellonia Białystok to win + Over 1.5 goals + Pogoń Szczecin under 1.5 goals",
+   "status": "pending",
+   "result": null,
+   "settled_at": null,
+   "profit": null,
+   "note": null,
+   "price_source": "model_fair",
+   "role": "builder",
+   "naive_prob": 0.194,
+   "leg_detail": [
+    {
+     "label": "Jagiellonia Białystok to win",
+     "prob": 0.3928,
+     "adds": 1.41
+    },
+    {
+     "label": "Over 1.5 goals",
+     "prob": 0.6969,
+     "adds": 1.12
+    },
+    {
+     "label": "Pogoń Szczecin under 1.5 goals",
+     "prob": 0.7088,
+     "adds": 0.4
+    }
+   ],
+   "correlation_effect": 32.9,
+   "stat_line": "Jagiellonia Białystok's home games have gone over 1.5 in 5 of 8, Pogoń Szczecin's away games in 6 of 8."
+  },
+  {
+   "id": "t_8620671_goals_3p5_under",
+   "published_at": "2026-12-14T08:11:13+00:00",
+   "match_id": 8620671,
+   "season_id": 17426,
+   "competition": "Saudi Arabia Professional League",
+   "tier": 2,
+   "home": "Al Fateh",
+   "away": "Al Kholood",
+   "kickoff": "2026-12-16T14:30:00+00:00",
+   "kickoff_unix": 1797431400,
+   "market": "goals",
+   "selection": "under",
+   "line": 3.5,
+   "price": 1.64,
+   "model_prob": 0.6144,
+   "edge": 0.0046,
+   "evidence": "Under 3.5 goals",
+   "status": "pending",
+   "result": null,
+   "settled_at": null,
+   "profit": null,
+   "note": null,
+   "role": "main",
+   "stat_line": "Al Fateh's home games have stayed under 3.5 in 4 of 7, Al Kholood's away games in 4 of 8."
+  },
+  {
+   "id": "t_8620671_bet_builder_builder",
+   "published_at": "2026-12-14T08:11:13+00:00",
+   "match_id": 8620671,
+   "season_id": 17426,
+   "competition": "Saudi Arabia Professional League",
+   "tier": 2,
+   "home": "Al Fateh",
+   "away": "Al Kholood",
+   "kickoff": "2026-12-16T14:30:00+00:00",
+   "kickoff_unix": 1797431400,
+   "market": "bet_builder",
+   "selection": [
+    {
+     "market": "1x2",
+     "selection": "away",
+     "line": null
+    },
+    {
+     "market": "goals",
+     "selection": "over",
+     "line": 1.5
+    },
+    {
+     "market": "team_total",
+     "selection": "home_under",
+     "line": 1.5
+    }
+   ],
+   "line": null,
+   "price": 3.63,
+   "model_prob": 0.2753,
+   "edge": -0.0002,
+   "evidence": "Al Kholood to win + Over 1.5 goals + Al Fateh under 1.5 goals",
+   "status": "pending",
+   "result": null,
+   "settled_at": null,
+   "profit": null,
+   "note": null,
+   "price_source": "model_fair",
+   "role": "builder",
+   "naive_prob": 0.1869,
+   "leg_detail": [
+    {
+     "label": "Al Kholood to win",
+     "prob": 0.3971,
+     "adds": 1.14
+    },
+    {
+     "label": "Over 1.5 goals",
+     "prob": 0.8408,
+     "adds": 0.58
+    },
+    {
+     "label": "Al Fateh under 1.5 goals",
+     "prob": 0.5597,
+     "adds": 0.73
+    }
+   ],
+   "correlation_effect": 47.3,
+   "stat_line": "Al Fateh's home games have gone over 1.5 in 4 of 7, Al Kholood's away games in 8 of 8."
+  },
+  {
+   "id": "t_8620671_btts_yes",
+   "published_at": "2026-12-14T08:11:13+00:00",
+   "match_id": 8620671,
+   "season_id": 17426,
+   "competition": "Saudi Arabia Professional League",
+   "tier": 2,
+   "home": "Al Fateh",
+   "away": "Al Kholood",
+   "kickoff": "2026-12-16T14:30:00+00:00",
+   "kickoff_unix": 1797431400,
+   "market": "btts",
+   "selection": "yes",
+   "line": null,
+   "price": 1.4,
+   "model_prob": 0.6461,
+   "edge": -0.0682,
+   "evidence": "Both teams to score",
+   "status": "pending",
+   "result": null,
+   "settled_at": null,
+   "profit": null,
+   "note": null,
+   "role": "banker",
+   "stat_line": "Both teams have scored in 3 of Al Fateh's 7 at home and 7 of Al Kholood's 8 away."
+  },
+  {
+   "id": "t_8620736_goals_3p5_under",
+   "published_at": "2026-12-14T08:11:13+00:00",
+   "match_id": 8620736,
+   "season_id": 17426,
+   "competition": "Saudi Arabia Professional League",
+   "tier": 2,
+   "home": "Al Feiha",
+   "away": "Al Nassr",
+   "kickoff": "2026-12-16T17:30:00+00:00",
+   "kickoff_unix": 1797442200,
+   "market": "goals",
+   "selection": "under",
+   "line": 3.5,
+   "price": 1.71,
+   "model_prob": 0.7011,
+   "edge": 0.1163,
+   "evidence": "Under 3.5 goals",
+   "status": "pending",
+   "result": null,
+   "settled_at": null,
+   "profit": null,
+   "note": null,
+   "role": "main",
+   "stat_line": "Al Feiha's home games have stayed under 3.5 in 2 of 7, Al Nassr's away games in 3 of 7."
+  },
+  {
+   "id": "t_8620736_bet_builder_builder",
+   "published_at": "2026-12-14T08:11:13+00:00",
+   "match_id": 8620736,
+   "season_id": 17426,
+   "competition": "Saudi Arabia Professional League",
+   "tier": 2,
+   "home": "Al Feiha",
+   "away": "Al Nassr",
+   "kickoff": "2026-12-16T17:30:00+00:00",
+   "kickoff_unix": 1797442200,
+   "market": "bet_builder",
+   "selection": [
+    {
+     "market": "1x2",
+     "selection": "away",
+     "line": null
+    },
+    {
+     "market": "goals",
+     "selection": "over",
+     "line": 1.5
+    },
+    {
+     "market": "team_total",
+     "selection": "home_under",
+     "line": 1.5
+    }
+   ],
+   "line": null,
+   "price": 2.95,
+   "model_prob": 0.3388,
+   "edge": -0.0002,
+   "evidence": "Al Nassr to win + Over 1.5 goals + Al Feiha under 1.5 goals",
+   "status": "pending",
+   "result": null,
+   "settled_at": null,
+   "profit": null,
+   "note": null,
+   "price_source": "model_fair",
+   "role": "builder",
+   "naive_prob": 0.258,
+   "leg_detail": [
+    {
+     "label": "Al Nassr to win",
+     "prob": 0.4755,
+     "adds": 0.85
+    },
+    {
+     "label": "Over 1.5 goals",
+     "prob": 0.7827,
+     "adds": 0.58
+    },
+    {
+     "label": "Al Feiha under 1.5 goals",
+     "prob": 0.6931,
+     "adds": 0.4
+    }
+   ],
+   "correlation_effect": 31.3,
+   "stat_line": "Al Feiha's home games have gone over 1.5 in 7 of 7, Al Nassr's away games in 6 of 7."
+  },
+  {
+   "id": "t_8620737_goals_2p5_under",
+   "published_at": "2026-12-14T08:11:13+00:00",
+   "match_id": 8620737,
+   "season_id": 17426,
+   "competition": "Saudi Arabia Professional League",
+   "tier": 2,
+   "home": "Al Shabab",
+   "away": "Neom SC",
+   "kickoff": "2026-12-16T14:45:00+00:00",
+   "kickoff_unix": 1797432300,
+   "market": "goals",
+   "selection": "under",
+   "line": 2.5,
+   "price": 2.1,
+   "model_prob": 0.6482,
+   "edge": 0.172,
+   "evidence": "Under 2.5 goals",
+   "status": "pending",
+   "result": null,
+   "settled_at": null,
+   "profit": null,
+   "note": null,
+   "role": "main",
+   "stat_line": "Al Shabab's home games have stayed under 2.5 in 3 of 8, Neom SC's away games in 6 of 7."
+  },
+  {
+   "id": "t_8620737_bet_builder_builder",
+   "published_at": "2026-12-14T08:11:13+00:00",
+   "match_id": 8620737,
+   "season_id": 17426,
+   "competition": "Saudi Arabia Professional League",
+   "tier": 2,
+   "home": "Al Shabab",
+   "away": "Neom SC",
+   "kickoff": "2026-12-16T14:45:00+00:00",
+   "kickoff_unix": 1797432300,
+   "market": "bet_builder",
+   "selection": [
+    {
+     "market": "1x2",
+     "selection": "home",
+     "line": null
+    },
+    {
+     "market": "goals",
+     "selection": "under",
+     "line": 3.5
+    }
+   ],
+   "line": null,
+   "price": 2.78,
+   "model_prob": 0.36,
+   "edge": 0.0003,
+   "evidence": "Al Shabab to win + Under 3.5 goals",
+   "status": "pending",
+   "result": null,
+   "settled_at": null,
+   "profit": null,
+   "note": null,
+   "price_source": "model_fair",
+   "role": "builder",
+   "naive_prob": 0.378,
+   "leg_detail": [
+    {
+     "label": "Al Shabab to win",
+     "prob": 0.4512,
+     "adds": 1.58
+    },
+    {
+     "label": "Under 3.5 goals",
+     "prob": 0.8377,
+     "adds": 0.56
+    }
+   ],
+   "correlation_effect": -4.8,
+   "stat_line": "Al Shabab's home games have stayed under 3.5 in 4 of 8, Neom SC's away games in 7 of 7."
+  },
+  {
+   "id": "t_8620737_goals_3p5_under",
+   "published_at": "2026-12-14T08:11:13+00:00",
+   "match_id": 8620737,
+   "season_id": 17426,
+   "competition": "Saudi Arabia Professional League",
+   "tier": 2,
+   "home": "Al Shabab",
+   "away": "Neom SC",
+   "kickoff": "2026-12-16T14:45:00+00:00",
+   "kickoff_unix": 1797432300,
+   "market": "goals",
+   "selection": "under",
+   "line": 3.5,
+   "price": 1.4,
+   "model_prob": 0.8377,
+   "edge": 0.1234,
+   "evidence": "Under 3.5 goals",
+   "status": "pending",
+   "result": null,
+   "settled_at": null,
+   "profit": null,
+   "note": null,
+   "role": "banker",
+   "stat_line": "Al Shabab's home games have stayed under 3.5 in 4 of 8, Neom SC's away games in 7 of 7."
+  },
+  {
+   "id": "t_8744598_goals_2p5_under",
+   "published_at": "2026-12-14T11:19:18+00:00",
+   "match_id": 8744598,
+   "season_id": 17111,
+   "competition": "England League Cup",
+   "tier": 1,
+   "home": "Crystal Palace",
+   "away": "Sunderland",
+   "kickoff": "2026-12-16T19:30:00+00:00",
+   "kickoff_unix": 1797449400,
+   "market": "goals",
+   "selection": "under",
+   "line": 2.5,
+   "price": 1.85,
+   "model_prob": 0.5448,
+   "edge": 0.0043,
+   "evidence": "Under 2.5 goals",
+   "status": "pending",
+   "result": null,
+   "settled_at": null,
+   "profit": null,
+   "note": null,
+   "role": "main",
+   "stat_line": null
+  },
+  {
+   "id": "t_8620671_goals_2p5_over",
+   "published_at": "2026-12-14T12:20:54+00:00",
+   "match_id": 8620671,
+   "season_id": 17426,
+   "competition": "Saudi Arabia Professional League",
+   "tier": 2,
+   "home": "Al Fateh",
+   "away": "Al Kholood",
+   "kickoff": "2026-12-16T14:30:00+00:00",
+   "kickoff_unix": 1797431400,
+   "market": "goals",
+   "selection": "over",
+   "line": 2.5,
+   "price": 1.5,
+   "model_prob": 0.6187,
+   "edge": -0.048,
+   "evidence": "Over 2.5 goals",
+   "status": "pending",
+   "result": null,
+   "settled_at": null,
+   "profit": null,
+   "note": null,
+   "role": "main",
+   "stat_line": "Al Fateh's home games have gone over 2.5 in 4 of 7, Al Kholood's away games in 4 of 8."
+  }
+ ]
+}

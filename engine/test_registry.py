@@ -1,0 +1,69 @@
+import time
+import unittest
+from unittest.mock import patch
+
+import build_registry
+import market_anchor
+import pipeline
+
+
+class RegistryTest(unittest.TestCase):
+    def test_calendar_switch_and_lower_new_id(self):
+        def league(country, name, seasons):
+            return dict(country=country, name=name,
+                        season=[dict(year=y, id=i) for y, i in seasons])
+
+        data = [
+            league("Kenya", "Kenya Kenyan Premier League", [(20252026, 17959), (20262027, 17940)]),
+            league("Argentina", "Argentina Primera Division", [(20202021, 100), (2026, 90)]),
+            league("International", "International AFC Asian Cup", [(2027, 45)]),
+        ]
+        for country in ("Congo DR", "Benin", "Mauritius"):
+            data.append(league(country, country, [(2026, 1)]))
+        result = build_registry.registry(data)
+        self.assertEqual(result["count"], 3)
+        by_country = {lg["country"]: lg for lg in result["leagues"]}
+        kenya = by_country["Kenya"]
+        self.assertEqual(kenya["current_season_id"], 17940)
+        self.assertEqual(kenya["previous_season_id"], 17959)
+        self.assertEqual(kenya["slug"], "kenya-premier-league")
+        self.assertEqual(kenya["page"], "/football/kenya/kenya-premier-league/")
+        self.assertEqual(by_country["Argentina"]["current_season_id"], 90)
+        self.assertTrue(by_country["International"]["deferred"])
+
+    def test_registry(self):
+        leagues = pipeline.load_leagues()
+        self.assertEqual(len(set(lg["slug"] for lg in leagues)), len(leagues))
+        self.assertFalse(any(lg["country"] in build_registry.DEFERRED for lg in leagues))
+        self.assertEqual({lg["page"] for lg in leagues if lg.get("page")},
+                         {page for _, page in build_registry.DOMESTIC_PAGES.values()})
+
+    def test_no_result_price_no_page_even_if_other_odds_exist(self):
+        fx = dict(status="incomplete", date_unix=time.time() + 3600,
+                  odds_ft_1=2, odds_ft_x=3, odds_ft_2=4, odds_btts_yes=1.6)
+        for missing in (0, 1, None, "NaN", "inf"):
+            self.assertFalse(pipeline.priced(dict(fx, odds_ft_1=missing)))
+        with patch.object(pipeline, "season_matches") as matches, patch.object(pipeline.model, "DixonColes") as dc:
+            matches.return_value = [dict(status="complete")] * 40 + [dict(fx, odds_ft_x=0)]
+            sid = pipeline.load_leagues()[0]["current_season_id"]
+            self.assertEqual(pipeline.run(only_season=sid, dry_run=True, verbose=False), [])
+            dc.assert_not_called()
+            matches.return_value = [dict(status="complete")] * 39 + [fx]
+            self.assertEqual(pipeline.run(only_season=sid, dry_run=True, verbose=False), [])
+            dc.assert_not_called()
+
+    def test_comparison_preferred_and_complete_feed_line_used_if_missing(self):
+        fx = dict(odds_ft_1=2, odds_ft_x=3, odds_ft_2=4, odds_ft_under25=2, odds_ft_over25=2)
+        ft, under, nf, nt = market_anchor.targets(pipeline.anchor_quotes(fx, None))
+        self.assertEqual((nf, nt, under), (1, 1, .5))
+        self.assertAlmostEqual(ft[0], 6/13)
+        comparison = {"FT Result": {key: {"a": 3} for key in ("Home", "Draw", "Away")}}
+        ft, _, _, _ = market_anchor.targets(pipeline.anchor_quotes(fx, comparison))
+        self.assertAlmostEqual(ft[0], 1/3)
+        self.assertNotIn("Goals Over/Under", comparison)
+
+    def test_match_pagination(self):
+        with patch.object(pipeline.footystats, "get", side_effect=[
+            {"data": [1], "pager": {"max_page": 2}}, {"data": [2]}
+        ]):
+            self.assertEqual(pipeline.season_matches(1), [1, 2])

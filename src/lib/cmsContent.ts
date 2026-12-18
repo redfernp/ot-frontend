@@ -1,3 +1,4 @@
+import { BEST_BETS_HUB } from "@/lib/strongTips";
 import { affiliateLinks } from "@/lib/affiliateLinks";
 // astro:env schema (see astro.config.mjs). Using these imports rather than
 // import.meta.env ensures the values are available to the SSR worker at
@@ -71,6 +72,11 @@ export function rewriteCmsLink(url?: string | null) {
   return url;
 }
 
+// Menu links and editorial links can outlive the old WordPress page.
+function footballPath(path: string) {
+  return path.replace(/^\/football-best-bets-today\/?(?=[?#]|$)/, BEST_BETS_HUB);
+}
+
 // WP menu items return absolute URLs to the Cloudways origin. For internal
 // links we want relative paths so they survive any future domain change
 // without rewriting. External URLs (e.g. affiliate links) stay absolute.
@@ -83,10 +89,10 @@ export function cmsLinkToPath(url?: string | null) {
     const parsed = new URL(url);
 
     if (knownCmsOrigins().has(parsed.origin)) {
-      return `${parsed.pathname}${parsed.search}${parsed.hash}`;
+      return footballPath(`${parsed.pathname}${parsed.search}${parsed.hash}`);
     }
   } catch {
-    return url;
+    return footballPath(url);
   }
 
   return url;
@@ -127,7 +133,21 @@ function rewriteCmsLinksInHtml(html: string) {
     if (origin === target) continue;
     out = out.split(origin).join(target);
   }
-  return out;
+  // The old football hub served the match result list. Only migrate links
+  // to that hub, leaving named guides and other sports at their own URLs.
+  if (/1x2/i.test(out)) {
+    out = out.replace(/<a\b([^>]*)>([\s\S]*?)<\/a>/gi, (anchor, attrs: string, body: string) => {
+      if (!/1x2/i.test(body.replace(/<[^>]*>/g, ""))) return anchor;
+      const updated = attrs.replace(/(\s+href\s*=\s*)(["'])(.*?)\2/i, (original, prefix, quote, url) => {
+        const path = cmsLinkToPath(url);
+        if (!path || !/^\/football\/?(?:[?#]|$)/.test(path)) return original;
+        return prefix + quote + path.replace(/^\/football\/?/, "/football-1x2-tips/") + quote;
+      });
+      return `<a${updated}>${body}</a>`;
+    });
+  }
+  return out.replace(/(\bhref\s*=\s*["'])([^"']*\/football-best-bets-today\/?(?:[?#][^"']*)?)(?=["'])/gi,
+    (_, prefix, url) => prefix + (cmsLinkToPath(url) ?? url));
 }
 
 // Single-call rewriter for WP-authored HTML content. Handles:

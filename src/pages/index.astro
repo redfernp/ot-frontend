@@ -51,7 +51,10 @@ const homeSportTiles = (mainNav?.menuItems ?? [])
     label: toTitleCase(item.label),
     path: cmsLinkToPath(item.url) ?? "",
   }))
-  .filter((tile) => sportPathPattern.test(tile.path));
+  .filter((tile) => sportPathPattern.test(tile.path))
+  // Legacy best bets menu entries now resolve to the football hub too.
+  .filter((tile, index, tiles) => tile.path !== "/football/" ||
+    index === tiles.findIndex(other => other.path === tile.path));
 
 // Leagues band: shared with the sub-category sidebar — single source in WP.
 const popularLeaguesMenu = await getMenu("popular-leagues");

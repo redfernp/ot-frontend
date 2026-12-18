@@ -1,0 +1,1395 @@
+{
+ "date": "2026-12-14",
+ "tips": [
+  {
+   "id": "t_8557796_goals_2p5_under",
+   "published_at": "2026-12-14T08:10:30+00:00",
+   "match_id": 8557796,
+   "season_id": 17146,
+   "competition": "England Premier League",
+   "tier": 1,
+   "home": "Hull City",
+   "away": "Tottenham Hotspur",
+   "kickoff": "2026-12-14T20:00:00+00:00",
+   "kickoff_unix": 1797278400,
+   "market": "goals",
+   "selection": "under",
+   "line": 2.5,
+   "price": 1.9,
+   "model_prob": 0.7024,
+   "edge": 0.1761,
+   "evidence": "Under 2.5 goals",
+   "status": "pending",
+   "result": null,
+   "settled_at": null,
+   "profit": null,
+   "note": null,
+   "role": "main",
+   "stat_line": "Hull City's home games have stayed under 2.5 in 5 of 7, Tottenham Hotspur's away games in 5 of 6."
+  },
+  {
+   "id": "t_8557796_bet_builder_builder",
+   "published_at": "2026-12-14T08:10:30+00:00",
+   "match_id": 8557796,
+   "season_id": 17146,
+   "competition": "England Premier League",
+   "tier": 1,
+   "home": "Hull City",
+   "away": "Tottenham Hotspur",
+   "kickoff": "2026-12-14T20:00:00+00:00",
+   "kickoff_unix": 1797278400,
+   "market": "bet_builder",
+   "selection": [
+    {
+     "market": "1x2",
+     "selection": "home",
+     "line": null
+    },
+    {
+     "market": "goals",
+     "selection": "under",
+     "line": 3.5
+    }
+   ],
+   "line": null,
+   "price": 2.79,
+   "model_prob": 0.3583,
+   "edge": -0.0001,
+   "evidence": "Hull City to win + Under 3.5 goals",
+   "status": "pending",
+   "result": null,
+   "settled_at": null,
+   "profit": null,
+   "note": null,
+   "price_source": "model_fair",
+   "role": "builder",
+   "naive_prob": 0.3707,
+   "leg_detail": [
+    {
+     "label": "Hull City to win",
+     "prob": 0.4242,
+     "adds": 1.65
+    },
+    {
+     "label": "Under 3.5 goals",
+     "prob": 0.8739,
+     "adds": 0.43
+    }
+   ],
+   "correlation_effect": -3.3,
+   "stat_line": "Hull City's home games have stayed under 3.5 in 5 of 7, Tottenham Hotspur's away games in 6 of 6."
+  },
+  {
+   "id": "t_8544993_goals_2p5_over",
+   "published_at": "2026-12-14T08:10:41+00:00",
+   "match_id": 8544993,
+   "season_id": 17084,
+   "competition": "Italy Serie A",
+   "tier": 1,
+   "home": "Atalanta",
+   "away": "Genoa",
+   "kickoff": "2026-12-14T17:30:00+00:00",
+   "kickoff_unix": 1797269400,
+   "market": "goals",
+   "selection": "over",
+   "line": 2.5,
+   "price": 1.7,
+   "model_prob": 0.5747,
+   "edge": -0.0135,
+   "evidence": "Over 2.5 goals",
+   "status": "pending",
+   "result": null,
+   "settled_at": null,
+   "profit": null,
+   "note": null,
+   "role": "main",
+   "stat_line": "Atalanta's home games have gone over 2.5 in 6 of 7, Genoa's away games in 3 of 6."
+  },
+  {
+   "id": "t_8544993_bet_builder_builder",
+   "published_at": "2026-12-14T08:10:41+00:00",
+   "match_id": 8544993,
+   "season_id": 17084,
+   "competition": "Italy Serie A",
+   "tier": 1,
+   "home": "Atalanta",
+   "away": "Genoa",
+   "kickoff": "2026-12-14T17:30:00+00:00",
+   "kickoff_unix": 1797269400,
+   "market": "bet_builder",
+   "selection": [
+    {
+     "market": "1x2",
+     "selection": "home",
+     "line": null
+    },
+    {
+     "market": "goals",
+     "selection": "over",
+     "line": 1.5
+    },
+    {
+     "market": "team_total",
+     "selection": "away_under",
+     "line": 1.5
+    }
+   ],
+   "line": null,
+   "price": 2.61,
+   "model_prob": 0.3834,
+   "edge": 0.0003,
+   "evidence": "Atalanta to win + Over 1.5 goals + Genoa under 1.5 goals",
+   "status": "pending",
+   "result": null,
+   "settled_at": null,
+   "profit": null,
+   "note": null,
+   "price_source": "model_fair",
+   "role": "builder",
+   "naive_prob": 0.3036,
+   "leg_detail": [
+    {
+     "label": "Atalanta to win",
+     "prob": 0.5619,
+     "adds": 0.49
+    },
+    {
+     "label": "Over 1.5 goals",
+     "prob": 0.7837,
+     "adds": 0.58
+    },
+    {
+     "label": "Genoa under 1.5 goals",
+     "prob": 0.6895,
+     "adds": 0.4
+    }
+   ],
+   "correlation_effect": 26.3,
+   "stat_line": "Atalanta's home games have gone over 1.5 in 6 of 7, Genoa's away games in 5 of 6."
+  },
+  {
+   "id": "t_8545197_goals_2p5_over",
+   "published_at": "2026-12-14T08:10:41+00:00",
+   "match_id": 8545197,
+   "season_id": 17084,
+   "competition": "Italy Serie A",
+   "tier": 1,
+   "home": "Juventus",
+   "away": "Monza",
+   "kickoff": "2026-12-14T19:45:00+00:00",
+   "kickoff_unix": 1797277500,
+   "market": "goals",
+   "selection": "over",
+   "line": 2.5,
+   "price": 1.72,
+   "model_prob": 0.6124,
+   "edge": 0.031,
+   "evidence": "Over 2.5 goals",
+   "status": "pending",
+   "result": null,
+   "settled_at": null,
+   "profit": null,
+   "note": null,
+   "role": "main",
+   "stat_line": "Juventus's home games have gone over 2.5 in 3 of 7, Monza's away games in 6 of 7."
+  },
+  {
+   "id": "t_8545197_bet_builder_builder",
+   "published_at": "2026-12-14T08:10:41+00:00",
+   "match_id": 8545197,
+   "season_id": 17084,
+   "competition": "Italy Serie A",
+   "tier": 1,
+   "home": "Juventus",
+   "away": "Monza",
+   "kickoff": "2026-12-14T19:45:00+00:00",
+   "kickoff_unix": 1797277500,
+   "market": "bet_builder",
+   "selection": [
+    {
+     "market": "1x2",
+     "selection": "home",
+     "line": null
+    },
+    {
+     "market": "btts",
+     "selection": "no",
+     "line": null
+    },
+    {
+     "market": "goals",
+     "selection": "under",
+     "line": 3.5
+    }
+   ],
+   "line": null,
+   "price": 3.73,
+   "model_prob": 0.2682,
+   "edge": 0.0001,
+   "evidence": "Juventus to win + Both teams to score: no + Under 3.5 goals",
+   "status": "pending",
+   "result": null,
+   "settled_at": null,
+   "profit": null,
+   "note": null,
+   "price_source": "model_fair",
+   "role": "builder",
+   "naive_prob": 0.1742,
+   "leg_detail": [
+    {
+     "label": "Juventus to win",
+     "prob": 0.639,
+     "adds": 1.13
+    },
+    {
+     "label": "Both teams to score: no",
+     "prob": 0.4465,
+     "adds": 1.01
+    },
+    {
+     "label": "Under 3.5 goals",
+     "prob": 0.6107,
+     "adds": 0.68
+    }
+   ],
+   "correlation_effect": 53.9,
+   "stat_line": "Juventus have won 5 of 7 at home; Monza have lost 6 of 7 away."
+  },
+  {
+   "id": "t_8570460_goals_2p5_under",
+   "published_at": "2026-12-14T08:10:49+00:00",
+   "match_id": 8570460,
+   "season_id": 17199,
+   "competition": "Spain La Liga",
+   "tier": 1,
+   "home": "RCD Espanyol",
+   "away": "Celta de Vigo",
+   "kickoff": "2026-12-14T20:00:00+00:00",
+   "kickoff_unix": 1797278400,
+   "market": "goals",
+   "selection": "under",
+   "line": 2.5,
+   "price": 1.74,
+   "model_prob": 0.7516,
+   "edge": 0.1769,
+   "evidence": "Under 2.5 goals",
+   "status": "pending",
+   "result": null,
+   "settled_at": null,
+   "profit": null,
+   "note": null,
+   "role": "main",
+   "stat_line": "RCD Espanyol's home games have stayed under 2.5 in 4 of 7, Celta de Vigo's away games in 4 of 7."
+  },
+  {
+   "id": "t_8570460_bet_builder_builder",
+   "published_at": "2026-12-14T08:10:49+00:00",
+   "match_id": 8570460,
+   "season_id": 17199,
+   "competition": "Spain La Liga",
+   "tier": 1,
+   "home": "RCD Espanyol",
+   "away": "Celta de Vigo",
+   "kickoff": "2026-12-14T20:00:00+00:00",
+   "kickoff_unix": 1797278400,
+   "market": "bet_builder",
+   "selection": [
+    {
+     "market": "1x2",
+     "selection": "home",
+     "line": null
+    },
+    {
+     "market": "goals",
+     "selection": "under",
+     "line": 3.5
+    }
+   ],
+   "line": null,
+   "price": 2.78,
+   "model_prob": 0.3592,
+   "edge": -0.0005,
+   "evidence": "RCD Espanyol to win + Under 3.5 goals",
+   "status": "pending",
+   "result": null,
+   "settled_at": null,
+   "profit": null,
+   "note": null,
+   "price_source": "model_fair",
+   "role": "builder",
+   "naive_prob": 0.3723,
+   "leg_detail": [
+    {
+     "label": "RCD Espanyol to win",
+     "prob": 0.4121,
+     "adds": 1.68
+    },
+    {
+     "label": "Under 3.5 goals",
+     "prob": 0.9036,
+     "adds": 0.36
+    }
+   ],
+   "correlation_effect": -3.5,
+   "stat_line": "RCD Espanyol's home games have stayed under 3.5 in 6 of 7, Celta de Vigo's away games in 6 of 7."
+  },
+  {
+   "id": "t_8570460_goals_3p5_under",
+   "published_at": "2026-12-14T08:10:49+00:00",
+   "match_id": 8570460,
+   "season_id": 17199,
+   "competition": "Spain La Liga",
+   "tier": 1,
+   "home": "RCD Espanyol",
+   "away": "Celta de Vigo",
+   "kickoff": "2026-12-14T20:00:00+00:00",
+   "kickoff_unix": 1797278400,
+   "market": "goals",
+   "selection": "under",
+   "line": 3.5,
+   "price": 1.28,
+   "model_prob": 0.9036,
+   "edge": 0.1223,
+   "evidence": "Under 3.5 goals",
+   "status": "pending",
+   "result": null,
+   "settled_at": null,
+   "profit": null,
+   "note": null,
+   "role": "banker",
+   "stat_line": "RCD Espanyol's home games have stayed under 3.5 in 6 of 7, Celta de Vigo's away games in 6 of 7."
+  },
+  {
+   "id": "t_8546258_goals_3p5_under",
+   "published_at": "2026-12-14T08:10:55+00:00",
+   "match_id": 8546258,
+   "season_id": 17087,
+   "competition": "Croatia Prva HNL",
+   "tier": 2,
+   "home": "Lokomotiva Zagreb",
+   "away": "Dinamo Zagreb",
+   "kickoff": "2026-12-14T17:00:00+00:00",
+   "kickoff_unix": 1797267600,
+   "market": "goals",
+   "selection": "under",
+   "line": 3.5,
+   "price": 1.77,
+   "model_prob": 0.6099,
+   "edge": 0.0449,
+   "evidence": "Under 3.5 goals",
+   "status": "pending",
+   "result": null,
+   "settled_at": null,
+   "profit": null,
+   "note": null,
+   "role": "main",
+   "stat_line": "Lokomotiva Zagreb's home games have stayed under 3.5 in 6 of 8, Dinamo Zagreb's away games in 4 of 8."
+  },
+  {
+   "id": "t_8546258_bet_builder_builder",
+   "published_at": "2026-12-14T08:10:55+00:00",
+   "match_id": 8546258,
+   "season_id": 17087,
+   "competition": "Croatia Prva HNL",
+   "tier": 2,
+   "home": "Lokomotiva Zagreb",
+   "away": "Dinamo Zagreb",
+   "kickoff": "2026-12-14T17:00:00+00:00",
+   "kickoff_unix": 1797267600,
+   "market": "bet_builder",
+   "selection": [
+    {
+     "market": "1x2",
+     "selection": "away",
+     "line": null
+    },
+    {
+     "market": "goals",
+     "selection": "over",
+     "line": 1.5
+    },
+    {
+     "market": "team_total",
+     "selection": "home_under",
+     "line": 1.5
+    }
+   ],
+   "line": null,
+   "price": 2.6,
+   "model_prob": 0.3845,
+   "edge": -0.0001,
+   "evidence": "Dinamo Zagreb to win + Over 1.5 goals + Lokomotiva Zagreb under 1.5 goals",
+   "status": "pending",
+   "result": null,
+   "settled_at": null,
+   "profit": null,
+   "note": null,
+   "price_source": "model_fair",
+   "role": "builder",
+   "naive_prob": 0.3025,
+   "leg_detail": [
+    {
+     "label": "Dinamo Zagreb to win",
+     "prob": 0.5734,
+     "adds": 0.42
+    },
+    {
+     "label": "Over 1.5 goals",
+     "prob": 0.7995,
+     "adds": 0.57
+    },
+    {
+     "label": "Lokomotiva Zagreb under 1.5 goals",
+     "prob": 0.6598,
+     "adds": 0.45
+    }
+   ],
+   "correlation_effect": 27.1,
+   "stat_line": "Lokomotiva Zagreb's home games have gone over 1.5 in 6 of 8, Dinamo Zagreb's away games in 7 of 8."
+  },
+  {
+   "id": "t_8560466_btts_yes",
+   "published_at": "2026-12-14T08:10:57+00:00",
+   "match_id": 8560466,
+   "season_id": 17157,
+   "competition": "Czech Republic First League",
+   "tier": 2,
+   "home": "Teplice",
+   "away": "Sparta Praha",
+   "kickoff": "2026-12-14T18:00:00+00:00",
+   "kickoff_unix": 1797271200,
+   "market": "btts",
+   "selection": "yes",
+   "line": null,
+   "price": 1.62,
+   "model_prob": 0.625,
+   "edge": 0.0077,
+   "evidence": "Both teams to score",
+   "status": "pending",
+   "result": null,
+   "settled_at": null,
+   "profit": null,
+   "note": null,
+   "role": "main",
+   "stat_line": "Both teams have scored in 5 of Teplice's 9 at home and 3 of Sparta Praha's 9 away."
+  },
+  {
+   "id": "t_8560466_bet_builder_builder",
+   "published_at": "2026-12-14T08:10:57+00:00",
+   "match_id": 8560466,
+   "season_id": 17157,
+   "competition": "Czech Republic First League",
+   "tier": 2,
+   "home": "Teplice",
+   "away": "Sparta Praha",
+   "kickoff": "2026-12-14T18:00:00+00:00",
+   "kickoff_unix": 1797271200,
+   "market": "bet_builder",
+   "selection": [
+    {
+     "market": "1x2",
+     "selection": "away",
+     "line": null
+    },
+    {
+     "market": "goals",
+     "selection": "over",
+     "line": 1.5
+    },
+    {
+     "market": "team_total",
+     "selection": "home_under",
+     "line": 1.5
+    }
+   ],
+   "line": null,
+   "price": 3.46,
+   "model_prob": 0.2887,
+   "edge": -0.0003,
+   "evidence": "Sparta Praha to win + Over 1.5 goals + Teplice under 1.5 goals",
+   "status": "pending",
+   "result": null,
+   "settled_at": null,
+   "profit": null,
+   "note": null,
+   "price_source": "model_fair",
+   "role": "builder",
+   "naive_prob": 0.2023,
+   "leg_detail": [
+    {
+     "label": "Sparta Praha to win",
+     "prob": 0.4135,
+     "adds": 1.07
+    },
+    {
+     "label": "Over 1.5 goals",
+     "prob": 0.8247,
+     "adds": 0.59
+    },
+    {
+     "label": "Teplice under 1.5 goals",
+     "prob": 0.5933,
+     "adds": 0.64
+    }
+   ],
+   "correlation_effect": 42.7,
+   "stat_line": "Teplice's home games have gone over 1.5 in 8 of 9, Sparta Praha's away games in 7 of 9."
+  },
+  {
+   "id": "t_8560644_1x2_away",
+   "published_at": "2026-12-14T08:10:57+00:00",
+   "match_id": 8560644,
+   "season_id": 17157,
+   "competition": "Czech Republic First League",
+   "tier": 2,
+   "home": "Zlín",
+   "away": "Viktoria Plzeň",
+   "kickoff": "2026-12-14T16:00:00+00:00",
+   "kickoff_unix": 1797264000,
+   "market": "1x2",
+   "selection": "away",
+   "line": null,
+   "price": 1.53,
+   "model_prob": 0.6109,
+   "edge": -0.0427,
+   "evidence": "Viktoria Plzeň to win",
+   "status": "pending",
+   "result": null,
+   "settled_at": null,
+   "profit": null,
+   "note": null,
+   "role": "main",
+   "stat_line": "Viktoria Plzeň have won 4 of 8 away; Zlín have lost 8 of 9 at home."
+  },
+  {
+   "id": "t_8560644_bet_builder_builder",
+   "published_at": "2026-12-14T08:10:57+00:00",
+   "match_id": 8560644,
+   "season_id": 17157,
+   "competition": "Czech Republic First League",
+   "tier": 2,
+   "home": "Zlín",
+   "away": "Viktoria Plzeň",
+   "kickoff": "2026-12-14T16:00:00+00:00",
+   "kickoff_unix": 1797264000,
+   "market": "bet_builder",
+   "selection": [
+    {
+     "market": "1x2",
+     "selection": "away",
+     "line": null
+    },
+    {
+     "market": "btts",
+     "selection": "no",
+     "line": null
+    },
+    {
+     "market": "goals",
+     "selection": "under",
+     "line": 3.5
+    }
+   ],
+   "line": null,
+   "price": 3.77,
+   "model_prob": 0.2652,
+   "edge": -0.0001,
+   "evidence": "Viktoria Plzeň to win + Both teams to score: no + Under 3.5 goals",
+   "status": "pending",
+   "result": null,
+   "settled_at": null,
+   "profit": null,
+   "note": null,
+   "price_source": "model_fair",
+   "role": "builder",
+   "naive_prob": 0.1815,
+   "leg_detail": [
+    {
+     "label": "Viktoria Plzeň to win",
+     "prob": 0.6109,
+     "adds": 1.23
+    },
+    {
+     "label": "Both teams to score: no",
+     "prob": 0.4544,
+     "adds": 1.03
+    },
+    {
+     "label": "Under 3.5 goals",
+     "prob": 0.6538,
+     "adds": 0.68
+    }
+   ],
+   "correlation_effect": 46.1,
+   "stat_line": "Zlín's home games have stayed under 3.5 in 8 of 9, Viktoria Plzeň's away games in 5 of 8."
+  },
+  {
+   "id": "t_8551480_goals_2p5_under",
+   "published_at": "2026-12-14T08:11:00+00:00",
+   "match_id": 8551480,
+   "season_id": 17117,
+   "competition": "France Ligue 2",
+   "tier": 2,
+   "home": "Sochaux",
+   "away": "Montpellier",
+   "kickoff": "2026-12-14T19:45:00+00:00",
+   "kickoff_unix": 1797277500,
+   "market": "goals",
+   "selection": "under",
+   "line": 2.5,
+   "price": 1.8,
+   "model_prob": 0.7362,
+   "edge": 0.1806,
+   "evidence": "Under 2.5 goals",
+   "status": "pending",
+   "result": null,
+   "settled_at": null,
+   "profit": null,
+   "note": null,
+   "role": "main",
+   "stat_line": "Sochaux's home games have stayed under 2.5 in 3 of 6, Montpellier's away games in 4 of 7."
+  },
+  {
+   "id": "t_8551480_bet_builder_builder",
+   "published_at": "2026-12-14T08:11:01+00:00",
+   "match_id": 8551480,
+   "season_id": 17117,
+   "competition": "France Ligue 2",
+   "tier": 2,
+   "home": "Sochaux",
+   "away": "Montpellier",
+   "kickoff": "2026-12-14T19:45:00+00:00",
+   "kickoff_unix": 1797277500,
+   "market": "bet_builder",
+   "selection": [
+    {
+     "market": "1x2",
+     "selection": "away",
+     "line": null
+    },
+    {
+     "market": "goals",
+     "selection": "under",
+     "line": 3.5
+    }
+   ],
+   "line": null,
+   "price": 2.54,
+   "model_prob": 0.3935,
+   "edge": -0.0002,
+   "evidence": "Montpellier to win + Under 3.5 goals",
+   "status": "pending",
+   "result": null,
+   "settled_at": null,
+   "profit": null,
+   "note": null,
+   "price_source": "model_fair",
+   "role": "builder",
+   "naive_prob": 0.4019,
+   "leg_detail": [
+    {
+     "label": "Montpellier to win",
+     "prob": 0.4492,
+     "adds": 1.42
+    },
+    {
+     "label": "Under 3.5 goals",
+     "prob": 0.8946,
+     "adds": 0.32
+    }
+   ],
+   "correlation_effect": -2.1,
+   "stat_line": "Sochaux's home games have stayed under 3.5 in 4 of 6, Montpellier's away games in 6 of 7."
+  },
+  {
+   "id": "t_8551480_btts_no",
+   "published_at": "2026-12-14T08:11:01+00:00",
+   "match_id": 8551480,
+   "season_id": 17117,
+   "competition": "France Ligue 2",
+   "tier": 2,
+   "home": "Sochaux",
+   "away": "Montpellier",
+   "kickoff": "2026-12-14T19:45:00+00:00",
+   "kickoff_unix": 1797277500,
+   "market": "btts",
+   "selection": "no",
+   "line": null,
+   "price": 2.0,
+   "model_prob": 0.682,
+   "edge": 0.182,
+   "evidence": "Both teams to score: no",
+   "status": "pending",
+   "result": null,
+   "settled_at": null,
+   "profit": null,
+   "note": null,
+   "role": "banker",
+   "stat_line": "One side has failed to score in 3 of Sochaux's 6 at home and 5 of Montpellier's 7 away."
+  },
+  {
+   "id": "t_8603850_btts_yes",
+   "published_at": "2026-12-14T08:11:03+00:00",
+   "match_id": 8603850,
+   "season_id": 17356,
+   "competition": "Greece Super League",
+   "tier": 2,
+   "home": "Kifisia",
+   "away": "OFI",
+   "kickoff": "2026-12-14T17:00:00+00:00",
+   "kickoff_unix": 1797267600,
+   "market": "btts",
+   "selection": "yes",
+   "line": null,
+   "price": 1.73,
+   "model_prob": 0.5699,
+   "edge": -0.0081,
+   "evidence": "Both teams to score",
+   "status": "pending",
+   "result": null,
+   "settled_at": null,
+   "profit": null,
+   "note": null,
+   "role": "main",
+   "stat_line": "Both teams have scored in 4 of Kifisia's 6 at home and 2 of OFI's 6 away."
+  },
+  {
+   "id": "t_8603850_bet_builder_builder",
+   "published_at": "2026-12-14T08:11:03+00:00",
+   "match_id": 8603850,
+   "season_id": 17356,
+   "competition": "Greece Super League",
+   "tier": 2,
+   "home": "Kifisia",
+   "away": "OFI",
+   "kickoff": "2026-12-14T17:00:00+00:00",
+   "kickoff_unix": 1797267600,
+   "market": "bet_builder",
+   "selection": [
+    {
+     "market": "1x2",
+     "selection": "home",
+     "line": null
+    },
+    {
+     "market": "goals",
+     "selection": "over",
+     "line": 1.5
+    },
+    {
+     "market": "team_total",
+     "selection": "away_under",
+     "line": 1.5
+    }
+   ],
+   "line": null,
+   "price": 3.07,
+   "model_prob": 0.3261,
+   "edge": 0.0004,
+   "evidence": "Kifisia to win + Over 1.5 goals + OFI under 1.5 goals",
+   "status": "pending",
+   "result": null,
+   "settled_at": null,
+   "profit": null,
+   "note": null,
+   "price_source": "model_fair",
+   "role": "builder",
+   "naive_prob": 0.2448,
+   "leg_detail": [
+    {
+     "label": "Kifisia to win",
+     "prob": 0.4571,
+     "adds": 0.93
+    },
+    {
+     "label": "Over 1.5 goals",
+     "prob": 0.7854,
+     "adds": 0.59
+    },
+    {
+     "label": "OFI under 1.5 goals",
+     "prob": 0.6818,
+     "adds": 0.43
+    }
+   ],
+   "correlation_effect": 33.2,
+   "stat_line": "Kifisia's home games have gone over 1.5 in 5 of 6, OFI's away games in 4 of 6."
+  },
+  {
+   "id": "t_8550421_goals_2p5_under",
+   "published_at": "2026-12-14T08:11:08+00:00",
+   "match_id": 8550421,
+   "season_id": 17112,
+   "competition": "Poland Ekstraklasa",
+   "tier": 2,
+   "home": "Piast Gliwice",
+   "away": "Zagłębie Lubin",
+   "kickoff": "2026-12-14T18:00:00+00:00",
+   "kickoff_unix": 1797271200,
+   "market": "goals",
+   "selection": "under",
+   "line": 2.5,
+   "price": 2.0,
+   "model_prob": 0.6128,
+   "edge": 0.1128,
+   "evidence": "Under 2.5 goals",
+   "status": "pending",
+   "result": null,
+   "settled_at": null,
+   "profit": null,
+   "note": null,
+   "role": "main",
+   "stat_line": "Piast Gliwice's home games have stayed under 2.5 in 3 of 9, Zagłębie Lubin's away games in 3 of 8."
+  },
+  {
+   "id": "t_8550421_bet_builder_builder",
+   "published_at": "2026-12-14T08:11:08+00:00",
+   "match_id": 8550421,
+   "season_id": 17112,
+   "competition": "Poland Ekstraklasa",
+   "tier": 2,
+   "home": "Piast Gliwice",
+   "away": "Zagłębie Lubin",
+   "kickoff": "2026-12-14T18:00:00+00:00",
+   "kickoff_unix": 1797271200,
+   "market": "bet_builder",
+   "selection": [
+    {
+     "market": "1x2",
+     "selection": "home",
+     "line": null
+    },
+    {
+     "market": "goals",
+     "selection": "under",
+     "line": 3.5
+    }
+   ],
+   "line": null,
+   "price": 2.85,
+   "model_prob": 0.3507,
+   "edge": -0.0002,
+   "evidence": "Piast Gliwice to win + Under 3.5 goals",
+   "status": "pending",
+   "result": null,
+   "settled_at": null,
+   "profit": null,
+   "note": null,
+   "price_source": "model_fair",
+   "role": "builder",
+   "naive_prob": 0.3678,
+   "leg_detail": [
+    {
+     "label": "Piast Gliwice to win",
+     "prob": 0.4529,
+     "adds": 1.62
+    },
+    {
+     "label": "Under 3.5 goals",
+     "prob": 0.812,
+     "adds": 0.64
+    }
+   ],
+   "correlation_effect": -4.6,
+   "stat_line": "Piast Gliwice's home games have stayed under 3.5 in 6 of 9, Zagłębie Lubin's away games in 3 of 8."
+  },
+  {
+   "id": "t_8574305_goals_3p5_under",
+   "published_at": "2026-12-14T08:11:10+00:00",
+   "match_id": 8574305,
+   "season_id": 17217,
+   "competition": "Portugal Liga NOS",
+   "tier": 2,
+   "home": "Benfica",
+   "away": "Sporting Braga",
+   "kickoff": "2026-12-14T20:15:00+00:00",
+   "kickoff_unix": 1797279300,
+   "market": "goals",
+   "selection": "under",
+   "line": 3.5,
+   "price": 1.66,
+   "model_prob": 0.6414,
+   "edge": 0.039,
+   "evidence": "Under 3.5 goals",
+   "status": "pending",
+   "result": null,
+   "settled_at": null,
+   "profit": null,
+   "note": null,
+   "role": "main",
+   "stat_line": "Benfica's home games have stayed under 3.5 in 3 of 6, Sporting Braga's away games in 6 of 7."
+  },
+  {
+   "id": "t_8574305_bet_builder_builder",
+   "published_at": "2026-12-14T08:11:10+00:00",
+   "match_id": 8574305,
+   "season_id": 17217,
+   "competition": "Portugal Liga NOS",
+   "tier": 2,
+   "home": "Benfica",
+   "away": "Sporting Braga",
+   "kickoff": "2026-12-14T20:15:00+00:00",
+   "kickoff_unix": 1797279300,
+   "market": "bet_builder",
+   "selection": [
+    {
+     "market": "1x2",
+     "selection": "home",
+     "line": null
+    },
+    {
+     "market": "btts",
+     "selection": "no",
+     "line": null
+    },
+    {
+     "market": "goals",
+     "selection": "under",
+     "line": 3.5
+    }
+   ],
+   "line": null,
+   "price": 3.05,
+   "model_prob": 0.3277,
+   "edge": -0.0002,
+   "evidence": "Benfica to win + Both teams to score: no + Under 3.5 goals",
+   "status": "pending",
+   "result": null,
+   "settled_at": null,
+   "profit": null,
+   "note": null,
+   "price_source": "model_fair",
+   "role": "builder",
+   "naive_prob": 0.2335,
+   "leg_detail": [
+    {
+     "label": "Benfica to win",
+     "prob": 0.7037,
+     "adds": 0.77
+    },
+    {
+     "label": "Both teams to score: no",
+     "prob": 0.5173,
+     "adds": 0.7
+    },
+    {
+     "label": "Under 3.5 goals",
+     "prob": 0.6414,
+     "adds": 0.59
+    }
+   ],
+   "correlation_effect": 40.4,
+   "stat_line": "Benfica's home games have stayed under 3.5 in 3 of 6, Sporting Braga's away games in 6 of 7."
+  },
+  {
+   "id": "t_8574305_1x2_home",
+   "published_at": "2026-12-14T08:11:10+00:00",
+   "match_id": 8574305,
+   "season_id": 17217,
+   "competition": "Portugal Liga NOS",
+   "tier": 2,
+   "home": "Benfica",
+   "away": "Sporting Braga",
+   "kickoff": "2026-12-14T20:15:00+00:00",
+   "kickoff_unix": 1797279300,
+   "market": "1x2",
+   "selection": "home",
+   "line": null,
+   "price": 1.44,
+   "model_prob": 0.7037,
+   "edge": 0.0093,
+   "evidence": "Benfica to win",
+   "status": "pending",
+   "result": null,
+   "settled_at": null,
+   "profit": null,
+   "note": null,
+   "role": "banker",
+   "stat_line": "Benfica have won 5 of 6 at home; Sporting Braga have lost 2 of 7 away."
+  },
+  {
+   "id": "t_8584251_1x2_home",
+   "published_at": "2026-12-14T08:11:20+00:00",
+   "match_id": 8584251,
+   "season_id": 17269,
+   "competition": "Spain Segunda División",
+   "tier": 2,
+   "home": "CD Eldense",
+   "away": "FC Andorra",
+   "kickoff": "2026-12-14T19:30:00+00:00",
+   "kickoff_unix": 1797276600,
+   "market": "1x2",
+   "selection": "home",
+   "line": null,
+   "price": 2.28,
+   "model_prob": 0.562,
+   "edge": 0.1234,
+   "evidence": "CD Eldense to win",
+   "status": "pending",
+   "result": null,
+   "settled_at": null,
+   "profit": null,
+   "note": null,
+   "role": "main",
+   "stat_line": "CD Eldense have won 4 of 8 at home; FC Andorra have lost 5 of 8 away."
+  },
+  {
+   "id": "t_8584251_bet_builder_builder",
+   "published_at": "2026-12-14T08:11:20+00:00",
+   "match_id": 8584251,
+   "season_id": 17269,
+   "competition": "Spain Segunda División",
+   "tier": 2,
+   "home": "CD Eldense",
+   "away": "FC Andorra",
+   "kickoff": "2026-12-14T19:30:00+00:00",
+   "kickoff_unix": 1797276600,
+   "market": "bet_builder",
+   "selection": [
+    {
+     "market": "1x2",
+     "selection": "home",
+     "line": null
+    },
+    {
+     "market": "btts",
+     "selection": "no",
+     "line": null
+    },
+    {
+     "market": "goals",
+     "selection": "under",
+     "line": 3.5
+    }
+   ],
+   "line": null,
+   "price": 3.95,
+   "model_prob": 0.2529,
+   "edge": -0.0003,
+   "evidence": "CD Eldense to win + Both teams to score: no + Under 3.5 goals",
+   "status": "pending",
+   "result": null,
+   "settled_at": null,
+   "profit": null,
+   "note": null,
+   "price_source": "model_fair",
+   "role": "builder",
+   "naive_prob": 0.1696,
+   "leg_detail": [
+    {
+     "label": "CD Eldense to win",
+     "prob": 0.562,
+     "adds": 1.49
+    },
+    {
+     "label": "Both teams to score: no",
+     "prob": 0.4506,
+     "adds": 1.11
+    },
+    {
+     "label": "Under 3.5 goals",
+     "prob": 0.67,
+     "adds": 0.56
+    }
+   ],
+   "correlation_effect": 49.1,
+   "stat_line": "CD Eldense have won 4 of 8 at home; FC Andorra have lost 5 of 8 away."
+  },
+  {
+   "id": "t_8583449_goals_3p5_under",
+   "published_at": "2026-12-14T08:11:23+00:00",
+   "match_id": 8583449,
+   "season_id": 17265,
+   "competition": "Turkey Süper Lig",
+   "tier": 2,
+   "home": "Gaziantep FK",
+   "away": "Beşiktaş",
+   "kickoff": "2026-12-14T17:00:00+00:00",
+   "kickoff_unix": 1797267600,
+   "market": "goals",
+   "selection": "under",
+   "line": 3.5,
+   "price": 1.6,
+   "model_prob": 0.6867,
+   "edge": 0.0617,
+   "evidence": "Under 3.5 goals",
+   "status": "pending",
+   "result": null,
+   "settled_at": null,
+   "profit": null,
+   "note": null,
+   "role": "main",
+   "stat_line": "Gaziantep FK's home games have stayed under 3.5 in 6 of 7, Beşiktaş's away games in 3 of 6."
+  },
+  {
+   "id": "t_8583449_bet_builder_builder",
+   "published_at": "2026-12-14T08:11:24+00:00",
+   "match_id": 8583449,
+   "season_id": 17265,
+   "competition": "Turkey Süper Lig",
+   "tier": 2,
+   "home": "Gaziantep FK",
+   "away": "Beşiktaş",
+   "kickoff": "2026-12-14T17:00:00+00:00",
+   "kickoff_unix": 1797267600,
+   "market": "bet_builder",
+   "selection": [
+    {
+     "market": "1x2",
+     "selection": "away",
+     "line": null
+    },
+    {
+     "market": "btts",
+     "selection": "no",
+     "line": null
+    },
+    {
+     "market": "goals",
+     "selection": "under",
+     "line": 3.5
+    }
+   ],
+   "line": null,
+   "price": 3.23,
+   "model_prob": 0.3096,
+   "edge": 0.0,
+   "evidence": "Beşiktaş to win + Both teams to score: no + Under 3.5 goals",
+   "status": "pending",
+   "result": null,
+   "settled_at": null,
+   "profit": null,
+   "note": null,
+   "price_source": "model_fair",
+   "role": "builder",
+   "naive_prob": 0.2188,
+   "leg_detail": [
+    {
+     "label": "Beşiktaş to win",
+     "prob": 0.6266,
+     "adds": 1.03
+    },
+    {
+     "label": "Both teams to score: no",
+     "prob": 0.5086,
+     "adds": 0.78
+    },
+    {
+     "label": "Under 3.5 goals",
+     "prob": 0.6867,
+     "adds": 0.46
+    }
+   ],
+   "correlation_effect": 41.5,
+   "stat_line": "Gaziantep FK's home games have stayed under 3.5 in 6 of 7, Beşiktaş's away games in 3 of 6."
+  },
+  {
+   "id": "t_8568417_goals_2p5_under",
+   "published_at": "2026-12-14T08:11:27+00:00",
+   "match_id": 8568417,
+   "season_id": 17191,
+   "competition": "Ukraine Ukrainian Premier League",
+   "tier": 2,
+   "home": "Obolon-Brovar",
+   "away": "Epitsentr Dunayivtsi",
+   "kickoff": "2026-12-14T11:00:00+00:00",
+   "kickoff_unix": 1797246000,
+   "market": "goals",
+   "selection": "under",
+   "line": 2.5,
+   "price": 1.57,
+   "model_prob": 0.6078,
+   "edge": -0.0291,
+   "evidence": "Under 2.5 goals",
+   "status": "pending",
+   "result": null,
+   "settled_at": null,
+   "profit": null,
+   "note": null,
+   "role": "main",
+   "stat_line": "Obolon-Brovar's home games have stayed under 2.5 in 4 of 4, Epitsentr Dunayivtsi's away games in 2 of 7."
+  },
+  {
+   "id": "t_8568417_bet_builder_builder",
+   "published_at": "2026-12-14T08:11:27+00:00",
+   "match_id": 8568417,
+   "season_id": 17191,
+   "competition": "Ukraine Ukrainian Premier League",
+   "tier": 2,
+   "home": "Obolon-Brovar",
+   "away": "Epitsentr Dunayivtsi",
+   "kickoff": "2026-12-14T11:00:00+00:00",
+   "kickoff_unix": 1797246000,
+   "market": "bet_builder",
+   "selection": [
+    {
+     "market": "1x2",
+     "selection": "home",
+     "line": null
+    },
+    {
+     "market": "goals",
+     "selection": "under",
+     "line": 3.5
+    }
+   ],
+   "line": null,
+   "price": 3.11,
+   "model_prob": 0.3214,
+   "edge": -0.0001,
+   "evidence": "Obolon-Brovar to win + Under 3.5 goals",
+   "status": "pending",
+   "result": null,
+   "settled_at": null,
+   "profit": null,
+   "note": null,
+   "price_source": "model_fair",
+   "role": "builder",
+   "naive_prob": 0.3399,
+   "leg_detail": [
+    {
+     "label": "Obolon-Brovar to win",
+     "prob": 0.4206,
+     "adds": 1.87
+    },
+    {
+     "label": "Under 3.5 goals",
+     "prob": 0.8083,
+     "adds": 0.73
+    }
+   ],
+   "correlation_effect": -5.5,
+   "stat_line": "Obolon-Brovar's home games have stayed under 3.5 in 4 of 4, Epitsentr Dunayivtsi's away games in 4 of 7."
+  },
+  {
+   "id": "t_8568582_bet_builder_builder",
+   "published_at": "2026-12-14T08:11:27+00:00",
+   "match_id": 8568582,
+   "season_id": 17191,
+   "competition": "Ukraine Ukrainian Premier League",
+   "tier": 2,
+   "home": "Karpaty",
+   "away": "Hirnyk",
+   "kickoff": "2026-12-14T16:00:00+00:00",
+   "kickoff_unix": 1797264000,
+   "market": "bet_builder",
+   "selection": [
+    {
+     "market": "1x2",
+     "selection": "home",
+     "line": null
+    },
+    {
+     "market": "goals",
+     "selection": "over",
+     "line": 2.5
+    }
+   ],
+   "line": null,
+   "price": 2.93,
+   "model_prob": 0.3409,
+   "edge": -0.0004,
+   "evidence": "Karpaty to win + Over 2.5 goals",
+   "status": "pending",
+   "result": null,
+   "settled_at": null,
+   "profit": null,
+   "note": null,
+   "price_source": "model_fair",
+   "role": "builder",
+   "naive_prob": 0.2629,
+   "leg_detail": [
+    {
+     "label": "Karpaty to win",
+     "prob": 0.6571,
+     "adds": 0.43
+    },
+    {
+     "label": "Over 2.5 goals",
+     "prob": 0.4,
+     "adds": 1.41
+    }
+   ],
+   "correlation_effect": 29.7,
+   "stat_line": null
+  },
+  {
+   "id": "t_8568582_btts_no",
+   "published_at": "2026-12-14T10:38:44+00:00",
+   "match_id": 8568582,
+   "season_id": 17191,
+   "competition": "Ukraine Ukrainian Premier League",
+   "tier": 2,
+   "home": "Karpaty",
+   "away": "Hirnyk",
+   "kickoff": "2026-12-14T16:00:00+00:00",
+   "kickoff_unix": 1797264000,
+   "market": "btts",
+   "selection": "no",
+   "line": null,
+   "price": 1.95,
+   "model_prob": 0.6427,
+   "edge": 0.1299,
+   "evidence": "Both teams to score: no",
+   "status": "pending",
+   "result": null,
+   "settled_at": null,
+   "profit": null,
+   "note": null,
+   "role": "main",
+   "stat_line": "One side has failed to score in 5 of Karpaty's 9 at home and 5 of Hirnyk's 7 away."
+  },
+  {
+   "id": "t_8584251_goals_2p5_over",
+   "published_at": "2026-12-14T11:20:03+00:00",
+   "match_id": 8584251,
+   "season_id": 17269,
+   "competition": "Spain Segunda División",
+   "tier": 2,
+   "home": "CD Eldense",
+   "away": "FC Andorra",
+   "kickoff": "2026-12-14T19:30:00+00:00",
+   "kickoff_unix": 1797276600,
+   "market": "goals",
+   "selection": "over",
+   "line": 2.5,
+   "price": 1.97,
+   "model_prob": 0.5403,
+   "edge": 0.0327,
+   "evidence": "Over 2.5 goals",
+   "status": "pending",
+   "result": null,
+   "settled_at": null,
+   "profit": null,
+   "note": null,
+   "role": "main",
+   "stat_line": "CD Eldense's home games have gone over 2.5 in 5 of 8, FC Andorra's away games in 5 of 8."
+  },
+  {
+   "id": "t_8544993_goals_3p5_under",
+   "published_at": "2026-12-14T12:12:42+00:00",
+   "match_id": 8544993,
+   "season_id": 17084,
+   "competition": "Italy Serie A",
+   "tier": 1,
+   "home": "Atalanta",
+   "away": "Genoa",
+   "kickoff": "2026-12-14T17:30:00+00:00",
+   "kickoff_unix": 1797269400,
+   "market": "goals",
+   "selection": "under",
+   "line": 3.5,
+   "price": 1.53,
+   "model_prob": 0.6304,
+   "edge": -0.0232,
+   "evidence": "Under 3.5 goals",
+   "status": "pending",
+   "result": null,
+   "settled_at": null,
+   "profit": null,
+   "note": null,
+   "role": "main",
+   "stat_line": "Atalanta's home games have stayed under 3.5 in 4 of 7, Genoa's away games in 5 of 6."
+  }
+ ]
+}

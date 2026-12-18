@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+
+# Raw league-teams responses, cached for the day so one run does not refetch
+# forty-five leagues per fixture. 39 MB of feed data that any run can rebuild,
+# so it has no business in the repo. Everything else under data/ is the ledger
+# and is committed on purpose.
+data/teamstats/
