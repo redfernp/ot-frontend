@@ -304,9 +304,11 @@ const snapshotPrefetchForSitemap = {
         for (const [from, to] of mojibakeRedirects) {
           lines.push(`${from} ${to} 301`);
         }
-        let next = existing.endsWith("\n") || existing === ""
-          ? existing + lines.join("\n") + "\n"
-          : existing + "\n" + lines.join("\n") + "\n";
+        // Write these rules ABOVE the hand-written public/_redirects rules.
+        // When they were appended below, Cloudflare Pages ignored every rule
+        // after the hand-written block and all category moves 404'd. Above
+        // it, both sets work (verified on preview deployments, 19 December 2026).
+        let next = lines.join("\n").replace(/^\n/, "") + "\n\n" + existing;
         if (process.env.OT_SNAPSHOT_FILE) {
           next = resolveCategoryRedirects(outDir, next, logger);
         }
