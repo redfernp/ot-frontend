@@ -186,7 +186,18 @@ export type BriefItem = {
 
 export type MarketRow = { group: string; selection: string; prob: number; price?: number; book_price?: number };
 
+export type HeadToHead = {
+  total: number;
+  home_wins: number;
+  away_wins: number;
+  draws: number;
+  meetings: { date: number; home: string; away: string; home_goals: number; away_goals: number }[];
+  over25?: number;
+  btts?: number;
+};
+
 export type Fixture = {
+  h2h?: HeadToHead | null;
   international?: boolean;
   category_ids?: number[];
   country?: string;
@@ -238,7 +249,7 @@ export function statPackFixtures(): Fixture[] {
   if (archived && !import.meta.env.DEV) return archived;
   const seen = new Set<number>();
   // Keep archived fixtures intact. Extra legs use their original score grid.
-  type Supplement = Pick<Fixture, "stats_brief" | "card_stat"> & { extra_legs?: GridLeg[] };
+  type Supplement = Pick<Fixture, "stats_brief" | "card_stat" | "h2h"> & { extra_legs?: GridLeg[] };
   const copy = readJson<Record<string, Supplement>>(
     path.join(ENGINE, "archived-match-copy.json"),
   );

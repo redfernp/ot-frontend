@@ -74,6 +74,8 @@ class InternationalTest(unittest.TestCase):
         self.assertEqual((pack["home_matches"], pack["away_matches"]), (4, 5))
         self.assertEqual(len(brief), 1)
         rows = {r["label"]: r for r in pack["sections"][0]["rows"]}
+        self.assertEqual(rows["Last five (latest first)"]["home"], "WWWW")
+        self.assertEqual(rows["Last five (latest first)"]["away"], "LLLLL")
         self.assertIsNone(rows["Wins"]["home"])
         self.assertEqual(rows["Goals scored"]["away"], "5")
         self.assertEqual(rows["Goals conceded"]["away"], "10")

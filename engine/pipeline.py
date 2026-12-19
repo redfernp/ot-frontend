@@ -29,6 +29,7 @@ import calibrate
 import closing
 import extra_markets
 import footystats
+import head_to_head
 import insight
 import international
 import model
@@ -269,10 +270,14 @@ def run(hours=48, only_season=None, dry_run=False, verbose=True):
             # League rows usually omit comparison prices. Fetch once before
             # deriving any selections, including same-match combinations.
             odds = fx.get("odds_comparison")
-            if not odds:
+            has_page = lg.get("stat_pack") or statpack.is_big_game(lg["name"], fx["homeID"], fx["awayID"])
+            if not odds or (has_page and fx.get("h2h") is None):
                 detail = footystats.match(fx["id"])
-                odds = detail.get("odds_comparison")
-                fx = {**fx, **{k: detail[k] for k in ODDS_FIELD.values() if k in detail}}
+                if not odds:
+                    odds = detail.get("odds_comparison")
+                    fx = {**fx, **{k: detail[k] for k in ODDS_FIELD.values() if k in detail}}
+                if detail.get("h2h") is not None:
+                    fx = {**fx, "h2h": detail["h2h"]}
             if not priced(fx):
                 continue
             observed_at = datetime.datetime.now(datetime.UTC).isoformat(timespec="seconds")
@@ -315,7 +320,7 @@ def run(hours=48, only_season=None, dry_run=False, verbose=True):
             # European ties are read off the clubs' domestic form rather than
             # a handful of continental games.
             pack = None
-            if lg.get("stat_pack") or statpack.is_big_game(lg["name"], fx["homeID"], fx["awayID"]):
+            if has_page:
                 h_src, h_from = statpack.resolve(fx["homeID"], home_t, lg["name"])
                 a_src, a_from = statpack.resolve(fx["awayID"], away_t, lg["name"])
                 pack = statpack.build(h_src, a_src, fx.get("home_name"),
@@ -393,6 +398,7 @@ def run(hours=48, only_season=None, dry_run=False, verbose=True):
                 "profile": match_profile.build(home_t, away_t, season,
                                              lam[0], lam[1], corners),
                 "stat_pack": pack,
+                "h2h": head_to_head.record(fx, club=True) if pack else None,
                 # Only on fixtures that get their own page, because that is
                 # the only place the builder is rendered and the grid is the
                 # largest thing in this payload.

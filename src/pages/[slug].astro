@@ -30,6 +30,14 @@ export function getStaticPaths() {
 
 const { fx } = Astro.props as { fx: Fixture };
 const pack = fx.stat_pack!;
+const history = fx.h2h;
+const last = history?.meetings[0];
+const meetingDate = (seconds: number, short = false) => new Date(seconds * 1000)
+  .toLocaleDateString("en-GB", { timeZone: "Europe/London", year: "numeric",
+    month: short ? "short" : "long", day: short ? "numeric" : undefined });
+const counted = (n: number, word: string) => n + " " + word + (n === 1 ? "" : "s");
+const form = pack.sections.flatMap(section => section.rows).find(row => row.label === "Last five (latest first)");
+const results = { W: "Win", D: "Draw", L: "Loss" };
 const path = `/${matchSlug(fx)}/`;
 const canonical = `${publicSiteOrigin()}${path}`;
 const teams = `${fx.home} vs ${fx.away}`;
@@ -91,6 +99,7 @@ for (const leg of fx.builder?.legs ?? []) {
 const jumpLinks = ([
   fx.tips.length > 0
     && { href: "#tip", label: fx.tips.length > 1 ? "Our tips" : "Our tip" },
+  { href: "#h2h", label: "Head to head" },
   fx.builder && legGroups.length > 0
     && { href: "#builder", label: "Bet builder" },
   { href: "#statpack", label: "Stats" },
@@ -158,6 +167,7 @@ const crumbs = await matchTrail(fx);
             <>{top.p === next.p ? ", level with " : ", just ahead of "}<strong>{next.score}</strong> ({Math.round(next.p * 100)}%)</>
           )}.</li>}
           {(headline?.stat_line || fx.intro_stat) && <li>{headline?.stat_line || fx.intro_stat}</li>}
+          {last && <li>Last meeting: {last.home} {last.home_goals}-{last.away_goals} {last.away}, {meetingDate(last.date)}.</li>}
         </ul>
       </div>
 
@@ -165,12 +175,17 @@ const crumbs = await matchTrail(fx);
         {fx.international && (
           <>
             <p class="ot-verdict-label">International form</p>
-            <table class="ot-verdict-score">
-              <tbody>
-                <tr><th scope="row">{fx.home}</th><td>{pack.home_matches} games</td></tr>
-                <tr><th scope="row">{fx.away}</th><td>{pack.away_matches} games</td></tr>
-              </tbody>
-            </table>
+            <small>Latest first</small>
+            {(["home", "away"] as const).map(side => {
+              const count = pack[side === "home" ? "home_matches" : "away_matches"] ?? 0;
+              return <div class="ot-form">
+                <strong>{fx[side]}</strong>
+                <span class="ot-results">{Array.from(form?.[side] ?? "").map(code => (
+                  <span class={code} title={results[code as keyof typeof results]}>{code}</span>
+                ))}</span>
+                {count < 5 && <small>only {counted(count, "game")} in the last two years</small>}
+              </div>;
+            })}
           </>
         )}
         {fx.expected_goals && <>
@@ -232,6 +247,30 @@ const crumbs = await matchTrail(fx);
       )}
     </section>
   )}
+
+  <section class="ot-list" aria-labelledby="h2h">
+    <h2 id="h2h">{fx.home} v {fx.away} head to head</h2>
+    {!history ? <p>Head-to-head results are unavailable for this match.</p>
+      : !history.total ? <p>These two have not met in our records.</p>
+      : <>
+        <p>{fx.home} {counted(history.home_wins, "win")}, {fx.away} {counted(history.away_wins, "win")},
+          {" "}{counted(history.draws, "draw")} in {counted(history.total, "meeting")}.</p>
+        <ol class="ot-meetings">
+          {history.meetings.map(game => (
+            <li>
+              <time datetime={new Date(game.date * 1000).toISOString()}>{meetingDate(game.date, true)}</time>
+              <span>{game.home_goals > game.away_goals ? <strong>{game.home}</strong> : game.home}</span>
+              <span class="ot-scoreline">{game.home_goals}-{game.away_goals}</span>
+              <span>{game.away_goals > game.home_goals ? <strong>{game.away}</strong> : game.away}</span>
+            </li>
+          ))}
+        </ol>
+        {!fx.international && history.over25 != null &&
+          <p>Over 2.5 goals in {history.over25} of {counted(history.total, "meeting")}.</p>}
+        {!fx.international && history.btts != null &&
+          <p>Both teams scored in {history.btts} of {counted(history.total, "meeting")}.</p>}
+      </>}
+  </section>
 
   {fx.builder && legGroups.length > 0 && (
     <section class="ot-list" aria-labelledby="builder">
@@ -758,6 +797,25 @@ const crumbs = await matchTrail(fx);
   .ot-players small { display: block; color: var(--ot-muted); margin-top: .2rem; }
   .ot-players .ot-probs tr > :nth-child(2) { width: 22%; text-align: right; }
 
+  .ot-form { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+    gap: .35rem; margin-top: .75rem; }
+  .ot-form small { flex-basis: 100%; }
+  .ot-results { display: flex; gap: .2rem; }
+  .ot-results span { display: grid; place-items: center; width: 1.5rem; height: 1.5rem;
+    font-size: .8rem; border-radius: 4px; font-weight: 700; background: #46566a; color: white; }
+  .ot-results .W { background: #106444; }
+  .ot-results .L { background: #a53139; }
+  .ot-meetings { margin: 1rem 0; padding: 0; }
+  .ot-meetings li { display: grid; grid-template-columns: 7rem 1fr auto 1fr; align-items: center;
+    gap: .6rem; padding: .65rem 0; border-bottom: 1px solid var(--ot-border); overflow-wrap: anywhere; }
+  .ot-meetings time { color: var(--ot-muted); font-size: .85rem; }
+  .ot-meetings time + span { text-align: right; }
+  .ot-scoreline { font-variant-numeric: tabular-nums; white-space: nowrap;
+    border-radius: 4px; background: var(--ot-brand-blue-soft); padding: .15rem .55rem; }
+  @media (max-width: 580px) {
+    .ot-meetings li { grid-template-columns: 1fr auto 1fr; gap: .3rem .5rem; }
+    .ot-meetings time { grid-column: 1 / -1; text-align: center; }
+  }
   .ot-short { padding-left: 1.15rem; line-height: 1.55; max-width: 62ch; }
   .ot-short li + li { margin-top: .55rem; }
   .ot-short li::marker { color: var(--ot-green); }

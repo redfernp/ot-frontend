@@ -7,6 +7,7 @@ from build_registry import tier_for
 from main_bets import eligible
 import closing
 import footystats
+import head_to_head
 import market_anchor
 import store
 
@@ -90,22 +91,21 @@ def stats(match, history):
     pack = dict(home=match["home_name"], away=match["away_name"], sections=[],
                 timing=dict(home=None, away=None),
                 note="Results across the last two years of international football, including friendlies. "
-                     "We show form and goals once a team has played five games.")
+                     "We show win and goal totals once a team has played five games.")
     rows = {}
     brief = []
     for side in ("home", "away"):
         games = history.get(match[side + "ID"], [])
         count = len(games)
         pack[side + "_matches"] = count
-        values = {"Games played": count}
+        values = {"Games played": count, "Last five (latest first)": "".join(
+            "W" if a > b else "D" if a == b else "L" for _, a, b in games[:5])}
         if count >= MIN_GAMES:
             wins = sum(a > b for _, a, b in games)
             draws = sum(a == b for _, a, b in games)
             losses = count - wins - draws
             gf, ga = sum(a for _, a, _ in games), sum(b for _, _, b in games)
-            values.update({"Last five (latest first)": "".join(
-                "W" if a > b else "D" if a == b else "L" for _, a, b in games[:5]),
-                "Wins": wins, "Draws": draws, "Losses": losses,
+            values.update({"Wins": wins, "Draws": draws, "Losses": losses,
                 "Goals scored": gf, "Goals conceded": ga,
                 "Scored per game": f"{gf/count:.2f}", "Conceded per game": f"{ga/count:.2f}"})
             brief.append(dict(text=f"{pack[side]} scored {gf} and conceded {ga} in {count} games.",
@@ -135,6 +135,7 @@ def preview(match, competition, history, observed_at):
                    season_id=match.get("competition_id"),
                    home=pack["home"], away=pack["away"], kickoff=kickoff.isoformat(),
                    kickoff_unix=match["date_unix"], stat_pack=pack, stats_brief=brief,
+                   h2h=head_to_head.record(match, club=False),
                    probabilities=rows, tips=[dict(closing.page_tip(tip, tip["model_prob"]), book_price=tip["price"])] if tip else [],
                    profile=[], top_scores=[], rationale=None)
     return fixture, tip
