@@ -58,6 +58,8 @@ def markets(match):
             p = float(prob)
             label = labels[selection]
             rows.append(dict(group=group, selection=label, prob=p, price=round(1 / p, 2)))
+            if price:
+                rows[-1]["book_price"] = price
             if price and p == max(probs):
                 picks.append(dict(market=market, line=line, selection=selection,
                                   evidence=label, price=price, model_prob=p, field=field))
@@ -132,7 +134,7 @@ def preview(match, competition, history, observed_at):
                    season_id=match.get("competition_id"),
                    home=pack["home"], away=pack["away"], kickoff=kickoff.isoformat(),
                    kickoff_unix=match["date_unix"], stat_pack=pack, stats_brief=brief,
-                   probabilities=rows, tips=[closing.page_tip(tip, tip["model_prob"])] if tip else [],
+                   probabilities=rows, tips=[dict(closing.page_tip(tip, tip["model_prob"]), book_price=tip["price"])] if tip else [],
                    profile=[], top_scores=[], rationale=None)
     return fixture, tip
 

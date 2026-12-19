@@ -89,7 +89,7 @@ export async function getStaticPaths() {
   const categoryRoutes = paths.filter((entry) => entry.props.kind === "category");
   for (const entry of categoryRoutes) {
     const slug = entry.props.slug;
-    if (!slug || slug === "football") continue;
+    if (!slug || slug === "football" || entry.props.uri?.startsWith("/football/")) continue;
     const cat = await getCategory(slug, 1000).catch(() => null);
     if (!cat) continue;
     const pages = categoryPageCount(buildTipList(cat.posts?.nodes ?? []).posts.length);
@@ -163,7 +163,7 @@ if (route?.kind === "categoryPage") {
 }
 
 const football = await footballCategory(category?.uri);
-const emptyLeague = football?.league && !football.upcoming.length && !buildTipList(category?.posts?.nodes ?? []).posts.length;
+const emptyLeague = football?.league && !football.rows.length;
 const unresolved = !page && !post && !category;
 const isCategoryPage = route?.kind === "categoryPage";
 

@@ -39,16 +39,21 @@ export function prepareFootball(snapshot, previous, data = "engine/data") {
   projectCategories(snapshot,plan);
   const result = pairPosts(snapshot,fixtures,registry,previous);
   // Empty leagues still have a route so their permanent redirects resolve.
+  const today = londonKickoff(new Date()).day;
+  const end = new Date(Date.parse(today)+7*86400000).toISOString().slice(0,10);
+  const inWeek = date => {
+    const day = londonKickoff(date)?.day;
+    return day >= today && day < end;
+  };
   const populated = new Set();
   for (const post of snapshot.posts) {
-    if (post.eventStart && Number.isFinite(Date.parse(post.eventStart))) {
+    if (inWeek(post.eventStart)) {
       for (const c of post.categories.nodes) populated.add(c.databaseId);
     }
   }
-  const today = londonKickoff(new Date()).day;
   const ids = new Map(registry.leagues.map(l => [l.name,l.category_ids]));
   for (const f of fixtures) {
-    if (!f.stat_pack || londonKickoff(f.kickoff).day < today) continue;
+    if (!f.stat_pack || !inWeek(f.kickoff)) continue;
     const categories = ids.get(f.competition) ?? ids.get("International "+f.competition) ?? [];
     // A phase-specific category requires a matching post, counted above.
     if (categories.length === 1) populated.add(categories[0]);

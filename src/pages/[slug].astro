@@ -7,7 +7,7 @@
 // guess costs, and what is on the page instead. Nothing on it narrates how
 // the site was built or second-guesses its own numbers in front of the
 // reader; caveats that matter are stated once, plainly, and left alone.
-import { matchTrail } from "@/lib/footballTree";
+import { fullName, matchTrail } from "@/lib/footballTree";
 import StatsBrief from "@/components/StatsBrief.astro";
 import MarketChance from "@/components/MarketChance.astro";
 import CheckPrice from "@/components/CheckPrice.astro";
@@ -126,7 +126,7 @@ const crumbs = await matchTrail(fx);
       ))}
     </nav>
     <h1>{teams} <span class="h1-sub">{subtitle}</span></h1>
-    <p class="ot-sub">{fx.competition} &middot; {kickoffLabel(fx.kickoff)}</p>
+    <p class="ot-sub">{fullName(fx)} &middot; {kickoffLabel(fx.kickoff)}</p>
   </section>
 
   {/* Offers placement (plan section 5). Desktop: content column plus a 340px

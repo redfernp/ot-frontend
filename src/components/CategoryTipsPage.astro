@@ -1,5 +1,5 @@
 ---
-import { matchSlug, kickoffLabel } from "@/lib/engineTips";
+import FootballCoupons from "./FootballCoupons.astro";
 import type { footballCategory } from "@/lib/footballTree";
 import CategorySidebar from "@/components/CategorySidebar.astro";
 import CategoryChildrenList from "@/components/CategoryChildrenList.astro";
@@ -108,9 +108,9 @@ const schemaNodes = [
     name: heading,
     path: Astro.url.pathname,
     // Exactly the tips visible on this page, in page order.
-    posts: tipList.posts.slice(0, CATEGORY_PAGE_SIZE),
+    posts: football?.posts ?? tipList.posts.slice(0, CATEGORY_PAGE_SIZE),
     upcomingOnly: false,
-    limit: CATEGORY_PAGE_SIZE,
+    limit: football?.posts.length ?? CATEGORY_PAGE_SIZE,
   }),
 ];
 ---
@@ -135,15 +135,7 @@ const schemaNodes = [
 <div class="cat-main">
   <OfferBanner location="category_offer_banner" />
 
-  {football?.upcoming.length ? (
-    <section>
-      <h2>Upcoming match predictions</h2>
-      <ul>{football.upcoming.map(f => (
-        <li><a href={`/${matchSlug(f)}/`}>{f.home} v {f.away}</a> &middot; {kickoffLabel(f.kickoff)}</li>
-      ))}</ul>
-    </section>
-  ) : null}
-
+  {football ? <FootballCoupons data={football} /> : <>
   {hasUpcoming && <DateJumpRail links={railLinks} />}
 
   <UpcomingTipList
@@ -156,6 +148,7 @@ const schemaNodes = [
   />
 
   <CategoryChildrenList parent={category} />
+  </>}
 
   {bottomSeo && (
     <section class="cat-bottom-seo" aria-label="Category guide">

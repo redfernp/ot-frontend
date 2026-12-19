@@ -52,6 +52,7 @@ class RegistryTest(unittest.TestCase):
                          set(build_registry.STAT_PACK_NAMES.values()))
         for lg in leagues:
             self.assertTrue(lg["category_ids"], lg["name"])
+            self.assertEqual(lg["full_name"], build_registry.FULL_NAMES[lg["name"]])
 
     def test_no_result_price_no_page_even_if_other_odds_exist(self):
         fx = dict(status="incomplete", date_unix=time.time() + 3600,

@@ -165,6 +165,7 @@ export type StatPack = {
 };
 
 export type EngineTip = BankerTip & {
+  book_price?: number;
   role?: string;
   stat_line?: string | null;
   selection: string | BuilderLeg[];
@@ -181,7 +182,7 @@ export type BriefItem = {
     | { type: "record"; side: "home" | "away"; wins: number; draws: number; losses: number };
 };
 
-export type MarketRow = { group: string; selection: string; prob: number; price?: number };
+export type MarketRow = { group: string; selection: string; prob: number; price?: number; book_price?: number };
 
 export type Fixture = {
   international?: boolean;

@@ -298,6 +298,21 @@ def run(hours=48, only_season=None, dry_run=False, verbose=True):
             prob_table = insight.probability_table(
                 grid, fx.get("home_name"), fx.get("away_name"), probs)
 
+            # Keep the feed quote separate from the model price used on the match page.
+            for row in prob_table:
+                if row["group"] == "Match result":
+                    field = {"Draw": "odds_ft_x", fx["home_name"] + " to win": "odds_ft_1",
+                             fx["away_name"] + " to win": "odds_ft_2"}.get(row["selection"])
+                elif row["group"] == "Both teams to score":
+                    field = "odds_btts_" + row["selection"].lower()
+                elif row["group"] == "Total goals":
+                    side, line, _ = row["selection"].split()
+                    field = "odds_ft_" + side.lower() + line.replace(".", "")
+                else:
+                    continue
+                if quote := closing.decimal(fx.get(field)):
+                    row["book_price"] = quote
+
             home_t, away_t = teams.get(fx["homeID"], {}), teams.get(fx["awayID"], {})
             corners = corner_expectation(home_t, away_t, season)
 
@@ -332,7 +347,7 @@ def run(hours=48, only_season=None, dry_run=False, verbose=True):
                 closing.publish(t, odds, ODDS_FIELD[key], observed_at)
                 t["line_history"]["model_before_anchor"] = unanchored.get(key)
                 ledger[t["id"]] = t
-                return closing.page_tip(t, c["p"])
+                return dict(closing.page_tip(t, c["p"]), book_price=c["odds"])
 
             # The main bet goes on the match page, so it is always published.
             # The confidence pick is only a candidate: it enters the ledger

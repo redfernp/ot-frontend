@@ -1,6 +1,8 @@
+import { leagueTier, matchTier } from "./footballTiers";
+import { postToWp, type WpPost } from "./graphql";
 import { loadSnapshot, type Snapshot, type SnapshotCategory } from "./snapshot";
 import { matchSlug, statPackFixtures, type Fixture } from "./engineTips";
-import { londonDateKey, londonTodayIso } from "./footballHub";
+import { addDays, londonDateKey, londonTodayIso } from "./footballHub";
 import registry from "../../engine/data/leagues.json";
 
 type Crumb = {label:string; href?:string};
@@ -43,6 +45,24 @@ function fixtureCategories(fx: Fixture) {
   return leagues.get(fx.competition) ?? leagues.get("International "+fx.competition) ?? [];
 }
 
+const names = new Map<number,string>();
+for (const league of registry.leagues) {
+  for (const id of league.category_ids) names.set(id,league.full_name);
+}
+// The same WP category can hold several World Cup editions.
+export function fullName(fx: Fixture) {
+  return registry.leagues.find(l => l.name === fx.competition || l.name === "International "+fx.competition)?.full_name ?? fx.competition;
+}
+
+function leagueName(c:SnapshotCategory, parent:SnapshotCategory) {
+  const name = names.get(c.databaseId);
+  if (name) return name;
+  const adjective = adjectives[parent.slug];
+  if (!adjective || c.name.startsWith(adjective+" ") || /^(League of Ireland|UEFA |FIFA |AFC |CAF |CONCACAF )/.test(c.name)) return c.name;
+  const suffix = c.name.startsWith(parent.name+" ") ? c.name.slice(parent.name.length+1) : c.name;
+  return adjective+" "+suffix;
+}
+
 // Both the visible trail and BreadcrumbList consume this list.
 export async function footballTrail(uri?:string, last?:string): Promise<Crumb[]> {
   const categories = (await loadSnapshot())?.categories ?? [];
@@ -56,8 +76,7 @@ export async function footballTrail(uri?:string, last?:string): Promise<Crumb[]>
   const crumbs: Crumb[] = [{label:"Home",href:"/"}];
   if (!chain.length) crumbs.push({label:"Football",href:"/football/"});
   for (const [i,c] of chain.entries()) {
-    const prefix = i > 1 ? chain[i-1].name+" " : "";
-    const label = prefix && c.name.startsWith(prefix) ? c.name.slice(prefix.length) : c.name;
+    const label = i > 1 ? leagueName(c,chain[i-1]) : c.name;
     crumbs.push({label,href:c.uri});
   }
   if (last) crumbs.push({label:last});
@@ -82,22 +101,75 @@ export async function matchTrail(fx: Fixture) {
   const category = snapshot?.categories.find(c => c.databaseId === id);
   const parent = fx.international ? "international" : snapshot?.categories.find(c => ids.includes(c.databaseId))?.uri.split("/")[2];
   const trail = await footballTrail(category?.uri ?? "/football/"+parent+"/",fx.home+" v "+fx.away);
-  if (!category) trail.splice(-1,0,{label:fx.competition});
+  if (!category) trail.splice(-1,0,{label:fullName(fx)});
+  else trail[trail.length-2].label = fullName(fx);
   return trail;
+}
+
+export type FootballRow = {post: WpPost; day:string; fx?: Fixture};
+type Group = {order:number; name:string; uri:string; tier:number; rows:FootballRow[]};
+let index: Map<number,Group> | undefined;
+
+function week(snapshot:Snapshot) {
+  if (index) return index;
+  const groups = new Map<number,Group>();
+  const parents = new Map(snapshot.categories.map(c => [c.databaseId,c]));
+  const today = londonTodayIso(), end = addDays(today,7);
+  for (const c of snapshot.categories) {
+    const parent = parents.get(c.parentId);
+    if (!parent || !/^\/football\/[^/]+\/[^/]+\/$/.test(c.uri)) continue;
+    const tier = registry.leagues.find(l => l.category_ids.includes(c.databaseId))?.tier
+      ?? leagueTier({categories:{nodes:[c]}});
+    const rank = registry.tierRules.findIndex(rule => rule.categories.includes(c.slug));
+    groups.set(c.databaseId,{name:leagueName(c,parent),uri:c.uri,tier,order:rank < 0 ? Infinity : rank,rows:[]});
+  }
+  const byUrl = new Map<string,FootballRow>();
+  const seen = new Set<string>();
+  function add(id:number | undefined, row:FootballRow) {
+    const group = id && groups.get(id);
+    if (!group || row.day < today || row.day >= end) return;
+    const key = id+"|"+row.post.uri;
+    if (seen.has(key)) return;
+    seen.add(key);
+    group.rows.push(row);
+    if (row.fx) group.tier = Math.min(group.tier,matchTier(row.fx));
+  }
+  for (const fx of statPackFixtures()) {
+    const day = londonDateKey(new Date(fx.kickoff));
+    if (day < today || day >= end) continue;
+    const slug = matchSlug(fx), uri = "/"+slug+"/";
+    const row = {fx,day,post:{id:slug,slug,uri,title:fx.home+" v "+fx.away,eventStart:fx.kickoff}};
+    byUrl.set(uri,row);
+    add(leagueId(fx,snapshot),row);
+  }
+  for (const post of snapshot.posts) {
+    if (!post.eventStart || !Number.isFinite(Date.parse(post.eventStart))) continue;
+    const day = londonDateKey(new Date(post.eventStart));
+    if (day < today || day >= end) continue;
+    const row = post.redirectTo ? byUrl.get(post.redirectTo) : {day,post:postToWp(post)};
+    if (!row) continue;
+    for (const c of post.categories.nodes) add(c.databaseId,row);
+  }
+  for (const g of groups.values()) g.rows.sort((a,b) => Date.parse(a.post.eventStart!)-Date.parse(b.post.eventStart!));
+  return index = groups;
 }
 
 export async function footballCategory(uri?:string) {
   if (!uri?.startsWith("/football/")) return null;
-  const crumbs = await footballTrail(uri);
   const snapshot = await loadSnapshot();
   const category = snapshot?.categories.find(c => c.uri === uri);
-  if (!category) return null;
+  if (!snapshot || !category) return null;
+  const crumbs = await footballTrail(uri);
   const league = crumbs.length >= 4;
   const name = crumbs[crumbs.length-1].label;
   const heading = league ? name+" Predictions & Betting Tips" :
     (adjectives[category.slug] ?? name)+" Football Betting Tips";
-  const today = londonTodayIso();
-  const upcoming = league ? statPackFixtures().filter(f => fixtureCategories(f).includes(category.databaseId)
-    && londonDateKey(new Date(f.kickoff)) >= today && leagueId(f,snapshot) === category.databaseId).sort((a,b) => a.kickoff_unix-b.kickoff_unix) : [];
-  return { crumbs, league, heading, upcoming, title:heading+(league ? "" : " & Predictions")+" | OddsTips" };
+  const groups = week(snapshot);
+  const rows = groups.get(category.databaseId)?.rows ?? [];
+  const children = league ? [] : snapshot.categories.filter(c => c.parentId === category.databaseId)
+    .flatMap(c => groups.get(c.databaseId) ?? [])
+    .sort((a,b) => a.tier-b.tier || a.order-b.order || a.name.localeCompare(b.name));
+  const visible = league ? rows : children.flatMap(group => group.rows.slice(0,2));
+  return { crumbs, league, name, heading, rows, children, posts:visible.map(row => row.post),
+    title:heading+(league ? "" : " & Predictions")+" | OddsTips" };
 }
