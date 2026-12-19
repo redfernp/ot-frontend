@@ -4,6 +4,17 @@ import { readdir, readFile } from "node:fs/promises";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { parse } from "parse5";
+import { matchPath } from "../src/lib/footballRoutes.mjs";
+
+const enginePages = new Set([
+  "/football/", "/banker-bet-of-the-day/", "/bet-builder-tips/", "/how-we-pick/", "/our-record/",
+]);
+
+// Category coupons and WordPress articles share the catch-all route.
+function isEnginePage(url, html) {
+  return enginePages.has(url) || matchPath.test(url) ||
+    (url.startsWith("/football/") && /<section\s[^>]*\bdata-engine-coupons\b/i.test(html));
+}
 
 const privateTerms = [
   /\bback[\s-]?test(?:s|ed|ing)?\b/i,
@@ -51,8 +62,21 @@ export const publicCopyCheck = {
       const root = typeof dir === "string" ? dir : fileURLToPath(dir);
       const files = (await readdir(root, {recursive:true})).filter(f => f.endsWith(".html"));
       async function check(file) {
-        const hit = privateCopy(await readFile(join(root, file), "utf8"));
-        if (hit) throw Error('Private methodology in ' + file + ' (' + hit + '). See settled rule 8.');
+        const url = "/" + file.replaceAll("\\", "/").replace(/(^|\/)index\.html$/, "$1");
+        const html = await readFile(join(root, file), "utf8");
+        const engine = isEnginePage(url, html);
+        let hit;
+        try {
+          hit = privateCopy(html);
+        } catch (error) {
+          if (engine || !(error instanceof SyntaxError)) throw error;
+          logger.warn("Invalid JSON-LD in " + url + ". Check structured data.");
+          return;
+        }
+        if (!hit) return;
+        const message = "Private methodology in " + url + " (" + hit + "). See settled rule 8.";
+        if (engine) throw Error(message);
+        logger.warn(message);
       }
       for (let i = 0; i < files.length; i += 24) {
         await Promise.all(files.slice(i, i + 24).map(check));

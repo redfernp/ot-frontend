@@ -14,7 +14,7 @@ const days = Array.from({length:7},(_,offset) => {
 });
 ---
 {data.league ? (
-  <section data-football-picker>
+  <section data-engine-coupons data-football-picker>
     <h2 aria-live="polite">{data.name} tips: <span data-current-market>Match result</span></h2>
     <div class="markets" role="group" aria-label="Choose a betting market">
       {markets.map(([id,name]) => <button type="button" data-market={id} aria-pressed={id==="1x2"}>{name}</button>)}
@@ -32,7 +32,7 @@ const days = Array.from({length:7},(_,offset) => {
     </> : <p>No {data.name} matches priced yet. Prices appear one to two days before kick-off.</p>}
   </section>
 ) : (
-  <section>
+  <section data-engine-coupons>
     <h2>Matches in the next seven days</h2>
     {data.children.map(group => (
       <section class="competition">
