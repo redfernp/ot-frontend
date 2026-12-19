@@ -1,0 +1,66 @@
+---
+// Today's tip matched to the Betfred welcome offer. Used on the newsletter
+// thank-you page and the /betfred-offer/ bridge page.
+//
+// The offer's key terms are always shown in full, never folded away (UK ad
+// rules). The button goes through the email click tracker (/e/betfred-go/),
+// which tags the subscriber and then sends them to /go/betfred-email/.
+// TrackedLinks.astro adds the subscriber ref to every [data-door] link.
+import { bookmakers } from "@/lib/bookmakers";
+import { betfredPick } from "@/lib/betfredPick";
+
+const offer = bookmakers.betfred.bonus;
+const pick = betfredPick();
+---
+
+<section class="bf-box" aria-labelledby="bf-box-title">
+  <p class="bf-eyebrow">Today's Betfred bet</p>
+  {pick ? (
+    <>
+      <h2 id="bf-box-title" class="bf-match">{pick.match}</h2>
+      <p class="bf-meta">{pick.competition}, {pick.kickoff}</p>
+      {pick.kind === "builder" ? (
+        <>
+          <p class="bf-pick">Our bet builder at <strong>{pick.price}</strong>:</p>
+          <ul class="bf-legs">{pick.legs.map((leg) => <li>{leg}</li>)}</ul>
+        </>
+      ) : (
+        <p class="bf-pick">Our pick: <strong>{pick.selection}</strong> at <strong>{pick.price}</strong></p>
+      )}
+      {pick.reason && <p class="bf-reason">{pick.reason}</p>}
+      <p class="bf-preview"><a href={pick.href}>See the full match preview</a></p>
+    </>
+  ) : (
+    <h2 id="bf-box-title" class="bf-match">Betfred welcome offer</h2>
+  )}
+
+  <div class="bf-offer">
+    <p class="bf-headline">New to Betfred? {offer.headline}</p>
+    <p class="bf-terms">#Ad. {offer.terms}</p>
+    <a class="bf-cta" href="/e/betfred-go/" data-door rel="nofollow sponsored">Claim the Betfred offer</a>
+    <p class="bf-safer">18+ only. Please gamble responsibly. <a href="https://www.begambleaware.org/" rel="nofollow noopener" target="_blank">BeGambleAware.org</a></p>
+  </div>
+</section>
+
+<style>
+  .bf-box { background: #092c74; color: #fff; border-radius: 10px; padding: 1.5rem 1.25rem; margin: 1.5rem 0; }
+  .bf-eyebrow { margin: 0 0 .35rem; font-size: .78rem; font-weight: 700; letter-spacing: .06em;
+    text-transform: uppercase; color: #f2c94c; }
+  .bf-match { margin: 0; font-size: clamp(1.3rem, 3vw, 1.7rem); color: #fff; }
+  .bf-meta { margin: .2rem 0 .8rem; font-size: .85rem; opacity: .85; }
+  .bf-pick { margin: 0 0 .4rem; font-size: 1.1rem; }
+  .bf-legs { margin: 0 0 .6rem; padding-left: 1.2rem; font-weight: 700; }
+  .bf-legs li { margin: .15rem 0; }
+  .bf-reason { margin: 0 0 .4rem; max-width: 62ch; opacity: .92; }
+  .bf-preview { margin: 0 0 1rem; font-size: .9rem; }
+  .bf-box a { color: #fff; }
+  .bf-offer { background: #fff; color: #10203d; border-radius: 8px; padding: 1rem; }
+  .bf-headline { margin: 0 0 .5rem; font-weight: 800; font-size: 1.15rem; color: #092c74; }
+  .bf-terms { margin: 0 0 .9rem; font-size: .82rem; line-height: 1.45; color: #33415c; }
+  .bf-box .bf-cta { display: block; text-align: center; background: #f2c94c; color: #0f2747;
+    font-weight: 800; text-decoration: none; padding: .85rem 1rem; border-radius: 999px; min-height: 44px; }
+  .bf-box .bf-cta:hover, .bf-box .bf-cta:focus-visible { background: #ffd95e; }
+  .bf-box .bf-cta:focus-visible { outline: 3px solid #0f2747; outline-offset: 2px; }
+  .bf-safer { margin: .7rem 0 0; font-size: .78rem; color: #33415c; text-align: center; }
+  .bf-box .bf-safer a { color: #092c74; }
+</style>

@@ -151,10 +151,16 @@ function toTitleCase(value: string) {
         const data = await res.json().catch(() => ({ ok: false, error: "failed" }));
         if (data.ok) {
           form.reset();
-          show(data.confirm
-            ? "Nearly there. Check your inbox and confirm to start getting our tips."
-            : "You're in. Look out for our free tips in your inbox.", "done");
           (window as any).gtag?.("event", "sign_up", { method: "newsletter_hero" });
+          if (data.confirm) {
+            // Previously unsubscribed: SendFox has emailed them to confirm.
+            show("Nearly there. Check your inbox and confirm to start getting our tips.", "done");
+          } else {
+            show("You're in. Taking you to today's bet...", "done");
+            const thanks = "/thanks-signing-football-tips-newsletter/"
+              + (data.ref ? "?r=" + encodeURIComponent(data.ref) : "");
+            setTimeout(() => location.assign(thanks), 400);
+          }
         } else {
           show(messages[data.error] ?? messages.failed, "error");
         }

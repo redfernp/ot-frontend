@@ -1,0 +1,24 @@
+---
+// Shown after a subscriber clicks "Already bet with Betfred?" in an email.
+// The click tracker has tagged them betfred-customer, which stops the Betfred
+// sign-up emails.
+import BaseLayout from "@/layouts/BaseLayout.astro";
+---
+
+<BaseLayout title="Got it | OddsTips" description="Your email preferences are saved." noindex>
+  <section class="ep">
+    <h1>Got it, thanks.</h1>
+    <p>
+      We won't send you Betfred sign-up offers. You'll still get our tips every morning, and any
+      offers for existing Betfred customers.
+    </p>
+    <p><a href="/football/">See today's football tips</a></p>
+  </section>
+</BaseLayout>
+
+<style>
+  .ep { background: var(--ot-surface); border: 1px solid var(--ot-border); border-radius: 8px;
+    padding: 1.5rem 1.25rem; margin: 1rem 0 2rem; }
+  .ep h1 { margin: 0 0 .5rem; }
+  .ep p { max-width: 62ch; }
+</style>

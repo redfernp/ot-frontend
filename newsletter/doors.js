@@ -1,0 +1,23 @@
+// Tracked email links ("doors"). Each email link points at /e/<door>/?r=<ref>.
+// A click adds the door's tag in SendFox, and a tag can start a soap opera
+// sequence (see newsletter-plan/EMAIL-PLAN.md). Destinations are fixed here,
+// so the tracker can never be used to send people to another site.
+//
+// tag: SendFox tag name (ids live in sendfox-tags.js, written by
+//      scripts/sendfox-setup.mjs). null = count the click, tag nothing.
+
+export const DOORS = {
+  "betfred":          { tag: "betfred", to: "/betfred-offer/" },
+  "betfred-go":       { tag: "betfred", to: "/go/betfred-email/" },
+  "betfred-customer": { tag: "betfred-customer", to: "/email-preferences-saved/" },
+  "review":           { tag: "review", to: "/reviews/betfred/" },
+  "banker":           { tag: "banker", to: "/banker-bet-of-the-day/" },
+  "builder":          { tag: "builder", to: "/bet-builder-tips/" },
+  "goals":            { tag: "goals", to: "/football/" },
+  "acca":             { tag: "acca", to: "/football/" },
+  "football":         { tag: null, to: "/football/" },
+  "epl":              { tag: "goals", to: "/football/england/england-premier-league/" },
+  "record":           { tag: "record", to: "/our-record/" },
+};
+
+export const TAG_NAMES = [...new Set(Object.values(DOORS).map((d) => d.tag).filter(Boolean))];

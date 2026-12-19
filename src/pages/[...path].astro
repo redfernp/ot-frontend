@@ -61,7 +61,9 @@ export async function getStaticPaths() {
 
   // Reserve local routes and the retired WP page so a static file cannot
   // shadow its redirect or enter the sitemap while it is still published.
-  const seen = new Set<string>(["football", "football-1x2-tips", "football-best-bets-today"]);
+  // Newsletter pages are local too (src/pages), so their WP copies are skipped.
+  const seen = new Set<string>(["football", "football-1x2-tips", "football-best-bets-today",
+    "thanks-signing-football-tips-newsletter", "betfred-offer", "email-preferences-saved"]);
   const paths: Array<{ params: { path: string }; props: RouteProps }> = [];
 
   function add(path: string | undefined | null, props: RouteProps) {

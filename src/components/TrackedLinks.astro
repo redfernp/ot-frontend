@@ -1,0 +1,15 @@
+---
+// Adds the subscriber's ref (?r=, from the page URL) to every link marked
+// data-door, so clicks from newsletter pages are tagged in SendFox.
+// The ref is a signed contact id, never an email address (newsletter/ref.js).
+---
+<script>
+  const ref = new URLSearchParams(location.search).get("r");
+  if (ref && /^\d{1,12}\.[A-Za-z0-9_-]{16}$/.test(ref)) {
+    document.querySelectorAll<HTMLAnchorElement>("a[data-door]").forEach((a) => {
+      const url = new URL(a.href, location.origin);
+      url.searchParams.set("r", ref);
+      a.href = url.pathname + url.search;
+    });
+  }
+</script>

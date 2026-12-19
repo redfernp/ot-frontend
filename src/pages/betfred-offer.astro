@@ -1,0 +1,36 @@
+---
+// Betfred bridge page. Every Betfred link in our emails comes here first
+// (through /e/betfred/), so the reader sees the full offer terms on our site
+// before going to Betfred. Not indexed, not in menus or the sitemap.
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import BetfredWelcomeBox from "@/components/BetfredWelcomeBox.astro";
+import TrackedLinks from "@/components/TrackedLinks.astro";
+
+const title = "Today's Betfred Bet | OddsTips";
+const description = "Today's OddsTips pick matched to the Betfred welcome offer, with the full terms.";
+---
+
+<BaseLayout title={title} description={description} noindex>
+  <BetfredWelcomeBox />
+
+  <section class="bo-more">
+    <p>
+      Betfred also runs Acca Flex on football accas of five legs or more, two Lucky 15 bonuses on
+      horse racing and greyhounds, and Best Odds Guaranteed on UK and Irish races from 08:00 on
+      race day. <a href="/e/review/" data-door>Read our full Betfred review</a>.
+    </p>
+    <p class="bo-small">
+      Already bet with Betfred? <a href="/e/betfred-customer/" data-door>Tell us</a> and we'll only
+      send you offers for existing customers.
+    </p>
+  </section>
+
+  <TrackedLinks />
+</BaseLayout>
+
+<style>
+  .bo-more { background: var(--ot-surface); border: 1px solid var(--ot-border);
+    border-radius: 8px; padding: 1.1rem 1.25rem; margin: 0 0 1.25rem; }
+  .bo-more p { margin: 0 0 .6rem; max-width: 68ch; }
+  .bo-small { font-size: .88rem; color: var(--ot-muted); }
+</style>

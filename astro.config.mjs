@@ -70,14 +70,15 @@ function buildTombstoneRoutesJson(rawTombstonesJson) {
   const paths = Array.isArray(parsed.paths) ? parsed.paths : [];
   if (paths.length === 0 && !Object.keys(pairs).length) {
     return JSON.stringify(
-      { version: 1, include: ["/api/*"], exclude: [] },
+      { version: 1, include: ["/api/*", "/e/*"], exclude: [] },
       null,
       2,
     );
   }
 
-  // Newsletter signup (functions/api/subscribe.js) always needs the Function.
-  const include = new Set(["/api/*"]);
+  // Newsletter signup (functions/api/subscribe.js) and the email click
+  // tracker (functions/e/[door].js) always need their Functions.
+  const include = new Set(["/api/*", "/e/*"]);
   // One rule covers the permanent archive across all months and years.
   if (Object.keys(pairs).length) include.add("/*-free-fixed-odds-tip-football-betting-prediction*");
   for (const path of paths) {
@@ -453,6 +454,9 @@ export default defineConfig({
         try {
           const url = new URL(page);
           if (url.pathname.startsWith("/go/")) return false;
+          // Newsletter pages (noindex): thank-you, Betfred bridge, preferences.
+          if (["/thanks-signing-football-tips-newsletter/", "/betfred-offer/", "/email-preferences-saved/"]
+            .includes(url.pathname)) return false;
           // Date-rail fragments and noindex pagination (hub and categories).
           if (url.pathname.startsWith("/data/")) return false;
           if (/\/page\/\d+\/?$/.test(url.pathname)) return false;

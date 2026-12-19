@@ -3,10 +3,14 @@
 // Env (Cloudflare Pages project settings, production and preview):
 //   SENDFOX_API_TOKEN  secret, personal access token from sendfox.com/account/oauth
 //   SENDFOX_LIST_ID    the list new subscribers join
+//   NEWSLETTER_LINK_SECRET  secret, signs the subscriber ref used in email links
 //
 // Works with and without JavaScript. The homepage script posts with
 // Accept: application/json and gets JSON back; a plain form post is sent
 // on to the thank-you page (or back to the homepage with an error flag).
+// Both routes end on the thank-you page, which carries the subscriber's ref
+// so its Betfred button is tracked (see newsletter/ref.js).
+import { makeRef } from "../../newsletter/ref.js";
 
 const THANKS = "/thanks-signing-football-tips-newsletter/";
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
@@ -20,7 +24,8 @@ function reply(request, status, body) {
     });
   }
   const origin = new URL(request.url).origin;
-  const target = body.ok ? THANKS : "/?signup=" + encodeURIComponent(body.error || "failed") + "#newsletter";
+  const thanks = THANKS + (body.ref ? "?r=" + encodeURIComponent(body.ref) : "");
+  const target = body.ok ? thanks : "/?signup=" + encodeURIComponent(body.error || "failed") + "#newsletter";
   return Response.redirect(origin + target, 303);
 }
 
@@ -89,11 +94,37 @@ export async function onRequestPost({ request, env }) {
   }
 
   const contact = await response.json().catch(() => ({}));
+  const ref = await saveRef(contact.id, env);
   return reply(request, 200, {
     ok: true,
     status: contact.subscription_status || "subscribed",
     confirm: Boolean(contact.resubscribe_confirmation_sent),
+    ref,
   });
+}
+
+// Stores the subscriber's signed ref in the SendFox field `ref`, which email
+// links read as {{contact.fields.ref}}. A failure here never blocks a signup.
+async function saveRef(id, env) {
+  if (!Number.isInteger(id) || !env.NEWSLETTER_LINK_SECRET) return null;
+  try {
+    const ref = await makeRef(id, env.NEWSLETTER_LINK_SECRET);
+    const res = await fetch(`https://api.sendfox.com/contacts/${id}`, {
+      method: "PATCH",
+      headers: {
+        Authorization: "Bearer " + env.SENDFOX_API_TOKEN,
+        "Content-Type": "application/json",
+        Accept: "application/json",
+      },
+      body: JSON.stringify({ contact_fields: [{ name: "ref", value: ref }] }),
+      signal: AbortSignal.timeout(8000),
+    });
+    if (!res.ok) console.error("[subscribe] saving ref failed:", res.status, await res.text());
+    return ref;
+  } catch (err) {
+    console.error("[subscribe] saving ref failed:", err);
+    return null;
+  }
 }
 
 export function onRequest({ request }) {

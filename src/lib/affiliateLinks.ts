@@ -26,6 +26,13 @@ export const affiliateLinks: Record<string, AffiliateLink> = {
     destination: "https://bfpartners.click/o/t9b-WJ?lpage=dRMZ-2&site_id=54649&r_id=332",
     brand: "Betfred",
   },
+  // Clicks from our emails (via the /betfred-offer/ bridge and the thank-you
+  // page). Same destination as "betfred" until Betfred issues a separate
+  // tracking link for email, so email sign-ups can be counted on their own.
+  "betfred-email": {
+    destination: "https://bfpartners.click/o/t9b-WJ?lpage=dRMZ-2&site_id=54649&r_id=332",
+    brand: "Betfred",
+  },
   "betway": {
     destination: "https://betway.com/bwp/bet10get40/en-gb/?s=bw41213&a=spadid223931",
     brand: "Betway",

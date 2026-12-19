@@ -1,0 +1,71 @@
+---
+// Newsletter thank-you page. Replaces the old WordPress page at this URL
+// (reserved in [...path].astro so the WP copy cannot shadow it).
+//
+// Someone who has just signed up is at their most interested, so the page
+// leads with one thing to do: today's tip matched to the Betfred welcome
+// offer. Copy approved by Paul, 19 December 2026 (newsletter-plan/SEQUENCES-DRAFT.md).
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import BetfredWelcomeBox from "@/components/BetfredWelcomeBox.astro";
+import TrackedLinks from "@/components/TrackedLinks.astro";
+
+const title = "You're in | OddsTips";
+const description = "Thanks for signing up to OddsTips. Here's today's bet.";
+---
+
+<BaseLayout title={title} description={description} noindex>
+  <section class="ty-hero">
+    <h1>You're in. Here's today's bet.</h1>
+    <p>
+      Your first email is on its way now. Check your inbox, and if it is not there in a few
+      minutes, look in spam or promotions and move it to your inbox so tomorrow's tips reach you.
+      Then here's something for today.
+    </p>
+  </section>
+
+  <BetfredWelcomeBox />
+
+  <section class="ty-why" aria-labelledby="ty-why-title">
+    <h2 id="ty-why-title">Why Betfred</h2>
+    <ul>
+      <li>A good mobile app with Cash Out and Bet Builder on the big matches.</li>
+      <li>Two Lucky 15 bonuses on horse racing and greyhounds.</li>
+      <li>Best Odds Guaranteed on UK and Irish races from 08:00 on race day.</li>
+    </ul>
+    <p><a href="/e/review/" data-door>Read our full Betfred review</a></p>
+    <p class="ty-small">
+      Already bet with Betfred? <a href="/e/betfred-customer/" data-door>Tell us</a> and we'll only
+      send you offers for existing customers.
+    </p>
+  </section>
+
+  <section class="ty-what" aria-labelledby="ty-what-title">
+    <h2 id="ty-what-title">What you'll get from us</h2>
+    <ul>
+      <li>Every morning at 08:00: our best bets of the day, the banker, the acca and a bet builder.</li>
+      <li>Every tip we publish is settled on <a href="/our-record/">Our Record</a>, winners and losers.</li>
+      <li>No more than two emails a day. Unsubscribe from any email in one click.</li>
+    </ul>
+  </section>
+
+  <p class="ty-footer">
+    #Ad. 18+. Please gamble responsibly.
+    <a href="https://www.begambleaware.org/" rel="nofollow noopener" target="_blank">BeGambleAware.org</a>.
+    <a href="/safer-gambling/">Safer gambling</a>.
+  </p>
+
+  <TrackedLinks />
+</BaseLayout>
+
+<style>
+  .ty-hero { background: var(--ot-ink); color: #fff; padding: 2rem 1.25rem; border-radius: 8px; }
+  .ty-hero h1 { margin: 0 0 .6rem; font-size: clamp(1.8rem, 4vw, 2.5rem); }
+  .ty-hero p { margin: 0; max-width: 64ch; opacity: .92; }
+  .ty-why, .ty-what { background: var(--ot-surface); border: 1px solid var(--ot-border);
+    border-radius: 8px; padding: 1.1rem 1.25rem; margin: 0 0 1.25rem; }
+  .ty-why h2, .ty-what h2 { margin: 0 0 .6rem; font-size: 1.2rem; }
+  .ty-why ul, .ty-what ul { margin: 0 0 .8rem; padding-left: 1.2rem; }
+  .ty-why li, .ty-what li { margin: .3rem 0; }
+  .ty-small { font-size: .88rem; color: var(--ot-muted); margin: 0; }
+  .ty-footer { font-size: .82rem; color: var(--ot-muted); }
+</style>
