@@ -1,3 +1,7 @@
+import fs from "node:fs";
+import path from "node:path";
+import os from "node:os";
+import { builtCategoryMoves, moves, resolveCategoryRedirects } from "../scripts/football-build.mjs";
 import test from "node:test";
 import assert from "node:assert/strict";
 import { assignPaths, oldTip, pairPosts, projectCategories, categoryRedirects } from "../src/lib/footballRoutes.mjs";
@@ -56,4 +60,32 @@ test("dry-run projection is idempotent and redirects go straight to survivors",(
   for (const dest of Object.values(moves)) assert.equal(moves[dest],undefined);
   assert.equal(plan.fix.length,17);
   assert.equal(plan.merge.length,5);
+});
+
+test("category moves use the closest built ancestor for every missing destination", t => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "football-moves-"));
+  t.after(() => fs.rmSync(dir, {recursive:true, force:true}));
+  const page = uri => {
+    fs.mkdirSync(path.join(dir, uri), {recursive:true});
+    fs.writeFileSync(path.join(dir, uri, "index.html"), "");
+  };
+  const source = "/football/united-kingdom/northern-ireland-premier-league-women/";
+  const country = "/football/northern-ireland/";
+  assert.throws(() => builtCategoryMoves(dir), /Missing football hub/);
+  page("/football/");
+  assert.ok(builtCategoryMoves(dir).every(([,to]) => to === "/football/"));
+  page(country);
+  const resolved = new Map(builtCategoryMoves(dir));
+  assert.equal(resolved.get(source), country);
+  assert.equal(resolved.size, Object.keys(moves).length);
+  for (const [from,to] of resolved) {
+    assert.equal(to, moves[from].startsWith(country) ? country : "/football/");
+  }
+  const other = "/football/international/northern-ireland-premier-league-women/";
+  const untouched = "# untouched\r\n/football/* /football/elsewhere/ 301\r\n/go/a/ /go/b/ 301";
+  const raw = [source, other].map(s => s + " " + moves[source] + " 301\r\n").join("") + untouched;
+  const emitted = resolveCategoryRedirects(dir, raw, {info() {}, warn() {}});
+  assert.equal(emitted, raw.replaceAll(moves[source], country));
+  page(moves[source]);
+  assert.equal(new Map(builtCategoryMoves(dir)).get(source), moves[source]);
 });

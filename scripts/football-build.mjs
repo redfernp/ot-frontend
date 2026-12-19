@@ -8,6 +8,46 @@ const archive = "engine/data/football-pairs.json";
 const plan = read("scripts/football-categories.json");
 export const moves = categoryRedirects(plan);
 
+// Resolve against the actual static output. A reviewed move may be absent
+// from the snapshot, even when its new country archive has been built.
+export function builtCategoryMoves(outDir, planned = moves) {
+  const resolved = new Map();
+  function built(uri) {
+    if (resolved.has(uri)) return resolved.get(uri);
+    if (!uri.startsWith("/football/")) throw Error("Invalid football destination: " + uri);
+    const file = path.join(outDir, uri, "index.html");
+    if (fs.statSync(file, { throwIfNoEntry: false })?.isFile()) {
+      resolved.set(uri, uri);
+      return uri;
+    }
+    if (uri === "/football/") throw Error("Missing football hub: " + file);
+    const parent = uri.slice(0, uri.lastIndexOf("/", uri.length - 2) + 1);
+    const target = built(parent);
+    resolved.set(uri, target);
+    return target;
+  }
+  return Object.entries(planned).map(([from, to]) => {
+    const target = built(to);
+    if (Object.hasOwn(planned, target)) throw Error("Chained football redirect: " + target);
+    return [from, target];
+  });
+}
+
+// Include older category moves in public/_redirects as well as the new plan.
+// Leave wildcard rules, proxies and non-category redirects intact.
+export function resolveCategoryRedirects(outDir, text, logger) {
+  const pattern = /^(\/football\/[^\s*]+)[ \t]+(\/football\/[^\s*]+\/)[ \t]+301(?=\s|$)/gm;
+  const planned = Object.fromEntries([...text.matchAll(pattern)].map(([,from,to]) => [from,to]));
+  const resolved = new Map(builtCategoryMoves(outDir, planned));
+  logger.info("[redirects] Checked " + resolved.size + " football category moves.");
+  return text.replace(pattern, (line, from, to) => {
+    const target = resolved.get(from);
+    if (target === to) return line;
+    logger.warn("[redirects] Missing " + to + ", redirecting " + from + " to " + target);
+    return from + " " + target + " 301";
+  });
+}
+
 // Pages builds have ephemeral checkouts. Carry forward the last deployment
 // between engine runs. The daily workflow also checkpoints it into Git.
 export async function priorPairs(live) {
@@ -38,7 +78,7 @@ export function prepareFootball(snapshot, previous, data = "engine/data") {
   const registry = read("engine/data/leagues.json");
   projectCategories(snapshot,plan);
   const result = pairPosts(snapshot,fixtures,registry,previous);
-  // Empty leagues still have a route so their permanent redirects resolve.
+  // Keep empty leagues that are present in the snapshot out of the sitemap.
   const today = londonKickoff(new Date()).day;
   const end = new Date(Date.parse(today)+7*86400000).toISOString().slice(0,10);
   const inWeek = date => {

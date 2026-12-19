@@ -1,4 +1,4 @@
-import { moves, prepareFootball, priorPairs } from "./scripts/football-build.mjs";
+import { resolveCategoryRedirects, moves, prepareFootball, priorPairs } from "./scripts/football-build.mjs";
 let pairs = {};
 import { defineConfig, envField } from "astro/config";
 import sitemap from "@astrojs/sitemap";
@@ -303,9 +303,12 @@ const snapshotPrefetchForSitemap = {
         for (const [from, to] of mojibakeRedirects) {
           lines.push(`${from} ${to} 301`);
         }
-        const next = existing.endsWith("\n") || existing === ""
+        let next = existing.endsWith("\n") || existing === ""
           ? existing + lines.join("\n") + "\n"
           : existing + "\n" + lines.join("\n") + "\n";
+        if (process.env.OT_SNAPSHOT_FILE) {
+          next = resolveCategoryRedirects(outDir, next, logger);
+        }
         const count = next.split(/\r?\n/).filter(line => /^\s*\//.test(line) && !line.split(/\s+/)[0].includes("*")).length;
         if (count > 2000) throw Error("Too many static redirects: "+count);
         console.log("[redirects] Static rules:",count);
@@ -375,7 +378,6 @@ const tombstonePrefetchForFunctions = {
           await fs.access(join(outDir,destination,"index.html"));
         }
         if (process.env.OT_SNAPSHOT_FILE) {
-          for (const destination of Object.values(moves)) await fs.access(join(outDir,destination,"index.html"));
           await fs.unlink(process.env.OT_SNAPSHOT_FILE);
         }
         await fs.writeFile(join(goneDir,"football-pairs.json"),JSON.stringify(pairs),"utf8");
