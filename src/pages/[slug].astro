@@ -38,9 +38,7 @@ const fullTitle = `${teams} ${subtitle}`;
 const brandedTitle = `${fullTitle} | OddsTips`;
 const title = Array.from(brandedTitle).length < 65 ? brandedTitle : fullTitle;
 
-const headline = fx.tips.find((t) => t.role === "main")
-  ?? fx.tips.find((t) => t.role === "banker")
-  ?? fx.tips[0] ?? null;
+const headline = fx.tips.find((t) => t.role === "main") ?? null;
 
 const [top, next] = fx.top_scores ?? [];
 const closeScores = top && next && Math.abs(top.p - next.p) <= .020000001;
@@ -154,7 +152,7 @@ const crumbs = await matchTrail(fx);
         <ul class="ot-short">
           <li>{headline ? (
             <>Our tip is <strong>{headline.evidence}</strong> with a {Math.round(headline.model_prob * 100)}% chance.</>
-          ) : "We have no tip on this match."}</li>
+          ) : "We have no main bet for this match."}</li>
           {fx.international && <li>Prices cover 90 minutes plus stoppage time. Extra time and penalties do not count.</li>}
           {top && <li>The most likely score is <strong>{top.score}</strong> ({Math.round(top.p * 100)}%){closeScores && (
             <>{top.p === next.p ? ", level with " : ", just ahead of "}<strong>{next.score}</strong> ({Math.round(next.p * 100)}%)</>

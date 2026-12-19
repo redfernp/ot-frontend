@@ -34,12 +34,14 @@ test("longer current table, previous dates, and lowest priority acca leg", () =>
   const row = id => `<tr class="ot-strong__row"><td class="ot-strong__fixture"><a href="/${id}/">A v B</a></td>
     <td class="ot-strong__pick"><strong>2-1</strong></td><td class="ot-power__num">51</td></tr>`;
   const pages = [{ uri: "/cs/", content: "<table>" + row(3) + "</table>" }];
-  const acca = (power, ...ids) => ({ power, legs: ids.map(post_id => ({ post_id })) });
+  const acca = (power, ...ids) => ({ power, legs: ids.map(post_id => ({ post_id, pick: "H" })) });
   const accas = { all: acca(99, 1, 3), mixed: acca(90, 2, 3), first: acca(60, 3, 3), stale: acca(100, 4, 3) };
   const markets = { cs: { page: "/cs/", tips: [{ tipUrl: "/2/", power: 95 }] } };
   const picks = () => hubPicks({ markets, date, accas }, { posts, pages }, dateKey);
   assert.equal(picks().markets.get("cs").tipUrl, "/3/");
   assert.equal(picks().acca, accas.first);
+  accas.first.legs[0].pick = "corners";
+  assert.equal(picks().acca, accas.mixed);
   delete accas.first;
   pages[0].content = "ot-strong__history-title" + pages[0].content;
   assert.equal(picks().markets.get("cs").tipUrl, "/2/");
@@ -55,4 +57,16 @@ test("tier before day, Premier League first, preserve every upcoming match", () 
   const { days, todaysMatches } = matchDays(rows, date, dateKey);
   assert.deepEqual([...days.values()].flatMap(g => [...g.competitions.values()].flat()), [4, 2, 3, 1, 0].map(i => rows[i]));
   assert.equal(todaysMatches.length, 4);
+});
+
+test("Our best bet never upgrades a specialist, banker or builder", async () => {
+  const { leagueChoices } = await import("../src/lib/leagueMarkets.ts");
+  const fx = { probabilities: [], tips: [
+    { role: "main", market: "corners" }, { role: "banker", market: "goals" },
+    { role: "builder", market: "bet_builder" },
+  ] };
+  const best = () => leagueChoices(fx).find(row => row.id === "best").pick;
+  assert.equal(best(), undefined);
+  fx.tips.push({ role: "main", market: "double_chance", evidence: "Home or draw", model_prob: .64 });
+  assert.equal(best().label, "Home or draw");
 });

@@ -1,3 +1,4 @@
+import { coreBet } from "./coreBets.ts";
 import type { Fixture, MarketRow } from "./engineTips";
 
 export const markets = [
@@ -18,7 +19,7 @@ export function leagueChoices(fx:Fixture | undefined, tip?:string | null, odds?:
     const row:MarketRow | undefined = rows.sort((a,b) => b.prob-a.prob)[0];
     return row && choice(row.selection,row.prob,row.book_price);
   }
-  const main = fx?.tips.find(t => t.role === "main");
+  const main = fx?.tips.find(t => t.role === "main" && coreBet(t));
   const picks:Record<string,Choice | undefined | null> = {
     "1x2":fx ? strongest("Match result") : tip ? {label:tip, odds:odds || undefined} : undefined,
     best:main && choice(main.evidence,main.model_prob,main.book_price),

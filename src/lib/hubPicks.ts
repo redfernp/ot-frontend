@@ -1,3 +1,4 @@
+import { resultAcca } from "./coreBets.ts";
 import { parseFragment, type DefaultTreeAdapterMap } from "parse5";
 import type { Snapshot } from "./snapshot";
 import type { StrongTip, StrongTipsFile } from "./strongTips";
@@ -78,7 +79,7 @@ export function hubPicks(data: StrongTipsFile, snapshot: Snapshot, dateKey: (dat
 
   // An acca only qualifies if every leg qualifies. Its weakest tier counts.
   const acca = topPick(Object.values(data.accas ?? {}), row => {
-    if (!row.legs.length) return 3;
+    if (!resultAcca(row)) return 3;
     return Math.max(...row.legs.map(leg => {
       const post = byId.get(leg.post_id);
       return post && today(post) ? leagueTier(post, leg.fixture) : 3;

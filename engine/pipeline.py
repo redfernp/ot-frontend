@@ -24,6 +24,7 @@ import json
 import os
 import sys
 
+from main_bets import CORE_MARKETS, MAX_ODDS, eligible
 import calibrate
 import closing
 import extra_markets
@@ -45,9 +46,6 @@ BANKER_DIR = os.path.join(HERE, "data", "banker")
 BUILDER_DIR = os.path.join(HERE, "data", "betbuilder")
 
 MIN_MATCHES = 40        # completed matches needed before a league is priced
-MIN_MAIN_ODDS = 1.50    # the main bet has to be a price worth placing
-MAX_ODDS = 15.0         # above this the model is extrapolating, not predicting
-
 # Banker Bet of the Day. The search intent for "banker" is literally shortest
 # favourites, so the list is the day's highest model probabilities across every
 # fixture, not one per match. A floor stops it filling up with 1.15 shots.
@@ -148,15 +146,13 @@ def favoured_side(cands):
 
 def pick_two(cands):
     """Confidence pick at any price, main bet at a placeable price."""
-    cands = favoured_side(cands)
+    cands = favoured_side(c for c in cands if c["market"] in CORE_MARKETS)
     if not cands:
         return None, None
     conf = max(cands, key=lambda c: c["p"])
-    placeable = [c for c in cands if c["odds"] >= MIN_MAIN_ODDS]
+    placeable = [c for c in cands if eligible(c["market"], c["odds"])]
     main = max(placeable, key=lambda c: c["p"]) if placeable else None
-    if main and main["market"] == conf["market"] and main["selection"] == conf["selection"] \
-            and main["line"] == conf["line"]:
-        main = None          # same bet, publish it once
+    # Confidence is not published separately. Exclude the main from bankers below.
     return conf, main
 
 
@@ -191,7 +187,8 @@ def pick_bankers(published, count=BANKER_COUNT):
     genuinely is the most likely outcome in most matches. Picking across the
     whole day gives a short, varied list that is worth reading.
     """
-    cands = [t for fx in published for t in fx.get("banker_candidates") or []]
+    cands = [t for fx in published for t in fx.get("banker_candidates") or []
+             if t["market"] in CORE_MARKETS]
     cands.sort(key=lambda t: t["model_prob"], reverse=True)
     chosen, seen_matches, seen_markets = [], set(), set()
     # At most one per market. Without this the list is three copies of "under
@@ -289,9 +286,7 @@ def run(hours=48, only_season=None, dry_run=False, verbose=True):
             # the page would belong to a different distribution than the rest.
             lam = model.expected_goals(grid)
             cands_all = candidates(probs, fx)
-            conf, main = pick_two(cands_all)
-            if conf is None:
-                continue
+            _, main = pick_two(cands_all)
 
             # Built once and shared: the builder quotes rows out of this, so
             # the two must be the same object, not two calls that could drift.
@@ -420,7 +415,7 @@ def run(hours=48, only_season=None, dry_run=False, verbose=True):
                 "builders": builders,
                 "banker_candidates": [
                     _tip(c, "banker") for c in best_per_market(cands_all)
-                    if c["odds"] >= BANKER_MIN_ODDS and c is not main],
+                    if c["market"] in CORE_MARKETS and c["odds"] >= BANKER_MIN_ODDS and c is not main],
             })
 
     # Bankers are a daily list, so choose them within each kickoff date rather
@@ -438,8 +433,6 @@ def run(hours=48, only_season=None, dry_run=False, verbose=True):
         fx.pop("banker_candidates", None)
         fx["hub_picks"] = hub_picks(fx)
         first = next((t for t in fx["tips"] if t["role"] == "main"), None)
-        first = first or next((t for t in fx["tips"] if t["role"] == "banker"), None)
-        first = first or next(iter(fx["tips"]), None)
         fx["card_stat"] = statpack.card_stat(fx["stat_pack"], first)
         fx["stats_brief"] = statpack.stats_brief(fx["stat_pack"], fx["match_id"], first)
         if first and not first.get("stat_line"):

@@ -4,6 +4,7 @@ from pathlib import Path
 import urllib.error
 
 from build_registry import tier_for
+from main_bets import eligible
 import closing
 import footystats
 import market_anchor
@@ -60,7 +61,7 @@ def markets(match):
             rows.append(dict(group=group, selection=label, prob=p, price=round(1 / p, 2)))
             if price:
                 rows[-1]["book_price"] = price
-            if price and p == max(probs):
+            if price and eligible(market, price) and p == max(probs):
                 picks.append(dict(market=market, line=line, selection=selection,
                                   evidence=label, price=price, model_prob=p, field=field))
     return rows, max(picks, key=lambda pick: pick["model_prob"], default=None)

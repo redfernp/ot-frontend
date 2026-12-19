@@ -3,6 +3,7 @@
 // (correct score, 1X2, goals, BTTS, acca), each showing today's top pick and
 // its Power Rating when the plugin's export is current. Used on the homepage
 // and the football hub.
+import { resultAcca } from "@/lib/coreBets";
 import { latestBankers, latestBuilders, matchSlug, type Fixture } from "@/lib/engineTips";
 import { londonDateKey, londonTodayIso } from "@/lib/footballHub";
 import { matchTier, topPick } from "@/lib/footballTiers";
@@ -29,7 +30,7 @@ const snapshot = matches && current ? await loadSnapshot() : null;
 const hub = current && snapshot ? hubPicks(current, snapshot, londonDateKey) : null;
 
 const regular = STRONG_TIP_PAGES.map((page) => {
-  const top = matches ? hub?.markets.get(page.market) : current?.markets?.[page.market]?.tips?.[0];
+  const top = page.market === "banker" ? undefined : matches ? hub?.markets.get(page.market) : current?.markets?.[page.market]?.tips?.[0];
   if (matches && !top && (page.market === "builder" || page.market === "banker")) {
     const rows = page.market === "builder" ? latestBuilders()?.builders : latestBankers()?.bankers;
     const best = topPick((rows ?? []).filter(row => londonDateKey(new Date(row.kickoff)) === today),
@@ -39,7 +40,8 @@ const regular = STRONG_TIP_PAGES.map((page) => {
     }
   }
   if (page.market === "acca") {
-    const acca = matches ? hub?.acca : current?.accas?.all;
+    const candidate = matches ? hub?.acca : current?.accas?.all;
+    const acca = candidate && resultAcca(candidate) ? candidate : null;
     return {
       ...page,
       pick: acca ? `${acca.legs.length}-fold @ ${acca.combinedOdds.toFixed(2)}` : null,

@@ -2,6 +2,7 @@
 // The engine commits its JSON into this repo, so there is no runtime fetch and
 // no WordPress in the path. A commit by the engine is what triggers the build.
 import { assignPaths } from "./footballRoutes.mjs";
+import { coreBet } from "./coreBets";
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -61,7 +62,8 @@ export function latestBankers(): { date: string; bankers: BankerTip[] } | null {
   const upcoming = files.filter((f) => f.slice(0, 10) >= today);
   const pick = upcoming[0] ?? files[files.length - 1];
   if (!pick) return null;
-  return readJson(path.join(dir, pick));
+  const day = readJson<{ date: string; bankers: BankerTip[] }>(path.join(dir, pick));
+  return day && { ...day, bankers: day.bankers.filter(coreBet) };
 }
 
 /** Settled results for the banker list only. Mixing in the match page bets
@@ -252,6 +254,13 @@ export function statPackFixtures(): Fixture[] {
     return true;
   }).map(f => {
     const { extra_legs, ...text } = copy?.[f.match_id] ?? {};
+    const stale = f.tips.some(t => t.role === "main" && !coreBet(t));
+    f = { ...f, tips: f.tips.filter(t => !["main", "banker"].includes(t.role ?? "") || coreBet(t)) };
+    if (stale) {
+      f.rationale = null;
+      f.intro_stat = undefined;
+      text.card_stat = null;
+    }
     if (!extra_legs || !f.builder) return { ...f, ...text };
     const ids = new Set(f.builder.legs.map(l => l.id));
     const legs = [...f.builder.legs, ...extra_legs.filter(l => !ids.has(l.id))];
