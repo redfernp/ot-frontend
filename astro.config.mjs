@@ -1,3 +1,4 @@
+import { publicCopyCheck } from "./scripts/public-copy.mjs";
 import { resolveCategoryRedirects, moves, prepareFootball, priorPairs } from "./scripts/football-build.mjs";
 let pairs = {};
 import { defineConfig, envField } from "astro/config";
@@ -445,6 +446,7 @@ export default defineConfig({
   integrations: [
     snapshotPrefetchForSitemap,
     tombstonePrefetchForFunctions,
+    publicCopyCheck,
     sitemap({
       filter: (page) => {
         try {

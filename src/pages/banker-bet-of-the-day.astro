@@ -19,7 +19,7 @@ const path = "/banker-bet-of-the-day/";
 const canonical = `${publicSiteOrigin()}${path}`;
 const title = "Banker Bet of the Day | Today's Strongest Football Selections";
 const description =
-  "Our statistical model's strongest football selections for today, with the reasoning behind each one and the full settled record of every banker we have published.";
+  "Today's football bankers, the reasons behind each pick and the results of previous selections, including wins and losses.";
 
 const today = latestBankers();
 const record = bankerRecord();
@@ -31,6 +31,7 @@ const crumbs = [
   { label: "Banker Bet of the Day" },
 ];
 
+const bankerMethod = "We look at the day's fixtures and pick the bets we think are most likely to win. We consider match results, double chance, total goals and whether both teams will score. We include at most one pick per match and one per market.";
 const faq = {
   "@type": "FAQPage",
   "@id": `${absoluteUrl(path)}#faq`,
@@ -45,18 +46,10 @@ const faq = {
     },
     {
       "@type": "Question",
-      name: "How is the banker bet of the day chosen?",
+      name: "How are the bankers picked?",
       acceptedAnswer: {
         "@type": "Answer",
-        text: "Every fixture is priced from a Dixon-Coles score probability model fitted on that season's completed matches. The selections with the highest model probability across the day's fixtures become the bankers, capped at one per market so the list is not three versions of the same bet.",
-      },
-    },
-    {
-      "@type": "Question",
-      name: "Do these bets beat the bookmaker?",
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: "No, and we do not claim they do. We backtested the model over two full seasons and the bookmakers' prices were better calibrated than our model in every market we tested. We publish the selections, the reasoning and the settled record, and let you judge.",
+        text: bankerMethod,
       },
     },
   ],
@@ -77,7 +70,7 @@ const faq = {
     </nav>
     <h1>Banker Bet of the Day</h1>
     <p class="ot-sub">
-      The strongest football selections our model can find today, one per market,
+      Our strongest football selections for today, one per market,
       with the reasoning behind each. Every banker we publish is settled and
       shown below, win or lose.
     </p>
@@ -98,7 +91,7 @@ const faq = {
               <p class="ot-pick">{t.evidence}</p>
               <p class="ot-nums">
                 <span class="ot-price">{t.price.toFixed(2)}</span>
-                <span class="ot-prob">Model probability {Math.round(t.model_prob * 100)}%</span>
+                <span class="ot-prob">{Math.round(t.model_prob * 100)}% chance</span>
               </p>
               {t.stat_line && <p class="ot-stat-line">{t.stat_line}</p>}
             </div>
@@ -123,8 +116,7 @@ const faq = {
   <section class="ot-list" aria-labelledby="record">
     <h2 id="record">Our banker record</h2>
     <p class="ot-note">
-      This is the banker list's own record. Every tip we publish across the
-      site, with the profit and loss month by month, is on
+      For results across all our football tips, see
       {" "}<a href="/our-record/">our record page</a>.
     </p>
     {record && record.settled > 0 ? (
@@ -168,26 +160,8 @@ const faq = {
   </section>
 
   <section class="ot-list" aria-labelledby="how">
-    <h2 id="how">How we pick them</h2>
-    <p>
-      Every fixture is priced from a single score probability model, a
-      Dixon-Coles grid fitted on that season's completed matches. Because match
-      result, both teams to score and the goals lines are all read off the same
-      grid, the selections cannot contradict each other.
-    </p>
-    <p>
-      The bankers are the highest model probabilities across the whole day,
-      capped at one per market. Without that cap the list would be three
-      versions of the same goals line, because that genuinely is the most likely
-      outcome in most matches.
-    </p>
-    <p>
-      <strong>We do not claim to beat the bookmaker.</strong> We backtested this
-      model over two full seasons, 765 fixtures, and the bookmakers' prices were
-      better calibrated than our model in every market we tested. What we offer
-      is a consistent method, the reasoning in the open, and a settled record
-      that includes the losers. Most tipsters show you neither.
-    </p>
+    <h2 id="how">How are the bankers picked?</h2>
+    <p>{bankerMethod}</p>
     <p class="ot-note">
       18+. Please gamble responsibly. <a href="https://www.begambleaware.org/" rel="nofollow noopener" target="_blank">BeGambleAware.org</a>
     </p>

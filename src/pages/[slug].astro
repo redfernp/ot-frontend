@@ -463,8 +463,8 @@ const crumbs = await matchTrail(fx);
     <section class="ot-list" aria-labelledby="probs">
       <h2 id="probs">{fx.home} v {fx.away} odds{!fx.international && " for every market"}</h2>
       {fx.international ? (
-        <p>We average the available bookmaker prices for each outcome and remove the margin.
-          The bars show the resulting chances. Recent results are shown for context and do not change the prices.</p>
+        <p>The bars show the chances implied by the available odds.
+          You can also check how each team has played in recent internationals.</p>
       ) : <p>
         The bars show how likely we think each selection is.
         {" "}<a href="/how-we-pick/#pricing">How we price a market</a>

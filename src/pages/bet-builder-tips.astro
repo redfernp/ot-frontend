@@ -1,12 +1,4 @@
 ---
-// Bet Builder Tips. Targets "bet builder tips" (1,600/mo, KD 43), ten times the
-// volume of the banker term. The head term "bet builder" carries a £7.00 CPC.
-//
-// The angle is arithmetic, not a claim about edge. Every leg of a builder sits
-// in the same match, so the legs are correlated. Most tipster sites price a
-// builder by multiplying the legs as if they were independent, which on a real
-// grid is wrong by up to 100%. We read the combination off the joint score
-// grid, so correlation is handled for free.
 import BaseLayout from "@/layouts/BaseLayout.astro";
 import JsonLd from "@/components/JsonLd.astro";
 import { publicSiteOrigin } from "@/lib/cmsContent";
@@ -17,9 +9,9 @@ import {
 
 const path = "/bet-builder-tips/";
 const canonical = `${publicSiteOrigin()}${path}`;
-const title = "Bet Builder Tips Today | Correlation-Priced Football Builders";
+const title = "Bet Builder Tips Today | Football Bet Builders | OddsTips";
 const description =
-  "Today's football bet builder tips, priced off a joint score model so correlated legs are handled properly. Every builder we publish is settled and shown, win or lose.";
+  "Today's football bet builders, with the chance of each combination winning, our price and the results of previous picks.";
 
 const today = latestBuilders();
 const record = builderRecord();
@@ -48,7 +40,7 @@ const faq = {
       name: "Why can you not just multiply the legs together?",
       acceptedAnswer: {
         "@type": "Answer",
-        text: "Because legs in the same match are correlated. Both teams to score and over 2.5 goals tend to happen together, so multiplying them understates the true chance. Under 3.5 goals and both teams to score pull against each other, so multiplying them overstates it, on a real match by as much as 44 per cent. We read every combination off one joint score grid, which handles correlation automatically.",
+        text: "One result can help several picks win. If both teams score, the match already has at least two goals. It only takes one more for over 2.5 goals to win too.",
       },
     },
     {
@@ -56,7 +48,7 @@ const faq = {
       name: "How do you price a bet builder?",
       acceptedAnswer: {
         "@type": "Answer",
-        text: "We add up the chances of the scorelines where all the legs win and convert that probability into decimal odds. We do not receive bookmaker prices for these combinations, so we track their strike rate only.",
+        text: "We look at how likely all the picks are to win together and show that chance as decimal odds. We do not receive bookmaker prices for these combinations, so we track their strike rate only.",
       },
     },
   ],
@@ -77,9 +69,8 @@ const faq = {
     </nav>
     <h1>Bet Builder Tips</h1>
     <p class="ot-sub">
-      One builder per match, priced off a joint score model so that correlated
-      legs are handled properly instead of multiplied together. Every builder we
-      publish is settled and shown below.
+      See the picks in each builder, the chance of them winning together
+      and how our previous selections finished.
     </p>
   </section>
 
@@ -99,11 +90,6 @@ const faq = {
             <div class="ot-builder-foot">
               <span class="ot-price">Our price {b.price.toFixed(2)}</span>
               <span class="ot-prob">{Math.round(b.model_prob * 100)}% chance</span>
-              {b.correlation_effect > 3 && (
-                <span class="ot-corr" title="How much multiplying the legs together would have understated this">
-                  +{Math.round(b.correlation_effect)}% vs multiplying the legs
-                </span>
-              )}
             </div>
             {b.stat_line && <p class="ot-stat-line">{b.stat_line}</p>}
           </article>
@@ -123,40 +109,22 @@ const faq = {
   )}
 
   <section class="ot-list" aria-labelledby="why">
-    <h2 id="why">Why multiplying the legs is wrong</h2>
+    <h2 id="why">How the picks fit together</h2>
     <p>
-      Every leg of a bet builder sits in the same match, so the legs move
-      together. Most tipster sites price a builder by multiplying its legs as if
-      they were independent. On a real match grid that is wrong in both
-      directions, and by a lot:
-    </p>
-    <table class="ot-settled">
-      <thead>
-        <tr><th>Combination</th><th>Multiplied</th><th>Actual</th><th>Error</th></tr>
-      </thead>
-      <tbody>
-        <tr><td>Over 2.5 goals and both teams to score</td><td>53.7%</td><td>64.3%</td><td class="ot-up">understated 17%</td></tr>
-        <tr><td>Under 3.5 goals and both teams to score</td><td>33.6%</td><td>23.3%</td><td class="ot-down">overstated 44%</td></tr>
-        <tr><td>Away win and under 2.5 goals</td><td>7.6%</td><td>5.9%</td><td class="ot-down">overstated 29%</td></tr>
-      </tbody>
-    </table>
-    <p class="ot-note">
-      Figures from a single real fixture grid, Crystal Palace against Manchester
-      United, 13 December 2026.
+      Take both teams to score and over 2.5 goals. At 1-1, the first pick
+      has won and the second needs just one more goal. At 3-0, the goals
+      pick has won but the visitors still need to score.
     </p>
     <p>
-      That second row matters most. "Under 3.5 goals and both teams to score"
-      looks like a sensible, cautious builder, and it is the one naive pricing
-      flatters most. We read every combination off one joint grid, so the number
-      we show is the number the model actually believes.
+      Our price covers the chance of both picks winning together.
+      A 2-1 finish would land the builder. A 3-0 finish would lose it.
     </p>
   </section>
 
   <section class="ot-list" aria-labelledby="record">
     <h2 id="record">Our bet builder record</h2>
     <p class="ot-note">
-      This is the builders' own record. Every tip we publish across the site,
-      with the profit and loss month by month, is on
+      For results across all our football tips, see
       {" "}<a href="/our-record/">our record page</a>.
     </p>
     {record && record.settled > 0 ? (
@@ -215,8 +183,6 @@ const faq = {
   .ot-builder-foot { display: flex; flex-wrap: wrap; gap: .5rem; align-items: baseline; }
   .ot-price { background: var(--ot-green); color: #fff; border-radius: 4px; padding: .15rem .5rem; font-weight: 700; }
   .ot-prob { font-size: .85rem; color: var(--ot-muted); }
-  .ot-corr { font-size: .75rem; background: var(--ot-bg); border: 1px solid var(--ot-border);
-    border-radius: 4px; padding: .1rem .4rem; color: var(--ot-ink-2); }
   .ot-record { display: grid; grid-template-columns: repeat(auto-fit, minmax(8rem, 1fr)); gap: .75rem; }
   .ot-record div { background: var(--ot-surface); border: 1px solid var(--ot-border);
     border-radius: 8px; padding: 1rem; text-align: center; }

@@ -31,9 +31,7 @@ PRICING = {
     "label": "Our price",
     "check": {"label": "Check price at Betfred", "href": "/go/betfred/", "rel": "nofollow",
               "data-affiliate-location": "match-market"},
-    "explanation": ("We use the bookmakers' consensus and our own model to estimate how likely "
-                    "each outcome is. Our score grid gives us the prices for correct scores "
-                    "and combinations in the bet builder."),
+    "explanation": "Our price shows the estimated chance of a selection winning as decimal odds.",
 }
 
 
@@ -87,7 +85,7 @@ def rationale(pick, grid, lam_home, lam_away, hs, as_, home, away):
     if pick.get("market") in extra_markets.GROUPS and pick["market"] != "first_team":
         rating = "We give this pick a %.0f%% chance." % (100 * pick["prob"])
         return " ".join(filter(None, (pick.get("stat_line"), rating)))
-    parts = ["Our score grid gives %s %.2f expected goals and %s %.2f."
+    parts = ["We put %s on %.2f expected goals and %s on %.2f."
              % (home, lam_home, away, lam_away)]
 
     xh, xa = _n(hs, "xg_for_avg_home"), _n(as_, "xg_for_avg_away")

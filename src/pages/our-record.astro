@@ -1,52 +1,23 @@
 ---
-// Our Record. Deliberately NOT embedded in the tips pages: those link here,
-// the way Sporting Life's tips centre links to its tipping records rather than
-// printing a P&L above today's selections. Of the top ten results for "free
-// football betting tips", one site publishes a real record and seven publish
-// nothing at all, so this page is the differentiator. It is not a ranking
-// lever and should not be sold as one.
-//
-// Two tables, permanently separate. The backtest was never published live, so
-// calling it a track record would be the exact misleading framing this page
-// exists to avoid.
 import BaseLayout from "@/layouts/BaseLayout.astro";
 import JsonLd from "@/components/JsonLd.astro";
 import { publicSiteOrigin } from "@/lib/cmsContent";
 import { absoluteUrl, breadcrumbNode } from "@/lib/schema";
-import { backtest, liveRecord, ledgerStart, settledTips } from "@/lib/engineTips";
+import { liveRecord, ledgerStart, settledTips } from "@/lib/engineTips";
 
 const path = "/our-record/";
 const canonical = `${publicSiteOrigin()}${path}`;
 const title = "Our Record | Every OddsTips Bet, Settled and Published";
 const description =
-  "Every tip we publish is settled and counted, win or lose. Strike rate, average odds, amount staked and profit or loss, month by month, plus how accurate our probabilities actually are.";
+  "Every tip we publish is settled and counted, win or lose. See the latest results, strike rate, stakes and profit or loss for published football tips.";
 
-const bt = backtest();
 const live = liveRecord();
 const start = ledgerStart();
 const settled = settledTips(40);
-const cal = bt?.calibration ?? null;
-
-const months = bt ? Object.entries(bt.by_month) : [];
-const markets = bt ? Object.entries(bt.by_market) : [];
-
 const dayLabel = (iso: string) =>
   new Date(`${iso}T00:00:00Z`).toLocaleDateString("en-GB", {
     day: "numeric", month: "long", year: "numeric", timeZone: "UTC",
   });
-
-const monthLabel = (ym: string) =>
-  new Date(`${ym}-01T00:00:00Z`).toLocaleString("en-GB", {
-    month: "long", year: "numeric", timeZone: "UTC",
-  });
-
-const marketLabel: Record<string, string> = {
-  "1x2": "Match result",
-  btts: "Both teams to score",
-  "goals 1.5": "Over / under 1.5 goals",
-  "goals 2.5": "Over / under 2.5 goals",
-  "goals 3.5": "Over / under 3.5 goals",
-};
 
 const crumbs = [
   { label: "Home", href: "/" },
@@ -59,26 +30,10 @@ const faq = {
   mainEntity: [
     {
       "@type": "Question",
-      name: "Do your football tips make a profit?",
+      name: "Which tips count towards the record?",
       acceptedAnswer: {
         "@type": "Answer",
-        text: "No. Followed at level stakes, our tips lose roughly ten per cent of turnover, which is about what a bookmaker's margin costs. Our probabilities are accurate; beating the price is a different thing, and we have not done it yet. The full figures, month by month, are published on this page.",
-      },
-    },
-    {
-      "@type": "Question",
-      name: "What does it mean that your tips are well calibrated?",
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: "It means that when we say something has a 62 per cent chance, it happens about 62 per cent of the time. Measured across thousands of predictions, our average stated probability matches the rate at which those things actually happened. A model can be accurate in this sense and still lose money, because the bookmaker's margin sits between an accurate price and a winning one.",
-      },
-    },
-    {
-      "@type": "Question",
-      name: "Is your published record from real published tips?",
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: "Two records are published separately. The live record counts only tips that appeared on this site, from the day the public ledger opened. The backtest is a simulation of the same selection rule run over a past season; those bets were never published at the time, and the page says so rather than blending them together.",
+        text: "We count every published football tip once it has been settled. Bet builders count towards the strike rate only. We calculate profit or loss for the other tips using a one-unit stake at the published odds.",
       },
     },
   ],
@@ -99,71 +54,9 @@ const faq = {
     </nav>
     <h1>Our Record</h1>
     <p class="ot-sub">
-      Every tip we publish is settled and counted, win or lose. Nothing is
-      quietly dropped, and no month is left out because it went badly.
+      We count every published football tip once it has been settled, win or lose.
     </p>
   </section>
-
-  {cal && (
-    <section class="ot-list" aria-labelledby="accuracy">
-      <h2 id="accuracy">How accurate our numbers are</h2>
-      <p>
-        This is the claim we can actually stand behind. When our model says
-        something has a 62% chance, we want it to happen about 62% of the time.
-        Across {cal.predictions.toLocaleString("en-GB")} predictions, covering
-        every market we price rather than only the ones we tipped, our average
-        stated probability was {cal.mean_predicted}% and those things happened
-        {" "}{cal.mean_actual}% of the time.
-      </p>
-      <div class="ot-record">
-        <div><strong>{cal.mean_predicted}%</strong><span>we said</span></div>
-        <div><strong>{cal.mean_actual}%</strong><span>actually happened</span></div>
-        <div><strong>{cal.rms_error} pts</strong><span>typical error</span></div>
-      </div>
-      {cal.corrected && cal.uncorrected_rms_error != null && (
-        <p>
-          Those figures are after a correction, and the correction is worth
-          explaining. Left to itself the model was overconfident on favourites
-          and underconfident on outsiders. The two errors cancelled each other
-          in the average, so the headline looked perfect while both ends of the
-          table were wrong. We now measure that bias against settled results
-          and take it out before any probability or fair price is published.
-          Typical error across the table was
-          {" "}{cal.uncorrected_rms_error} points before the correction and
-          {" "}{cal.rms_error} points after it.
-        </p>
-      )}
-      <table class="ot-settled">
-        <caption>Every prediction, grouped by how confident we were</caption>
-        <thead>
-          <tr><th>We said</th><th>Predictions</th><th>Our average</th><th>Actual rate</th><th>Gap</th></tr>
-        </thead>
-        <tbody>
-          {cal.rows.map((r) => (
-            <tr>
-              <td>{r.band}</td>
-              <td>{r.n.toLocaleString("en-GB")}</td>
-              <td>{r.predicted}%</td>
-              <td>{r.actual}%</td>
-              <td class={Math.abs(r.gap) >= 4 ? "ot-down" : ""}>
-                {r.gap > 0 ? "+" : ""}{r.gap}
-              </td>
-            </tr>
-          ))}
-        </tbody>
-      </table>
-      <p class="ot-note">
-        Where the gap is four points or more we have flagged it. Read every row
-        next to its number of predictions: the bands at the two extremes hold
-        the fewest, so a wide gap there is as likely to be a small sample as a
-        real weakness. Our top band is still the one we read least well, and
-        things we rate above 80% happen a little less often than we say. That
-        matters most on
-        {" "}<a href="/banker-bet-of-the-day/">Banker Bet of the Day</a>, which
-        selects from exactly that range.
-      </p>
-    </section>
-  )}
 
   <section class="ot-list" aria-labelledby="live">
     <h2 id="live">Live record</h2>
@@ -196,7 +89,7 @@ const faq = {
                 <tr>
                   <td>{t.home} v {t.away}</td>
                   <td>{t.evidence}</td>
-                  <td>{t.price_source === "model_fair" ? "model" : t.price.toFixed(2)}</td>
+                  <td>{t.price_source === "model_fair" ? "Our price " + t.price.toFixed(2) : t.price.toFixed(2)}</td>
                   <td class={t.result === "won" ? "ot-up" : t.result === "lost" ? "ot-down" : ""}>
                     {t.result}
                   </td>
@@ -209,8 +102,7 @@ const faq = {
     ) : (
       <p class="ot-empty">
         The public ledger opened{start && <> on {dayLabel(start)}</>} and no tip has been
-        settled yet. Rather than fill this space with the simulation below, we
-        are leaving it empty until there is something real in it.
+        settled yet. Results will appear here after the first settlement.
       </p>
     )}
     <p class="ot-note">
@@ -221,111 +113,8 @@ const faq = {
     </p>
   </section>
 
-  {bt && (
-    <section class="ot-list" aria-labelledby="backtest">
-      <h2 id="backtest">Backtest: the same rule over a past season</h2>
-      <p class="ot-warn">
-        <strong>These bets were never published.</strong> They are what our
-        selection rule would have chosen across the 2025/26 Premier League
-        season, run forward week by week so the model never saw a result it was
-        being asked to predict. It is a simulation, not a track record, and we
-        keep it on its own table for that reason.
-      </p>
-      <div class="ot-record">
-        <div><strong>{bt.overall.bets}</strong><span>bets</span></div>
-        <div><strong>{bt.overall.strike_rate}%</strong><span>strike rate</span></div>
-        <div><strong>{bt.overall.average_odds}</strong><span>average odds</span></div>
-        <div><strong>&pound;{bt.overall.staked.toFixed(0)}</strong><span>staked</span></div>
-        <div class={bt.overall.profit >= 0 ? "ot-up" : "ot-down"}>
-          <strong>{bt.overall.profit > 0 ? "+" : "\u2212"}&pound;{Math.abs(bt.overall.profit).toFixed(2)}</strong>
-          <span>profit / loss</span>
-        </div>
-        <div class={(bt.overall.roi ?? 0) >= 0 ? "ot-up" : "ot-down"}>
-          <strong>{bt.overall.roi}%</strong><span>return</span>
-        </div>
-      </div>
-      <p>
-        Followed at &pound;{bt.stake.toFixed(0)} a bet, that rule lost
-        {" "}&pound;{Math.abs(bt.overall.profit).toFixed(2)} of
-        {" "}&pound;{bt.overall.staked.toFixed(0)} staked.
-        {months.length > 0 && (
-          <> {months.filter(([, m]) => (m.profit ?? 0) > 0).length} of
-          {" "}{months.length} months finished in profit.</>
-        )}
-      </p>
-
-      <table class="ot-settled">
-        <caption>Month by month, losing months included</caption>
-        <thead>
-          <tr><th>Month</th><th>Bets</th><th>Strike rate</th><th>Average odds</th><th>Staked</th><th>P/L</th><th>Return</th></tr>
-        </thead>
-        <tbody>
-          {months.map(([ym, m]) => (
-            <tr>
-              <td>{monthLabel(ym)}</td>
-              <td>{m.bets}</td>
-              <td>{m.strike_rate}%</td>
-              <td>{m.average_odds}</td>
-              <td>&pound;{m.staked.toFixed(0)}</td>
-              <td class={m.profit >= 0 ? "ot-up" : "ot-down"}>
-                {m.profit > 0 ? "+" : "\u2212"}&pound;{Math.abs(m.profit).toFixed(2)}
-              </td>
-              <td class={(m.roi ?? 0) >= 0 ? "ot-up" : "ot-down"}>{m.roi}%</td>
-            </tr>
-          ))}
-        </tbody>
-      </table>
-
-      <table class="ot-settled">
-        <caption>By market</caption>
-        <thead>
-          <tr><th>Market</th><th>Bets</th><th>Strike rate</th><th>Average odds</th><th>P/L</th><th>Return</th></tr>
-        </thead>
-        <tbody>
-          {markets.map(([key, m]) => (
-            <tr>
-              <td>{marketLabel[key] ?? key}</td>
-              <td>{m.bets}</td>
-              <td>{m.strike_rate}%</td>
-              <td>{m.average_odds}</td>
-              <td class={m.profit >= 0 ? "ot-up" : "ot-down"}>
-                {m.profit > 0 ? "+" : "\u2212"}&pound;{Math.abs(m.profit).toFixed(2)}
-              </td>
-              <td class={(m.roi ?? 0) >= 0 ? "ot-up" : "ot-down"}>{m.roi}%</td>
-            </tr>
-          ))}
-        </tbody>
-      </table>
-      <p class="ot-note">
-        Read the market table with care. Split {bt.overall.bets} bets four ways
-        and some rows rest on a few dozen results, which is nowhere near enough
-        to tell a real difference from a run of luck. We publish the split
-        because leaving it out would be the selective version, not because any
-        one row is a finding.
-      </p>
-    </section>
-  )}
-
-  <section class="ot-list" aria-labelledby="why-lose">
-    <h2 id="why-lose">Why accurate tips still lose</h2>
-    <p>
-      A bookmaker's prices carry a margin, usually somewhere between five and
-      eight per cent of the book. That margin sits between an accurate price and
-      a winning one. A model can price a match correctly, as ours does, and
-      still hand back the margin on every bet.
-    </p>
-    <p>
-      What separates a profitable tipster from an accurate one is beating the
-      closing price, not picking winners. We are accurate. We are not beating
-      the closing price, and we will publish that figure here as soon as we are
-      recording it.
-    </p>
-    <p>
-      So the honest reason to use this site is not that we will make you money.
-      It is that our numbers are real, published in full, and come with the
-      {" "}<a href="/how-we-pick/">stats behind every pick</a> so you can
-      disagree with us using the same information we used.
-    </p>
+  <section class="ot-list">
+    <p>Read <a href="/how-we-pick/">how we pick and settle our tips</a>.</p>
     <p class="ot-note">
       18+. Please gamble responsibly. Never bet more than you can afford to
       lose. <a href="https://www.begambleaware.org/" rel="nofollow noopener" target="_blank">BeGambleAware.org</a>
@@ -355,8 +144,6 @@ const faq = {
   .ot-settled th, .ot-settled td { text-align: left; padding: .5rem;
     border-bottom: 1px solid var(--ot-border); }
   .ot-note { font-size: .82rem; color: var(--ot-muted); }
-  .ot-warn { background: var(--ot-surface); border: 1px solid var(--ot-border);
-    border-left: 4px solid var(--ot-danger); border-radius: 6px; padding: .9rem 1rem; }
   .ot-empty { background: var(--ot-surface); border: 1px solid var(--ot-border);
     border-radius: 8px; padding: 1rem; }
 </style>

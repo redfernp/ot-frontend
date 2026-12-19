@@ -267,6 +267,14 @@ export function statPackFixtures(): Fixture[] {
     const { extra_legs, ...text } = copy?.[f.match_id] ?? {};
     const stale = f.tips.some(t => t.role === "main" && !coreBet(t));
     f = { ...f, tips: f.tips.filter(t => !["main", "banker"].includes(t.role ?? "") || coreBet(t)) };
+    // Old fixture files are retained for permanent links. Use the same
+    // public wording as new previews without rewriting the settled archive.
+    if (f.rationale) {
+      f.rationale = f.rationale
+        .replace(/^Our score grid gives (.+?) (\d+\.\d+) expected goals/, "We put $1 on $2 expected goals")
+        .replace(/^Our model expects (.+?) (\d+\.\d+) goals/, "We put $1 on $2 expected goals")
+        .replace("No model calls a football match with certainty, and we will not pretend otherwise. ", "");
+    }
     if (stale) {
       f.rationale = null;
       f.intro_stat = undefined;
@@ -327,38 +335,6 @@ export type GridBuilder = {
   /** The same bias correction applied everywhere else on the page. */
   adjust?: { a: number; b: number };
 };
-
-export type BacktestBucket = {
-  bets: number; won: number; lost: number;
-  strike_rate: number | null; average_odds: number | null;
-  staked: number; profit: number; roi: number | null;
-};
-
-export type Backtest = {
-  generated_at: string;
-  season_id: string | number;
-  stake: number;
-  overall: BacktestBucket;
-  by_month: Record<string, BacktestBucket>;
-  by_market: Record<string, BacktestBucket>;
-  calibration: {
-    rows: { band: string; n: number; predicted: number; actual: number; gap: number }[];
-    predictions: number;
-    mean_predicted: number | null;
-    mean_actual: number | null;
-    rms_error: number | null;
-    /** Whether the published probabilities have had the measured bias
-     *  corrected out of them. Older backtest files predate the correction
-     *  and carry neither this nor the uncorrected rows. */
-    corrected?: boolean;
-    uncorrected_rows?: { band: string; n: number; predicted: number; actual: number; gap: number }[];
-    uncorrected_rms_error?: number | null;
-  };
-};
-
-export function backtest(): Backtest | null {
-  return readJson<Backtest>(path.join(ENGINE, "backtest.json"));
-}
 
 export type LiveRecord = {
   generated_at: string;
