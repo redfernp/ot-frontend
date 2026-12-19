@@ -14,7 +14,7 @@ export const DOORS = {
   "banker":           { tag: "banker", to: "/banker-bet-of-the-day/" },
   "builder":          { tag: "builder", to: "/bet-builder-tips/" },
   "goals":            { tag: "goals", to: "/football/" },
-  "acca":             { tag: "acca", to: "/football/" },
+  "acca":             { tag: "acca", to: "/football-acca-tips/" },
   "football":         { tag: null, to: "/football/" },
   "epl":              { tag: "goals", to: "/football/england/england-premier-league/" },
   "record":           { tag: "record", to: "/our-record/" },
