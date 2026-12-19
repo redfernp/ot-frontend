@@ -132,7 +132,7 @@ const crumbs = [
     <p class="ot-sub">{fx.competition} &middot; {kickoffLabel(fx.kickoff)}</p>
   </section>
 
-  {/* Offers placement (plan section 5). Desktop: content column plus a 300px
+  {/* Offers placement (plan section 5). Desktop: content column plus a 340px
       sidebar with all eight partners, top three as full offers with full
       terms, the other five brand-only. Mobile: one compact brand-only grid
       under the intro and the full ladder under the content, nothing else.
@@ -941,14 +941,14 @@ const crumbs = [
   .ot-note { font-size: .82rem; color: var(--ot-muted); }
   /* Offers layout. Below 64rem: one column, the sidebar is hidden and the
      compact partner grid plus the full ladder carry the partners. From 64rem:
-     content column plus a 300px sidebar; at a 1440 viewport main is 1168px
-     wide, so the content column is 1168 - 300 - 28 = 840px. 64rem rather
+     content column plus a 340px sidebar; at a 1440 viewport main is 1168px
+     wide, so the content column is 1168 - 340 - 28 = 800px. 64rem rather
      than the tip pages' 880px, because below it the builder and intro card
-     get too narrow beside a 300px column. */
+     get too narrow beside a 340px column. */
   .ot-match-side { display: none; }
   :global(#offers), :global(#offers .ot-ladder__row) { scroll-margin-top: 5.5rem; }
   @media (min-width: 64rem) {
-    .ot-match-layout { display: grid; grid-template-columns: minmax(0, 1fr) 300px;
+    .ot-match-layout { display: grid; grid-template-columns: minmax(0, 1fr) 340px;
       gap: 1.75rem; align-items: start; }
     .ot-match-side { display: block; margin-top: 1.25rem; }
     .ot-match-main :global(.ot-partners) { display: none; }

@@ -12,15 +12,25 @@ import { bookmakers } from "@/lib/bookmakers";
 const PINNED_FIRST = "betfred";
 export const LADDER_ORDER = ["betfred", "betway", "quinnbet", "pricedup", "spreadex", "betwright", "netbet", "10bet"];
 
-const LOGOS: Record<string, string> = {
-  betfred: "https://www.everytip.co.uk/wp-content/uploads/2018/06/betfred-154x40.png",
-  betway: "https://www.everytip.co.uk/wp-content/uploads/2018/03/Betway-sport-bets-review.jpg",
-  quinnbet: "https://www.everytip.co.uk/wp-content/uploads/2024/09/quinnbet-logo-328.png",
-  spreadex: "https://www.everytip.co.uk/wp-content/uploads/2024/03/SPX_1_Sports-Primarylogo-WO-11.png",
-  betwright: "https://www.everytip.co.uk/wp-content/uploads/2025/04/betwright-logo-light-400px.png",
-  netbet: "https://www.everytip.co.uk/wp-content/uploads/2018/04/NetBet_Logo-2CRev-48px.png",
-  "10bet": "https://www.everytip.co.uk/wp-content/uploads/2019/07/new-10bet-150x40-logo.jpg",
-  pricedup: "/partner-logos/pricedup.svg",
+// Logo files and the colour of the box behind each one. The box colour matches the logo
+// artwork itself (not the brand colour) so there is no visible frame or colour seam.
+// "fill" logos are full banners with their own background and fill the box edge to edge.
+const LOGOS: Record<string, { src: string; bg: string; fill?: boolean }> = {
+  betfred: { src: "/partner-logos/betfred.png", bg: "#0e488f", fill: true },
+  betway: { src: "/partner-logos/betway.png", bg: "#000000", fill: true },
+  quinnbet: { src: "https://www.everytip.co.uk/wp-content/uploads/2024/09/quinnbet-logo-328.png", bg: "#103b7a" },
+  spreadex: { src: "/partner-logos/spreadex.png", bg: "#111111" },
+  betwright: { src: "https://www.everytip.co.uk/wp-content/uploads/2025/04/betwright-logo-light-400px.png", bg: "#18224a" },
+  netbet: { src: "/partner-logos/netbet.png", bg: "#ffffff" },
+  "10bet": { src: "/partner-logos/10bet.png", bg: "#08437f", fill: true },
+  pricedup: { src: "/partner-logos/pricedup.svg", bg: "#F2C300" },
+};
+
+const logoStyle = (key: string) => (LOGOS[key] ? `;--ladder-logo-bg:${LOGOS[key].bg}` : "");
+const logoImg = (key: string, alt: string) => {
+  const logo = LOGOS[key];
+  if (!logo) return `<b>${alt}</b>`;
+  return `<img src="${logo.src}" alt="${alt}"${logo.fill ? ` class="is-fill"` : ""} loading="lazy" width="138" height="40">`;
 };
 
 const escape = (value: string | undefined) =>
@@ -50,10 +60,9 @@ type LadderOffer = ReturnType<typeof ladderOffers>[number];
 const DEFAULT_REL = "nofollow sponsored";
 
 function ladderRow({ key, bookie }: LadderOffer, rank: number | string, location: string, headline = bookie.bonus.headline, rel = DEFAULT_REL, rowId = "") {
-  const logo = LOGOS[key];
-  return `<li class="ot-ladder__row"${rowId ? ` id="${escape(rowId)}"` : ""} style="--ladder-brand:${escape(bookie.color)}${bookie.ink ? `;--ladder-ink:${escape(bookie.ink)}` : ""}">`
+  return `<li class="ot-ladder__row"${rowId ? ` id="${escape(rowId)}"` : ""} style="--ladder-brand:${escape(bookie.color)}${bookie.ink ? `;--ladder-ink:${escape(bookie.ink)}` : ""}${logoStyle(key)}">`
     + `<span class="ot-ladder__rank">${escape(String(rank))}</span>`
-    + `<span class="ot-ladder__logo">${logo ? `<img src="${escape(logo)}" alt="${escape(bookie.brand)}" loading="lazy" width="138" height="40">` : `<b>${escape(bookie.brand)}</b>`}</span>`
+    + `<span class="ot-ladder__logo">${logoImg(key, escape(bookie.brand))}</span>`
     + `<div class="ot-ladder__copy"><h3>${escape(headline)}</h3><p>#Ad - ${escape(bookie.bonus.terms)}</p></div>`
     + `<a class="ot-ladder__cta" href="${escape(bookie.offerHref)}" rel="${escape(rel)}" data-affiliate-location="${escape(location)}">Claim with ${escape(bookie.brand)}</a></li>`;
 }
@@ -104,11 +113,8 @@ export const offerAnchor = (key: string) => `offer-${key}`;
 function brandOnly({ key, bookie }: LadderOffer) {
   const reason = BRAND_REASONS[key] ?? "";
   if (OFFER_WORDING.test(reason)) throw new Error(`offerLadder: offer wording in brand reason for ${key}`);
-  const logo = LOGOS[key];
-  const style = `--ladder-brand:${escape(bookie.color)}${bookie.ink ? `;--ladder-ink:${escape(bookie.ink)}` : ""}`;
-  const mark = logo
-    ? `<img src="${escape(logo)}" alt="${escape(bookie.brand)}" loading="lazy" width="138" height="40">`
-    : `<b>${escape(bookie.brand)}</b>`;
+  const style = `--ladder-brand:${escape(bookie.color)}${bookie.ink ? `;--ladder-ink:${escape(bookie.ink)}` : ""}${logoStyle(key)}`;
+  const mark = logoImg(key, escape(bookie.brand));
   return { reason, style, mark };
 }
 
