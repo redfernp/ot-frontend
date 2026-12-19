@@ -3,7 +3,7 @@
  "builders": [
   {
    "id": "t_8721871_bet_builder_builder",
-   "published_at": "2026-12-19T18:45:00+00:00",
+   "published_at": "2026-12-19T20:50:31+00:00",
    "match_id": 8721871,
    "season_id": 17964,
    "competition": "India Super League",
@@ -64,7 +64,7 @@
   },
   {
    "id": "t_8589107_bet_builder_builder",
-   "published_at": "2026-12-19T18:46:00+00:00",
+   "published_at": "2026-12-19T20:50:40+00:00",
    "match_id": 8589107,
    "season_id": 17290,
    "competition": "Turkey 1. Lig",
@@ -124,8 +124,69 @@
    "stat_line": "There were over 1.5 goals in 6 of Mardin BB's 9 home games. There were over 1.5 goals in 7 of Pendikspor's 9 away games."
   },
   {
+   "id": "t_8570412_bet_builder_builder",
+   "published_at": "2026-12-19T20:50:14+00:00",
+   "match_id": 8570412,
+   "season_id": 17199,
+   "competition": "Spain La Liga",
+   "tier": 1,
+   "home": "Athletic Club Bilbao",
+   "away": "Real Betis",
+   "kickoff": "2026-12-21T20:00:00+00:00",
+   "kickoff_unix": 1797883200,
+   "market": "bet_builder",
+   "selection": [
+    {
+     "market": "1x2",
+     "selection": "home",
+     "line": null
+    },
+    {
+     "market": "goals",
+     "selection": "over",
+     "line": 1.5
+    },
+    {
+     "market": "team_total",
+     "selection": "away_under",
+     "line": 1.5
+    }
+   ],
+   "line": null,
+   "price": 2.99,
+   "model_prob": 0.3345,
+   "evidence": "Athletic Club Bilbao to win + Over 1.5 goals + Real Betis under 1.5 goals",
+   "status": "pending",
+   "result": null,
+   "settled_at": null,
+   "profit": null,
+   "note": null,
+   "price_source": "model_fair",
+   "role": "builder",
+   "naive_prob": 0.2523,
+   "leg_detail": [
+    {
+     "label": "Athletic Club Bilbao to win",
+     "prob": 0.4807,
+     "adds": 0.79
+    },
+    {
+     "label": "Over 1.5 goals",
+     "prob": 0.7946,
+     "adds": 0.6
+    },
+    {
+     "label": "Real Betis under 1.5 goals",
+     "prob": 0.6606,
+     "adds": 0.47
+    }
+   ],
+   "correlation_effect": 32.5,
+   "stat_line": "There were over 1.5 goals in 6 of Athletic Club Bilbao's 8 home games. There were over 1.5 goals in 6 of Real Betis's 8 away games."
+  },
+  {
    "id": "t_8579434_bet_builder_builder",
-   "published_at": "2026-12-19T18:45:33+00:00",
+   "published_at": "2026-12-19T20:50:36+00:00",
    "match_id": 8579434,
    "season_id": 17247,
    "competition": "Romania Liga I",
@@ -185,8 +246,130 @@
    "stat_line": "CS U Craiova won in 8 of their 9 home games. Oţelul Galaţi lost in 6 of their 9 away games."
   },
   {
+   "id": "t_8557789_bet_builder_builder",
+   "published_at": "2026-12-19T20:50:05+00:00",
+   "match_id": 8557789,
+   "season_id": 17146,
+   "competition": "England Premier League",
+   "tier": 1,
+   "home": "Chelsea",
+   "away": "Aston Villa",
+   "kickoff": "2026-12-21T20:00:00+00:00",
+   "kickoff_unix": 1797883200,
+   "market": "bet_builder",
+   "selection": [
+    {
+     "market": "1x2",
+     "selection": "home",
+     "line": null
+    },
+    {
+     "market": "goals",
+     "selection": "over",
+     "line": 1.5
+    },
+    {
+     "market": "team_total",
+     "selection": "away_under",
+     "line": 1.5
+    }
+   ],
+   "line": null,
+   "price": 3.07,
+   "model_prob": 0.3259,
+   "evidence": "Chelsea to win + Over 1.5 goals + Aston Villa under 1.5 goals",
+   "status": "pending",
+   "result": null,
+   "settled_at": null,
+   "profit": null,
+   "note": null,
+   "price_source": "model_fair",
+   "role": "builder",
+   "naive_prob": 0.2369,
+   "leg_detail": [
+    {
+     "label": "Chelsea to win",
+     "prob": 0.4699,
+     "adds": 0.79
+    },
+    {
+     "label": "Over 1.5 goals",
+     "prob": 0.8352,
+     "adds": 0.52
+    },
+    {
+     "label": "Aston Villa under 1.5 goals",
+     "prob": 0.6037,
+     "adds": 0.59
+    }
+   ],
+   "correlation_effect": 37.6,
+   "stat_line": "There were over 1.5 goals in 8 of Chelsea's 8 home games. There were over 1.5 goals in 5 of Aston Villa's 7 away games."
+  },
+  {
+   "id": "t_8574291_bet_builder_builder",
+   "published_at": "2026-12-19T20:50:11+00:00",
+   "match_id": 8574291,
+   "season_id": 17217,
+   "competition": "Portugal Liga NOS",
+   "tier": 1,
+   "home": "Famalicão",
+   "away": "Porto",
+   "kickoff": "2026-12-21T20:45:00+00:00",
+   "kickoff_unix": 1797885900,
+   "market": "bet_builder",
+   "selection": [
+    {
+     "market": "1x2",
+     "selection": "away",
+     "line": null
+    },
+    {
+     "market": "btts",
+     "selection": "no",
+     "line": null
+    },
+    {
+     "market": "goals",
+     "selection": "under",
+     "line": 3.5
+    }
+   ],
+   "line": null,
+   "price": 3.09,
+   "model_prob": 0.3236,
+   "evidence": "Porto to win + Both teams to score: no + Under 3.5 goals",
+   "status": "pending",
+   "result": null,
+   "settled_at": null,
+   "profit": null,
+   "note": null,
+   "price_source": "model_fair",
+   "role": "builder",
+   "naive_prob": 0.2379,
+   "leg_detail": [
+    {
+     "label": "Porto to win",
+     "prob": 0.6446,
+     "adds": 0.93
+    },
+    {
+     "label": "Both teams to score: no",
+     "prob": 0.5258,
+     "adds": 0.71
+    },
+    {
+     "label": "Under 3.5 goals",
+     "prob": 0.702,
+     "adds": 0.49
+    }
+   ],
+   "correlation_effect": 36.0,
+   "stat_line": "Porto won in 6 of their 7 away games."
+  },
+  {
    "id": "t_8589188_bet_builder_builder",
-   "published_at": "2026-12-19T18:46:01+00:00",
+   "published_at": "2026-12-19T20:50:41+00:00",
    "match_id": 8589188,
    "season_id": 17290,
    "competition": "Turkey 1. Lig",
@@ -247,7 +430,7 @@
   },
   {
    "id": "t_8620643_bet_builder_builder",
-   "published_at": "2026-12-19T18:44:05+00:00",
+   "published_at": "2026-12-19T20:50:21+00:00",
    "match_id": 8620643,
    "season_id": 17426,
    "competition": "Saudi Arabia Professional League",
@@ -307,8 +490,69 @@
    "stat_line": "There were over 1.5 goals in 6 of Al Ittihad's 7 home games. There were over 1.5 goals in 4 of Al Shabab's 6 away games."
   },
   {
+   "id": "t_8574345_bet_builder_builder",
+   "published_at": "2026-12-19T20:50:11+00:00",
+   "match_id": 8574345,
+   "season_id": 17217,
+   "competition": "Portugal Liga NOS",
+   "tier": 1,
+   "home": "Rio Ave FC",
+   "away": "Benfica",
+   "kickoff": "2026-12-21T18:45:00+00:00",
+   "kickoff_unix": 1797878700,
+   "market": "bet_builder",
+   "selection": [
+    {
+     "market": "1x2",
+     "selection": "away",
+     "line": null
+    },
+    {
+     "market": "btts",
+     "selection": "yes",
+     "line": null
+    },
+    {
+     "market": "goals",
+     "selection": "over",
+     "line": 3.5
+    }
+   ],
+   "line": null,
+   "price": 3.27,
+   "model_prob": 0.3057,
+   "evidence": "Benfica to win + Both teams to score + Over 3.5 goals",
+   "status": "pending",
+   "result": null,
+   "settled_at": null,
+   "profit": null,
+   "note": null,
+   "price_source": "model_fair",
+   "role": "builder",
+   "naive_prob": 0.2259,
+   "leg_detail": [
+    {
+     "label": "Benfica to win",
+     "prob": 0.8401,
+     "adds": 0.47
+    },
+    {
+     "label": "Both teams to score",
+     "prob": 0.4975,
+     "adds": 1.23
+    },
+    {
+     "label": "Over 3.5 goals",
+     "prob": 0.5405,
+     "adds": 0.65
+    }
+   ],
+   "correlation_effect": 35.3,
+   "stat_line": "There were over 3.5 goals in 5 of Rio Ave FC's 7 home games. There were over 3.5 goals in 5 of Benfica's 7 away games."
+  },
+  {
    "id": "t_8620543_bet_builder_builder",
-   "published_at": "2026-12-19T18:44:05+00:00",
+   "published_at": "2026-12-19T20:50:21+00:00",
    "match_id": 8620543,
    "season_id": 17426,
    "competition": "Saudi Arabia Professional League",
@@ -369,7 +613,7 @@
   },
   {
    "id": "t_8583472_bet_builder_builder",
-   "published_at": "2026-12-19T18:44:27+00:00",
+   "published_at": "2026-12-19T20:50:25+00:00",
    "match_id": 8583472,
    "season_id": 17265,
    "competition": "Turkey Süper Lig",
@@ -430,7 +674,7 @@
   },
   {
    "id": "t_8718279_bet_builder_builder",
-   "published_at": "2026-12-19T18:44:47+00:00",
+   "published_at": "2026-12-19T20:50:28+00:00",
    "match_id": 8718279,
    "season_id": 17951,
    "competition": "Ethiopia Premier League",
@@ -491,7 +735,7 @@
   },
   {
    "id": "t_8718243_bet_builder_builder",
-   "published_at": "2026-12-19T18:44:46+00:00",
+   "published_at": "2026-12-19T20:50:28+00:00",
    "match_id": 8718243,
    "season_id": 17951,
    "competition": "Ethiopia Premier League",

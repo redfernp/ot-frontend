@@ -1196,6 +1196,490 @@
      }
     }
    }
+  },
+  {
+   "id": "t_8557789_goals_2p5_over",
+   "published_at": "2026-12-19T20:50:05+00:00",
+   "match_id": 8557789,
+   "season_id": 17146,
+   "competition": "England Premier League",
+   "tier": 1,
+   "home": "Chelsea",
+   "away": "Aston Villa",
+   "kickoff": "2026-12-21T20:00:00+00:00",
+   "kickoff_unix": 1797883200,
+   "market": "goals",
+   "selection": "over",
+   "line": 2.5,
+   "price": 1.51,
+   "model_prob": 0.6148,
+   "edge": -0.0475,
+   "evidence": "Over 2.5 goals",
+   "status": "pending",
+   "result": null,
+   "settled_at": null,
+   "profit": null,
+   "note": null,
+   "role": "main",
+   "stat_line": "There were over 2.5 goals in 6 of Chelsea's 8 home games. There were over 2.5 goals in 5 of Aston Villa's 7 away games.",
+   "line_history": {
+    "field": "odds_ft_over25",
+    "publication": {
+     "observed_at": "2026-12-19T20:50:05+00:00",
+     "quote": 1.51,
+     "books": 5,
+     "fair_price": 1.6265356265356263
+    },
+    "model_before_anchor": 0.7500076001627771
+   }
+  },
+  {
+   "id": "t_8557789_bet_builder_builder",
+   "published_at": "2026-12-19T20:50:05+00:00",
+   "match_id": 8557789,
+   "season_id": 17146,
+   "competition": "England Premier League",
+   "tier": 1,
+   "home": "Chelsea",
+   "away": "Aston Villa",
+   "kickoff": "2026-12-21T20:00:00+00:00",
+   "kickoff_unix": 1797883200,
+   "market": "bet_builder",
+   "selection": [
+    {
+     "market": "1x2",
+     "selection": "home",
+     "line": null
+    },
+    {
+     "market": "goals",
+     "selection": "over",
+     "line": 1.5
+    },
+    {
+     "market": "team_total",
+     "selection": "away_under",
+     "line": 1.5
+    }
+   ],
+   "line": null,
+   "price": 3.07,
+   "model_prob": 0.3259,
+   "edge": 0.0002,
+   "evidence": "Chelsea to win + Over 1.5 goals + Aston Villa under 1.5 goals",
+   "status": "pending",
+   "result": null,
+   "settled_at": null,
+   "profit": null,
+   "note": null,
+   "price_source": "model_fair",
+   "role": "builder",
+   "naive_prob": 0.2369,
+   "leg_detail": [
+    {
+     "label": "Chelsea to win",
+     "prob": 0.4699,
+     "adds": 0.79
+    },
+    {
+     "label": "Over 1.5 goals",
+     "prob": 0.8352,
+     "adds": 0.52
+    },
+    {
+     "label": "Aston Villa under 1.5 goals",
+     "prob": 0.6037,
+     "adds": 0.59
+    }
+   ],
+   "correlation_effect": 37.6,
+   "stat_line": "There were over 1.5 goals in 8 of Chelsea's 8 home games. There were over 1.5 goals in 5 of Aston Villa's 7 away games.",
+   "line_history": {
+    "field": null,
+    "publication": {
+     "observed_at": "2026-12-19T20:50:05+00:00",
+     "quote": null,
+     "books": 0,
+     "FT Result": {
+      "books": 13,
+      "probabilities": [
+       0.4698815145146978,
+       0.24881709526236545,
+       0.28130139022293676
+      ]
+     },
+     "Goals Over/Under": {
+      "books": 5,
+      "probabilities": [
+       0.38519637462235645,
+       0.6148036253776435
+      ]
+     }
+    }
+   }
+  },
+  {
+   "id": "t_8574291_btts_no",
+   "published_at": "2026-12-19T20:50:11+00:00",
+   "match_id": 8574291,
+   "season_id": 17217,
+   "competition": "Portugal Liga NOS",
+   "tier": 1,
+   "home": "Famalicão",
+   "away": "Porto",
+   "kickoff": "2026-12-21T20:45:00+00:00",
+   "kickoff_unix": 1797885900,
+   "market": "btts",
+   "selection": "no",
+   "line": null,
+   "price": 1.75,
+   "model_prob": 0.5258,
+   "edge": -0.0456,
+   "evidence": "Both teams to score: no",
+   "status": "pending",
+   "result": null,
+   "settled_at": null,
+   "profit": null,
+   "note": null,
+   "role": "main",
+   "stat_line": null,
+   "line_history": {
+    "field": "odds_btts_no",
+    "publication": {
+     "observed_at": "2026-12-19T20:50:11+00:00",
+     "quote": 1.75,
+     "books": 4,
+     "fair_price": 1.9379042690815007
+    },
+    "model_before_anchor": 0.47202005728417706
+   }
+  },
+  {
+   "id": "t_8574291_bet_builder_builder",
+   "published_at": "2026-12-19T20:50:11+00:00",
+   "match_id": 8574291,
+   "season_id": 17217,
+   "competition": "Portugal Liga NOS",
+   "tier": 1,
+   "home": "Famalicão",
+   "away": "Porto",
+   "kickoff": "2026-12-21T20:45:00+00:00",
+   "kickoff_unix": 1797885900,
+   "market": "bet_builder",
+   "selection": [
+    {
+     "market": "1x2",
+     "selection": "away",
+     "line": null
+    },
+    {
+     "market": "btts",
+     "selection": "no",
+     "line": null
+    },
+    {
+     "market": "goals",
+     "selection": "under",
+     "line": 3.5
+    }
+   ],
+   "line": null,
+   "price": 3.09,
+   "model_prob": 0.3236,
+   "edge": -0.0,
+   "evidence": "Porto to win + Both teams to score: no + Under 3.5 goals",
+   "status": "pending",
+   "result": null,
+   "settled_at": null,
+   "profit": null,
+   "note": null,
+   "price_source": "model_fair",
+   "role": "builder",
+   "naive_prob": 0.2379,
+   "leg_detail": [
+    {
+     "label": "Porto to win",
+     "prob": 0.6446,
+     "adds": 0.93
+    },
+    {
+     "label": "Both teams to score: no",
+     "prob": 0.5258,
+     "adds": 0.71
+    },
+    {
+     "label": "Under 3.5 goals",
+     "prob": 0.702,
+     "adds": 0.49
+    }
+   ],
+   "correlation_effect": 36.0,
+   "stat_line": "Porto won in 6 of their 7 away games.",
+   "line_history": {
+    "field": null,
+    "publication": {
+     "observed_at": "2026-12-19T20:50:11+00:00",
+     "quote": null,
+     "books": 0,
+     "FT Result": {
+      "books": 13,
+      "probabilities": [
+       0.13981043416311187,
+       0.21562454495213462,
+       0.6445650208847534
+      ]
+     },
+     "Goals Over/Under": {
+      "books": 4,
+      "probabilities": [
+       0.4802890932982918,
+       0.5197109067017083
+      ]
+     }
+    }
+   }
+  },
+  {
+   "id": "t_8574345_goals_3p5_over",
+   "published_at": "2026-12-19T20:50:11+00:00",
+   "match_id": 8574345,
+   "season_id": 17217,
+   "competition": "Portugal Liga NOS",
+   "tier": 1,
+   "home": "Rio Ave FC",
+   "away": "Benfica",
+   "kickoff": "2026-12-21T18:45:00+00:00",
+   "kickoff_unix": 1797878700,
+   "market": "goals",
+   "selection": "over",
+   "line": 3.5,
+   "price": 1.79,
+   "model_prob": 0.5405,
+   "edge": -0.0182,
+   "evidence": "Over 3.5 goals",
+   "status": "pending",
+   "result": null,
+   "settled_at": null,
+   "profit": null,
+   "note": null,
+   "role": "main",
+   "stat_line": "There were over 3.5 goals in 5 of Rio Ave FC's 7 home games. There were over 3.5 goals in 5 of Benfica's 7 away games.",
+   "line_history": {
+    "field": "odds_ft_over35",
+    "publication": {
+     "observed_at": "2026-12-19T20:50:11+00:00",
+     "quote": 1.79,
+     "books": 4,
+     "fair_price": 1.8255675029868579
+    },
+    "model_before_anchor": 0.4816994282633475
+   }
+  },
+  {
+   "id": "t_8574345_bet_builder_builder",
+   "published_at": "2026-12-19T20:50:11+00:00",
+   "match_id": 8574345,
+   "season_id": 17217,
+   "competition": "Portugal Liga NOS",
+   "tier": 1,
+   "home": "Rio Ave FC",
+   "away": "Benfica",
+   "kickoff": "2026-12-21T18:45:00+00:00",
+   "kickoff_unix": 1797878700,
+   "market": "bet_builder",
+   "selection": [
+    {
+     "market": "1x2",
+     "selection": "away",
+     "line": null
+    },
+    {
+     "market": "btts",
+     "selection": "yes",
+     "line": null
+    },
+    {
+     "market": "goals",
+     "selection": "over",
+     "line": 3.5
+    }
+   ],
+   "line": null,
+   "price": 3.27,
+   "model_prob": 0.3057,
+   "edge": -0.0001,
+   "evidence": "Benfica to win + Both teams to score + Over 3.5 goals",
+   "status": "pending",
+   "result": null,
+   "settled_at": null,
+   "profit": null,
+   "note": null,
+   "price_source": "model_fair",
+   "role": "builder",
+   "naive_prob": 0.2259,
+   "leg_detail": [
+    {
+     "label": "Benfica to win",
+     "prob": 0.8401,
+     "adds": 0.47
+    },
+    {
+     "label": "Both teams to score",
+     "prob": 0.4975,
+     "adds": 1.23
+    },
+    {
+     "label": "Over 3.5 goals",
+     "prob": 0.5405,
+     "adds": 0.65
+    }
+   ],
+   "correlation_effect": 35.3,
+   "stat_line": "There were over 3.5 goals in 5 of Rio Ave FC's 7 home games. There were over 3.5 goals in 5 of Benfica's 7 away games.",
+   "line_history": {
+    "field": null,
+    "publication": {
+     "observed_at": "2026-12-19T20:50:11+00:00",
+     "quote": null,
+     "books": 0,
+     "FT Result": {
+      "books": 13,
+      "probabilities": [
+       0.056497529985470155,
+       0.10335462742067876,
+       0.8401478425938511
+      ]
+     },
+     "Goals Over/Under": {
+      "books": 4,
+      "probabilities": [
+       0.2579001019367992,
+       0.7420998980632009
+      ]
+     }
+    }
+   }
+  },
+  {
+   "id": "t_8570412_btts_yes",
+   "published_at": "2026-12-19T20:50:14+00:00",
+   "match_id": 8570412,
+   "season_id": 17199,
+   "competition": "Spain La Liga",
+   "tier": 1,
+   "home": "Athletic Club Bilbao",
+   "away": "Real Betis",
+   "kickoff": "2026-12-21T20:00:00+00:00",
+   "kickoff_unix": 1797883200,
+   "market": "btts",
+   "selection": "yes",
+   "line": null,
+   "price": 1.59,
+   "model_prob": 0.5809,
+   "edge": -0.048,
+   "evidence": "Both teams to score",
+   "status": "pending",
+   "result": null,
+   "settled_at": null,
+   "profit": null,
+   "note": null,
+   "role": "main",
+   "stat_line": "Both teams scored in 5 of Real Betis's 8 away games.",
+   "line_history": {
+    "field": "odds_btts_yes",
+    "publication": {
+     "observed_at": "2026-12-19T20:50:14+00:00",
+     "quote": 1.59,
+     "books": 5,
+     "fair_price": 1.7009760425909497
+    },
+    "model_before_anchor": 0.5551984821864513
+   }
+  },
+  {
+   "id": "t_8570412_bet_builder_builder",
+   "published_at": "2026-12-19T20:50:14+00:00",
+   "match_id": 8570412,
+   "season_id": 17199,
+   "competition": "Spain La Liga",
+   "tier": 1,
+   "home": "Athletic Club Bilbao",
+   "away": "Real Betis",
+   "kickoff": "2026-12-21T20:00:00+00:00",
+   "kickoff_unix": 1797883200,
+   "market": "bet_builder",
+   "selection": [
+    {
+     "market": "1x2",
+     "selection": "home",
+     "line": null
+    },
+    {
+     "market": "goals",
+     "selection": "over",
+     "line": 1.5
+    },
+    {
+     "market": "team_total",
+     "selection": "away_under",
+     "line": 1.5
+    }
+   ],
+   "line": null,
+   "price": 2.99,
+   "model_prob": 0.3345,
+   "edge": 0.0001,
+   "evidence": "Athletic Club Bilbao to win + Over 1.5 goals + Real Betis under 1.5 goals",
+   "status": "pending",
+   "result": null,
+   "settled_at": null,
+   "profit": null,
+   "note": null,
+   "price_source": "model_fair",
+   "role": "builder",
+   "naive_prob": 0.2523,
+   "leg_detail": [
+    {
+     "label": "Athletic Club Bilbao to win",
+     "prob": 0.4807,
+     "adds": 0.79
+    },
+    {
+     "label": "Over 1.5 goals",
+     "prob": 0.7946,
+     "adds": 0.6
+    },
+    {
+     "label": "Real Betis under 1.5 goals",
+     "prob": 0.6606,
+     "adds": 0.47
+    }
+   ],
+   "correlation_effect": 32.5,
+   "stat_line": "There were over 1.5 goals in 6 of Athletic Club Bilbao's 8 home games. There were over 1.5 goals in 6 of Real Betis's 8 away games.",
+   "line_history": {
+    "field": null,
+    "publication": {
+     "observed_at": "2026-12-19T20:50:14+00:00",
+     "quote": null,
+     "books": 0,
+     "FT Result": {
+      "books": 14,
+      "probabilities": [
+       0.480677100712233,
+       0.25651698195596406,
+       0.26280591733180286
+      ]
+     },
+     "Goals Over/Under": {
+      "books": 5,
+      "probabilities": [
+       0.44502344971339236,
+       0.5549765502866076
+      ]
+     }
+    }
+   }
   }
  ]
 }
