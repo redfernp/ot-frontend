@@ -14,23 +14,99 @@ import footystats
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(HERE, "data", "leagues.json")
 
-# Tier 1 is what UK and Irish punters actually bet on, plus the European
-# competitions that carry British and Irish interest. Everything else chosen is
-# tier 2: published, but never the lead pick on a page.
+# In display order. Include WP-only leagues as well as FootyStats names.
+# Category slugs identify the competition, never a whole country directory.
 TIER1 = {
-    "England Premier League", "England Championship", "England EFL League One",
-    "England EFL League Two", "England FA Cup", "England League Cup",
-    "England National League",
-    "Scotland Premiership", "Scotland Championship", "Scotland Scottish Cup",
-    "Republic of Ireland Premier Division", "Republic of Ireland FAI Cup",
-    "Northern Ireland NIFL Premiership",
-    "Europe UEFA Champions League", "Europe UEFA Europa League",
-    "Europe UEFA Europa Conference League",
-    "International UEFA Euro Championship", "International UEFA Euro Qualifiers",
-    "International UEFA Nations League", "International WC Qualification Europe",
-    "International International Friendlies",
-    "Spain La Liga", "Italy Serie A", "Germany Bundesliga", "France Ligue 1",
+    "England Premier League": "england-premier-league",
+    "England Championship": "england-championship",
+    "Scotland Premiership": "scotland-premiership",
+    "Spain La Liga": "spain-primera-liga spain-la-liga",
+    "Italy Serie A": "italy-serie-a",
+    "Germany Bundesliga": "germany-bundesliga-i germany-bundesliga",
+    "France Ligue 1": "france-ligue-1",
+    "Netherlands Eredivisie": "holland-eredivisie netherlands-eredivisie",
+    "Europe UEFA Champions League": "uefa-champions-league uefa-champions-league-qualifying",
+    "Europe UEFA Europa League": "uefa-europa-league uefa-europa-league-qualifying",
+    "Europe UEFA Europa Conference League": ("uefa-europa-conference-league uefa-conference-league "
+                                           "uefa-europa-conference-league-qualifying uefa-conference-league-qualifying"),
+    "Portugal Liga NOS": "portugal-primeira-liga portugal-liga-nos",
+    "England EFL League One": "england-league-1 england-efl-league-one",
+    "England EFL League Two": "england-league-2 england-efl-league-two",
+    "England National League": "england-national-league",
+    "England FA Cup": "england-fa-cup",
+    "England League Cup": "england-efl-cup england-league-cup",
+    "Scotland Championship": "scotland-championship",
+    "Scotland Scottish Cup": "scotland-fa-cup scotland-scottish-cup",
+    "Republic of Ireland Premier Division": "league-of-ireland-premier-division ireland-premier-division",
+    "Republic of Ireland FAI Cup": "republic-of-ireland-cup ireland-fai-cup",
+    "Northern Ireland NIFL Premiership": "northern-ireland-premier northern-ireland-nifl-premiership",
+    "Wales Welsh Premier League": "wales-premier-league wales-cymru-premier",
+    "International UEFA Euro Championship": "uefa-euro-championship european-championship euros",
+    "International UEFA Euro Qualifiers": "uefa-euro-qualifiers european-championship-qualifying",
+    "International UEFA Nations League": ("uefa-nations-league uefa-nations-league-a uefa-nations-league-b "
+                                        "uefa-nations-league-c uefa-nations-league-d"),
+    "International WC Qualification Europe": "europe-world-cup-qualifying",
 }
+
+TIER2 = {
+    "Belgium Pro League": "belgium-first-division-a belgium-pro-league",
+    "Turkey S\u00fcper Lig": "turkey-super-lig",
+    "Greece Super League": "greece-super-league",
+    "Switzerland Super League": "switzerland-super-league",
+    "Austria Bundesliga": "austria-bundesliga",
+    "Denmark Superliga": "denmark-superliga denmark-superligaen",
+    "Norway Eliteserien": "norway-eliteserien",
+    "Sweden Allsvenskan": "sweden-allsvenskan",
+    "Poland Ekstraklasa": "poland-ekstraklasa",
+    "Czech Republic First League": "czech-republic-first-league",
+    "Croatia Prva HNL": "croatia-1-hnl croatia-prva-hnl",
+    "Serbia SuperLiga": "serbia-superliga serbia-super-liga",
+    "Ukraine Ukrainian Premier League": "ukraine-ukrainian-premier-league ukraine-vyscha-liga",
+    "Spain Segunda Divisi\u00f3n": "spain-segunda spain-segunda-division",
+    "Italy Serie B": "italy-serie-b",
+    "Germany 2. Bundesliga": "germany-bundesliga-ii germany-2-bundesliga",
+    "France Ligue 2": "france-ligue-2",
+    "Scotland League One": "scotland-league-one",
+    "Scotland League Two": "scotland-league-two",
+    "England FA Women's Super League": "england-fa-womens-super-league england-wsl fa-wsl",
+    "USA MLS": "usa-mls",
+    "Saudi Arabia Professional League": "saudi-arabia-professional-league saudi-arabia-premier-league",
+    "Brazil Serie A": "brazil-serie-a",
+}
+
+# Mixed competitions need a fixture-level decision. Non-European games
+# and all unmapped competitions remain in the match list at tier 3.
+MIXED = {
+    "International World Cup": "world-cup fifa-world-cup",
+    "International FIFA World Cup 2018 Russia": "",
+    "International FIFA World Cup 2022 Qatar": "",
+    "International International Friendlies": "international-match international-friendlies europe-friendlies friendlies",
+    "International WC Qualification Intercontinental Playoffs": "world-cup-qualifying world-cup-intercontinental-play-offs",
+}
+EUROPEAN_TEAMS = {
+    "albania", "andorra", "armenia", "austria", "azerbaijan", "belarus", "belgium",
+    "bosnia and herzegovina", "bosnia & herzegovina", "bosnia-herzegovina", "bulgaria",
+    "croatia", "cyprus", "czech republic", "czechia", "denmark", "england", "estonia",
+    "faroe islands", "finland", "france", "georgia", "germany", "gibraltar", "greece",
+    "hungary", "iceland", "ireland", "israel", "italy", "kazakhstan", "kosovo", "latvia",
+    "liechtenstein", "lithuania", "luxembourg", "malta", "moldova", "montenegro",
+    "netherlands", "north macedonia", "fyr macedonia", "northern ireland", "norway",
+    "poland", "portugal", "republic of ireland", "romania", "russia", "san marino",
+    "scotland", "serbia", "slovakia", "slovenia", "spain", "sweden", "switzerland",
+    "turkey", "t\u00fcrkiye", "ukraine", "wales",
+}
+
+
+def tier_for(name, home="", away=""):
+    if name in MIXED:
+        return 1 if any(t.strip().lower() in EUROPEAN_TEAMS for t in (home, away)) else 3
+    return 1 if name in TIER1 else 2 if name in TIER2 else 3
+
+
+def tier_rules():
+    return [{"name": name, "categories": slugs.split(), "tier": tier_for(name),
+             "checkTeams": name in MIXED}
+            for name, slugs in {**TIER1, **MIXED, **TIER2}.items()]
 
 
 EXCLUDED = {"Congo DR", "DR Congo", "Benin", "Mauritius"}
@@ -145,7 +221,7 @@ def registry(data):
             "name": display,
             "slug": slugify(display),
             "country": country,
-            "tier": 1 if display in TIER1 else 2,
+            "tier": tier_for(display),
             "current_season_id": seasons[-1]["id"],
             "current_season_year": seasons[-1]["year"],
             "previous_season_id": seasons[-2]["id"] if len(seasons) > 1 else None,
@@ -156,7 +232,8 @@ def registry(data):
             league["page"] = page[1]
         leagues.append(league)
     leagues.sort(key=lambda l: (l["tier"], l["name"]))
-    return {"count": len(leagues), "leagues": leagues}
+    return {"count": len(leagues), "leagues": leagues,
+            "tierRules": tier_rules(), "europeanTeams": sorted(EUROPEAN_TEAMS)}
 
 
 def main():
@@ -167,8 +244,8 @@ def main():
     with open(OUT, "w", encoding="utf-8") as fh:
         json.dump(doc, fh, indent=1, ensure_ascii=False)
         fh.write("\n")
-    t1 = sum(1 for l in leagues if l["tier"] == 1)
-    print("wrote %s: %d leagues, %d tier 1, %d tier 2" % (OUT, len(leagues), t1, len(leagues) - t1))
+    counts = [sum(lg["tier"] == tier for lg in leagues) for tier in (1, 2, 3)]
+    print(f"wrote {OUT}: {len(leagues)} leagues, tiers 1/2/3: {counts}")
     return 0
 
 

@@ -44,7 +44,8 @@ def targets(odds):
 
 
 def features(books, tier):
-    return np.array([1., min(1., max(0., (10-books)/7)), float(tier == 2)])
+    # The calibrated indicator is binary: all competitions outside tier 1.
+    return np.array([1., min(1., max(0., (10-books)/7)), float(tier >= 2)])
 
 
 def load():

@@ -1,3 +1,4 @@
+import { leagueTier } from "./footballTiers";
 import type { WpPost } from "@/lib/graphql";
 import { TRUE_INTERNATIONAL_SLUGS, getInternationalTips, postToWp } from "@/lib/graphql";
 import { loadSnapshot, postsForCategory } from "@/lib/snapshot";
@@ -78,59 +79,6 @@ export function postDateKey(post: WpPost): string | null {
 
 function isInternational(post: WpPost): boolean {
   return (post.categories?.nodes ?? []).some((cat) => internationalSlugs.has(cat.slug));
-}
-
-// Deepest category (Sport > Country > League) is the league the tip belongs to.
-function leagueUri(post: WpPost): string {
-  let best = "";
-  for (const cat of post.categories?.nodes ?? []) {
-    const uri = cat.uri ?? "";
-    if (uri.length > best.length) best = uri;
-  }
-  return best;
-}
-
-// Tier 0: the leagues most UK punters search for.
-const MAJOR_LEAGUES = new Set([
-  "/football/united-kingdom/england-premier-league/",
-  "/football/united-kingdom/england-championship/",
-  "/football/united-kingdom/scotland-premiership/",
-  "/football/spain/spain-primera-liga/",
-  "/football/italy/italy-serie-a/",
-  "/football/germany/germany-bundesliga-i/",
-  "/football/france/france-ligue-1/",
-  "/football/holland/holland-eredivisie/",
-  "/football/uefa/uefa-champions-league/",
-  "/football/uefa/uefa-europa-league/",
-  "/football/uefa/uefa-europa-conference-league/",
-]);
-
-// Tier 1: rest of UK & Ireland, UEFA qualifiers and the big five countries'
-// lower divisions.
-const SECOND_TIER_PREFIXES = [
-  "/football/united-kingdom/",
-  "/football/ireland/",
-  "/football/uefa/",
-  "/football/spain/",
-  "/football/italy/",
-  "/football/germany/",
-  "/football/france/",
-  "/football/portugal/",
-  "/football/holland/",
-];
-
-// Reserve, youth and women's sides sort below senior men's football in the
-// same tier. Matches "Admira II", "Lorient B"-style reserves, "U21", "W" and
-// "Women".
-const DEVELOPMENT_SIDE = /\b(?:II|III|U\d{2}|W|Women|Reserves)\b/;
-
-export function leagueTier(post: WpPost): number {
-  const uri = leagueUri(post);
-  let tier = 2;
-  if (MAJOR_LEAGUES.has(uri)) tier = 0;
-  else if (SECOND_TIER_PREFIXES.some((prefix) => uri.startsWith(prefix))) tier = 1;
-  if (DEVELOPMENT_SIDE.test(post.title ?? "")) tier += 1;
-  return tier;
 }
 
 // Ranking for a day's list: games still to play first (a 12:30 kickoff that

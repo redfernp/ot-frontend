@@ -5,6 +5,9 @@
 // and the football hub.
 import { latestBankers, latestBuilders, matchSlug, type Fixture } from "@/lib/engineTips";
 import { londonDateKey, londonTodayIso } from "@/lib/footballHub";
+import { matchTier, topPick } from "@/lib/footballTiers";
+import { hubPicks } from "@/lib/hubPicks";
+import { loadSnapshot } from "@/lib/snapshot";
 import { cmsLinkToPath } from "@/lib/cmsContent";
 import { isCurrent, loadStrongTips, STRONG_TIP_PAGES } from "@/lib/strongTips";
 
@@ -22,26 +25,29 @@ const data = await loadStrongTips();
 const today = londonTodayIso();
 const current = isCurrent(data) && (!matches || data.date === today) ? data : null;
 
+const snapshot = matches && current ? await loadSnapshot() : null;
+const hub = current && snapshot ? hubPicks(current, snapshot, londonDateKey) : null;
+
 const regular = STRONG_TIP_PAGES.map((page) => {
-  if (matches && !current?.markets?.[page.market]?.tips?.length) {
-    const top = page.market === "builder" ? latestBuilders()?.builders[0]
-      : page.market === "banker" ? latestBankers()?.bankers[0] : null;
-    if (top && londonDateKey(new Date(top.kickoff)) === today) {
-      return { ...page, pick: `${top.home} v ${top.away}`, sub: top.evidence, power: null, tipHref: null };
+  const top = matches ? hub?.markets.get(page.market) : current?.markets?.[page.market]?.tips?.[0];
+  if (matches && !top && (page.market === "builder" || page.market === "banker")) {
+    const rows = page.market === "builder" ? latestBuilders()?.builders : latestBankers()?.bankers;
+    const best = topPick((rows ?? []).filter(row => londonDateKey(new Date(row.kickoff)) === today),
+      matchTier, row => row.model_prob);
+    if (best) {
+      return { ...page, pick: `${best.home} v ${best.away}`, sub: best.evidence, power: null, tipHref: null };
     }
   }
-  if (!current) return { ...page, pick: null, sub: null, power: null, tipHref: null };
   if (page.market === "acca") {
-    const acca = current.accas?.all;
+    const acca = matches ? hub?.acca : current?.accas?.all;
     return {
       ...page,
       pick: acca ? `${acca.legs.length}-fold @ ${acca.combinedOdds.toFixed(2)}` : null,
-      sub: acca ? "Today's acca of the day" : null,
+      sub: acca ? (matches ? acca.title : "Today's acca of the day") : null,
       power: acca ? acca.power : null,
       tipHref: null,
     };
   }
-  const top = current.markets?.[page.market]?.tips?.[0];
   if (!top) return { ...page, pick: null, sub: null, power: null, tipHref: null };
   const tip = page.market === "cs" ? `Correct score ${top.tip}` : top.tip;
   return {
@@ -56,21 +62,21 @@ const regular = STRONG_TIP_PAGES.map((page) => {
 
 // Only the football hub adds match-page markets. A probability is not a Power Rating.
 const markets = ["Double chance", "Team goals", "Win to nil", "Corners", "Anytime goalscorer"];
-const extra = matches ? markets.flatMap(market => {
-  let best: { fixture: Fixture; selection: string; p: number } | undefined;
-  for (const fixture of matches) {
+const extra = matches ? markets.map(market => {
+  const candidates = matches.flatMap(fixture => {
     const pick = fixture.hub_picks?.find(row => row.market === market);
-    if (pick && (!best || pick.p > best.p)) best = { fixture, ...pick };
-  }
-  if (!best) return [];
+    return pick ? [{ fixture, ...pick }] : [];
+  });
+  const best = topPick(candidates, row => matchTier(row.fixture), row => row.p);
+  if (!best) return { market, label: market, href: undefined, tipHref: null, power: null, blurb: "", pick: null, sub: null };
   const { fixture, selection, p } = best;
   const href = `/football/match/${matchSlug(fixture)}/`;
   const condition = market === "Anytime goalscorer" ? " if he starts" : "";
-  return [{
+  return {
     market, label: market, href, tipHref: href, power: null, blurb: "",
     pick: `${fixture.home} v ${fixture.away}`,
     sub: `${selection}${condition} (${Math.round(p * 100)}%)`,
-  }];
+  };
 }) : [];
 const cards = [...regular, ...extra];
 
@@ -87,7 +93,7 @@ const band = (power: number) => (power >= 75 ? "high" : power >= 50 ? "mid" : "l
   <div class="strong-grid">
     {cards.map((card) => (
       <div class:list={["strong-card", { "is-acca": card.market === "acca" }]}>
-        <a class="strong-label" href={card.href}>{card.label}</a>
+        {card.href ? <a class="strong-label" href={card.href}>{card.label}</a> : <span class="strong-label">{card.label}</span>}
         {card.pick ? (
           <>
             {card.tipHref
@@ -102,9 +108,9 @@ const band = (power: number) => (power >= 75 ? "high" : power >= 50 ? "mid" : "l
             )}
           </>
         ) : (
-          <span class="strong-blurb">{card.blurb}</span>
+          <span class="strong-blurb">{matches ? "No pick today" : card.blurb}</span>
         )}
-        <a class="strong-cta" href={card.href}>{markets.includes(card.market) ? "See match" : "See all tips"} <span aria-hidden="true">&rarr;</span></a>
+        {card.href && <a class="strong-cta" href={card.href}>{markets.includes(card.market) ? "See match" : "See all tips"} <span aria-hidden="true">&rarr;</span></a>}
       </div>
     ))}
   </div>

@@ -31,6 +31,19 @@ class RegistryTest(unittest.TestCase):
         self.assertEqual(by_country["Argentina"]["current_season_id"], 90)
         self.assertTrue(by_country["International"]["deferred"])
 
+    def test_tiers(self):
+        tier = build_registry.tier_for
+        self.assertEqual(tier("England Championship"), 1)
+        self.assertEqual(tier("Scotland League Two"), 2)
+        self.assertEqual(tier("International World Cup", "Japan", "Wales"), 1)
+        self.assertEqual(tier("International World Cup", "Japan", "Canada"), 3)
+        for name, _ in build_registry.DOMESTIC_PAGES.values():
+            self.assertEqual(tier(name), 3)
+        slugs = [slug for rule in build_registry.tier_rules() for slug in rule["categories"]]
+        self.assertEqual(len(set(slugs)), len(slugs))
+        for league in pipeline.load_leagues():
+            self.assertEqual(league["tier"], tier(league["name"]))
+
     def test_registry(self):
         leagues = pipeline.load_leagues()
         self.assertEqual(len(set(lg["slug"] for lg in leagues)), len(leagues))

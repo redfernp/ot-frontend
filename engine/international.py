@@ -3,6 +3,7 @@ import datetime as dt
 from pathlib import Path
 import urllib.error
 
+from build_registry import tier_for
 import closing
 import footystats
 import market_anchor
@@ -119,14 +120,15 @@ def preview(match, competition, history, observed_at):
     if not rows:
         return None, None
     pack, brief = stats(match, history)
+    tier = tier_for("International " + competition, match["home_name"], match["away_name"])
     tip = None
     if pick:
         field = pick.pop("field")
-        tip = store.make_tip(match, competition=competition, published_at=observed_at, **pick)
+        tip = store.make_tip(match, tier=tier, competition=competition, published_at=observed_at, **pick)
         tip["role"] = "main"
         closing.publish(tip, match.get("odds_comparison"), field, observed_at)
     kickoff = dt.datetime.fromtimestamp(match["date_unix"], dt.UTC)
-    fixture = dict(international=True, match_id=match["id"], competition=competition,
+    fixture = dict(international=True, tier=tier, match_id=match["id"], competition=competition,
                    season_id=match.get("competition_id"),
                    home=pack["home"], away=pack["away"], kickoff=kickoff.isoformat(),
                    kickoff_unix=match["date_unix"], stat_pack=pack, stats_brief=brief,

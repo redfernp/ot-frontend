@@ -4,7 +4,8 @@ import FootballDirectory from "@/components/FootballDirectory.astro";
 import HubHero from "@/components/HubHero.astro";
 import JsonLd from "@/components/JsonLd.astro";
 import StrongTipsBand from "@/components/StrongTipsBand.astro";
-import { matchSlug, statPackFixtures, type Fixture } from "@/lib/engineTips";
+import { matchSlug, statPackFixtures } from "@/lib/engineTips";
+import { matchDays } from "@/lib/footballTiers";
 import { formatDayHeading, londonDateKey, londonTodayIso } from "@/lib/footballHub";
 import { breadcrumbNode, collectionPageNode } from "@/lib/schema";
 import { STRONG_TIP_PAGES } from "@/lib/strongTips";
@@ -12,18 +13,8 @@ import { STRONG_TIP_PAGES } from "@/lib/strongTips";
 const heading = "Free Football Betting Tips Today";
 const intro = "Free football betting tips for every match we cover, across the English leagues, Scotland and the top divisions in Europe. Every fixture gets its own page with our tip, how likely we think it is, the stats behind it and a bet builder you can price yourself. Below are today's top picks for each bet type, from match result and goals to corners and goalscorers. Pick a bet type, or go straight to a match.";
 const today = londonTodayIso();
-const days = new Map<string, Map<string, Fixture[]>>();
+const { days, todaysMatches } = matchDays(statPackFixtures(), today, londonDateKey);
 const time = new Intl.DateTimeFormat("en-GB", { timeZone: "Europe/London", hour: "2-digit", minute: "2-digit" });
-for (const fx of statPackFixtures().sort((a, b) => a.kickoff_unix - b.kickoff_unix)) {
-  const day = londonDateKey(new Date(fx.kickoff));
-  if (day < today) continue;
-  const competitions = days.get(day) ?? new Map<string, Fixture[]>();
-  const fixtures = competitions.get(fx.competition) ?? [];
-  fixtures.push(fx);
-  competitions.set(fx.competition, fixtures);
-  days.set(day, competitions);
-}
-const todaysMatches = Array.from(days.get(today)?.values() ?? []).flat();
 const schema = [
   breadcrumbNode([{ label: "Home", href: "/" }, { label: "Football" }], Astro.url.pathname),
   collectionPageNode({ name: heading, path: Astro.url.pathname, description: intro, posts: [] }),
@@ -43,7 +34,7 @@ const schema = [
   <section aria-labelledby="matches">
     <h2 id="matches">Today's and upcoming matches</h2>
     {!days.size && <p>There are no upcoming match previews yet.</p>}
-    {Array.from(days, ([day, competitions]) => (
+    {Array.from(days.values(), ({ day, competitions }) => (
       <section class="day">
         <h3>{day === today && "Today, "}{formatDayHeading(day)}</h3>
         {Array.from(competitions, ([name, fixtures]) => (

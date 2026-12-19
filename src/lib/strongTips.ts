@@ -22,7 +22,7 @@ export type StrongTip = {
 export type StrongTipsFile = {
   date: string;
   markets: Record<string, { page: string; title: string; tips: StrongTip[] }>;
-  accas: Record<string, { title: string; combinedOdds: number; power: number; legs: unknown[] }>;
+  accas: Record<string, { title: string; combinedOdds: number; power: number; legs: { post_id: number; fixture: string }[] }>;
 };
 
 // The football tips pages, in display order.
