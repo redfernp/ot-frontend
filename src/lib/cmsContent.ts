@@ -1,3 +1,4 @@
+import { footballDestination } from "./footballLinks";
 import { BEST_BETS_HUB } from "@/lib/strongTips";
 import { affiliateLinks } from "@/lib/affiliateLinks";
 // astro:env schema (see astro.config.mjs). Using these imports rather than
@@ -47,6 +48,7 @@ const knownCmsOrigins = () =>
     [
       wordpressOriginFromEndpoint(),
       "https://wordpress-514209-5717601.cloudwaysapps.com",
+      "https://wordpress-514209-2167081.cloudwaysapps.com",
       publicSiteOrigin(),
     ].filter((v): v is string => Boolean(v)),
   );
@@ -74,7 +76,7 @@ export function rewriteCmsLink(url?: string | null) {
 
 // Menu links and editorial links can outlive the old WordPress page.
 function footballPath(path: string) {
-  return path.replace(/^\/football-best-bets-today\/?(?=[?#]|$)/, BEST_BETS_HUB);
+  return footballDestination(path).replace(/^\/football-best-bets-today\/?(?=[?#]|$)/, BEST_BETS_HUB);
 }
 
 // WP menu items return absolute URLs to the Cloudways origin. For internal
@@ -127,12 +129,19 @@ function rewriteCmsLinksInHtml(html: string) {
   const sourceOrigins = [
     wordpressOriginFromEndpoint(),
     "https://wordpress-514209-5717601.cloudwaysapps.com",
+    "https://wordpress-514209-2167081.cloudwaysapps.com",
   ].filter((v): v is string => Boolean(v));
 
   for (const origin of sourceOrigins) {
     if (origin === target) continue;
     out = out.split(origin).join(target);
   }
+  // Resolve archived post links and category moves in editorial content too.
+  out = out.replace(/(\bhref\s*=\s*["'])([^"']+)(?=["'])/gi, (whole, prefix, url: string) => {
+    if (!url.includes("/football/") && !url.includes("-free-fixed-odds-tip-football-")) return whole;
+    const path = cmsLinkToPath(url);
+    return path && path !== url ? prefix + path : whole;
+  });
   // The old football hub served the match result list. Only migrate links
   // to that hub, leaving named guides and other sports at their own URLs.
   if (/1x2/i.test(out)) {
@@ -190,6 +199,7 @@ export function rewriteCmsAssetUrls(html = "") {
   const sourceOrigins = new Set([
     wordpressOriginFromEndpoint(),
     "https://wordpress-514209-5717601.cloudwaysapps.com",
+    "https://wordpress-514209-2167081.cloudwaysapps.com",
   ]);
 
   let normalized = html;

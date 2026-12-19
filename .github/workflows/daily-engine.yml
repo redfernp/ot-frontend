@@ -30,6 +30,8 @@ jobs:
           cache: pip
           cache-dependency-path: engine/requirements.txt
       - run: python -m pip install -r engine/requirements.txt
+      - name: Preserve published football redirects
+        run: node scripts/football-build.mjs --checkpoint
       - name: Daily football engine
         env:
           FOOTYSTATS_API_KEY: ${{ secrets.FOOTYSTATS_API_KEY }}

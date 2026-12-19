@@ -46,7 +46,7 @@ export const GET: APIRoute = async () => {
 
   if (snapshot) {
     for (const post of snapshot.posts) {
-      const uri = post.uri || (post.slug ? `/${post.slug}/` : "");
+      const uri = post.redirectTo || post.uri || (post.slug ? `/${post.slug}/` : "");
       if (!post.title || !uri) continue;
       items.push({
         type: "t",

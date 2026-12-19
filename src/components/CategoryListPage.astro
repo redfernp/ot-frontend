@@ -4,6 +4,9 @@
 // button appends these rows in place instead of navigating here.
 //
 // Rendered inside a noindex BaseLayout with no canonical (see [...path].astro).
+import JsonLd from "@/components/JsonLd.astro";
+import { breadcrumbNode } from "@/lib/schema";
+import { footballTrail } from "@/lib/footballTree";
 import UpcomingTipList from "@/components/UpcomingTipList.astro";
 import DateJumpRail from "@/components/DateJumpRail.astro";
 import type { WpCategory } from "@/lib/graphql";
@@ -18,15 +21,17 @@ type Props = {
 const { category, list, page } = Astro.props;
 const name = category.name || "Category";
 const baseUri = category.uri || "/";
+const crumbs = baseUri.startsWith("/football/") ? await footballTrail(baseUri, "Page "+page)
+  : [{label:"Home",href:"/"},{label:name,href:baseUri},{label:"Page "+page,href:undefined}];
 const railLinks = jumpRailLinks(list, baseUri, page);
 ---
 
+<JsonLd nodes={[breadcrumbNode(crumbs,Astro.url.pathname)]} />
 <nav class="breadcrumbs" aria-label="Breadcrumb">
-  <a href="/">Home</a>
-  <span class="sep">/</span>
-  <a href={baseUri}>{name}</a>
-  <span class="sep">/</span>
-  <span aria-current="page">Page {page}</span>
+  {crumbs.map((item,i) => <>
+    {i > 0 && <span class="sep">/</span>}
+    {item.href ? <a href={item.href}>{item.label}</a> : <span aria-current="page">{item.label}</span>}
+  </>)}
 </nav>
 
 <h1 class="page-title">{name} Betting Tips: Page {page}</h1>

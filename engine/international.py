@@ -178,18 +178,8 @@ def scan(season_matches, now, only_season=None):
 def save(directory, fixtures, tips, now, only_season=None):
     """Keep tournament previews separate from domestic day files."""
     path = Path(directory) / "international.json"
-    existing = store.load_day(path)["fixtures"] if path.exists() else []
-    ids = {fx["match_id"] for fx in fixtures}
-
-    def retain(fx):
-        if fx["match_id"] in ids:
-            return False
-        if only_season and str(fx.get("season_id")) != str(only_season):
-            return True
-        return now.timestamp() - 30 * 86400 <= fx["kickoff_unix"] <= now.timestamp()
-
-    keep = [fx for fx in existing if retain(fx)]
+    keep = store.retained_previews(path, fixtures, now, only_season)
     for day in {tip["kickoff"][:10] for tip in tips}:
         store.add_tips(day, [tip for tip in tips if tip["kickoff"][:10] == day])
-    if existing or fixtures:
+    if path.exists() or fixtures:
         store.save_day(str(path), {"fixtures": keep + fixtures})

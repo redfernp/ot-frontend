@@ -305,7 +305,7 @@ def run(hours=48, only_season=None, dry_run=False, verbose=True):
             # European ties are read off the clubs' domestic form rather than
             # a handful of continental games.
             pack = None
-            if lg.get("page") or statpack.is_big_game(lg["name"], fx["homeID"], fx["awayID"]):
+            if lg.get("stat_pack") or statpack.is_big_game(lg["name"], fx["homeID"], fx["awayID"]):
                 h_src, h_from = statpack.resolve(fx["homeID"], home_t, lg["name"])
                 a_src, a_from = statpack.resolve(fx["awayID"], away_t, lg["name"])
                 pack = statpack.build(h_src, a_src, fx.get("home_name"),
@@ -373,7 +373,7 @@ def run(hours=48, only_season=None, dry_run=False, verbose=True):
                                    .isoformat(timespec="seconds"),
                 "kickoff_unix": fx["date_unix"],
                 "anchor": anchor_info,
-                "league_page": lg.get("page"),
+                "category_ids": lg.get("category_ids", []),
                 "country": lg["country"],
                 "expected_goals": {"home": round(lam[0], 2), "away": round(lam[1], 2)},
                 # Six rather than three: "correct score prediction" is a real
@@ -458,8 +458,9 @@ def run(hours=48, only_season=None, dry_run=False, verbose=True):
     for day, fixtures in byday.items():
         store.add_tips(day, [ledger[t["id"]] for fx in fixtures for t in fx["tips"]])
         os.makedirs(FIXTURES_DIR, exist_ok=True)
-        store.save_day(os.path.join(FIXTURES_DIR, "%s.json" % day),
-                       {"date": day, "fixtures": fixtures})
+        path = os.path.join(FIXTURES_DIR, "%s.json" % day)
+        keep = store.retained_previews(path, fixtures, now, only_season)
+        store.save_day(path, {"date": day, "fixtures": keep + fixtures})
         day_builders = [t for fx in fixtures for t in fx["tips"] if t.get("role") == "builder"]
         day_builders.sort(key=lambda t: t["model_prob"], reverse=True)
         os.makedirs(BUILDER_DIR, exist_ok=True)

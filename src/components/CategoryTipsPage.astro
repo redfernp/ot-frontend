@@ -1,4 +1,6 @@
 ---
+import { matchSlug, kickoffLabel } from "@/lib/engineTips";
+import type { footballCategory } from "@/lib/footballTree";
 import CategorySidebar from "@/components/CategorySidebar.astro";
 import CategoryChildrenList from "@/components/CategoryChildrenList.astro";
 import HubHero from "@/components/HubHero.astro";
@@ -27,9 +29,10 @@ type CategoryWithPosts = WpCategory & {
 
 type Props = {
   category: CategoryWithPosts;
+  football?: Awaited<ReturnType<typeof footballCategory>>;
 };
 
-const { category } = Astro.props;
+const { category, football } = Astro.props;
 import { WPGRAPHQL_ENDPOINT } from "astro:env/server";
 const hasWpGraphQL = Boolean(WPGRAPHQL_ENDPOINT);
 const livePosts = category.posts?.nodes ?? [];
@@ -58,7 +61,7 @@ function sportNameFromUri(uri?: string) {
   return sportSlug ? titleCaseSegment(sportSlug) : "Sports";
 }
 
-const breadcrumb = (() => {
+const breadcrumb = football?.crumbs ?? (() => {
   const segments = (category.uri || "")
     .replace(/^\/+|\/+$/g, "")
     .split("/")
@@ -80,16 +83,18 @@ const breadcrumb = (() => {
 
 const sportName = sportNameFromUri(category.uri);
 const isFootballCategory = sportName.toLowerCase() === "football";
-const heading = category.name
+const heading = football?.heading ?? (category.name
   ? `${category.name} ${sportName} Betting Tips & Predictions`
-  : "Betting Tips & Predictions";
+  : "Betting Tips & Predictions");
 
 // Wrap category.description in a <p> so HubHero's :global(p) styles still apply
 // if WP returns plain text rather than markup.
 const descriptionLede = category.description
   ? (/^\s*<\w+/.test(category.description) ? category.description : `<p>${category.description}</p>`)
   : "";
-const heroLede = topSeo || descriptionLede || "";
+const heroLede = (category.slug === "england-premier-league"
+  ? "<p>Compare English Premier League (EPL) predictions, team form and betting tips for the next round of fixtures.</p>" : "")
+  + (topSeo || descriptionLede || "");
 
 // Today's and upcoming tips, grouped by date, first page only. The rest live
 // on {category}/page/N/. Nothing is rendered hidden, so the HTML is the page.
@@ -129,6 +134,15 @@ const schemaNodes = [
 
 <div class="cat-main">
   <OfferBanner location="category_offer_banner" />
+
+  {football?.upcoming.length ? (
+    <section>
+      <h2>Upcoming match predictions</h2>
+      <ul>{football.upcoming.map(f => (
+        <li><a href={`/${matchSlug(f)}/`}>{f.home} v {f.away}</a> &middot; {kickoffLabel(f.kickoff)}</li>
+      ))}</ul>
+    </section>
+  ) : null}
 
   {hasUpcoming && <DateJumpRail links={railLinks} />}
 

@@ -35,7 +35,7 @@ for (const cat of allCategories) {
 const REGIONS: Array<{ name: string; slugs: string[] }> = [
   {
     name: "UK & Ireland",
-    slugs: ["united-kingdom", "ireland", "gibraltar", "malta"],
+    slugs: ["england", "scotland", "wales", "northern-ireland", "ireland", "gibraltar", "malta"],
   },
   {
     name: "Top European Leagues",
@@ -96,7 +96,7 @@ const REGIONS: Array<{ name: string; slugs: string[] }> = [
   },
   {
     name: "Continental Club Competitions",
-    slugs: ["uefa"],
+    slugs: ["uefa", "afc", "caf", "concacaf", "conmebol", "ofc", "club-competitions"],
   },
 ];
 
@@ -122,7 +122,7 @@ const otherCountries = Array.from(countryBySlug.values())
   .sort((a, b) => (a.name || "").localeCompare(b.name || ""));
 if (otherCountries.length > 0) {
   regionSections.push({
-    name: "Other Countries",
+    name: "Other countries and competitions",
     links: otherCountries.map((c) => ({ label: c.name, uri: c.uri })),
   });
 }

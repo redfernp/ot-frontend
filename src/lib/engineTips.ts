@@ -1,6 +1,7 @@
 // Reads what the tip engine wrote into engine/data: bankers and bet builders.
 // The engine commits its JSON into this repo, so there is no runtime fetch and
 // no WordPress in the path. A commit by the engine is what triggers the build.
+import { assignPaths } from "./footballRoutes.mjs";
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -184,7 +185,7 @@ export type MarketRow = { group: string; selection: string; prob: number; price?
 
 export type Fixture = {
   international?: boolean;
-  league_page?: string | null;
+  category_ids?: number[];
   country?: string;
   stats_brief?: BriefItem[];
   intro_stat?: string;
@@ -227,14 +228,11 @@ export function allFixtures(): Fixture[] {
   return out;
 }
 
-/** Fixtures with a stat pack, built as pages.
- *
- *  Windowed deliberately. Every run appends another day of fixtures, so an
- *  unbounded path list would grow the build without limit and fill the sitemap
- *  with matches from two seasons ago. A month back covers results traffic;
- *  everything ahead is kept because that is what people are searching for. */
-export function statPackFixtures(daysBack = 30): Fixture[] {
-  const floor = Date.now() / 1000 - daysBack * 86400;
+// A permanent incoming 301 must always have a live target, even after
+// WordPress retention removes the original post.
+let archived: Fixture[] | undefined;
+export function statPackFixtures(): Fixture[] {
+  if (archived && !import.meta.env.DEV) return archived;
   const seen = new Set<number>();
   // Keep archived fixtures intact. Extra legs use their original score grid.
   type Supplement = Pick<Fixture, "stats_brief" | "card_stat"> & { extra_legs?: GridLeg[] };
@@ -246,8 +244,8 @@ export function statPackFixtures(daysBack = 30): Fixture[] {
     : null;
   const fixtures = allFixtures();
   if (preview) fixtures.unshift(preview);
-  return fixtures.filter((f) => {
-    if (!f.stat_pack || f.kickoff_unix < floor) return false;
+  archived = fixtures.filter((f) => {
+    if (!f.stat_pack) return false;
     if (seen.has(f.match_id)) return false;   // a fixture re-priced on two days
     seen.add(f.match_id);
     return true;
@@ -258,13 +256,16 @@ export function statPackFixtures(daysBack = 30): Fixture[] {
     const legs = [...f.builder.legs, ...extra_legs.filter(l => !ids.has(l.id))];
     return { ...f, ...text, builder: { ...f.builder, legs } };
   });
+  paths = assignPaths(archived);
+  return archived;
 }
 
-export function matchSlug(fx: { home: string; away: string; match_id: number }): string {
-  const s = (v: string) =>
-    v.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "")
-      .replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
-  return `${s(fx.home)}-vs-${s(fx.away)}-${fx.match_id}`;
+let paths = new Map<number,string>();
+export function matchSlug(fx: Pick<Fixture,"match_id">): string {
+  if (!paths.has(fx.match_id)) statPackFixtures();
+  const path = paths.get(fx.match_id);
+  if (!path) throw Error("Missing published fixture " + fx.match_id);
+  return path.slice(1,-1);
 }
 
 // ------------------------------------------------------------- the record

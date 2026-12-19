@@ -1,3 +1,11 @@
+import { addPairs } from "./footballLinks";
+import process from "node:process";
+import fs from "node:fs";
+import { projectCategories, pairPosts } from "./footballRoutes.mjs";
+import plan from "../../scripts/football-categories.json";
+import registry from "../../engine/data/leagues.json";
+import archive from "../../engine/data/football-pairs.json";
+import { allFixtures } from "./engineTips";
 // Snapshot loader. The Oddstips Snapshot WordPress plugin dumps every category,
 // post, and page into a single JSON file at /wp-content/uploads/tips-snapshot.json.
 // This module fetches that file once per build, caches it in module state, and
@@ -59,6 +67,7 @@ export type SnapshotCategory = {
 };
 
 export type SnapshotPost = {
+  redirectTo?: string;
   id: string;
   databaseId: number;
   slug: string;
@@ -152,7 +161,8 @@ async function fetchSnapshot(): Promise<Snapshot | null> {
   console.log(`[snapshot] Fetching ${urlWithBuster}`);
   const start = Date.now();
 
-  const response = await fetch(urlWithBuster, {
+  const staged = process.env.OT_SNAPSHOT_FILE;
+  const response = staged ? new Response(fs.readFileSync(staged,"utf8")) : await fetch(urlWithBuster, {
     headers: {
       Accept: "application/json",
       ...snapshotAuthHeader(),
@@ -212,6 +222,14 @@ async function fetchSnapshot(): Promise<Snapshot | null> {
     );
   }
 
+  if (!staged) projectCategories(data,plan);
+  const pairs: Record<string,string> = process.env.OT_PAIR_FILE
+    ? JSON.parse(fs.readFileSync(process.env.OT_PAIR_FILE,"utf8"))
+    : pairPosts(data,allFixtures(),registry,archive).pairs;
+  addPairs(pairs);
+  for (const post of data.posts) {
+    if (pairs[post.uri]) post.redirectTo = pairs[post.uri];
+  }
   normaliseMojibakeInPlace(data);
 
   return data;
@@ -323,11 +341,6 @@ function normaliseMojibakeInPlace(data: Snapshot) {
 // redirect to the clean equivalents instead of 404ing.
 export const mojibakeRedirects = new Map<string, string>();
 
-// Minimal local declaration for Node's process global so we don't need to
-// pull in @types/node just for this one usage. `process.exit` is available
-// at runtime because Astro's static build runs under Node.
-declare const process: { exit(code: number): never };
-
 // Hard-fail the build process. We use process.exit(1) rather than throwing
 // because Astro catches errors thrown inside getStaticPaths per-page and
 // falls back to hardcoded routes; the build still exits 0 and CF Pages
@@ -406,6 +419,7 @@ export function categoryHasRenderableContent(
   snapshot: Snapshot | null,
   category: SnapshotCategory,
 ): boolean {
+  if (category.uri.startsWith("/football/")) return true;
   const hasOwnContent =
     categoryHasSeoContent(category) ||
     postsForCategory(snapshot, category.slug, 1).length > 0;
@@ -490,7 +504,7 @@ export function relatedPosts(
 // Lightweight slug-only listings used by [...path].astro's getStaticPaths.
 export function allPostSlugsFrom(snapshot: Snapshot | null, limit: number) {
   if (!snapshot) return [];
-  return snapshot.posts.slice(0, limit).map((p) => ({ slug: p.slug, uri: p.uri }));
+  return snapshot.posts.filter(p => !p.redirectTo).slice(0, limit).map((p) => ({ slug: p.slug, uri: p.uri }));
 }
 
 export function allCategorySlugsFrom(snapshot: Snapshot | null, limit: number) {

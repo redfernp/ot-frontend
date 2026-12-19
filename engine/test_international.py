@@ -25,6 +25,17 @@ def league(name, sid):
 
 
 class InternationalTest(unittest.TestCase):
+    def test_paired_and_finished_previews_survive_subsequent_runs(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "fixtures" / "international.json"
+            previews = [dict(stat_pack={"home": "A"}, match_id=i, kickoff_unix=k)
+                        for i, k in [(1, T-90*86400), (2, T+10), (3, T+20)]]
+            store.save_day(str(path), {"fixtures": previews})
+            store.save_day(str(Path(tmp) / "paired-match-ids.json"), [2])
+            intl.save(path.parent, [], [], NOW)
+            self.assertEqual(store.load_day(path)["fixtures"], previews[:2])
+            self.assertEqual(store.retained_previews(path, previews, NOW), [])
+
     def test_only_complete_markets(self):
         m = fixture(odds_ft_1=2, odds_ft_x=3, odds_ft_2=0, odds_ft_over25=2,
                     odds_ft_under25=1, odds_btts_yes=1.8, odds_btts_no=None)

@@ -41,7 +41,7 @@ const schema = [
           <>
             <h4>{name}</h4>
             {fixtures.map(fx => (
-              <a class="fixture" href={`/football/match/${matchSlug(fx)}/`}>
+              <a class="fixture" href={`/${matchSlug(fx)}/`}>
                 <time datetime={fx.kickoff}>{time.format(new Date(fx.kickoff))}</time>
                 {fx.home} v {fx.away}
                 <span aria-hidden="true">&rarr;</span>

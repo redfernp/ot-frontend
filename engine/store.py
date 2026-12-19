@@ -43,6 +43,21 @@ def save_day(path, doc):
     os.replace(tmp, path)
 
 
+def retained_previews(path, fixtures, now, only_season=None):
+    """A later pricing run must not remove a played or permanently linked page."""
+    if not os.path.exists(path):
+        return []
+    index = os.path.join(os.path.dirname(path), "..", "paired-match-ids.json")
+    paired = set(load_day(index)) if os.path.exists(index) else set()
+    refreshed = {fx["match_id"] for fx in fixtures if fx.get("stat_pack")}
+    return [
+        fx for fx in load_day(path)["fixtures"]
+        if fx.get("stat_pack") and fx["match_id"] not in refreshed
+        and (fx["match_id"] in paired or fx["kickoff_unix"] <= now.timestamp()
+             or (only_season and str(fx.get("season_id")) != str(only_season)))
+    ]
+
+
 def add_tips(day, tips):
     """Append tips to a day, skipping ids already present. Returns how many added."""
     path = _day_path(day)

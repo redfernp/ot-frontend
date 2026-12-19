@@ -70,7 +70,7 @@ export function hubPicks(data: StrongTipsFile, snapshot: Snapshot, dateKey: (dat
     for (const pick of [...market.tips, ...tablePicks(html ?? "")]) {
       const post = byPath.get(path(pick.tipUrl));
       if (!post || candidates.has(post.uri) || !today(post)) continue;
-      candidates.set(post.uri, { ...pick, tipUrl: post.uri, tier: leagueTier(post, pick.fixture) });
+      candidates.set(post.uri, { ...pick, tipUrl: post.redirectTo ?? post.uri, tier: leagueTier(post, pick.fixture) });
     }
     const best = topPick([...candidates.values()], row => row.tier, row => row.power);
     if (best) markets.set(key, best);

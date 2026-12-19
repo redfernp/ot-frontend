@@ -27,7 +27,7 @@ class RegistryTest(unittest.TestCase):
         self.assertEqual(kenya["current_season_id"], 17940)
         self.assertEqual(kenya["previous_season_id"], 17959)
         self.assertEqual(kenya["slug"], "kenya-premier-league")
-        self.assertEqual(kenya["page"], "/football/kenya/kenya-premier-league/")
+        self.assertEqual(kenya["category_ids"], build_registry.CATEGORY_IDS["Kenya Premier League"])
         self.assertEqual(by_country["Argentina"]["current_season_id"], 90)
         self.assertTrue(by_country["International"]["deferred"])
 
@@ -37,7 +37,7 @@ class RegistryTest(unittest.TestCase):
         self.assertEqual(tier("Scotland League Two"), 2)
         self.assertEqual(tier("International World Cup", "Japan", "Wales"), 1)
         self.assertEqual(tier("International World Cup", "Japan", "Canada"), 3)
-        for name, _ in build_registry.DOMESTIC_PAGES.values():
+        for name in build_registry.STAT_PACK_NAMES.values():
             self.assertEqual(tier(name), 3)
         slugs = [slug for rule in build_registry.tier_rules() for slug in rule["categories"]]
         self.assertEqual(len(set(slugs)), len(slugs))
@@ -48,8 +48,10 @@ class RegistryTest(unittest.TestCase):
         leagues = pipeline.load_leagues()
         self.assertEqual(len(set(lg["slug"] for lg in leagues)), len(leagues))
         self.assertFalse(any(lg["country"] in build_registry.DEFERRED for lg in leagues))
-        self.assertEqual({lg["page"] for lg in leagues if lg.get("page")},
-                         {page for _, page in build_registry.DOMESTIC_PAGES.values()})
+        self.assertEqual({lg["name"] for lg in leagues if lg.get("stat_pack")},
+                         set(build_registry.STAT_PACK_NAMES.values()))
+        for lg in leagues:
+            self.assertTrue(lg["category_ids"], lg["name"])
 
     def test_no_result_price_no_page_even_if_other_odds_exist(self):
         fx = dict(status="incomplete", date_unix=time.time() + 3600,

@@ -7,6 +7,7 @@
 // guess costs, and what is on the page instead. Nothing on it narrates how
 // the site was built or second-guesses its own numbers in front of the
 // reader; caveats that matter are stated once, plainly, and left alone.
+import { matchTrail } from "@/lib/footballTree";
 import StatsBrief from "@/components/StatsBrief.astro";
 import MarketChance from "@/components/MarketChance.astro";
 import CheckPrice from "@/components/CheckPrice.astro";
@@ -28,9 +29,9 @@ export function getStaticPaths() {
 
 const { fx } = Astro.props as { fx: Fixture };
 const pack = fx.stat_pack!;
-const path = `/football/match/${matchSlug(fx)}/`;
+const path = `/${matchSlug(fx)}/`;
 const canonical = `${publicSiteOrigin()}${path}`;
-const title = `${fx.home} v ${fx.away} Tips, Stats and Prediction`;
+const title = `${fx.home} v ${fx.away} Prediction, Betting Tips & Stats | OddsTips`;
 
 const headline = fx.tips.find((t) => t.role === "main")
   ?? fx.tips.find((t) => t.role === "banker")
@@ -104,15 +105,7 @@ const jumpLinks = ([
 const playerRows = fx.player_props?.rows ?? [];
 const playerMarkets = [...new Set(playerRows.map((row) => row.group))];
 
-const crumbs = [
-  { label: "Home", href: "/" },
-  { label: "Football", href: "/football/" },
-  ...(fx.league_page ? [{
-    label: fx.league_page.split("/").filter(Boolean).length === 2 ? fx.country || fx.competition : fx.competition,
-    href: fx.league_page,
-  }] : []),
-  { label: `${fx.home} v ${fx.away}` },
-];
+const crumbs = await matchTrail(fx);
 ---
 
 <BaseLayout title={title} description={description} canonical={canonical}>
@@ -127,7 +120,7 @@ const crumbs = [
         </span>
       ))}
     </nav>
-    <h1>{fx.home} v {fx.away}</h1>
+    <h1>{fx.home} v {fx.away} Prediction</h1>
     <p class="ot-sub">{fx.competition} &middot; {kickoffLabel(fx.kickoff)}</p>
   </section>
 

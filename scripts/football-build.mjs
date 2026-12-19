@@ -1,0 +1,78 @@
+import fs from "node:fs";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+import { assignPaths, categoryRedirects, londonKickoff, pairPosts, projectCategories, oldTip, matchPath } from "../src/lib/footballRoutes.mjs";
+
+const read = file => JSON.parse(fs.readFileSync(file,"utf8"));
+const archive = "engine/data/football-pairs.json";
+const plan = read("scripts/football-categories.json");
+export const moves = categoryRedirects(plan);
+
+// Pages builds have ephemeral checkouts. Carry forward the last deployment
+// between engine runs. The daily workflow also checkpoints it into Git.
+export async function priorPairs(live) {
+  const pairs = read(archive);
+  if (!live) return pairs;
+  const response = await fetch("https://www.oddstips.co.uk/_gone/football-pairs.json?cb="+Date.now(),
+    { signal: AbortSignal.timeout(30000), redirect:"error" });
+  if (response.status === 404) return pairs; // first deployment
+  if (!response.ok) throw Error("Previous pair archive unavailable: "+response.status);
+  const deployed = await response.json();
+  if (!deployed || Array.isArray(deployed) || typeof deployed !== "object") throw Error("Invalid previous map");
+  for (const [from,to] of Object.entries(deployed)) {
+    if (!oldTip.test(from) || !matchPath.test(to) || (pairs[from] && pairs[from] !== to))
+      throw Error("Unsafe or conflicting redirect " + from);
+    pairs[from] = to;
+  }
+  return pairs;
+}
+
+function readFixtures(data) {
+  const dir = path.join(data,"fixtures");
+  return fs.readdirSync(dir).filter(f => f.endsWith(".json")).sort()
+    .flatMap(file => read(path.join(dir,file)).fixtures);
+}
+
+export function prepareFootball(snapshot, previous, data = "engine/data") {
+  const fixtures = readFixtures(data);
+  const registry = read("engine/data/leagues.json");
+  projectCategories(snapshot,plan);
+  const result = pairPosts(snapshot,fixtures,registry,previous);
+  // Empty leagues still have a route so their permanent redirects resolve.
+  const populated = new Set();
+  for (const post of snapshot.posts) {
+    if (post.eventStart && Number.isFinite(Date.parse(post.eventStart))) {
+      for (const c of post.categories.nodes) populated.add(c.databaseId);
+    }
+  }
+  const today = londonKickoff(new Date()).day;
+  const ids = new Map(registry.leagues.map(l => [l.name,l.category_ids]));
+  for (const f of fixtures) {
+    if (!f.stat_pack || londonKickoff(f.kickoff).day < today) continue;
+    const categories = ids.get(f.competition) ?? ids.get("International "+f.competition) ?? [];
+    // A phase-specific category requires a matching post, counted above.
+    if (categories.length === 1) populated.add(categories[0]);
+  }
+  for (const c of snapshot.categories) {
+    if (/^\/football\/[^/]+\/[^/]+\/$/.test(c.uri) && !populated.has(c.databaseId))
+      c.seo = {...c.seo, noindex:true};
+  }
+  return result;
+}
+
+if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+  if (process.argv[2] === "--checkpoint") {
+    const merged = await priorPairs(true);
+    const targets = new Set(Object.values(merged));
+    const ids = [...assignPaths(readFixtures("engine/data"))]
+      .filter(([,url]) => targets.has(url)).map(([id]) => id).sort((a,b) => a-b);
+    if (ids.length !== targets.size) throw Error("A published match destination is missing");
+    fs.writeFileSync("engine/data/paired-match-ids.json",JSON.stringify(ids)+"\n");
+    fs.writeFileSync(archive,JSON.stringify(merged,null,2)+"\n");
+  } else {
+    const [snapshot,report,data] = process.argv.slice(2);
+    const {pairs,audit} = prepareFootball(read(snapshot),read(archive),data);
+    fs.writeFileSync(report,JSON.stringify(audit,null,2)+"\n");
+    console.log(Object.keys(pairs).length+" redirects");
+  }
+}

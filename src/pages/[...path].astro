@@ -1,4 +1,5 @@
 ---
+import { footballCategory } from "@/lib/footballTree";
 import BaseLayout from "@/layouts/BaseLayout.astro";
 import CategoryListPage from "@/components/CategoryListPage.astro";
 import CategoryTipsPage from "@/components/CategoryTipsPage.astro";
@@ -53,8 +54,8 @@ export async function getStaticPaths() {
   // budget. Snapshot mode renders every page from in-memory data, so a
   // build covering all ~2300 categories + ~1600 posts completes in 5-10 min.
   const [categories, posts, pages] = await Promise.all([
-    getAllCategorySlugs(5000).catch(() => []),
-    getAllPostSlugs(5000).catch(() => []),
+    getAllCategorySlugs(Infinity),
+    getAllPostSlugs(5000),
     getPages(500).catch(() => []),
   ]);
 
@@ -80,7 +81,7 @@ export async function getStaticPaths() {
     add(slug, { kind: "category", slug });
   });
 
-  // Categories preserve their full WP uri (e.g. football/united-kingdom/england-premier-league).
+  // Categories preserve their full WP uri (e.g. football/england/england-premier-league).
   categories.forEach((cat) => add(cat.uri, { kind: "category", slug: cat.slug, uri: cat.uri }));
 
   // Pagination for categories whose tip list runs past one page:
@@ -161,6 +162,8 @@ if (route?.kind === "categoryPage") {
   }
 }
 
+const football = await footballCategory(category?.uri);
+const emptyLeague = football?.league && !football.upcoming.length && !buildTipList(category?.posts?.nodes ?? []).posts.length;
 const unresolved = !page && !post && !category;
 const isCategoryPage = route?.kind === "categoryPage";
 
@@ -186,10 +189,10 @@ if (unresolved && WPGRAPHQL_ENDPOINT) {
   </BaseLayout>
 ) : (
 <BaseLayout
-  title={unresolved ? "Page not found | Oddstips" : page?.title || post?.title || `${category?.name || "Category"} Betting Tips`}
+  title={football?.title || (unresolved ? "Page not found | Oddstips" : page?.title || post?.title || `${category?.name || "Category"} Betting Tips`)}
   description={unresolved ? "The page you requested isn't here. Browse our latest betting tips by sport instead." : page?.seo?.metaDesc || post?.excerpt || category?.description || ""}
-  seo={page?.seo || post?.seo || category?.seo}
-  noindex={unresolved}
+  seo={football ? { ...category?.seo, title:football.title, canonical:undefined } : page?.seo || post?.seo || category?.seo}
+  noindex={unresolved || emptyLeague}
 >
   {page ? (
     <GenericPage page={page} />
@@ -198,7 +201,7 @@ if (unresolved && WPGRAPHQL_ENDPOINT) {
   ) : category && simpleSportHubSlugs.has(categorySlug) ? (
     <TennisHubPage category={category} />
   ) : category ? (
-    <CategoryTipsPage category={category} />
+    <CategoryTipsPage category={category} football={football} />
   ) : (
     <div style="max-width:680px;margin:6rem auto;padding:2rem;text-align:center;">
       <h1 style="font-size:2rem;margin-bottom:1rem;">Page not available</h1>

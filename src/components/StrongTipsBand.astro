@@ -70,7 +70,7 @@ const extra = matches ? markets.map(market => {
   const best = topPick(candidates, row => matchTier(row.fixture), row => row.p);
   if (!best) return { market, label: market, href: undefined, tipHref: null, power: null, blurb: "", pick: null, sub: null };
   const { fixture, selection, p } = best;
-  const href = `/football/match/${matchSlug(fixture)}/`;
+  const href = `/${matchSlug(fixture)}/`;
   const condition = market === "Anytime goalscorer" ? " if he starts" : "";
   return {
     market, label: market, href, tipHref: href, power: null, blurb: "",

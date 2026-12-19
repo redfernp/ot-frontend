@@ -18,9 +18,9 @@ export type TopDivision = {
 export const topDivisions: TopDivision[] = [
   {
     country: "England",
-    countryPath: "/football/united-kingdom/",
+    countryPath: "/football/england/",
     league: "Premier League",
-    leaguePath: "/football/united-kingdom/england-premier-league/",
+    leaguePath: "/football/england/england-premier-league/",
     blurb: "Top flight English football. Twenty clubs, every matchday previewed.",
   },
   {
@@ -83,7 +83,7 @@ export const topDivisions: TopDivision[] = [
     country: "Scotland",
     countryPath: "/football/scotland/",
     league: "Premiership",
-    leaguePath: "/football/united-kingdom/scotland-premiership/",
+    leaguePath: "/football/scotland/scotland-premiership/",
     blurb: "Scottish Premiership tips: Old Firm, top-six split and relegation scraps.",
   },
   {
