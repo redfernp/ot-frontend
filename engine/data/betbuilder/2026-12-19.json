@@ -1,0 +1,615 @@
+{
+ "date": "2026-12-19",
+ "builders": [
+  {
+   "id": "t_8570494_bet_builder_builder",
+   "published_at": "2026-12-19T18:43:24+00:00",
+   "match_id": 8570494,
+   "season_id": 17199,
+   "competition": "Spain La Liga",
+   "tier": 1,
+   "home": "FC Barcelona",
+   "away": "Real Sociedad",
+   "kickoff": "2026-12-19T20:00:00+00:00",
+   "kickoff_unix": 1797710400,
+   "market": "bet_builder",
+   "selection": [
+    {
+     "market": "1x2",
+     "selection": "home",
+     "line": null
+    },
+    {
+     "market": "btts",
+     "selection": "yes",
+     "line": null
+    },
+    {
+     "market": "goals",
+     "selection": "over",
+     "line": 3.5
+    }
+   ],
+   "line": null,
+   "price": 2.56,
+   "model_prob": 0.3908,
+   "evidence": "FC Barcelona to win + Both teams to score + Over 3.5 goals",
+   "status": "pending",
+   "result": null,
+   "settled_at": null,
+   "profit": null,
+   "note": null,
+   "price_source": "model_fair",
+   "role": "builder",
+   "naive_prob": 0.3163,
+   "leg_detail": [
+    {
+     "label": "FC Barcelona to win",
+     "prob": 0.8286,
+     "adds": 0.42
+    },
+    {
+     "label": "Both teams to score",
+     "prob": 0.5998,
+     "adds": 0.77
+    },
+    {
+     "label": "Over 3.5 goals",
+     "prob": 0.6364,
+     "adds": 0.39
+    }
+   ],
+   "correlation_effect": 23.6,
+   "stat_line": "Both teams scored in 7 of FC Barcelona's 9 home games. Both teams scored in 7 of Real Sociedad's 8 away games."
+  },
+  {
+   "id": "t_8584524_bet_builder_builder",
+   "published_at": "2026-12-19T18:44:16+00:00",
+   "match_id": 8584524,
+   "season_id": 17269,
+   "competition": "Spain Segunda División",
+   "tier": 2,
+   "home": "Almería",
+   "away": "Real Valladolid",
+   "kickoff": "2026-12-19T20:00:00+00:00",
+   "kickoff_unix": 1797710400,
+   "market": "bet_builder",
+   "selection": [
+    {
+     "market": "1x2",
+     "selection": "home",
+     "line": null
+    },
+    {
+     "market": "goals",
+     "selection": "over",
+     "line": 1.5
+    },
+    {
+     "market": "team_total",
+     "selection": "away_under",
+     "line": 1.5
+    }
+   ],
+   "line": null,
+   "price": 2.66,
+   "model_prob": 0.3758,
+   "evidence": "Almería to win + Over 1.5 goals + Real Valladolid under 1.5 goals",
+   "status": "pending",
+   "result": null,
+   "settled_at": null,
+   "profit": null,
+   "note": null,
+   "price_source": "model_fair",
+   "role": "builder",
+   "naive_prob": 0.2949,
+   "leg_detail": [
+    {
+     "label": "Almería to win",
+     "prob": 0.5299,
+     "adds": 0.64
+    },
+    {
+     "label": "Over 1.5 goals",
+     "prob": 0.7872,
+     "adds": 0.53
+    },
+    {
+     "label": "Real Valladolid under 1.5 goals",
+     "prob": 0.707,
+     "adds": 0.37
+    }
+   ],
+   "correlation_effect": 27.4,
+   "stat_line": "There were over 1.5 goals in 8 of Almería's 9 home games. There were over 1.5 goals in 8 of Real Valladolid's 9 away games."
+  },
+  {
+   "id": "t_8544991_bet_builder_builder",
+   "published_at": "2026-12-19T18:42:54+00:00",
+   "match_id": 8544991,
+   "season_id": 17084,
+   "competition": "Italy Serie A",
+   "tier": 1,
+   "home": "Roma",
+   "away": "Juventus",
+   "kickoff": "2026-12-19T19:45:00+00:00",
+   "kickoff_unix": 1797709500,
+   "market": "bet_builder",
+   "selection": [
+    {
+     "market": "1x2",
+     "selection": "home",
+     "line": null
+    },
+    {
+     "market": "goals",
+     "selection": "over",
+     "line": 1.5
+    },
+    {
+     "market": "team_total",
+     "selection": "away_under",
+     "line": 1.5
+    }
+   ],
+   "line": null,
+   "price": 3.13,
+   "model_prob": 0.3196,
+   "evidence": "Roma to win + Over 1.5 goals + Juventus under 1.5 goals",
+   "status": "pending",
+   "result": null,
+   "settled_at": null,
+   "profit": null,
+   "note": null,
+   "price_source": "model_fair",
+   "role": "builder",
+   "naive_prob": 0.2359,
+   "leg_detail": [
+    {
+     "label": "Roma to win",
+     "prob": 0.4561,
+     "adds": 0.89
+    },
+    {
+     "label": "Over 1.5 goals",
+     "prob": 0.804,
+     "adds": 0.59
+    },
+    {
+     "label": "Juventus under 1.5 goals",
+     "prob": 0.6433,
+     "adds": 0.51
+    }
+   ],
+   "correlation_effect": 35.5,
+   "stat_line": "There were over 1.5 goals in 7 of Roma's 7 home games. There were over 1.5 goals in 6 of Juventus's 7 away games."
+  },
+  {
+   "id": "t_8574360_bet_builder_builder",
+   "published_at": "2026-12-19T18:43:08+00:00",
+   "match_id": 8574360,
+   "season_id": 17217,
+   "competition": "Portugal Liga NOS",
+   "tier": 1,
+   "home": "FC Arouca",
+   "away": "Casa Pia",
+   "kickoff": "2026-12-19T20:30:00+00:00",
+   "kickoff_unix": 1797712200,
+   "market": "bet_builder",
+   "selection": [
+    {
+     "market": "1x2",
+     "selection": "home",
+     "line": null
+    },
+    {
+     "market": "goals",
+     "selection": "over",
+     "line": 1.5
+    },
+    {
+     "market": "team_total",
+     "selection": "away_under",
+     "line": 1.5
+    }
+   ],
+   "line": null,
+   "price": 3.25,
+   "model_prob": 0.3073,
+   "evidence": "FC Arouca to win + Over 1.5 goals + Casa Pia under 1.5 goals",
+   "status": "pending",
+   "result": null,
+   "settled_at": null,
+   "profit": null,
+   "note": null,
+   "price_source": "model_fair",
+   "role": "builder",
+   "naive_prob": 0.2363,
+   "leg_detail": [
+    {
+     "label": "FC Arouca to win",
+     "prob": 0.4538,
+     "adds": 1.0
+    },
+    {
+     "label": "Over 1.5 goals",
+     "prob": 0.7267,
+     "adds": 0.84
+    },
+    {
+     "label": "Casa Pia under 1.5 goals",
+     "prob": 0.7166,
+     "adds": 0.37
+    }
+   ],
+   "correlation_effect": 30.1,
+   "stat_line": "There were over 1.5 goals in 5 of Casa Pia's 7 away games."
+  },
+  {
+   "id": "t_8554556_bet_builder_builder",
+   "published_at": "2026-12-19T18:44:21+00:00",
+   "match_id": 8554556,
+   "season_id": 17129,
+   "competition": "Switzerland Super League",
+   "tier": 2,
+   "home": "Basel",
+   "away": "Zürich",
+   "kickoff": "2026-12-19T19:30:00+00:00",
+   "kickoff_unix": 1797708600,
+   "market": "bet_builder",
+   "selection": [
+    {
+     "market": "1x2",
+     "selection": "home",
+     "line": null
+    },
+    {
+     "market": "goals",
+     "selection": "over",
+     "line": 1.5
+    },
+    {
+     "market": "team_total",
+     "selection": "away_under",
+     "line": 1.5
+    }
+   ],
+   "line": null,
+   "price": 3.44,
+   "model_prob": 0.2905,
+   "evidence": "Basel to win + Over 1.5 goals + Zürich under 1.5 goals",
+   "status": "pending",
+   "result": null,
+   "settled_at": null,
+   "profit": null,
+   "note": null,
+   "price_source": "model_fair",
+   "role": "builder",
+   "naive_prob": 0.2026,
+   "leg_detail": [
+    {
+     "label": "Basel to win",
+     "prob": 0.4243,
+     "adds": 0.98
+    },
+    {
+     "label": "Over 1.5 goals",
+     "prob": 0.8353,
+     "adds": 0.6
+    },
+    {
+     "label": "Zürich under 1.5 goals",
+     "prob": 0.5716,
+     "adds": 0.69
+    }
+   ],
+   "correlation_effect": 43.4,
+   "stat_line": "There were over 1.5 goals in 6 of Basel's 8 home games. There were over 1.5 goals in 7 of Zürich's 8 away games."
+  },
+  {
+   "id": "t_8562356_bet_builder_builder",
+   "published_at": "2026-12-19T18:43:33+00:00",
+   "match_id": 8562356,
+   "season_id": 17171,
+   "competition": "Belgium Pro League",
+   "tier": 2,
+   "home": "Sporting Charleroi",
+   "away": "KRC Genk",
+   "kickoff": "2026-12-19T19:45:00+00:00",
+   "kickoff_unix": 1797709500,
+   "market": "bet_builder",
+   "selection": [
+    {
+     "market": "1x2",
+     "selection": "home",
+     "line": null
+    },
+    {
+     "market": "goals",
+     "selection": "over",
+     "line": 1.5
+    },
+    {
+     "market": "team_total",
+     "selection": "away_under",
+     "line": 1.5
+    }
+   ],
+   "line": null,
+   "price": 3.63,
+   "model_prob": 0.2758,
+   "evidence": "Sporting Charleroi to win + Over 1.5 goals + KRC Genk under 1.5 goals",
+   "status": "pending",
+   "result": null,
+   "settled_at": null,
+   "profit": null,
+   "note": null,
+   "price_source": "model_fair",
+   "role": "builder",
+   "naive_prob": 0.1945,
+   "leg_detail": [
+    {
+     "label": "Sporting Charleroi to win",
+     "prob": 0.4069,
+     "adds": 1.12
+    },
+    {
+     "label": "Over 1.5 goals",
+     "prob": 0.8038,
+     "adds": 0.75
+    },
+    {
+     "label": "KRC Genk under 1.5 goals",
+     "prob": 0.5947,
+     "adds": 0.64
+    }
+   ],
+   "correlation_effect": 41.8,
+   "stat_line": "There were over 1.5 goals in 6 of Sporting Charleroi's 7 home games. There were over 1.5 goals in 4 of KRC Genk's 7 away games."
+  },
+  {
+   "id": "t_8547816_bet_builder_builder",
+   "published_at": "2026-12-19T18:43:02+00:00",
+   "match_id": 8547816,
+   "season_id": 17097,
+   "competition": "Netherlands Eredivisie",
+   "tier": 1,
+   "home": "Utrecht",
+   "away": "Heerenveen",
+   "kickoff": "2026-12-19T20:00:00+00:00",
+   "kickoff_unix": 1797710400,
+   "market": "bet_builder",
+   "selection": [
+    {
+     "market": "1x2",
+     "selection": "away",
+     "line": null
+    },
+    {
+     "market": "goals",
+     "selection": "over",
+     "line": 1.5
+    },
+    {
+     "market": "team_total",
+     "selection": "home_under",
+     "line": 1.5
+    }
+   ],
+   "line": null,
+   "price": 3.65,
+   "model_prob": 0.274,
+   "evidence": "Heerenveen to win + Over 1.5 goals + Utrecht under 1.5 goals",
+   "status": "pending",
+   "result": null,
+   "settled_at": null,
+   "profit": null,
+   "note": null,
+   "price_source": "model_fair",
+   "role": "builder",
+   "naive_prob": 0.1909,
+   "leg_detail": [
+    {
+     "label": "Heerenveen to win",
+     "prob": 0.4049,
+     "adds": 1.11
+    },
+    {
+     "label": "Over 1.5 goals",
+     "prob": 0.8151,
+     "adds": 0.72
+    },
+    {
+     "label": "Utrecht under 1.5 goals",
+     "prob": 0.5783,
+     "adds": 0.68
+    }
+   ],
+   "correlation_effect": 43.5,
+   "stat_line": "There were over 1.5 goals in 7 of Utrecht's 8 home games. There were over 1.5 goals in 7 of Heerenveen's 7 away games."
+  },
+  {
+   "id": "t_8572836_bet_builder_builder",
+   "published_at": "2026-12-19T18:43:45+00:00",
+   "match_id": 8572836,
+   "season_id": 17212,
+   "competition": "Germany 2. Bundesliga",
+   "tier": 2,
+   "home": "Bochum",
+   "away": "Magdeburg",
+   "kickoff": "2026-12-19T19:30:00+00:00",
+   "kickoff_unix": 1797708600,
+   "market": "bet_builder",
+   "selection": [
+    {
+     "market": "1x2",
+     "selection": "home",
+     "line": null
+    },
+    {
+     "market": "goals",
+     "selection": "over",
+     "line": 1.5
+    },
+    {
+     "market": "team_total",
+     "selection": "away_under",
+     "line": 1.5
+    }
+   ],
+   "line": null,
+   "price": 3.73,
+   "model_prob": 0.2683,
+   "evidence": "Bochum to win + Over 1.5 goals + Magdeburg under 1.5 goals",
+   "status": "pending",
+   "result": null,
+   "settled_at": null,
+   "profit": null,
+   "note": null,
+   "price_source": "model_fair",
+   "role": "builder",
+   "naive_prob": 0.1869,
+   "leg_detail": [
+    {
+     "label": "Bochum to win",
+     "prob": 0.3965,
+     "adds": 1.17
+    },
+    {
+     "label": "Over 1.5 goals",
+     "prob": 0.807,
+     "adds": 0.76
+    },
+    {
+     "label": "Magdeburg under 1.5 goals",
+     "prob": 0.5842,
+     "adds": 0.67
+    }
+   ],
+   "correlation_effect": 43.5,
+   "stat_line": "There were over 1.5 goals in 5 of Bochum's 8 home games. There were over 1.5 goals in 7 of Magdeburg's 7 away games."
+  },
+  {
+   "id": "t_8586069_bet_builder_builder",
+   "published_at": "2026-12-19T18:42:31+00:00",
+   "match_id": 8586069,
+   "season_id": 17279,
+   "competition": "England National League",
+   "tier": 1,
+   "home": "Tamworth",
+   "away": "Hartlepool United",
+   "kickoff": "2026-12-19T19:45:00+00:00",
+   "kickoff_unix": 1797709500,
+   "market": "bet_builder",
+   "selection": [
+    {
+     "market": "1x2",
+     "selection": "away",
+     "line": null
+    },
+    {
+     "market": "goals",
+     "selection": "over",
+     "line": 1.5
+    },
+    {
+     "market": "team_total",
+     "selection": "home_under",
+     "line": 1.5
+    }
+   ],
+   "line": null,
+   "price": 3.76,
+   "model_prob": 0.2659,
+   "evidence": "Hartlepool United to win + Over 1.5 goals + Tamworth under 1.5 goals",
+   "status": "pending",
+   "result": null,
+   "settled_at": null,
+   "profit": null,
+   "note": null,
+   "price_source": "model_fair",
+   "role": "builder",
+   "naive_prob": 0.1847,
+   "leg_detail": [
+    {
+     "label": "Hartlepool United to win",
+     "prob": 0.3922,
+     "adds": 1.2
+    },
+    {
+     "label": "Over 1.5 goals",
+     "prob": 0.807,
+     "adds": 0.77
+    },
+    {
+     "label": "Tamworth under 1.5 goals",
+     "prob": 0.5835,
+     "adds": 0.68
+    }
+   ],
+   "correlation_effect": 44.0,
+   "stat_line": "There were over 1.5 goals in 9 of Tamworth's 10 home games. There were over 1.5 goals in 9 of Hartlepool United's 11 away games."
+  },
+  {
+   "id": "t_8562338_bet_builder_builder",
+   "published_at": "2026-12-19T18:43:32+00:00",
+   "match_id": 8562338,
+   "season_id": 17171,
+   "competition": "Belgium Pro League",
+   "tier": 2,
+   "home": "Lommel United",
+   "away": "RAAL La Louvière",
+   "kickoff": "2026-12-19T19:45:00+00:00",
+   "kickoff_unix": 1797709500,
+   "market": "bet_builder",
+   "selection": [
+    {
+     "market": "1x2",
+     "selection": "away",
+     "line": null
+    },
+    {
+     "market": "goals",
+     "selection": "over",
+     "line": 1.5
+    },
+    {
+     "market": "team_total",
+     "selection": "home_under",
+     "line": 1.5
+    }
+   ],
+   "line": null,
+   "price": 4.17,
+   "model_prob": 0.2398,
+   "evidence": "RAAL La Louvière to win + Over 1.5 goals + Lommel United under 1.5 goals",
+   "status": "pending",
+   "result": null,
+   "settled_at": null,
+   "profit": null,
+   "note": null,
+   "price_source": "model_fair",
+   "role": "builder",
+   "naive_prob": 0.1675,
+   "leg_detail": [
+    {
+     "label": "RAAL La Louvière to win",
+     "prob": 0.3617,
+     "adds": 1.48
+    },
+    {
+     "label": "Over 1.5 goals",
+     "prob": 0.7699,
+     "adds": 1.02
+    },
+    {
+     "label": "Lommel United under 1.5 goals",
+     "prob": 0.6013,
+     "adds": 0.65
+    }
+   ],
+   "correlation_effect": 43.2,
+   "stat_line": "There were over 1.5 goals in 7 of RAAL La Louvière's 7 away games."
+  }
+ ]
+}
