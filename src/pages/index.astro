@@ -96,8 +96,75 @@ function toTitleCase(value: string) {
         <span>Search</span>
       </button>
     </form>
+    <p class="hero-or" aria-hidden="true"><span>or get them by email</span></p>
+    <form id="newsletter" class="hero-signup" action="/api/subscribe" method="post" data-signup>
+      <label class="sr-only" for="home-signup-email">Email address for the free tips newsletter</label>
+      <input
+        id="home-signup-email"
+        type="email"
+        name="email"
+        required
+        autocomplete="email"
+        inputmode="email"
+        placeholder="Your email address"
+      />
+      <div class="hero-signup-trap" aria-hidden="true">
+        <label for="home-signup-website">Leave this empty</label>
+        <input id="home-signup-website" type="text" name="website" tabindex="-1" autocomplete="off" />
+      </div>
+      <button type="submit">Get free tips</button>
+    </form>
+    <p class="hero-signup-note" data-signup-status role="status" aria-live="polite">
+      Our free tips in your inbox. No spam, unsubscribe any time.
+    </p>
     <p class="hero-be">18+ &middot; Please gamble responsibly &middot; BeGambleAware.org</p>
   </section>
+
+  <script>
+    const form = document.querySelector<HTMLFormElement>("[data-signup]");
+    const status = document.querySelector<HTMLElement>("[data-signup-status]");
+    const messages: Record<string, string> = {
+      email: "That email address does not look right. Please check it and try again.",
+      busy: "Lots of signups right now. Please try again in a minute.",
+      failed: "Something went wrong. Please try again.",
+      unavailable: "Signups are paused for a moment. Please try again later.",
+      invalid: "Something went wrong. Please try again.",
+    };
+    const show = (text: string, state: string) => {
+      if (!status) return;
+      status.textContent = text;
+      status.dataset.state = state;
+    };
+    const flag = new URLSearchParams(location.search).get("signup");
+    if (flag) show(messages[flag] ?? messages.failed, "error");
+    form?.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      const button = form.querySelector("button");
+      if (button) button.disabled = true;
+      show("Signing you up...", "busy");
+      try {
+        const res = await fetch(form.action, {
+          method: "POST",
+          headers: { Accept: "application/json" },
+          body: new FormData(form),
+        });
+        const data = await res.json().catch(() => ({ ok: false, error: "failed" }));
+        if (data.ok) {
+          form.reset();
+          show(data.confirm
+            ? "Nearly there. Check your inbox and confirm to start getting our tips."
+            : "You're in. Look out for our free tips in your inbox.", "done");
+          (window as any).gtag?.("event", "sign_up", { method: "newsletter_hero" });
+        } else {
+          show(messages[data.error] ?? messages.failed, "error");
+        }
+      } catch {
+        show(messages.failed, "error");
+      } finally {
+        if (button) button.disabled = false;
+      }
+    });
+  </script>
 
   {/* World Cup hero: renders only while the world-cup category has upcoming
       tips in the snapshot. Disappears automatically after the final. */}
@@ -239,6 +306,83 @@ function toTitleCase(value: string) {
     transition: background 120ms ease;
   }
   .hero-search button:hover { background: #d95800; }
+  .hero-or {
+    align-items: center;
+    color: #c8d8ec;
+    display: flex;
+    font-size: 0.8rem;
+    font-weight: 700;
+    gap: 0.75rem;
+    letter-spacing: 0.06em;
+    margin: 0 auto 0.85rem;
+    max-width: 520px;
+    text-transform: uppercase;
+  }
+  .hero-or::before,
+  .hero-or::after {
+    background: rgba(255, 255, 255, 0.25);
+    content: "";
+    flex: 1;
+    height: 1px;
+  }
+  .hero-signup {
+    display: flex;
+    margin: 0 auto 0.5rem;
+    max-width: 520px;
+    position: relative;
+  }
+  .hero-signup input[type="email"] {
+    background: #fff;
+    border: 0;
+    border-radius: 999px 0 0 999px;
+    color: var(--ot-text);
+    flex: 1;
+    font: inherit;
+    font-size: 0.95rem;
+    min-width: 0;
+    padding: 0.85rem 1.1rem;
+  }
+  .hero-signup input[type="email"]:focus { outline: 0; }
+  .hero-signup button {
+    background: #f2c94c;
+    border: 0;
+    border-radius: 0 999px 999px 0;
+    color: #0f2747;
+    cursor: pointer;
+    font: inherit;
+    font-size: 0.92rem;
+    font-weight: 900;
+    padding: 0 1.4rem;
+    transition: background 120ms ease;
+    white-space: nowrap;
+  }
+  .hero-signup button:hover { background: #e5b92e; }
+  .hero-signup button:disabled { cursor: wait; opacity: 0.75; }
+  .hero-search:focus-within,
+  .hero-signup:focus-within {
+    border-radius: 999px;
+    box-shadow: 0 0 0 3px rgba(242, 201, 76, 0.7);
+  }
+  .hero-signup-trap {
+    height: 1px;
+    left: -9999px;
+    overflow: hidden;
+    position: absolute;
+    width: 1px;
+  }
+  .hero-signup-note {
+    color: #d5e7f7;
+    font-size: 0.82rem;
+    margin: 0 auto 1rem;
+    max-width: 520px;
+    min-height: 1.2em;
+  }
+  .hero-signup-note[data-state="done"] { color: #fff; font-weight: 700; }
+  .hero-signup-note[data-state="error"] { color: #ffd3c2; font-weight: 700; }
+  @media (max-width: 480px) {
+    .hero-search button span { display: none; }
+    .hero-signup button { padding: 0 1rem; }
+  }
   .hero-be {
     color: #c8d8ec;
     font-size: 0.76rem;

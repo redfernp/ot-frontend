@@ -70,13 +70,14 @@ function buildTombstoneRoutesJson(rawTombstonesJson) {
   const paths = Array.isArray(parsed.paths) ? parsed.paths : [];
   if (paths.length === 0 && !Object.keys(pairs).length) {
     return JSON.stringify(
-      { version: 1, include: ["/__tombstone-function-disabled__"], exclude: [] },
+      { version: 1, include: ["/api/*"], exclude: [] },
       null,
       2,
     );
   }
 
-  const include = new Set();
+  // Newsletter signup (functions/api/subscribe.js) always needs the Function.
+  const include = new Set(["/api/*"]);
   // One rule covers the permanent archive across all months and years.
   if (Object.keys(pairs).length) include.add("/*-free-fixed-odds-tip-football-betting-prediction*");
   for (const path of paths) {
