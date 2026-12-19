@@ -5,6 +5,7 @@ from unittest.mock import patch
 import build_registry
 import market_anchor
 import pipeline
+import statpack
 
 
 class RegistryTest(unittest.TestCase):
@@ -53,6 +54,19 @@ class RegistryTest(unittest.TestCase):
         for lg in leagues:
             self.assertTrue(lg["category_ids"], lg["name"])
             self.assertEqual(lg["full_name"], build_registry.FULL_NAMES[lg["name"]])
+
+    def test_national_league_match_pages(self):
+        league = next(lg for lg in pipeline.load_leagues() if lg["name"] == "England National League")
+        self.assertTrue(statpack.is_big_game(league["name"], 1, 2))
+        self.assertFalse(statpack.is_big_game("England National League North", 1, 2))
+        fx = dict(status="incomplete", date_unix=time.time() + 3600,
+                  odds_ft_1=2, odds_ft_x=3, odds_ft_2=4, odds_btts_yes=1.6)
+        self.assertTrue(pipeline.priced(fx))
+        for field in ("odds_ft_1", "odds_ft_x", "odds_ft_2"):
+            rows = [dict(status="complete")] * 40 + [dict(fx, **{field: 0})]
+            with patch.object(pipeline, "season_matches", return_value=rows):
+                self.assertEqual(pipeline.run(only_season=league["current_season_id"],
+                                              dry_run=True, verbose=False), [])
 
     def test_no_result_price_no_page_even_if_other_odds_exist(self):
         fx = dict(status="incomplete", date_unix=time.time() + 3600,

@@ -36,6 +36,7 @@ CACHE_HOURS = 20
 # that is who the audience follows and the pack costs an API call either way.
 BIG_GAME = {
     "England Premier League": "all",
+    "England National League": "all",
     "Europe UEFA Champions League": "all",
     "Europe UEFA Europa League": "english",
     "Europe UEFA Europa Conference League": "english",
