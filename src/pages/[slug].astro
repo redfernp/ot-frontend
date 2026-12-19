@@ -32,7 +32,11 @@ const { fx } = Astro.props as { fx: Fixture };
 const pack = fx.stat_pack!;
 const path = `/${matchSlug(fx)}/`;
 const canonical = `${publicSiteOrigin()}${path}`;
-const title = `${fx.home} v ${fx.away} Prediction, Betting Tips & Stats | OddsTips`;
+const teams = `${fx.home} vs ${fx.away}`;
+const subtitle = "Prediction, Stats & Betting Tips";
+const fullTitle = `${teams} ${subtitle}`;
+const brandedTitle = `${fullTitle} | OddsTips`;
+const title = Array.from(brandedTitle).length < 65 ? brandedTitle : fullTitle;
 
 const headline = fx.tips.find((t) => t.role === "main")
   ?? fx.tips.find((t) => t.role === "banker")
@@ -121,7 +125,7 @@ const crumbs = await matchTrail(fx);
         </span>
       ))}
     </nav>
-    <h1>{fx.home} v {fx.away} Prediction</h1>
+    <h1>{teams} <span class="h1-sub">{subtitle}</span></h1>
     <p class="ot-sub">{fx.competition} &middot; {kickoffLabel(fx.kickoff)}</p>
   </section>
 
@@ -764,6 +768,7 @@ const crumbs = await matchTrail(fx);
 
   .ot-hero { background: var(--ot-ink); color: #fff; padding: 2rem 1.25rem; border-radius: 8px; }
   .ot-hero h1 { margin: .5rem 0 .5rem; font-size: clamp(1.6rem, 3.6vw, 2.4rem); }
+  .ot-hero .h1-sub { display: block; margin-top: .35rem; font-size: .44em; font-weight: 400; line-height: 1.35; }
   .ot-sub { margin: 0; opacity: .92; font-size: .95rem; }
   .ot-crumbs { font-size: .8rem; opacity: .8; }
   .ot-crumbs a { color: #fff; }
