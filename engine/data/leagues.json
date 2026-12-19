@@ -166,7 +166,10 @@
    "current_season_year": 2024,
    "previous_season_id": 5635,
    "deferred": true,
-   "category_ids": [],
+   "category_ids": [
+    -100001
+   ],
+   "category_uri": "/football/international/uefa-european-championship/",
    "full_name": "UEFA European Championship"
   },
   {
@@ -178,7 +181,10 @@
    "current_season_year": 2024,
    "previous_season_id": 1931,
    "deferred": true,
-   "category_ids": [],
+   "category_ids": [
+    -100002
+   ],
+   "category_uri": "/football/international/uefa-european-championship-qualifiers/",
    "full_name": "UEFA European Championship Qualifiers"
   },
   {
@@ -246,7 +252,7 @@
    "category_ids": [
     1198
    ],
-   "full_name": "Northern Irish Premiership"
+   "full_name": "NIFL Premiership"
   },
   {
    "name": "Portugal Liga NOS",
@@ -1026,7 +1032,10 @@
    "current_season_year": 2025,
    "previous_season_id": 6837,
    "deferred": true,
-   "category_ids": [],
+   "category_ids": [
+    -100003
+   ],
+   "category_uri": "/football/international/fifa-arab-cup/",
    "full_name": "FIFA Arab Cup"
   },
   {
@@ -1538,6 +1547,11 @@
    "full_name": "Zimbabwean Premier League"
   }
  ],
+ "wpOnly": {
+  "wales-premier-league": {
+   "full_name": "Cymru Premier"
+  }
+ },
  "tierRules": [
   {
    "name": "England Premier League",
@@ -1743,6 +1757,7 @@
   {
    "name": "International UEFA Euro Championship",
    "categories": [
+    "uefa-european-championship",
     "uefa-euro-championship",
     "european-championship",
     "euros"
@@ -1753,6 +1768,7 @@
   {
    "name": "International UEFA Euro Qualifiers",
    "categories": [
+    "uefa-european-championship-qualifiers",
     "uefa-euro-qualifiers",
     "european-championship-qualifying"
    ],

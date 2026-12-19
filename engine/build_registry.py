@@ -41,8 +41,8 @@ TIER1 = {
     "Republic of Ireland FAI Cup": "republic-of-ireland-cup ireland-fai-cup",
     "Northern Ireland NIFL Premiership": "northern-ireland-premier northern-ireland-nifl-premiership",
     "Wales Welsh Premier League": "wales-premier-league wales-cymru-premier",
-    "International UEFA Euro Championship": "uefa-euro-championship european-championship euros",
-    "International UEFA Euro Qualifiers": "uefa-euro-qualifiers european-championship-qualifying",
+    "International UEFA Euro Championship": "uefa-european-championship uefa-euro-championship european-championship euros",
+    "International UEFA Euro Qualifiers": "uefa-european-championship-qualifiers uefa-euro-qualifiers european-championship-qualifying",
     "International UEFA Nations League": ("uefa-nations-league uefa-nations-league-a uefa-nations-league-b "
                                         "uefa-nations-league-c uefa-nations-league-d"),
     "International WC Qualification Europe": "europe-world-cup-qualifying",
@@ -155,6 +155,15 @@ STAT_PACK_NAMES = {
     "Zimbabwe Premier Soccer League": "Zimbabwe Premier Soccer League",
 }
 
+# Negative IDs belong only to the projected tree. The build resolves these
+# by exact URI once WordPress allocates the permanent IDs at migration.
+NEW_INTERNATIONAL = {
+    "International UEFA Euro Championship": (-100001, "uefa-european-championship"),
+    "International UEFA Euro Qualifiers": (-100002, "uefa-european-championship-qualifiers"),
+    "International FIFA Arab Cup": (-100003, "fifa-arab-cup"),
+}
+WP_ONLY = {"wales-premier-league": {"full_name": "Cymru Premier"}}
+
 # Stable WordPress category IDs. Phase-specific competitions have multiple IDs.
 CATEGORY_IDS = {
     "Africa CAF Champions League": [881],
@@ -206,15 +215,12 @@ CATEGORY_IDS = {
     "International CONCACAF Gold Cup": [1087],
     "International CONCACAF Nations League": [4096],
     "International Copa America": [4240],
-    "International FIFA Arab Cup": [],
     "International FIFA Club World Cup": [1803],
     "International FIFA Intercontinental Cup": [7366],
     "International FIFA World Cup 2018 Russia": [2592],
     "International FIFA World Cup 2022 Qatar": [2592],
     "International Gulf Cup of Nations": [1871],
     "International International Friendlies": [931],
-    "International UEFA Euro Championship": [],
-    "International UEFA Euro Qualifiers": [],
     "International UEFA Nations League": [3204],
     "International WC Qualification Africa": [1273],
     "International WC Qualification Asia": [911],
@@ -353,7 +359,7 @@ FULL_NAMES = {
     "Netherlands Eredivisie": "Dutch Eredivisie",
     "Nigeria Premier League": "Nigerian Premier League",
     "North Macedonia First League": "North Macedonian First League",
-    "Northern Ireland NIFL Premiership": "Northern Irish Premiership",
+    "Northern Ireland NIFL Premiership": "NIFL Premiership",
     "Norway Eliteserien": "Norwegian Eliteserien",
     "Paraguay Division Profesional": "Paraguayan División Profesional",
     "Peru Primera Division": "Peruvian Primera División",
@@ -423,13 +429,17 @@ def registry(data):
         if country in DEFERRED:
             league["deferred"] = True
         league["category_ids"] = CATEGORY_IDS.get(display, [])
+        if display in NEW_INTERNATIONAL:
+            preview_id, slug = NEW_INTERNATIONAL[display]
+            league["category_ids"] = [preview_id]
+            league["category_uri"] = f"/football/international/{slug}/"
         if name in STAT_PACK_NAMES:
             league["stat_pack"] = True
         league["full_name"] = FULL_NAMES.get(display, display)
         leagues.append(league)
     leagues.sort(key=lambda l: (l["tier"], l["name"]))
     return {"count": len(leagues), "leagues": leagues,
-            "tierRules": tier_rules(), "europeanTeams": sorted(EUROPEAN_TEAMS)}
+            "wpOnly": WP_ONLY, "tierRules": tier_rules(), "europeanTeams": sorted(EUROPEAN_TEAMS)}
 
 
 def main():

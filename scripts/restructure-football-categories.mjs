@@ -59,6 +59,18 @@ function parent(slug) {
   }
   return parents.get(slug);
 }
+// National team competitions are children of International, not top-level
+// confederations. Only plan terms missing from the source snapshot.
+const registry = JSON.parse(fs.readFileSync("engine/data/leagues.json"));
+for (const league of registry.leagues.filter(l => l.category_uri)) {
+  const { category_uri: newUrl, full_name: name, category_ids: [previewId] } = league;
+  if (categories.some(c => c.uri === newUrl)) continue;
+  const slug = newUrl.split("/").at(-2);
+  if (!parents.has("international") || newUrl !== "/football/international/" + slug + "/")
+    throw Error("Invalid international category " + newUrl);
+  if (categories.some(c => c.slug === slug)) throw Error("Category slug already used: " + slug);
+  plan.create.push({ slug, name, parent:"international", previewId, oldUrl:null, newUrl });
+}
 for (const id of [6683,6685,6673]) {
   const c = cats.get(id);
   if (c) plan.strays.push({ id, name:c.name, uri:c.uri });
@@ -95,6 +107,8 @@ for (const c of categories.filter(c => c.uri.startsWith("/football/")).sort((a,b
   plan.counts[dest] = (plan.counts[dest] ?? 0) + 1;
 }
 console.log("Create %d, reparent %d, merge %d, fix %d", plan.create.length,plan.reparent.length,plan.merge.length,plan.fix.length);
+console.log("Keep under International: %d. Strays unchanged: %d. Renames: %d.",
+  plan.unplaced.length, plan.strays.length, Number(Boolean(plan.rename)));
 console.log(plan.counts, plan.unplaced, plan.strays);
 if (!apply) {
   if (fs.existsSync(file) && JSON.parse(fs.readFileSync(file)).rename && !plan.rename)
@@ -107,9 +121,10 @@ if (!apply) {
   const user = await rest("users/me?context=edit");
   if (!user.capabilities?.manage_categories || !user.capabilities?.edit_others_posts) throw Error("Missing category or post permissions");
   for (const c of plan.create) {
-    const created = await rest("categories","POST",{ name:c.name, slug:c.slug, parent:football.databaseId });
+    const parent = c.parent ? parents.get(c.parent).databaseId : football.databaseId;
+    const created = await rest("categories","POST",{ name:c.name, slug:c.slug, parent });
     if (created.slug !== c.slug) throw Error("Unexpected WordPress slug " + created.slug);
-    parents.set(c.slug,{databaseId:created.id});
+    if (!c.parent) parents.set(c.slug,{databaseId:created.id});
   }
   for (const m of plan.merge) {
     // Always drain page one. Offsetting would skip posts as the set shrinks.

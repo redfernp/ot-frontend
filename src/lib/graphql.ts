@@ -170,6 +170,9 @@ export async function getCategory(slug: string, postLimit = 30) {
 
 // National-team competitions featured on the 1x2 page.
 export const TRUE_INTERNATIONAL_SLUGS = [
+  "uefa-european-championship",
+  "uefa-european-championship-qualifiers",
+  "fifa-arab-cup",
   "world-cup",
   "fifa-u20-world-cup",
   "womens-world-cup",

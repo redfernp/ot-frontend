@@ -1,3 +1,4 @@
+import { categoryIds } from "./footballRoutes.mjs";
 import { leagueTier, matchTier } from "./footballTiers";
 import { postToWp, type WpPost } from "./graphql";
 import { loadSnapshot, type Snapshot, type SnapshotCategory } from "./snapshot";
@@ -40,11 +41,13 @@ const adjectives: Record<string,string> = {
   "sri-lanka":"Sri Lankan", sudan:"Sudanese", syria:"Syrian", taiwan:"Taiwanese", zambia:"Zambian", zimbabwe:"Zimbabwean",
 };
 
-const leagues = new Map(registry.leagues.map(l => [l.name,l.category_ids]));
-function fixtureCategories(fx: Fixture) {
-  return leagues.get(fx.competition) ?? leagues.get("International "+fx.competition) ?? [];
+const leagues = new Map(registry.leagues.map(l => [l.name,l]));
+function fixtureCategories(fx: Fixture, snapshot: Snapshot | null): number[] {
+  const league = leagues.get(fx.competition) ?? leagues.get("International "+fx.competition);
+  return league ? categoryIds(league, snapshot?.categories) : [];
 }
 
+const wpNames = new Map(Object.entries(registry.wpOnly).map(([slug, c]) => [slug, c.full_name]));
 const names = new Map<number,string>();
 for (const league of registry.leagues) {
   for (const id of league.category_ids) names.set(id,league.full_name);
@@ -55,7 +58,8 @@ export function fullName(fx: Fixture) {
 }
 
 function leagueName(c:SnapshotCategory, parent:SnapshotCategory) {
-  const name = names.get(c.databaseId);
+  const name = names.get(c.databaseId) ?? registry.leagues.find(l => l.category_uri === c.uri)?.full_name
+    ?? wpNames.get(c.slug);
   if (name) return name;
   const adjective = adjectives[parent.slug];
   if (!adjective || c.name.startsWith(adjective+" ") || /^(League of Ireland|UEFA |FIFA |AFC |CAF |CONCACAF )/.test(c.name)) return c.name;
@@ -85,7 +89,7 @@ export async function footballTrail(uri?:string, last?:string): Promise<Crumb[]>
 }
 
 function leagueId(fx: Fixture, snapshot: Snapshot | null) {
-  const ids = fixtureCategories(fx);
+  const ids = fixtureCategories(fx,snapshot);
   if (ids.length <= 1) return ids[0];
   // Don't list one game in both Apertura and Clausura. Use the phase
   // supplied by a confidently paired post, otherwise link the country.
@@ -96,7 +100,7 @@ function leagueId(fx: Fixture, snapshot: Snapshot | null) {
 
 export async function matchTrail(fx: Fixture) {
   const snapshot = await loadSnapshot();
-  const ids = fixtureCategories(fx);
+  const ids = fixtureCategories(fx,snapshot);
   const id = leagueId(fx,snapshot);
   const category = snapshot?.categories.find(c => c.databaseId === id);
   const parent = fx.international ? "international" : snapshot?.categories.find(c => ids.includes(c.databaseId))?.uri.split("/")[2];
@@ -114,11 +118,15 @@ function week(snapshot:Snapshot) {
   if (index) return index;
   const groups = new Map<number,Group>();
   const parents = new Map(snapshot.categories.map(c => [c.databaseId,c]));
+  const tiers = new Map<number,number>();
+  for (const league of registry.leagues) {
+    for (const id of categoryIds(league, snapshot.categories)) tiers.set(id, league.tier);
+  }
   const today = londonTodayIso(), end = addDays(today,7);
   for (const c of snapshot.categories) {
     const parent = parents.get(c.parentId);
     if (!parent || !/^\/football\/[^/]+\/[^/]+\/$/.test(c.uri)) continue;
-    const tier = registry.leagues.find(l => l.category_ids.includes(c.databaseId))?.tier
+    const tier = tiers.get(c.databaseId)
       ?? leagueTier({categories:{nodes:[c]}});
     const rank = registry.tierRules.findIndex(rule => rule.categories.includes(c.slug));
     groups.set(c.databaseId,{name:leagueName(c,parent),uri:c.uri,tier,order:rank < 0 ? Infinity : rank,rows:[]});

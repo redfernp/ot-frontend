@@ -1,7 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { assignPaths, categoryRedirects, londonKickoff, pairPosts, projectCategories, oldTip, matchPath } from "../src/lib/footballRoutes.mjs";
+import { assignPaths, categoryIds, categoryRedirects, londonKickoff, pairPosts, projectCategories, oldTip, matchPath } from "../src/lib/footballRoutes.mjs";
 
 const read = file => JSON.parse(fs.readFileSync(file,"utf8"));
 const archive = "engine/data/football-pairs.json";
@@ -91,7 +91,7 @@ export function prepareFootball(snapshot, previous, data = "engine/data") {
       for (const c of post.categories.nodes) populated.add(c.databaseId);
     }
   }
-  const ids = new Map(registry.leagues.map(l => [l.name,l.category_ids]));
+  const ids = new Map(registry.leagues.map(l => [l.name,categoryIds(l, snapshot.categories)]));
   for (const f of fixtures) {
     if (!f.stat_pack || !inWeek(f.kickoff)) continue;
     const categories = ids.get(f.competition) ?? ids.get("International "+f.competition) ?? [];

@@ -52,7 +52,7 @@ export function pairPosts(snapshot, fixtures, registry, previous = {}) {
   for (const [from,to] of Object.entries(pairs)) {
     if (!oldTip.test(from) || !targets.has(to)) throw Error("Missing or invalid permanent pairing " + from + " -> " + to);
   }
-  const leagues = new Map(registry.leagues.map(l => [l.name,l.category_ids]));
+  const leagues = new Map(registry.leagues.map(l => [l.name,categoryIds(l, snapshot.categories)]));
   // The audit includes secondary paul365 categories too. These do not
   // influence the exact date/team pairing or replace canonical league IDs.
   const covered = new Set([...leagues.values()].flat());
@@ -108,6 +108,16 @@ export function pairPosts(snapshot, fixtures, registry, previous = {}) {
   return { pairs, audit };
 }
 
+// WordPress assigns the real term ID at creation. Resolve the exact path
+// from the same snapshot used for rendering, pairing and sitemap decisions.
+export function categoryIds(league, categories) {
+  if (league.category_uri) {
+    const term = categories?.find(c => c.uri === league.category_uri);
+    if (term) return [term.databaseId];
+  }
+  return league.category_ids;
+}
+
 export function projectCategories(snapshot, plan) {
   const categories = snapshot.categories;
   const byId = new Map(categories.map(c => [c.databaseId,c]));
@@ -122,11 +132,12 @@ export function projectCategories(snapshot, plan) {
     parents.set(c.slug,c);
   }
   for (const item of plan.create) {
-    if (parents.has(item.slug)) continue;
-    const c = { databaseId:-categories.length-1, id:"preview-"+item.slug, slug:item.slug,
-      parentId:root.databaseId, name:item.name, uri:item.newUrl, count:0, seo:{} };
+    const parent = item.parent ? parents.get(item.parent) : root;
+    if (!parent || categories.some(c => c.uri === item.newUrl)) continue;
+    const c = { databaseId:item.previewId ?? -categories.length-1, id:"preview-"+item.slug, slug:item.slug,
+      parentId:parent.databaseId, name:item.name, uri:item.newUrl, count:0, seo:{} };
     categories.push(c);
-    parents.set(c.slug,c);
+    if (!item.parent) parents.set(c.slug,c);
   }
   for (const move of [...plan.reparent,...plan.fix]) {
     const c = byId.get(move.id);

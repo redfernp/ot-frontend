@@ -4,7 +4,8 @@ import os from "node:os";
 import { builtCategoryMoves, moves, resolveCategoryRedirects } from "../scripts/football-build.mjs";
 import test from "node:test";
 import assert from "node:assert/strict";
-import { assignPaths, oldTip, pairPosts, projectCategories, categoryRedirects } from "../src/lib/footballRoutes.mjs";
+import registryData from "../engine/data/leagues.json" with {type:"json"};
+import { categoryIds, assignPaths, oldTip, pairPosts, projectCategories, categoryRedirects } from "../src/lib/footballRoutes.mjs";
 import { onRequest } from "../functions/[[path]].js";
 import plan from "../scripts/football-categories.json" with {type:"json"};
 
@@ -60,6 +61,31 @@ test("dry-run projection is idempotent and redirects go straight to survivors",(
   for (const dest of Object.values(moves)) assert.equal(moves[dest],undefined);
   assert.equal(plan.fix.length,17);
   assert.equal(plan.merge.length,5);
+});
+
+test("International competitions resolve preview and live IDs without moving friendlies", () => {
+  const root = {uri:"/football/", databaseId:359, slug:"football"};
+  const parent = {uri:"/football/international/", databaseId:362, slug:"international", parentId:359};
+  const untouched = plan.unplaced.map(c => ({
+    uri:c.oldUrl, slug:c.oldUrl.split("/").at(-2), databaseId:c.id, parentId:362,
+  }));
+  assert.equal(untouched.length, 15);
+  const snapshot = {posts:[], categories:[root, parent, ...untouched]};
+  projectCategories(snapshot,plan);
+  const competitions = plan.create.filter(c => c.parent === "international");
+  assert.equal(competitions.length, 3);
+  for (const [i, item] of competitions.entries()) {
+    const league = registryData.leagues.find(l => l.category_uri === item.newUrl);
+    const term = snapshot.categories.find(c => c.uri === item.newUrl);
+    assert.equal(term.name, league.full_name);
+    assert.equal(term.parentId, parent.databaseId);
+    assert.deepEqual(categoryIds(league, snapshot.categories), league.category_ids);
+    term.databaseId = 9000 + i;
+    projectCategories(snapshot,plan);
+    assert.equal(snapshot.categories.filter(c => c.uri === item.newUrl).length, 1);
+    assert.deepEqual(categoryIds(league, snapshot.categories), [9000 + i]);
+  }
+  assert.ok(untouched.every(c => c.parentId === 362 && c.uri.startsWith(parent.uri)));
 });
 
 test("category moves use the closest built ancestor for every missing destination", t => {
