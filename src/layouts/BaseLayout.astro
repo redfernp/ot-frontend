@@ -910,4 +910,29 @@ const ga4Id = PUBLIC_GA4_ID;
     .ot-ladder__logo { justify-content: flex-start; max-width: 11rem; }
     .ot-ladder__rank { align-self: start; grid-row: 1; }
   }
+  /* Match page sidebar (renderOfferSidebar): ladder rows stacked to fit 300px, then brand-only rows. */
+  .ot-ladder--side { margin: 0; padding: 1rem; }
+  .ot-ladder--side .ot-ladder__row { gap: 0.6rem; grid-template-columns: 2rem minmax(0, 1fr); }
+  .ot-ladder--side .ot-ladder__logo, .ot-ladder--side .ot-ladder__copy, .ot-ladder--side .ot-ladder__cta { grid-column: 2; }
+  .ot-ladder--side .ot-ladder__rank { align-self: start; font-size: 0.85rem; grid-row: 1; height: 2rem; width: 2rem; }
+  .ot-ladder--side .ot-ladder__logo { min-height: 3rem; }
+  .ot-ladder--side .ot-ladder__copy h3 { font-size: 0.95rem; }
+  .ot-side-more { background: var(--ot-surface); border: 1px solid var(--ot-border); border-radius: var(--ot-radius); box-shadow: var(--ot-shadow-sm); margin-top: 1rem; padding: 1rem; }
+  .ot-side-more h2 { color: var(--ot-ink); font-size: 1rem; margin: 0 0 0.75rem; }
+  .ot-side-more__list { display: grid; gap: 0.5rem; list-style: none; margin: 0; padding: 0; }
+  .ot-side-brand { align-items: center; border: 1px solid var(--ot-border); border-left: 5px solid var(--ladder-brand, var(--ot-ink)); border-radius: var(--ot-radius-sm); display: grid; gap: 0.55rem; grid-template-columns: 1.7rem 5.25rem minmax(0, 1fr); padding: 0.5rem; }
+  .ot-side-brand .ot-ladder__rank { font-size: 0.8rem; height: 1.7rem; width: 1.7rem; }
+  .ot-side-brand__logo { align-items: center; background: var(--ladder-brand, var(--ot-ink)); border-radius: var(--ot-radius-sm); color: var(--ladder-ink, #fff); display: flex; justify-content: center; min-height: 2.4rem; padding: 0.3rem; text-decoration: none; }
+  .ot-side-brand__logo img, .ot-partners__logo img { display: block; height: auto; max-height: 1.8rem; max-width: 100%; object-fit: contain; width: auto; }
+  .ot-side-brand__copy strong { color: var(--ot-ink); display: block; font-size: 0.88rem; }
+  .ot-side-brand__copy p { color: var(--ot-muted); font-size: 0.74rem; line-height: 1.35; margin: 0.1rem 0 0.15rem; }
+  .ot-side-brand__see, .ot-partners__see { color: var(--ot-green); font-size: 0.78rem; font-weight: 700; }
+  /* Match page mobile partner grid (renderPartnerGrid): brand names only. */
+  .ot-partners { margin: 1.75rem 0; }
+  .ot-partners__head h2 { color: var(--ot-ink); font-size: 1.05rem; margin: 0; }
+  .ot-partners__head p { color: var(--ot-muted); font-size: 0.75rem; margin: 0.15rem 0 0.6rem; }
+  .ot-partners__grid { display: grid; gap: 0.5rem; grid-template-columns: repeat(auto-fill, minmax(6.5rem, 1fr)); list-style: none; margin: 0; padding: 0; }
+  .ot-partners__grid li { background: var(--ot-surface); border: 1px solid var(--ot-border); border-radius: var(--ot-radius-sm); display: grid; margin: 0; overflow: hidden; text-align: center; }
+  .ot-partners__logo { align-items: center; background: var(--ladder-brand, var(--ot-ink)); color: var(--ladder-ink, #fff); display: flex; justify-content: center; min-height: 2.6rem; padding: 0.35rem; text-decoration: none; }
+  .ot-partners__see { padding: 0.35rem; }
 </style>

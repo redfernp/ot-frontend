@@ -38,30 +38,120 @@ type LadderOptions = {
   // Prefix for data-affiliate-location, so GA4 tells the placements apart (…_top / …_more).
   location: string;
   count?: number;
+  // rel for the /go/ links. Football match pages pass "nofollow" only.
+  rel?: string;
+  // Section id plus an id per row (offer-<key>), so brand-only placements can link down to
+  // the full offer. Only use on pages that render one ladder.
+  id?: string;
 };
 
 type LadderOffer = ReturnType<typeof ladderOffers>[number];
 
-function ladderRow({ key, bookie }: LadderOffer, rank: number | string, location: string, headline = bookie.bonus.headline) {
+const DEFAULT_REL = "nofollow sponsored";
+
+function ladderRow({ key, bookie }: LadderOffer, rank: number | string, location: string, headline = bookie.bonus.headline, rel = DEFAULT_REL, rowId = "") {
   const logo = LOGOS[key];
-  return `<li class="ot-ladder__row" style="--ladder-brand:${escape(bookie.color)}${bookie.ink ? `;--ladder-ink:${escape(bookie.ink)}` : ""}">`
+  return `<li class="ot-ladder__row"${rowId ? ` id="${escape(rowId)}"` : ""} style="--ladder-brand:${escape(bookie.color)}${bookie.ink ? `;--ladder-ink:${escape(bookie.ink)}` : ""}">`
     + `<span class="ot-ladder__rank">${escape(String(rank))}</span>`
     + `<span class="ot-ladder__logo">${logo ? `<img src="${escape(logo)}" alt="${escape(bookie.brand)}" loading="lazy" width="138" height="40">` : `<b>${escape(bookie.brand)}</b>`}</span>`
     + `<div class="ot-ladder__copy"><h3>${escape(headline)}</h3><p>#Ad - ${escape(bookie.bonus.terms)}</p></div>`
-    + `<a class="ot-ladder__cta" href="${escape(bookie.offerHref)}" rel="nofollow sponsored" data-affiliate-location="${escape(location)}">Claim with ${escape(bookie.brand)}</a></li>`;
+    + `<a class="ot-ladder__cta" href="${escape(bookie.offerHref)}" rel="${escape(rel)}" data-affiliate-location="${escape(location)}">Claim with ${escape(bookie.brand)}</a></li>`;
 }
 
 // HTML string, so it can go into WordPress page content as well as Astro templates.
-export function renderOfferLadder({ heading = "Today's Top 3 Betting Offers", location, count = 3 }: LadderOptions) {
+export function renderOfferLadder({ heading = "Today's Top 3 Betting Offers", location, count = 3, rel = DEFAULT_REL, id }: LadderOptions) {
   const all = ladderOffers();
   const shown = Math.min(count, all.length);
-  const top = all.slice(0, shown).map((offer, i) => ladderRow(offer, i + 1, `${location}_top`)).join("");
-  const more = all.slice(shown).map((offer, i) => ladderRow(offer, shown + i + 1, `${location}_more`)).join("");
-  return `<section class="ot-ladder" aria-label="${escape(heading)}">`
+  const rowId = (key: string) => (id ? offerAnchor(key) : "");
+  const top = all.slice(0, shown).map((offer, i) => ladderRow(offer, i + 1, `${location}_top`, undefined, rel, rowId(offer.key))).join("");
+  const more = all.slice(shown).map((offer, i) => ladderRow(offer, shown + i + 1, `${location}_more`, undefined, rel, rowId(offer.key))).join("");
+  return `<section class="ot-ladder"${id ? ` id="${escape(id)}"` : ""} aria-label="${escape(heading)}">`
     + `<div class="ot-ladder__head"><h2>${escape(heading)}</h2><p>New customers only · 18+ · T&amp;Cs apply</p></div>`
     + `<ol class="ot-ladder__list">${top}</ol>`
     + (more ? `<details class="ot-ladder__more"><summary><span class="ot-ladder__show">View all ${all.length} offers</span><span class="ot-ladder__hide">Show top ${shown} only</span></summary><ol class="ot-ladder__list" start="${shown + 1}">${more}</ol></details>` : "")
     + `<p class="ot-ladder__foot">18+ · BeGambleAware.org · GamCare.org.uk · Please gamble responsibly</p></section>`;
+}
+
+// Brand-only placements (match page sidebar rows 4 to 8, mobile partner grid).
+//
+// Compliance: naming a bookmaker and linking to it needs no terms; stating an offer needs its
+// full terms visible next to it. So these placements carry a logo, the brand name, a neutral
+// reason and a "See offer" link down to that partner's row in the full ladder, and nothing
+// else. No amounts, no free bets, no boosts, no "up to". The reasons are checked against
+// OFFER_WORDING at build time, so offer wording here fails the build instead of going live.
+// Each reason must agree with that bookmaker's review in bookmakers.ts.
+export const BRAND_REASONS: Record<string, string> = {
+  betfred: "Heritage UK bookmaker with strong racing and Bet Builder",
+  betway: "Strong football and in-play reputation",
+  quinnbet: "Racing-focused UK and Irish bookmaker",
+  pricedup: "Racing-led UK bookmaker with apps for iOS and Android",
+  spreadex: "Spread betting alongside a standard sportsbook",
+  betwright: "Newer UK sportsbook, strongest on football and racing",
+  netbet: "Broad sports coverage and plenty of ways to pay",
+  "10bet": "Long-running sportsbook with broad mainstream coverage",
+};
+
+const OFFER_WORDING = /[£€$%\d]|free|bonus|boost|up to|offer|bet and get|get \w+ in|deposit|stake|reward|cash ?back|money back|refund|odds|promo|code|enhanced|price|wager|token|claim|welcome|guarantee/i;
+
+for (const [key, reason] of Object.entries(BRAND_REASONS)) {
+  if (OFFER_WORDING.test(reason)) {
+    throw new Error(`offerLadder: brand reason for ${key} contains offer wording ("${reason}"). Brand-only placements must state no offer.`);
+  }
+}
+
+export const offerAnchor = (key: string) => `offer-${key}`;
+
+function brandOnly({ key, bookie }: LadderOffer) {
+  const reason = BRAND_REASONS[key] ?? "";
+  if (OFFER_WORDING.test(reason)) throw new Error(`offerLadder: offer wording in brand reason for ${key}`);
+  const logo = LOGOS[key];
+  const style = `--ladder-brand:${escape(bookie.color)}${bookie.ink ? `;--ladder-ink:${escape(bookie.ink)}` : ""}`;
+  const mark = logo
+    ? `<img src="${escape(logo)}" alt="${escape(bookie.brand)}" loading="lazy" width="138" height="40">`
+    : `<b>${escape(bookie.brand)}</b>`;
+  return { reason, style, mark };
+}
+
+type BrandPlacementOptions = {
+  location: string;
+  rel?: string;
+};
+
+// Desktop sidebar on match pages: every partner, in ladder order. The top `count` show the full
+// offer with full terms (the same rows as the ladder). The rest are brand-only, see above.
+export function renderOfferSidebar({ location, rel = DEFAULT_REL, count = 3 }: BrandPlacementOptions & { count?: number }) {
+  const all = ladderOffers();
+  const shown = Math.min(count, all.length);
+  const top = all.slice(0, shown).map((offer, i) => ladderRow(offer, i + 1, `${location}_top`, undefined, rel)).join("");
+  const rest = all.slice(shown).map((offer, i) => {
+    const { reason, style, mark } = brandOnly(offer);
+    return `<li class="ot-side-brand" style="${style}">`
+      + `<span class="ot-ladder__rank">${shown + i + 1}</span>`
+      + `<a class="ot-side-brand__logo" href="${escape(offer.bookie.offerHref)}" rel="${escape(rel)}" data-affiliate-location="${escape(`${location}_brand`)}">${mark}</a>`
+      + `<div class="ot-side-brand__copy"><strong>${escape(offer.bookie.brand)}</strong>`
+      + (reason ? `<p>${escape(reason)}</p>` : "")
+      + `<a class="ot-side-brand__see" href="#${offerAnchor(offer.key)}">See offer</a></div></li>`;
+  }).join("");
+  return `<section class="ot-ladder ot-ladder--side" aria-label="Top betting offers">`
+    + `<div class="ot-ladder__head"><h2>Top betting offers</h2><p>New customers only · 18+ · T&amp;Cs apply</p></div>`
+    + `<ol class="ot-ladder__list">${top}</ol></section>`
+    + (rest ? `<section class="ot-side-more" aria-label="More of our partners"><h2>More of our partners</h2>`
+      + `<ol class="ot-side-more__list" start="${shown + 1}">${rest}</ol>`
+      + `<p class="ot-ladder__foot">18+ · BeGambleAware.org · GamCare.org.uk</p></section>` : "");
+}
+
+// Mobile partner grid on match pages: brand names only, no offer claim, so no terms needed.
+// "See offer" jumps to that partner's row in the full ladder lower on the page.
+export function renderPartnerGrid({ location, rel = DEFAULT_REL }: BrandPlacementOptions) {
+  const tiles = ladderOffers().map((offer) => {
+    const { style, mark } = brandOnly(offer);
+    return `<li style="${style}">`
+      + `<a class="ot-partners__logo" href="${escape(offer.bookie.offerHref)}" rel="${escape(rel)}" data-affiliate-location="${escape(location)}">${mark}</a>`
+      + `<a class="ot-partners__see" href="#${offerAnchor(offer.key)}">See offer</a></li>`;
+  }).join("");
+  return `<section class="ot-partners" aria-label="Our betting partners">`
+    + `<div class="ot-partners__head"><h2>Our betting partners</h2><p>#Ad · 18+</p></div>`
+    + `<ul class="ot-partners__grid">${tiles}</ul></section>`;
 }
 
 // One partner's offer in the ladder card style, for pages about a single partner (news posts),

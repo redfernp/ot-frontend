@@ -14,6 +14,7 @@ import BaseLayout from "@/layouts/BaseLayout.astro";
 import JsonLd from "@/components/JsonLd.astro";
 import { publicSiteOrigin } from "@/lib/cmsContent";
 import { breadcrumbNode } from "@/lib/schema";
+import { renderOfferLadder, renderOfferSidebar, renderPartnerGrid } from "@/lib/offerLadder";
 import {
   statPackFixtures, matchSlug, kickoffLabel,
   type Fixture, type GridLeg,
@@ -131,6 +132,14 @@ const crumbs = [
     <p class="ot-sub">{fx.competition} &middot; {kickoffLabel(fx.kickoff)}</p>
   </section>
 
+  {/* Offers placement (plan section 5). Desktop: content column plus a 300px
+      sidebar with all eight partners, top three as full offers with full
+      terms, the other five brand-only. Mobile: one compact brand-only grid
+      under the intro and the full ladder under the content, nothing else.
+      /go/ links here are rel="nofollow" only. */}
+  <div class="ot-match-layout">
+  <div class="ot-match-main">
+
   {jumpLinks.length > 1 && (
     <nav class="ot-jump" aria-label="On this page">
       <ul>
@@ -191,6 +200,8 @@ const crumbs = [
       </aside>
     </div>
   </section>
+
+  <Fragment set:html={renderPartnerGrid({ location: "match_grid", rel: "nofollow" })} />
 
   {fx.tips.length > 0 && (
     <section class="ot-list" aria-labelledby="tip">
@@ -532,6 +543,14 @@ const crumbs = [
     </section>
   )}
 
+  <Fragment set:html={renderOfferLadder({
+    heading: "Betting offers from our partners",
+    location: "match_ladder",
+    count: 8,
+    rel: "nofollow",
+    id: "offers",
+  })} />
+
   <section class="ot-list">
     {(!fx.international || headline) && <p class="ot-note">
       Every tip on this page is settled automatically and counted in
@@ -544,6 +563,12 @@ const crumbs = [
       {" "}<a href="https://www.begambleaware.org/" rel="nofollow noopener" target="_blank">BeGambleAware.org</a>
     </p>
   </section>
+
+  </div>
+  <aside class="ot-match-side" aria-label="Betting partners">
+    <Fragment set:html={renderOfferSidebar({ location: "match_sidebar", rel: "nofollow" })} />
+  </aside>
+  </div>
 </BaseLayout>
 
 <script>
@@ -914,6 +939,20 @@ const crumbs = [
     .ot-slip { order: 0; top: 1rem; }
   }
   .ot-note { font-size: .82rem; color: var(--ot-muted); }
+  /* Offers layout. Below 64rem: one column, the sidebar is hidden and the
+     compact partner grid plus the full ladder carry the partners. From 64rem:
+     content column plus a 300px sidebar; at a 1440 viewport main is 1168px
+     wide, so the content column is 1168 - 300 - 28 = 840px. 64rem rather
+     than the tip pages' 880px, because below it the builder and intro card
+     get too narrow beside a 300px column. */
+  .ot-match-side { display: none; }
+  :global(#offers), :global(#offers .ot-ladder__row) { scroll-margin-top: 5.5rem; }
+  @media (min-width: 64rem) {
+    .ot-match-layout { display: grid; grid-template-columns: minmax(0, 1fr) 300px;
+      gap: 1.75rem; align-items: start; }
+    .ot-match-side { display: block; margin-top: 1.25rem; }
+    .ot-match-main :global(.ot-partners) { display: none; }
+  }
   .ot-warn { background: var(--ot-surface); border: 1px solid var(--ot-border);
     border-left: 4px solid var(--ot-danger); border-radius: 6px; padding: .75rem 1rem;
     font-size: .88rem; }
