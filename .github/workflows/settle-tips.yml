@@ -1,0 +1,49 @@
+name: Settle tips
+
+on:
+  schedule:
+    - cron: "15 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+# Shared by all three writers. Keep queued runs even when a third job arrives.
+concurrency:
+  group: football-engine-data
+  cancel-in-progress: false
+  queue: max
+
+jobs:
+  settle:
+    if: github.ref_type == 'branch'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          # Resolve the current branch tip after waiting for the previous writer.
+          ref: ${{ github.ref_name }}
+          fetch-depth: 0
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.14.3"
+          cache: pip
+          cache-dependency-path: engine/requirements.txt
+      - run: python -m pip install -r engine/requirements.txt
+      - name: Settle tips
+        env:
+          FOOTYSTATS_API_KEY: ${{ secrets.FOOTYSTATS_API_KEY }}
+        run: python engine/settle.py
+      - name: Publish changed data
+        shell: bash
+        run: |
+          git add -A -- engine/data/tips engine/data/record.json
+          if git diff --cached --quiet; then
+            echo "No changes to publish."
+            exit 0
+          fi
+          git config user.name "oddstips-bot"
+          git config user.email "oddstips-bot@users.noreply.github.com"
+          git commit -m "Settle tips $(date -u +%Y-%m-%dT%H:%MZ)"
+          git pull --rebase origin "$GITHUB_REF"
+          git push origin "HEAD:$GITHUB_REF"

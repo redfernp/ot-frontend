@@ -1,0 +1,197 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import JsonLd from "@/components/JsonLd.astro";
+import { publicSiteOrigin } from "@/lib/cmsContent";
+import { absoluteUrl, breadcrumbNode } from "@/lib/schema";
+import {
+  latestBuilders, builderRecord, settledBuilders, kickoffLabel,
+} from "@/lib/engineTips";
+
+const path = "/bet-builder-tips/";
+const canonical = `${publicSiteOrigin()}${path}`;
+const title = "Bet Builder Tips Today | Football Bet Builders | OddsTips";
+const description =
+  "Today's football bet builders, with the chance of each combination winning, our price and the results of previous picks.";
+
+const today = latestBuilders();
+const record = builderRecord();
+const settled = settledBuilders(15);
+
+const crumbs = [
+  { label: "Home", href: "/" },
+  { label: "Football", href: "/football/" },
+  { label: "Bet Builder Tips" },
+];
+
+const faq = {
+  "@type": "FAQPage",
+  "@id": `${absoluteUrl(path)}#faq`,
+  mainEntity: [
+    {
+      "@type": "Question",
+      name: "What is a bet builder?",
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: "A bet builder combines several selections from the same match into one bet, for example a team to win plus over 2.5 goals. Every leg must win for the bet to pay. Bookmakers also call it a same game multi or same game parlay.",
+      },
+    },
+    {
+      "@type": "Question",
+      name: "Why can you not just multiply the legs together?",
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: "One result can help several picks win. If both teams score, the match already has at least two goals. It only takes one more for over 2.5 goals to win too.",
+      },
+    },
+    {
+      "@type": "Question",
+      name: "How do you price a bet builder?",
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: "We look at how likely all the picks are to win together and show that chance as decimal odds. We do not receive bookmaker prices for these combinations, so we track their strike rate only.",
+      },
+    },
+  ],
+};
+---
+
+<BaseLayout title={title} description={description} canonical={canonical}>
+  <JsonLd nodes={[breadcrumbNode(crumbs, path), faq]} />
+
+  <section class="ot-hero">
+    <nav class="ot-crumbs" aria-label="Breadcrumb">
+      {crumbs.map((c, i) => (
+        <span>
+          {c.href ? <a href={c.href}>{c.label}</a> : <span>{c.label}</span>}
+          {i < crumbs.length - 1 && <span aria-hidden="true"> / </span>}
+        </span>
+      ))}
+    </nav>
+    <h1>Bet Builder Tips</h1>
+    <p class="ot-sub">
+      See the picks in each builder, the chance of them winning together
+      and how our previous selections finished.
+    </p>
+  </section>
+
+  {today && today.builders.length > 0 ? (
+    <section class="ot-list" aria-labelledby="todays-builders">
+      <h2 id="todays-builders">Today's bet builders</h2>
+      <div class="ot-builders">
+        {today.builders.map((b) => (
+          <article class="ot-builder">
+            <p class="ot-fixture">
+              {b.home} v {b.away}
+              <span class="ot-meta">{b.competition} &middot; {kickoffLabel(b.kickoff)}</span>
+            </p>
+            <ul class="ot-legs">
+              {b.evidence.split(" + ").map((leg) => <li>{leg}</li>)}
+            </ul>
+            <div class="ot-builder-foot">
+              <span class="ot-price">Our price {b.price.toFixed(2)}</span>
+              <span class="ot-prob">{Math.round(b.model_prob * 100)}% chance</span>
+            </div>
+            {b.stat_line && <p class="ot-stat-line">{b.stat_line}</p>}
+          </article>
+        ))}
+      </div>
+      <p class="ot-note">
+        Our price comes from the scorelines where every leg wins.
+        Check the current odds with your bookmaker.
+        {" "}<a href="/how-we-pick/#pricing">How we price a match</a>.
+      </p>
+    </section>
+  ) : (
+    <section class="ot-list">
+      <h2>Today's bet builders</h2>
+      <p>Today's builders are not published yet. Check back shortly.</p>
+    </section>
+  )}
+
+  <section class="ot-list" aria-labelledby="why">
+    <h2 id="why">How the picks fit together</h2>
+    <p>
+      Take both teams to score and over 2.5 goals. At 1-1, the first pick
+      has won and the second needs just one more goal. At 3-0, the goals
+      pick has won but the visitors still need to score.
+    </p>
+    <p>
+      Our price covers the chance of both picks winning together.
+      A 2-1 finish would land the builder. A 3-0 finish would lose it.
+    </p>
+  </section>
+
+  <section class="ot-list" aria-labelledby="record">
+    <h2 id="record">Our bet builder record</h2>
+    <p class="ot-note">
+      For results across all our football tips, see
+      {" "}<a href="/our-record/">our record page</a>.
+    </p>
+    {record && record.settled > 0 ? (
+      <>
+        <div class="ot-record">
+          <div><strong>{record.settled}</strong><span>settled</span></div>
+          <div><strong>{record.won}-{record.lost}</strong><span>won / lost</span></div>
+          <div><strong>{record.strike_rate}%</strong><span>strike rate</span></div>
+        </div>
+        {settled.length > 0 && (
+          <table class="ot-settled">
+            <thead><tr><th>Fixture</th><th>Builder</th><th>Result</th></tr></thead>
+            <tbody>
+              {settled.map((t) => (
+                <tr>
+                  <td>{t.home} v {t.away}</td>
+                  <td>{t.evidence}</td>
+                  <td class={t.result === "won" ? "ot-up" : t.result === "lost" ? "ot-down" : ""}>{t.result}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        )}
+        <p class="ot-note">
+          Strike rate only. We do not show profit and loss on builders because
+          we do not have the bookmaker's builder price, and a return calculated
+          against our own prices would tell you nothing.
+        </p>
+      </>
+    ) : (
+      <p>
+        No builders have been settled yet. This fills in automatically as
+        results come in, and it shows every builder we publish, not a chosen few.
+      </p>
+    )}
+    <p class="ot-note">
+      18+. Please gamble responsibly. <a href="https://www.begambleaware.org/" rel="nofollow noopener" target="_blank">BeGambleAware.org</a>
+    </p>
+  </section>
+</BaseLayout>
+
+<style>
+  .ot-hero { background: var(--ot-ink); color: #fff; padding: 2rem 1.25rem; border-radius: 8px; }
+  .ot-hero h1 { margin: .5rem 0 .5rem; font-size: clamp(1.9rem, 4vw, 2.6rem); }
+  .ot-sub { margin: 0; max-width: 62ch; opacity: .92; }
+  .ot-crumbs { font-size: .8rem; opacity: .8; }
+  .ot-crumbs a { color: #fff; }
+  .ot-list { margin: 2rem 0; }
+  .ot-builders { display: grid; gap: .75rem; grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr)); }
+  .ot-builder { background: var(--ot-surface); border: 1px solid var(--ot-border);
+    border-radius: 8px; padding: 1.25rem; }
+  .ot-fixture { margin: 0 0 .5rem; font-weight: 700; }
+  .ot-meta { display: block; font-weight: 400; font-size: .78rem; color: var(--ot-muted); }
+  .ot-legs { margin: .5rem 0 .75rem; padding-left: 1.1rem; }
+  .ot-legs li { color: var(--ot-green); font-weight: 600; margin-bottom: .2rem; }
+  .ot-builder-foot { display: flex; flex-wrap: wrap; gap: .5rem; align-items: baseline; }
+  .ot-price { background: var(--ot-green); color: #fff; border-radius: 4px; padding: .15rem .5rem; font-weight: 700; }
+  .ot-prob { font-size: .85rem; color: var(--ot-muted); }
+  .ot-record { display: grid; grid-template-columns: repeat(auto-fit, minmax(8rem, 1fr)); gap: .75rem; }
+  .ot-record div { background: var(--ot-surface); border: 1px solid var(--ot-border);
+    border-radius: 8px; padding: 1rem; text-align: center; }
+  .ot-record strong { display: block; font-size: 1.5rem; }
+  .ot-record span { font-size: .78rem; color: var(--ot-muted); }
+  .ot-up { color: var(--ot-green); }
+  .ot-down { color: var(--ot-danger); }
+  .ot-settled { width: 100%; border-collapse: collapse; margin-top: 1rem; font-size: .9rem; }
+  .ot-settled th, .ot-settled td { text-align: left; padding: .5rem; border-bottom: 1px solid var(--ot-border); }
+  .ot-note { font-size: .82rem; color: var(--ot-muted); }
+  .ot-stat-line { margin: .6rem 0 0; font-size: .88rem; color: var(--ot-ink-2); }
+</style>

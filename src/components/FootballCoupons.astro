@@ -1,0 +1,87 @@
+---
+import CouponRow from "./CouponRow.astro";
+import DateJumpRail from "./DateJumpRail.astro";
+import { addDays, formatDayHeading, londonTodayIso } from "@/lib/footballHub";
+import type { footballCategory } from "@/lib/footballTree";
+import { markets } from "@/lib/leagueMarkets";
+
+type Props = { data: NonNullable<Awaited<ReturnType<typeof footballCategory>>> };
+const {data} = Astro.props;
+const hasEngine = data.rows.some(row => row.fx);
+const today = londonTodayIso();
+const days = Array.from({length:7},(_,offset) => {
+  const date = addDays(today,offset);
+  return {date,offset,href:"#d-"+date,rows:data.rows.filter(row => row.day === date)};
+}).filter(day => hasEngine || day.rows.length);
+---
+{data.league ? (
+  <section data-engine-coupons={hasEngine || undefined} data-football-picker={hasEngine || undefined}>
+    {hasEngine ? <>
+      <h2 aria-live="polite">{data.name} tips: <span data-current-market>Match result</span></h2>
+      <div class="markets" role="group" aria-label="Choose a betting market">
+        {markets.map(([id,name]) => <button type="button" data-market={id} aria-pressed={id==="1x2"}>{name}</button>)}
+      </div>
+    </> : <h2>{data.name} tips</h2>}
+    {data.rows.length ? <>
+      <DateJumpRail links={days} />
+      {days.map(day => (
+        <section id={"d-"+day.date}>
+          <h3>{formatDayHeading(day.date)}</h3>
+          {day.rows.length ? day.rows.map(row =>
+            <CouponRow post={row.post} football={row} picker={hasEngine} />)
+            : <p>No {data.name} matches priced yet. Prices appear one to two days before kick-off.</p>}
+        </section>
+      ))}
+    </> : <p>No {data.name} matches priced yet. Prices appear one to two days before kick-off.</p>}
+  </section>
+) : (
+  <section data-engine-coupons>
+    <h2>Matches in the next seven days</h2>
+    {data.children.map(group => (
+      <section class="competition">
+        <h3>{group.name}<small>{` (${group.rows.length} ${group.rows.length === 1 ? "match" : "matches"})`}</small></h3>
+        {group.rows.slice(0,2).map(row => <CouponRow post={row.post} football={row} />)}
+        <a href={group.uri}>See {group.name} tips &rarr;</a>
+      </section>
+    ))}
+  </section>
+)}
+<script>
+  const picker = document.querySelector<HTMLElement>("[data-football-picker]");
+  if (picker) {
+    const buttons = [...picker.querySelectorAll<HTMLButtonElement>("button[data-market]")];
+    const key = "ot-league-market";
+    function select(id:string) {
+      const active = buttons.find(b => b.dataset.market === id);
+      if (!active) return false;
+      for (const b of buttons) b.setAttribute("aria-pressed", String(b === active));
+      picker!.querySelector("[data-current-market]")!.textContent = active.textContent;
+      for (const item of picker!.querySelectorAll<HTMLElement>("[data-selection]")) {
+        item.hidden = item.dataset.selection !== id;
+      }
+      try { localStorage.setItem(key,id); } catch {}
+      return true;
+    }
+    function restore() {
+      if (select(location.hash.slice(1))) return;
+      try { select(localStorage.getItem(key) || "1x2"); } catch {}
+    }
+    for (const button of buttons) button.addEventListener("click", () => {
+      const id = button.dataset.market!;
+      select(id);
+      history.replaceState(null,"","#"+id);
+    });
+    restore();
+    window.addEventListener("hashchange",restore);
+  }
+</script>
+<style>
+  .markets { display:flex; flex-wrap:wrap; gap:.5rem; margin:1rem 0; }
+  button { cursor:pointer; border:1px solid var(--ot-brand-blue); color:var(--ot-brand-blue); background:white; padding:.55rem .85rem; border-radius:2rem; font:inherit; font-weight:700; font-size:.9rem; }
+  button[aria-pressed=true] { background:var(--ot-brand-blue); color:white; }
+  button:focus-visible { outline:3px solid var(--ot-brand-orange); outline-offset:3px; }
+  h3 { margin:1.4rem 0 .6rem; }
+  section[id] { scroll-margin-top:5rem; }
+  small { font-weight:400; color:var(--ot-muted); }
+  .competition > a { display:inline-block; margin:.6rem 0; font-weight:700; color:var(--ot-brand-blue); }
+</style>

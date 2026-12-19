@@ -1,3 +1,4 @@
+import { leagueTier } from "./footballTiers";
 import type { WpPost } from "@/lib/graphql";
 import { TRUE_INTERNATIONAL_SLUGS, getInternationalTips, postToWp } from "@/lib/graphql";
 import { loadSnapshot, postsForCategory } from "@/lib/snapshot";
@@ -11,7 +12,7 @@ import { loadSnapshot, postsForCategory } from "@/lib/snapshot";
 //
 // Now the build decides what "today" shows: league tips for today's London
 // date, ranked so the major leagues lead, first PAGE_SIZE rows in the HTML and
-// the rest on /football/page/N/. Other dates are prebuilt as fragments under
+// the rest on /football-1x2-tips/page/N/. Other dates are prebuilt as fragments under
 // /data/football/{date}/ that the date rail fetches on click, so nothing is
 // shipped hidden.
 // -----------------------------------------------------------------------------
@@ -80,59 +81,6 @@ function isInternational(post: WpPost): boolean {
   return (post.categories?.nodes ?? []).some((cat) => internationalSlugs.has(cat.slug));
 }
 
-// Deepest category (Sport > Country > League) is the league the tip belongs to.
-function leagueUri(post: WpPost): string {
-  let best = "";
-  for (const cat of post.categories?.nodes ?? []) {
-    const uri = cat.uri ?? "";
-    if (uri.length > best.length) best = uri;
-  }
-  return best;
-}
-
-// Tier 0: the leagues most UK punters search for.
-const MAJOR_LEAGUES = new Set([
-  "/football/united-kingdom/england-premier-league/",
-  "/football/united-kingdom/england-championship/",
-  "/football/united-kingdom/scotland-premiership/",
-  "/football/spain/spain-primera-liga/",
-  "/football/italy/italy-serie-a/",
-  "/football/germany/germany-bundesliga-i/",
-  "/football/france/france-ligue-1/",
-  "/football/holland/holland-eredivisie/",
-  "/football/uefa/uefa-champions-league/",
-  "/football/uefa/uefa-europa-league/",
-  "/football/uefa/uefa-europa-conference-league/",
-]);
-
-// Tier 1: rest of UK & Ireland, UEFA qualifiers and the big five countries'
-// lower divisions.
-const SECOND_TIER_PREFIXES = [
-  "/football/united-kingdom/",
-  "/football/ireland/",
-  "/football/uefa/",
-  "/football/spain/",
-  "/football/italy/",
-  "/football/germany/",
-  "/football/france/",
-  "/football/portugal/",
-  "/football/holland/",
-];
-
-// Reserve, youth and women's sides sort below senior men's football in the
-// same tier. Matches "Admira II", "Lorient B"-style reserves, "U21", "W" and
-// "Women".
-const DEVELOPMENT_SIDE = /\b(?:II|III|U\d{2}|W|Women|Reserves)\b/;
-
-export function leagueTier(post: WpPost): number {
-  const uri = leagueUri(post);
-  let tier = 2;
-  if (MAJOR_LEAGUES.has(uri)) tier = 0;
-  else if (SECOND_TIER_PREFIXES.some((prefix) => uri.startsWith(prefix))) tier = 1;
-  if (DEVELOPMENT_SIDE.test(post.title ?? "")) tier += 1;
-  return tier;
-}
-
 // Ranking for a day's list: games still to play first (a 12:30 kickoff that
 // finished hours ago shouldn't sit at the top at 8pm), then league tier, then
 // kickoff time.
@@ -164,7 +112,7 @@ function footballPosts(): Promise<WpPost[]> {
 }
 
 // League (non-international) tips for one London match day, ranked. The same
-// list feeds the hub, /football/page/N/ and the date fragment, so all three
+// list feeds the hub, /football-1x2-tips/page/N/ and the date fragment, so all three
 // always agree on order.
 export async function getLeagueTipsForDate(isoDate: string): Promise<WpPost[]> {
   const posts = await footballPosts();
@@ -192,5 +140,5 @@ export function pageCount(total: number): number {
 }
 
 export function pagePath(page: number): string {
-  return page <= 1 ? "/football/" : `/football/page/${page}/`;
+  return page <= 1 ? "/football-1x2-tips/" : `/football-1x2-tips/page/${page}/`;
 }

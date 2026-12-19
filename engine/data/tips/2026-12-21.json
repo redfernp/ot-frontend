@@ -1,0 +1,1201 @@
+{
+ "date": "2026-12-21",
+ "tips": [
+  {
+   "id": "t_8620543_btts_no",
+   "published_at": "2026-12-19T18:44:05+00:00",
+   "match_id": 8620543,
+   "season_id": 17426,
+   "competition": "Saudi Arabia Professional League",
+   "tier": 2,
+   "home": "Al Riyadh",
+   "away": "Al Hilal",
+   "kickoff": "2026-12-21T14:45:00+00:00",
+   "kickoff_unix": 1797864300,
+   "market": "btts",
+   "selection": "no",
+   "line": null,
+   "price": 1.7,
+   "model_prob": 0.532,
+   "edge": -0.0562,
+   "evidence": "Both teams to score: no",
+   "status": "pending",
+   "result": null,
+   "settled_at": null,
+   "profit": null,
+   "note": null,
+   "role": "main",
+   "stat_line": "At least one side failed to score in 5 of Al Riyadh's 7 home games.",
+   "line_history": {
+    "field": "odds_btts_no",
+    "publication": {
+     "observed_at": "2026-12-19T18:44:05+00:00",
+     "quote": 1.7,
+     "books": 3,
+     "fair_price": 1.807383627608347
+    },
+    "model_before_anchor": 0.5027869500703726
+   }
+  },
+  {
+   "id": "t_8620543_bet_builder_builder",
+   "published_at": "2026-12-19T18:44:05+00:00",
+   "match_id": 8620543,
+   "season_id": 17426,
+   "competition": "Saudi Arabia Professional League",
+   "tier": 2,
+   "home": "Al Riyadh",
+   "away": "Al Hilal",
+   "kickoff": "2026-12-21T14:45:00+00:00",
+   "kickoff_unix": 1797864300,
+   "market": "bet_builder",
+   "selection": [
+    {
+     "market": "1x2",
+     "selection": "away",
+     "line": null
+    },
+    {
+     "market": "btts",
+     "selection": "no",
+     "line": null
+    },
+    {
+     "market": "goals",
+     "selection": "under",
+     "line": 3.5
+    }
+   ],
+   "line": null,
+   "price": 3.3,
+   "model_prob": 0.3035,
+   "edge": 0.0005,
+   "evidence": "Al Hilal to win + Both teams to score: no + Under 3.5 goals",
+   "status": "pending",
+   "result": null,
+   "settled_at": null,
+   "profit": null,
+   "note": null,
+   "price_source": "model_fair",
+   "role": "builder",
+   "naive_prob": 0.2209,
+   "leg_detail": [
+    {
+     "label": "Al Hilal to win",
+     "prob": 0.8385,
+     "adds": 0.46
+    },
+    {
+     "label": "Both teams to score: no",
+     "prob": 0.532,
+     "adds": 0.67
+    },
+    {
+     "label": "Under 3.5 goals",
+     "prob": 0.4953,
+     "adds": 1.22
+    }
+   ],
+   "correlation_effect": 37.4,
+   "stat_line": "At least one side failed to score in 5 of Al Riyadh's 7 home games.",
+   "line_history": {
+    "field": null,
+    "publication": {
+     "observed_at": "2026-12-19T18:44:05+00:00",
+     "quote": null,
+     "books": 0,
+     "FT Result": {
+      "books": 13,
+      "probabilities": [
+       0.057995091085585836,
+       0.10353282467079501,
+       0.8384720842436191
+      ]
+     },
+     "Goals Over/Under": {
+      "books": 4,
+      "probabilities": [
+       0.28633641807294496,
+       0.713663581927055
+      ]
+     }
+    }
+   }
+  },
+  {
+   "id": "t_8620643_goals_3p5_under",
+   "published_at": "2026-12-19T18:44:05+00:00",
+   "match_id": 8620643,
+   "season_id": 17426,
+   "competition": "Saudi Arabia Professional League",
+   "tier": 2,
+   "home": "Al Ittihad",
+   "away": "Al Shabab",
+   "kickoff": "2026-12-21T17:00:00+00:00",
+   "kickoff_unix": 1797872400,
+   "market": "goals",
+   "selection": "under",
+   "line": 3.5,
+   "price": 1.65,
+   "model_prob": 0.5741,
+   "edge": -0.032,
+   "evidence": "Under 3.5 goals",
+   "status": "pending",
+   "result": null,
+   "settled_at": null,
+   "profit": null,
+   "note": null,
+   "role": "main",
+   "stat_line": "There were under 3.5 goals in 6 of Al Ittihad's 7 home games. There were under 3.5 goals in 5 of Al Shabab's 6 away games.",
+   "line_history": {
+    "field": "odds_ft_under35",
+    "publication": {
+     "observed_at": "2026-12-19T18:44:05+00:00",
+     "quote": 1.65,
+     "books": 2,
+     "fair_price": 1.7408256880733943
+    },
+    "model_before_anchor": 0.7334054138259387
+   }
+  },
+  {
+   "id": "t_8620643_bet_builder_builder",
+   "published_at": "2026-12-19T18:44:05+00:00",
+   "match_id": 8620643,
+   "season_id": 17426,
+   "competition": "Saudi Arabia Professional League",
+   "tier": 2,
+   "home": "Al Ittihad",
+   "away": "Al Shabab",
+   "kickoff": "2026-12-21T17:00:00+00:00",
+   "kickoff_unix": 1797872400,
+   "market": "bet_builder",
+   "selection": [
+    {
+     "market": "1x2",
+     "selection": "home",
+     "line": null
+    },
+    {
+     "market": "goals",
+     "selection": "over",
+     "line": 1.5
+    },
+    {
+     "market": "team_total",
+     "selection": "away_under",
+     "line": 1.5
+    }
+   ],
+   "line": null,
+   "price": 3.16,
+   "model_prob": 0.3167,
+   "edge": 0.0002,
+   "evidence": "Al Ittihad to win + Over 1.5 goals + Al Shabab under 1.5 goals",
+   "status": "pending",
+   "result": null,
+   "settled_at": null,
+   "profit": null,
+   "note": null,
+   "price_source": "model_fair",
+   "role": "builder",
+   "naive_prob": 0.2245,
+   "leg_detail": [
+    {
+     "label": "Al Ittihad to win",
+     "prob": 0.4608,
+     "adds": 0.8
+    },
+    {
+     "label": "Over 1.5 goals",
+     "prob": 0.855,
+     "adds": 0.48
+    },
+    {
+     "label": "Al Shabab under 1.5 goals",
+     "prob": 0.5697,
+     "adds": 0.68
+    }
+   ],
+   "correlation_effect": 41.1,
+   "stat_line": "There were over 1.5 goals in 6 of Al Ittihad's 7 home games. There were over 1.5 goals in 4 of Al Shabab's 6 away games.",
+   "line_history": {
+    "field": null,
+    "publication": {
+     "observed_at": "2026-12-19T18:44:05+00:00",
+     "quote": null,
+     "books": 0,
+     "FT Result": {
+      "books": 13,
+      "probabilities": [
+       0.4607835467054997,
+       0.24500565087930612,
+       0.2942108024151942
+      ]
+     },
+     "Goals Over/Under": {
+      "books": 4,
+      "probabilities": [
+       0.35376213592233013,
+       0.6462378640776698
+      ]
+     }
+    }
+   }
+  },
+  {
+   "id": "t_8620643_double_chance_12",
+   "published_at": "2026-12-19T18:44:05+00:00",
+   "match_id": 8620643,
+   "season_id": 17426,
+   "competition": "Saudi Arabia Professional League",
+   "tier": 2,
+   "home": "Al Ittihad",
+   "away": "Al Shabab",
+   "kickoff": "2026-12-21T17:00:00+00:00",
+   "kickoff_unix": 1797872400,
+   "market": "double_chance",
+   "selection": "12",
+   "line": null,
+   "price": 1.25,
+   "model_prob": 0.755,
+   "edge": -0.045,
+   "evidence": "Either team to win",
+   "status": "pending",
+   "result": null,
+   "settled_at": null,
+   "profit": null,
+   "note": null,
+   "role": "banker",
+   "stat_line": null,
+   "line_history": {
+    "field": "odds_doublechance_12",
+    "publication": {
+     "observed_at": "2026-12-19T18:44:05+00:00",
+     "quote": 1.25,
+     "books": 0
+    },
+    "model_before_anchor": 0.7103329559402797
+   }
+  },
+  {
+   "id": "t_8583472_goals_2p5_over",
+   "published_at": "2026-12-19T18:44:27+00:00",
+   "match_id": 8583472,
+   "season_id": 17265,
+   "competition": "Turkey Süper Lig",
+   "tier": 2,
+   "home": "Trabzonspor",
+   "away": "Kocaelispor",
+   "kickoff": "2026-12-21T17:00:00+00:00",
+   "kickoff_unix": 1797872400,
+   "market": "goals",
+   "selection": "over",
+   "line": 2.5,
+   "price": 1.61,
+   "model_prob": 0.5896,
+   "edge": -0.0315,
+   "evidence": "Over 2.5 goals",
+   "status": "pending",
+   "result": null,
+   "settled_at": null,
+   "profit": null,
+   "note": null,
+   "role": "main",
+   "stat_line": "There were over 2.5 goals in 4 of Trabzonspor's 7 home games.",
+   "line_history": {
+    "field": "odds_ft_over25",
+    "publication": {
+     "observed_at": "2026-12-19T18:44:27+00:00",
+     "quote": 1.61,
+     "books": 4,
+     "fair_price": 1.6961748633879785
+    },
+    "model_before_anchor": 0.4040664703097553
+   }
+  },
+  {
+   "id": "t_8583472_bet_builder_builder",
+   "published_at": "2026-12-19T18:44:27+00:00",
+   "match_id": 8583472,
+   "season_id": 17265,
+   "competition": "Turkey Süper Lig",
+   "tier": 2,
+   "home": "Trabzonspor",
+   "away": "Kocaelispor",
+   "kickoff": "2026-12-21T17:00:00+00:00",
+   "kickoff_unix": 1797872400,
+   "market": "bet_builder",
+   "selection": [
+    {
+     "market": "1x2",
+     "selection": "home",
+     "line": null
+    },
+    {
+     "market": "btts",
+     "selection": "no",
+     "line": null
+    },
+    {
+     "market": "goals",
+     "selection": "under",
+     "line": 3.5
+    }
+   ],
+   "line": null,
+   "price": 3.61,
+   "model_prob": 0.2772,
+   "edge": 0.0002,
+   "evidence": "Trabzonspor to win + Both teams to score: no + Under 3.5 goals",
+   "status": "pending",
+   "result": null,
+   "settled_at": null,
+   "profit": null,
+   "note": null,
+   "price_source": "model_fair",
+   "role": "builder",
+   "naive_prob": 0.1883,
+   "leg_detail": [
+    {
+     "label": "Trabzonspor to win",
+     "prob": 0.6426,
+     "adds": 1.08
+    },
+    {
+     "label": "Both teams to score: no",
+     "prob": 0.4619,
+     "adds": 0.95
+    },
+    {
+     "label": "Under 3.5 goals",
+     "prob": 0.6344,
+     "adds": 0.68
+    }
+   ],
+   "correlation_effect": 47.2,
+   "stat_line": "Trabzonspor won in 7 of their 7 home games.",
+   "line_history": {
+    "field": null,
+    "publication": {
+     "observed_at": "2026-12-19T18:44:27+00:00",
+     "quote": null,
+     "books": 0,
+     "FT Result": {
+      "books": 13,
+      "probabilities": [
+       0.6426328742498721,
+       0.20440974495289108,
+       0.15295738079723686
+      ]
+     },
+     "Goals Over/Under": {
+      "books": 4,
+      "probabilities": [
+       0.41043814432989695,
+       0.589561855670103
+      ]
+     }
+    }
+   }
+  },
+  {
+   "id": "t_8718243_goals_1p5_over",
+   "published_at": "2026-12-19T18:44:46+00:00",
+   "match_id": 8718243,
+   "season_id": 17951,
+   "competition": "Ethiopia Premier League",
+   "tier": 3,
+   "home": "Ethiopia Nigd Bank",
+   "away": "Hadiya Hosaena",
+   "kickoff": "2026-12-21T12:30:00+00:00",
+   "kickoff_unix": 1797856200,
+   "market": "goals",
+   "selection": "over",
+   "line": 1.5,
+   "price": 1.66,
+   "model_prob": 0.5802,
+   "edge": -0.0222,
+   "evidence": "Over 1.5 goals",
+   "status": "pending",
+   "result": null,
+   "settled_at": null,
+   "profit": null,
+   "note": null,
+   "role": "main",
+   "stat_line": "There were over 1.5 goals in 4 of Hadiya Hosaena's 5 away games.",
+   "line_history": {
+    "field": "odds_ft_over15",
+    "publication": {
+     "observed_at": "2026-12-19T18:44:46+00:00",
+     "quote": 1.66,
+     "books": 3,
+     "fair_price": 1.8498349834983496
+    },
+    "model_before_anchor": 0.5402361038582854
+   }
+  },
+  {
+   "id": "t_8718243_bet_builder_builder",
+   "published_at": "2026-12-19T18:44:46+00:00",
+   "match_id": 8718243,
+   "season_id": 17951,
+   "competition": "Ethiopia Premier League",
+   "tier": 3,
+   "home": "Ethiopia Nigd Bank",
+   "away": "Hadiya Hosaena",
+   "kickoff": "2026-12-21T12:30:00+00:00",
+   "kickoff_unix": 1797856200,
+   "market": "bet_builder",
+   "selection": [
+    {
+     "market": "1x2",
+     "selection": "home",
+     "line": null
+    },
+    {
+     "market": "btts",
+     "selection": "no",
+     "line": null
+    },
+    {
+     "market": "team_total",
+     "selection": "home_under",
+     "line": 2.5
+    }
+   ],
+   "line": null,
+   "price": 4.23,
+   "model_prob": 0.2365,
+   "edge": 0.0001,
+   "evidence": "Ethiopia Nigd Bank to win + Both teams to score: no + Ethiopia Nigd Bank under 2.5 goals",
+   "status": "pending",
+   "result": null,
+   "settled_at": null,
+   "profit": null,
+   "note": null,
+   "price_source": "model_fair",
+   "role": "builder",
+   "naive_prob": 0.2235,
+   "leg_detail": [
+    {
+     "label": "Ethiopia Nigd Bank to win",
+     "prob": 0.4009,
+     "adds": 2.49
+    },
+    {
+     "label": "Both teams to score: no",
+     "prob": 0.6169,
+     "adds": 0.99
+    },
+    {
+     "label": "Ethiopia Nigd Bank under 2.5 goals",
+     "prob": 0.9036,
+     "adds": 0.64
+    }
+   ],
+   "correlation_effect": 5.8,
+   "stat_line": "Hadiya Hosaena lost in 4 of their 5 away games.",
+   "line_history": {
+    "field": null,
+    "publication": {
+     "observed_at": "2026-12-19T18:44:46+00:00",
+     "quote": null,
+     "books": 0,
+     "FT Result": {
+      "books": 6,
+      "probabilities": [
+       0.40092238835201954,
+       0.33588110925094883,
+       0.26319650239703174
+      ]
+     },
+     "Goals Over/Under": {
+      "books": 4,
+      "probabilities": [
+       0.7011299435028249,
+       0.29887005649717513
+      ]
+     }
+    }
+   }
+  },
+  {
+   "id": "t_8718279_1x2_home",
+   "published_at": "2026-12-19T18:44:47+00:00",
+   "match_id": 8718279,
+   "season_id": 17951,
+   "competition": "Ethiopia Premier League",
+   "tier": 3,
+   "home": "Negele Arsi Ketema",
+   "away": "Welwalo Adigrat Uni",
+   "kickoff": "2026-12-21T13:00:00+00:00",
+   "kickoff_unix": 1797858000,
+   "market": "1x2",
+   "selection": "home",
+   "line": null,
+   "price": 2.08,
+   "model_prob": 0.4298,
+   "edge": -0.051,
+   "evidence": "Negele Arsi Ketema to win",
+   "status": "pending",
+   "result": null,
+   "settled_at": null,
+   "profit": null,
+   "note": null,
+   "role": "main",
+   "stat_line": null,
+   "line_history": {
+    "field": "odds_ft_1",
+    "publication": {
+     "observed_at": "2026-12-19T18:44:47+00:00",
+     "quote": 2.08,
+     "books": 2,
+     "fair_price": 2.3263956639566397
+    },
+    "model_before_anchor": 0.34447841790240424
+   }
+  },
+  {
+   "id": "t_8718279_bet_builder_builder",
+   "published_at": "2026-12-19T18:44:47+00:00",
+   "match_id": 8718279,
+   "season_id": 17951,
+   "competition": "Ethiopia Premier League",
+   "tier": 3,
+   "home": "Negele Arsi Ketema",
+   "away": "Welwalo Adigrat Uni",
+   "kickoff": "2026-12-21T13:00:00+00:00",
+   "kickoff_unix": 1797858000,
+   "market": "bet_builder",
+   "selection": [
+    {
+     "market": "1x2",
+     "selection": "home",
+     "line": null
+    },
+    {
+     "market": "btts",
+     "selection": "no",
+     "line": null
+    },
+    {
+     "market": "team_total",
+     "selection": "home_under",
+     "line": 2.5
+    }
+   ],
+   "line": null,
+   "price": 3.87,
+   "model_prob": 0.2584,
+   "edge": 0.0,
+   "evidence": "Negele Arsi Ketema to win + Both teams to score: no + Negele Arsi Ketema under 2.5 goals",
+   "status": "pending",
+   "result": null,
+   "settled_at": null,
+   "profit": null,
+   "note": null,
+   "price_source": "model_fair",
+   "role": "builder",
+   "naive_prob": 0.2448,
+   "leg_detail": [
+    {
+     "label": "Negele Arsi Ketema to win",
+     "prob": 0.4298,
+     "adds": 2.17
+    },
+    {
+     "label": "Both teams to score: no",
+     "prob": 0.6344,
+     "adds": 0.85
+    },
+    {
+     "label": "Negele Arsi Ketema under 2.5 goals",
+     "prob": 0.8977,
+     "adds": 0.6
+    }
+   ],
+   "correlation_effect": 5.6,
+   "stat_line": "At least one side failed to score in 3 of Negele Arsi Ketema's 5 home games.",
+   "line_history": {
+    "field": null,
+    "publication": {
+     "observed_at": "2026-12-19T18:44:47+00:00",
+     "quote": null,
+     "books": 0,
+     "FT Result": {
+      "books": 2,
+      "probabilities": [
+       0.42984949443175996,
+       0.32668561576813754,
+       0.24346488980010253
+      ]
+     },
+     "Goals Over/Under": {
+      "books": 1,
+      "probabilities": [
+       0.7096069868995633,
+       0.2903930131004367
+      ]
+     }
+    }
+   }
+  },
+  {
+   "id": "t_8718279_goals_2p5_under",
+   "published_at": "2026-12-19T18:44:47+00:00",
+   "match_id": 8718279,
+   "season_id": 17951,
+   "competition": "Ethiopia Premier League",
+   "tier": 3,
+   "home": "Negele Arsi Ketema",
+   "away": "Welwalo Adigrat Uni",
+   "kickoff": "2026-12-21T13:00:00+00:00",
+   "kickoff_unix": 1797858000,
+   "market": "goals",
+   "selection": "under",
+   "line": 2.5,
+   "price": 1.33,
+   "model_prob": 0.7096,
+   "edge": -0.0423,
+   "evidence": "Under 2.5 goals",
+   "status": "pending",
+   "result": null,
+   "settled_at": null,
+   "profit": null,
+   "note": null,
+   "role": "banker",
+   "stat_line": "There were under 2.5 goals in 5 of Negele Arsi Ketema's 5 home games. There were under 2.5 goals in 4 of Welwalo Adigrat Uni's 4 away games.",
+   "line_history": {
+    "field": "odds_ft_under25",
+    "publication": {
+     "observed_at": "2026-12-19T18:44:47+00:00",
+     "quote": 1.33,
+     "books": 1,
+     "fair_price": 1.4092307692307693
+    },
+    "model_before_anchor": 0.742984803260111
+   }
+  },
+  {
+   "id": "t_8721871_btts_no",
+   "published_at": "2026-12-19T18:45:00+00:00",
+   "match_id": 8721871,
+   "season_id": 17964,
+   "competition": "India Super League",
+   "tier": 3,
+   "home": "Mumbai City",
+   "away": "Inter Kashi",
+   "kickoff": "2026-12-21T14:00:00+00:00",
+   "kickoff_unix": 1797861600,
+   "market": "btts",
+   "selection": "no",
+   "line": null,
+   "price": 1.6,
+   "model_prob": 0.5753,
+   "edge": -0.0497,
+   "evidence": "Both teams to score: no",
+   "status": "pending",
+   "result": null,
+   "settled_at": null,
+   "profit": null,
+   "note": null,
+   "role": "main",
+   "stat_line": "At least one side failed to score in 1 of Inter Kashi's 1 away games.",
+   "line_history": {
+    "field": "odds_btts_no",
+    "publication": {
+     "observed_at": "2026-12-19T18:45:00+00:00",
+     "quote": 1.6,
+     "books": 3,
+     "fair_price": 1.7151424287856072
+    },
+    "model_before_anchor": 0.560621534321792
+   }
+  },
+  {
+   "id": "t_8721871_bet_builder_builder",
+   "published_at": "2026-12-19T18:45:00+00:00",
+   "match_id": 8721871,
+   "season_id": 17964,
+   "competition": "India Super League",
+   "tier": 3,
+   "home": "Mumbai City",
+   "away": "Inter Kashi",
+   "kickoff": "2026-12-21T14:00:00+00:00",
+   "kickoff_unix": 1797861600,
+   "market": "bet_builder",
+   "selection": [
+    {
+     "market": "1x2",
+     "selection": "home",
+     "line": null
+    },
+    {
+     "market": "btts",
+     "selection": "no",
+     "line": null
+    },
+    {
+     "market": "goals",
+     "selection": "under",
+     "line": 3.5
+    }
+   ],
+   "line": null,
+   "price": 2.71,
+   "model_prob": 0.3693,
+   "edge": 0.0003,
+   "evidence": "Mumbai City to win + Both teams to score: no + Under 3.5 goals",
+   "status": "pending",
+   "result": null,
+   "settled_at": null,
+   "profit": null,
+   "note": null,
+   "price_source": "model_fair",
+   "role": "builder",
+   "naive_prob": 0.2855,
+   "leg_detail": [
+    {
+     "label": "Mumbai City to win",
+     "prob": 0.7068,
+     "adds": 0.67
+    },
+    {
+     "label": "Both teams to score: no",
+     "prob": 0.5753,
+     "adds": 0.54
+    },
+    {
+     "label": "Under 3.5 goals",
+     "prob": 0.7022,
+     "adds": 0.5
+    }
+   ],
+   "correlation_effect": 29.3,
+   "stat_line": "Inter Kashi lost in 1 of their 1 away games.",
+   "line_history": {
+    "field": null,
+    "publication": {
+     "observed_at": "2026-12-19T18:45:00+00:00",
+     "quote": null,
+     "books": 0,
+     "FT Result": {
+      "books": 9,
+      "probabilities": [
+       0.7067606334158254,
+       0.18988590057015126,
+       0.1033534660140233
+      ]
+     },
+     "Goals Over/Under": {
+      "books": 3,
+      "probabilities": [
+       0.4804964539007091,
+       0.5195035460992907
+      ]
+     }
+    }
+   }
+  },
+  {
+   "id": "t_8721871_1x2_home",
+   "published_at": "2026-12-19T18:45:00+00:00",
+   "match_id": 8721871,
+   "season_id": 17964,
+   "competition": "India Super League",
+   "tier": 3,
+   "home": "Mumbai City",
+   "away": "Inter Kashi",
+   "kickoff": "2026-12-21T14:00:00+00:00",
+   "kickoff_unix": 1797861600,
+   "market": "1x2",
+   "selection": "home",
+   "line": null,
+   "price": 1.27,
+   "model_prob": 0.7068,
+   "edge": -0.0806,
+   "evidence": "Mumbai City to win",
+   "status": "pending",
+   "result": null,
+   "settled_at": null,
+   "profit": null,
+   "note": null,
+   "role": "banker",
+   "stat_line": "Inter Kashi lost in 1 of their 1 away games.",
+   "line_history": {
+    "field": "odds_ft_1",
+    "publication": {
+     "observed_at": "2026-12-19T18:45:00+00:00",
+     "quote": 1.27,
+     "books": 9,
+     "fair_price": 1.4149061969777907
+    },
+    "model_before_anchor": 0.5484388470813297
+   }
+  },
+  {
+   "id": "t_8579434_btts_no",
+   "published_at": "2026-12-19T18:45:33+00:00",
+   "match_id": 8579434,
+   "season_id": 17247,
+   "competition": "Romania Liga I",
+   "tier": 3,
+   "home": "CS U Craiova",
+   "away": "Oţelul Galaţi",
+   "kickoff": "2026-12-21T18:00:00+00:00",
+   "kickoff_unix": 1797876000,
+   "market": "btts",
+   "selection": "no",
+   "line": null,
+   "price": 1.7,
+   "model_prob": 0.5349,
+   "edge": -0.0533,
+   "evidence": "Both teams to score: no",
+   "status": "pending",
+   "result": null,
+   "settled_at": null,
+   "profit": null,
+   "note": null,
+   "role": "main",
+   "stat_line": "At least one side failed to score in 6 of CS U Craiova's 9 home games.",
+   "line_history": {
+    "field": "odds_btts_no",
+    "publication": {
+     "observed_at": "2026-12-19T18:45:33+00:00",
+     "quote": 1.7,
+     "books": 4,
+     "fair_price": 1.8592777085927774
+    },
+    "model_before_anchor": 0.5433281584179782
+   }
+  },
+  {
+   "id": "t_8579434_bet_builder_builder",
+   "published_at": "2026-12-19T18:45:33+00:00",
+   "match_id": 8579434,
+   "season_id": 17247,
+   "competition": "Romania Liga I",
+   "tier": 3,
+   "home": "CS U Craiova",
+   "away": "Oţelul Galaţi",
+   "kickoff": "2026-12-21T18:00:00+00:00",
+   "kickoff_unix": 1797876000,
+   "market": "bet_builder",
+   "selection": [
+    {
+     "market": "1x2",
+     "selection": "home",
+     "line": null
+    },
+    {
+     "market": "btts",
+     "selection": "no",
+     "line": null
+    },
+    {
+     "market": "goals",
+     "selection": "under",
+     "line": 3.5
+    }
+   ],
+   "line": null,
+   "price": 3.0,
+   "model_prob": 0.3333,
+   "edge": -0.0,
+   "evidence": "CS U Craiova to win + Both teams to score: no + Under 3.5 goals",
+   "status": "pending",
+   "result": null,
+   "settled_at": null,
+   "profit": null,
+   "note": null,
+   "price_source": "model_fair",
+   "role": "builder",
+   "naive_prob": 0.2474,
+   "leg_detail": [
+    {
+     "label": "CS U Craiova to win",
+     "prob": 0.6625,
+     "adds": 0.86
+    },
+    {
+     "label": "Both teams to score: no",
+     "prob": 0.5349,
+     "adds": 0.67
+    },
+    {
+     "label": "Under 3.5 goals",
+     "prob": 0.6983,
+     "adds": 0.51
+    }
+   ],
+   "correlation_effect": 34.7,
+   "stat_line": "CS U Craiova won in 8 of their 9 home games. Oţelul Galaţi lost in 6 of their 9 away games.",
+   "line_history": {
+    "field": null,
+    "publication": {
+     "observed_at": "2026-12-19T18:45:33+00:00",
+     "quote": null,
+     "books": 0,
+     "FT Result": {
+      "books": 13,
+      "probabilities": [
+       0.6624545280369923,
+       0.20903086688015365,
+       0.12851460508285387
+      ]
+     },
+     "Goals Over/Under": {
+      "books": 4,
+      "probabilities": [
+       0.47634910059960023,
+       0.5236508994003998
+      ]
+     }
+    }
+   }
+  },
+  {
+   "id": "t_8589107_btts_yes",
+   "published_at": "2026-12-19T18:46:00+00:00",
+   "match_id": 8589107,
+   "season_id": 17290,
+   "competition": "Turkey 1. Lig",
+   "tier": 3,
+   "home": "Mardin BB",
+   "away": "Pendikspor",
+   "kickoff": "2026-12-21T14:00:00+00:00",
+   "kickoff_unix": 1797861600,
+   "market": "btts",
+   "selection": "yes",
+   "line": null,
+   "price": 1.66,
+   "model_prob": 0.5741,
+   "edge": -0.0283,
+   "evidence": "Both teams to score",
+   "status": "pending",
+   "result": null,
+   "settled_at": null,
+   "profit": null,
+   "note": null,
+   "role": "main",
+   "stat_line": "Both teams scored in 5 of Mardin BB's 9 home games.",
+   "line_history": {
+    "field": "odds_btts_yes",
+    "publication": {
+     "observed_at": "2026-12-19T18:46:00+00:00",
+     "quote": 1.66,
+     "books": 3,
+     "fair_price": 1.7755102040816326
+    },
+    "model_before_anchor": 0.441453050754427
+   }
+  },
+  {
+   "id": "t_8589107_bet_builder_builder",
+   "published_at": "2026-12-19T18:46:00+00:00",
+   "match_id": 8589107,
+   "season_id": 17290,
+   "competition": "Turkey 1. Lig",
+   "tier": 3,
+   "home": "Mardin BB",
+   "away": "Pendikspor",
+   "kickoff": "2026-12-21T14:00:00+00:00",
+   "kickoff_unix": 1797861600,
+   "market": "bet_builder",
+   "selection": [
+    {
+     "market": "1x2",
+     "selection": "home",
+     "line": null
+    },
+    {
+     "market": "goals",
+     "selection": "over",
+     "line": 1.5
+    },
+    {
+     "market": "team_total",
+     "selection": "away_under",
+     "line": 1.5
+    }
+   ],
+   "line": null,
+   "price": 2.95,
+   "model_prob": 0.3387,
+   "edge": -0.0003,
+   "evidence": "Mardin BB to win + Over 1.5 goals + Pendikspor under 1.5 goals",
+   "status": "pending",
+   "result": null,
+   "settled_at": null,
+   "profit": null,
+   "note": null,
+   "price_source": "model_fair",
+   "role": "builder",
+   "naive_prob": 0.2572,
+   "leg_detail": [
+    {
+     "label": "Mardin BB to win",
+     "prob": 0.4843,
+     "adds": 0.79
+    },
+    {
+     "label": "Over 1.5 goals",
+     "prob": 0.7904,
+     "adds": 0.6
+    },
+    {
+     "label": "Pendikspor under 1.5 goals",
+     "prob": 0.6718,
+     "adds": 0.44
+    }
+   ],
+   "correlation_effect": 31.7,
+   "stat_line": "There were over 1.5 goals in 6 of Mardin BB's 9 home games. There were over 1.5 goals in 7 of Pendikspor's 9 away games.",
+   "line_history": {
+    "field": null,
+    "publication": {
+     "observed_at": "2026-12-19T18:46:00+00:00",
+     "quote": null,
+     "books": 0,
+     "FT Result": {
+      "books": 12,
+      "probabilities": [
+       0.4842904645534951,
+       0.26104351079871113,
+       0.2546660246477938
+      ]
+     },
+     "Goals Over/Under": {
+      "books": 1,
+      "probabilities": [
+       0.45382585751978893,
+       0.5461741424802111
+      ]
+     }
+    }
+   }
+  },
+  {
+   "id": "t_8589188_btts_yes",
+   "published_at": "2026-12-19T18:46:01+00:00",
+   "match_id": 8589188,
+   "season_id": 17290,
+   "competition": "Turkey 1. Lig",
+   "tier": 3,
+   "home": "Manisa BBSK",
+   "away": "Sarıyer",
+   "kickoff": "2026-12-21T17:00:00+00:00",
+   "kickoff_unix": 1797872400,
+   "market": "btts",
+   "selection": "yes",
+   "line": null,
+   "price": 1.63,
+   "model_prob": 0.5745,
+   "edge": -0.039,
+   "evidence": "Both teams to score",
+   "status": "pending",
+   "result": null,
+   "settled_at": null,
+   "profit": null,
+   "note": null,
+   "role": "main",
+   "stat_line": "Both teams scored in 5 of Manisa BBSK's 9 home games. Both teams scored in 6 of Sarıyer's 8 away games.",
+   "line_history": {
+    "field": "odds_btts_yes",
+    "publication": {
+     "observed_at": "2026-12-19T18:46:01+00:00",
+     "quote": 1.63,
+     "books": 3,
+     "fair_price": 1.736681887366819
+    },
+    "model_before_anchor": 0.4996232527757341
+   }
+  },
+  {
+   "id": "t_8589188_bet_builder_builder",
+   "published_at": "2026-12-19T18:46:01+00:00",
+   "match_id": 8589188,
+   "season_id": 17290,
+   "competition": "Turkey 1. Lig",
+   "tier": 3,
+   "home": "Manisa BBSK",
+   "away": "Sarıyer",
+   "kickoff": "2026-12-21T17:00:00+00:00",
+   "kickoff_unix": 1797872400,
+   "market": "bet_builder",
+   "selection": [
+    {
+     "market": "1x2",
+     "selection": "home",
+     "line": null
+    },
+    {
+     "market": "goals",
+     "selection": "over",
+     "line": 1.5
+    },
+    {
+     "market": "team_total",
+     "selection": "away_under",
+     "line": 1.5
+    }
+   ],
+   "line": null,
+   "price": 3.1,
+   "model_prob": 0.323,
+   "edge": 0.0004,
+   "evidence": "Manisa BBSK to win + Over 1.5 goals + Sarıyer under 1.5 goals",
+   "status": "pending",
+   "result": null,
+   "settled_at": null,
+   "profit": null,
+   "note": null,
+   "price_source": "model_fair",
+   "role": "builder",
+   "naive_prob": 0.2424,
+   "leg_detail": [
+    {
+     "label": "Manisa BBSK to win",
+     "prob": 0.467,
+     "adds": 0.86
+    },
+    {
+     "label": "Over 1.5 goals",
+     "prob": 0.7864,
+     "adds": 0.65
+    },
+    {
+     "label": "Sarıyer under 1.5 goals",
+     "prob": 0.66,
+     "adds": 0.47
+    }
+   ],
+   "correlation_effect": 33.2,
+   "stat_line": "There were over 1.5 goals in 6 of Manisa BBSK's 9 home games. There were over 1.5 goals in 7 of Sarıyer's 8 away games.",
+   "line_history": {
+    "field": null,
+    "publication": {
+     "observed_at": "2026-12-19T18:46:01+00:00",
+     "quote": null,
+     "books": 0,
+     "FT Result": {
+      "books": 12,
+      "probabilities": [
+       0.4670003343602343,
+       0.2612304342470725,
+       0.2717692313926931
+      ]
+     },
+     "Goals Over/Under": {
+      "books": 2,
+      "probabilities": [
+       0.45721925133689834,
+       0.5427807486631016
+      ]
+     }
+    }
+   }
+  }
+ ]
+}

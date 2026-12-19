@@ -1,0 +1,119 @@
+{
+ "date": "2026-12-16",
+ "builders": [
+  {
+   "id": "t_8620737_bet_builder_builder",
+   "published_at": "2026-12-14T15:57:46+00:00",
+   "match_id": 8620737,
+   "season_id": 17426,
+   "competition": "Saudi Arabia Professional League",
+   "tier": 2,
+   "home": "Al Shabab",
+   "away": "Neom SC",
+   "kickoff": "2026-12-16T14:45:00+00:00",
+   "kickoff_unix": 1797432300,
+   "market": "bet_builder",
+   "selection": [
+    {
+     "market": "1x2",
+     "selection": "home",
+     "line": null
+    },
+    {
+     "market": "goals",
+     "selection": "under",
+     "line": 3.5
+    }
+   ],
+   "line": null,
+   "price": 2.82,
+   "model_prob": 0.3541,
+   "edge": -0.0005,
+   "evidence": "Al Shabab to win + Under 3.5 goals",
+   "status": "pending",
+   "result": null,
+   "settled_at": null,
+   "profit": null,
+   "note": null,
+   "price_source": "model_fair",
+   "role": "builder",
+   "naive_prob": 0.3732,
+   "leg_detail": [
+    {
+     "label": "Al Shabab to win",
+     "prob": 0.4535,
+     "adds": 1.61
+    },
+    {
+     "label": "Under 3.5 goals",
+     "prob": 0.823,
+     "adds": 0.62
+    }
+   ],
+   "correlation_effect": -5.1,
+   "stat_line": "Al Shabab's home games have stayed under 3.5 in 4 of 8, Neom SC's away games in 7 of 7."
+  },
+  {
+   "id": "t_8620671_bet_builder_builder",
+   "published_at": "2026-12-14T15:57:46+00:00",
+   "match_id": 8620671,
+   "season_id": 17426,
+   "competition": "Saudi Arabia Professional League",
+   "tier": 2,
+   "home": "Al Fateh",
+   "away": "Al Kholood",
+   "kickoff": "2026-12-16T14:30:00+00:00",
+   "kickoff_unix": 1797431400,
+   "market": "bet_builder",
+   "selection": [
+    {
+     "market": "1x2",
+     "selection": "away",
+     "line": null
+    },
+    {
+     "market": "goals",
+     "selection": "over",
+     "line": 1.5
+    },
+    {
+     "market": "team_total",
+     "selection": "home_under",
+     "line": 1.5
+    }
+   ],
+   "line": null,
+   "price": 3.64,
+   "model_prob": 0.275,
+   "edge": 0.0003,
+   "evidence": "Al Kholood to win + Over 1.5 goals + Al Fateh under 1.5 goals",
+   "status": "pending",
+   "result": null,
+   "settled_at": null,
+   "profit": null,
+   "note": null,
+   "price_source": "model_fair",
+   "role": "builder",
+   "naive_prob": 0.1857,
+   "leg_detail": [
+    {
+     "label": "Al Kholood to win",
+     "prob": 0.4001,
+     "adds": 1.09
+    },
+    {
+     "label": "Over 1.5 goals",
+     "prob": 0.8425,
+     "adds": 0.57
+    },
+    {
+     "label": "Al Fateh under 1.5 goals",
+     "prob": 0.5509,
+     "adds": 0.77
+    }
+   ],
+   "correlation_effect": 48.1,
+   "stat_line": "Al Fateh's home games have gone over 1.5 in 4 of 7, Al Kholood's away games in 8 of 8."
+  }
+ ]
+}

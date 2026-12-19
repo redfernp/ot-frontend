@@ -1,3 +1,6 @@
+import { publicCopyCheck } from "./scripts/public-copy.mjs";
+import { resolveCategoryRedirects, moves, prepareFootball, priorPairs } from "./scripts/football-build.mjs";
+let pairs = {};
 import { defineConfig, envField } from "astro/config";
 import sitemap from "@astrojs/sitemap";
 import fs from "node:fs";
@@ -65,7 +68,7 @@ function buildTombstoneRoutesJson(rawTombstonesJson) {
   }
 
   const paths = Array.isArray(parsed.paths) ? parsed.paths : [];
-  if (paths.length === 0) {
+  if (paths.length === 0 && !Object.keys(pairs).length) {
     return JSON.stringify(
       { version: 1, include: ["/__tombstone-function-disabled__"], exclude: [] },
       null,
@@ -74,6 +77,8 @@ function buildTombstoneRoutesJson(rawTombstonesJson) {
   }
 
   const include = new Set();
+  // One rule covers the permanent archive across all months and years.
+  if (Object.keys(pairs).length) include.add("/*-free-fixed-odds-tip-football-betting-prediction*");
   for (const path of paths) {
     const match = String(path).match(TOMBSTONE_PATH_PATTERN);
     if (!match) {
@@ -81,6 +86,7 @@ function buildTombstoneRoutesJson(rawTombstonesJson) {
     }
 
     const [, , month, year, sport] = match;
+    if (sport === "football" && Object.keys(pairs).length) continue;
     const rule =
       `/*-*-${month}-${year}-free-fixed-odds-tip-${sport}-betting-prediction*`;
     if (rule.length > MAX_FUNCTION_ROUTE_LENGTH) {
@@ -165,7 +171,7 @@ function uploadJsonUrl(filename) {
 // reference sitemapData via closure, so by the time they run at build:done the
 // data is already there.
 //
-// Why we re-fetch instead of importing from src/lib/snapshot.ts: this file is
+// The build stages the projected snapshot for src/lib/snapshot.ts. This file is
 // a .mjs config, and importing TS modules from here is awkward. A second
 // snapshot fetch costs ~1s on a ~40s build; acceptable.
 const snapshotPrefetchForSitemap = {
@@ -173,6 +179,10 @@ const snapshotPrefetchForSitemap = {
   hooks: {
     "astro:build:start": async () => {
       const wpEndpoint = process.env.WPGRAPHQL_ENDPOINT;
+      pairs = await priorPairs(process.env.CF_PAGES === "1");
+      process.env.OT_PAIR_FILE = path.resolve(".astro/football-pairs.json");
+      fs.mkdirSync(".astro", { recursive:true });
+      fs.writeFileSync(process.env.OT_PAIR_FILE, JSON.stringify(pairs));
       if (!wpEndpoint) {
         console.warn(
           "[sitemap] No WPGRAPHQL_ENDPOINT; sitemap will not filter noindex URIs or set lastmod.",
@@ -186,8 +196,7 @@ const snapshotPrefetchForSitemap = {
         url.pathname = "/wp-content/uploads/tips-snapshot.json";
         url.search = "";
       } catch {
-        console.warn("[sitemap] Could not derive snapshot URL from WPGRAPHQL_ENDPOINT.");
-        return;
+        throw Error("Invalid snapshot URL");
       }
 
       const fetchUrl = `${url.toString()}?cb=${Date.now()}`;
@@ -202,10 +211,18 @@ const snapshotPrefetchForSitemap = {
           },
         });
         if (!res.ok) {
-          console.warn(`[sitemap] Snapshot fetch returned HTTP ${res.status}; sitemap will not filter or set lastmod.`);
-          return;
+          throw Error("Snapshot fetch failed: "+res.status);
         }
         const snap = await res.json();
+        const result = prepareFootball(snap,pairs);
+        pairs = result.pairs;
+        fs.writeFileSync(process.env.OT_PAIR_FILE,JSON.stringify(pairs));
+        // Render the identical snapshot used for pairing and sitemap metadata.
+        process.env.OT_SNAPSHOT_FILE = path.resolve(".astro/football-snapshot.json");
+        fs.writeFileSync(process.env.OT_SNAPSHOT_FILE,JSON.stringify(snap));
+        for (const source of Object.keys(pairs)) sitemapData.noindexUris.add(source);
+        for (const [from,to] of Object.entries(moves)) mojibakeRedirects.set(from,to);
+        console.log("[football] Permanent pairs:",Object.keys(pairs).length);
 
         // Helper: record a mojibake (broken raw URI -> clean URI) pair and
         // return the clean URI to use for downstream sitemap bookkeeping.
@@ -250,10 +267,10 @@ const snapshotPrefetchForSitemap = {
         }
 
         console.log(
-          `[sitemap] Prefetched snapshot: ${sitemapData.noindexUris.size} noindex URIs to exclude, ${sitemapData.lastmodByUri.size} URIs with lastmod, ${mojibakeRedirects.size} mojibake redirects pending.`,
+          `[sitemap] Prefetched snapshot: ${sitemapData.noindexUris.size} noindex URIs to exclude, ${sitemapData.lastmodByUri.size} URIs with lastmod, ${mojibakeRedirects.size} legacy redirects pending.`,
         );
       } catch (err) {
-        console.warn("[sitemap] Snapshot prefetch failed; sitemap will not filter or set lastmod:", err);
+        throw new Error("Football snapshot preparation failed", {cause:err});
       }
     },
     // After the build completes, append the legacy-URL 301s to dist/_redirects
@@ -279,7 +296,7 @@ const snapshotPrefetchForSitemap = {
         }
         const lines = [];
         lines.push("");
-        lines.push("# Auto-generated mojibake -> ASCII redirects.");
+        lines.push("# Reviewed football category moves and legacy encoding fixes.");
         lines.push("# paul365 stored some slugs with the `a%c2%XX` encoding bug;");
         lines.push("# src/lib/snapshot.ts cleans them on load so static pages are");
         lines.push("# built at clean URIs, and these 301s point Google's existing");
@@ -287,13 +304,21 @@ const snapshotPrefetchForSitemap = {
         for (const [from, to] of mojibakeRedirects) {
           lines.push(`${from} ${to} 301`);
         }
-        const next = existing.endsWith("\n") || existing === ""
-          ? existing + lines.join("\n") + "\n"
-          : existing + "\n" + lines.join("\n") + "\n";
+        // Write these rules ABOVE the hand-written public/_redirects rules.
+        // When they were appended below, Cloudflare Pages ignored every rule
+        // after the hand-written block and all category moves 404'd. Above
+        // it, both sets work (verified on preview deployments, 19 December 2026).
+        let next = lines.join("\n").replace(/^\n/, "") + "\n\n" + existing;
+        if (process.env.OT_SNAPSHOT_FILE) {
+          next = resolveCategoryRedirects(outDir, next, logger);
+        }
+        const count = next.split(/\r?\n/).filter(line => /^\s*\//.test(line) && !line.split(/\s+/)[0].includes("*")).length;
+        if (count > 2000) throw Error("Too many static redirects: "+count);
+        console.log("[redirects] Static rules:",count);
         await fs.writeFile(redirectsPath, next, "utf8");
-        logger?.info?.(`[redirects] Wrote ${mojibakeRedirects.size} mojibake 301s to ${redirectsPath}.`);
+        logger?.info?.(`[redirects] Wrote ${mojibakeRedirects.size} legacy 301s to ${redirectsPath}.`);
       } catch (err) {
-        console.warn("[redirects] Failed to write mojibake redirects:", err);
+        throw new Error("Redirect generation failed", {cause:err});
       }
     },
   },
@@ -352,6 +377,13 @@ const tombstonePrefetchForFunctions = {
         const tombstonesPath = join(goneDir, "oddstips-tombstones.json");
         const routesPath = join(outDir, "_routes.json");
         await fs.mkdir(goneDir, { recursive: true });
+        for (const destination of Object.values(pairs)) {
+          await fs.access(join(outDir,destination,"index.html"));
+        }
+        if (process.env.OT_SNAPSHOT_FILE) {
+          await fs.unlink(process.env.OT_SNAPSHOT_FILE);
+        }
+        await fs.writeFile(join(goneDir,"football-pairs.json"),JSON.stringify(pairs),"utf8");
         await fs.writeFile(tombstonesPath, tombstonesJson, "utf8");
         const routesJson = buildTombstoneRoutesJson(tombstonesJson);
         await fs.writeFile(routesPath, routesJson, "utf8");
@@ -416,6 +448,7 @@ export default defineConfig({
   integrations: [
     snapshotPrefetchForSitemap,
     tombstonePrefetchForFunctions,
+    publicCopyCheck,
     sitemap({
       filter: (page) => {
         try {

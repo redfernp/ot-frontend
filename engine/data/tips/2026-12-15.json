@@ -1,0 +1,1041 @@
+{
+ "date": "2026-12-15",
+ "tips": [
+  {
+   "id": "t_8565324_btts_yes",
+   "published_at": "2026-12-14T08:10:19+00:00",
+   "match_id": 8565324,
+   "season_id": 17180,
+   "competition": "England EFL League One",
+   "tier": 1,
+   "home": "Doncaster Rovers",
+   "away": "Oxford United",
+   "kickoff": "2026-12-15T19:45:00+00:00",
+   "kickoff_unix": 1797363900,
+   "market": "btts",
+   "selection": "yes",
+   "line": null,
+   "price": 1.53,
+   "model_prob": 0.5918,
+   "edge": -0.0618,
+   "evidence": "Both teams to score",
+   "status": "pending",
+   "result": null,
+   "settled_at": null,
+   "profit": null,
+   "note": null,
+   "role": "main",
+   "stat_line": "Both teams have scored in 4 of Doncaster Rovers's 8 at home and 7 of Oxford United's 8 away."
+  },
+  {
+   "id": "t_8565324_bet_builder_builder",
+   "published_at": "2026-12-14T08:10:19+00:00",
+   "match_id": 8565324,
+   "season_id": 17180,
+   "competition": "England EFL League One",
+   "tier": 1,
+   "home": "Doncaster Rovers",
+   "away": "Oxford United",
+   "kickoff": "2026-12-15T19:45:00+00:00",
+   "kickoff_unix": 1797363900,
+   "market": "bet_builder",
+   "selection": [
+    {
+     "market": "1x2",
+     "selection": "away",
+     "line": null
+    },
+    {
+     "market": "goals",
+     "selection": "over",
+     "line": 1.5
+    },
+    {
+     "market": "team_total",
+     "selection": "home_under",
+     "line": 1.5
+    }
+   ],
+   "line": null,
+   "price": 2.85,
+   "model_prob": 0.351,
+   "edge": 0.0001,
+   "evidence": "Oxford United to win + Over 1.5 goals + Doncaster Rovers under 1.5 goals",
+   "status": "pending",
+   "result": null,
+   "settled_at": null,
+   "profit": null,
+   "note": null,
+   "price_source": "model_fair",
+   "role": "builder",
+   "naive_prob": 0.2655,
+   "leg_detail": [
+    {
+     "label": "Oxford United to win",
+     "prob": 0.4863,
+     "adds": 0.78
+    },
+    {
+     "label": "Over 1.5 goals",
+     "prob": 0.8105,
+     "adds": 0.49
+    },
+    {
+     "label": "Doncaster Rovers under 1.5 goals",
+     "prob": 0.6736,
+     "adds": 0.44
+    }
+   ],
+   "correlation_effect": 32.2,
+   "stat_line": "Doncaster Rovers's home games have gone over 1.5 in 6 of 8, Oxford United's away games in 8 of 8."
+  },
+  {
+   "id": "t_8565333_goals_2p5_under",
+   "published_at": "2026-12-14T08:10:19+00:00",
+   "match_id": 8565333,
+   "season_id": 17180,
+   "competition": "England EFL League One",
+   "tier": 1,
+   "home": "Peterborough United",
+   "away": "Notts County",
+   "kickoff": "2026-12-15T19:45:00+00:00",
+   "kickoff_unix": 1797363900,
+   "market": "goals",
+   "selection": "under",
+   "line": 2.5,
+   "price": 1.93,
+   "model_prob": 0.7342,
+   "edge": 0.2161,
+   "evidence": "Under 2.5 goals",
+   "status": "pending",
+   "result": null,
+   "settled_at": null,
+   "profit": null,
+   "note": null,
+   "role": "main",
+   "stat_line": "Peterborough United's home games have stayed under 2.5 in 5 of 9, Notts County's away games in 6 of 7."
+  },
+  {
+   "id": "t_8565333_bet_builder_builder",
+   "published_at": "2026-12-14T08:10:19+00:00",
+   "match_id": 8565333,
+   "season_id": 17180,
+   "competition": "England EFL League One",
+   "tier": 1,
+   "home": "Peterborough United",
+   "away": "Notts County",
+   "kickoff": "2026-12-15T19:45:00+00:00",
+   "kickoff_unix": 1797363900,
+   "market": "bet_builder",
+   "selection": [
+    {
+     "market": "1x2",
+     "selection": "away",
+     "line": null
+    },
+    {
+     "market": "goals",
+     "selection": "under",
+     "line": 3.5
+    }
+   ],
+   "line": null,
+   "price": 3.44,
+   "model_prob": 0.291,
+   "edge": 0.0003,
+   "evidence": "Notts County to win + Under 3.5 goals",
+   "status": "pending",
+   "result": null,
+   "settled_at": null,
+   "profit": null,
+   "note": null,
+   "price_source": "model_fair",
+   "role": "builder",
+   "naive_prob": 0.2989,
+   "leg_detail": [
+    {
+     "label": "Notts County to win",
+     "prob": 0.3345,
+     "adds": 2.32
+    },
+    {
+     "label": "Under 3.5 goals",
+     "prob": 0.8934,
+     "adds": 0.45
+    }
+   ],
+   "correlation_effect": -2.6,
+   "stat_line": "Peterborough United's home games have stayed under 3.5 in 8 of 9, Notts County's away games in 6 of 7."
+  },
+  {
+   "id": "t_8565333_goals_3p5_under",
+   "published_at": "2026-12-14T08:10:19+00:00",
+   "match_id": 8565333,
+   "season_id": 17180,
+   "competition": "England EFL League One",
+   "tier": 1,
+   "home": "Peterborough United",
+   "away": "Notts County",
+   "kickoff": "2026-12-15T19:45:00+00:00",
+   "kickoff_unix": 1797363900,
+   "market": "goals",
+   "selection": "under",
+   "line": 3.5,
+   "price": 1.3,
+   "model_prob": 0.8934,
+   "edge": 0.1242,
+   "evidence": "Under 3.5 goals",
+   "status": "pending",
+   "result": null,
+   "settled_at": null,
+   "profit": null,
+   "note": null,
+   "role": "banker",
+   "stat_line": "Peterborough United's home games have stayed under 3.5 in 8 of 9, Notts County's away games in 6 of 7."
+  },
+  {
+   "id": "t_8565639_goals_3p5_under",
+   "published_at": "2026-12-14T08:10:19+00:00",
+   "match_id": 8565639,
+   "season_id": 17180,
+   "competition": "England EFL League One",
+   "tier": 1,
+   "home": "Barnsley",
+   "away": "Milton Keynes Dons",
+   "kickoff": "2026-12-15T19:45:00+00:00",
+   "kickoff_unix": 1797363900,
+   "market": "goals",
+   "selection": "under",
+   "line": 3.5,
+   "price": 1.69,
+   "model_prob": 0.6346,
+   "edge": 0.0429,
+   "evidence": "Under 3.5 goals",
+   "status": "pending",
+   "result": null,
+   "settled_at": null,
+   "profit": null,
+   "note": null,
+   "role": "main",
+   "stat_line": "Barnsley's home games have stayed under 3.5 in 6 of 8, Milton Keynes Dons's away games in 5 of 8."
+  },
+  {
+   "id": "t_8565639_bet_builder_builder",
+   "published_at": "2026-12-14T08:10:19+00:00",
+   "match_id": 8565639,
+   "season_id": 17180,
+   "competition": "England EFL League One",
+   "tier": 1,
+   "home": "Barnsley",
+   "away": "Milton Keynes Dons",
+   "kickoff": "2026-12-15T19:45:00+00:00",
+   "kickoff_unix": 1797363900,
+   "market": "bet_builder",
+   "selection": [
+    {
+     "market": "1x2",
+     "selection": "away",
+     "line": null
+    },
+    {
+     "market": "goals",
+     "selection": "over",
+     "line": 1.5
+    },
+    {
+     "market": "team_total",
+     "selection": "home_under",
+     "line": 1.5
+    }
+   ],
+   "line": null,
+   "price": 2.54,
+   "model_prob": 0.3935,
+   "edge": -0.0002,
+   "evidence": "Milton Keynes Dons to win + Over 1.5 goals + Barnsley under 1.5 goals",
+   "status": "pending",
+   "result": null,
+   "settled_at": null,
+   "profit": null,
+   "note": null,
+   "price_source": "model_fair",
+   "role": "builder",
+   "naive_prob": 0.306,
+   "leg_detail": [
+    {
+     "label": "Milton Keynes Dons to win",
+     "prob": 0.5368,
+     "adds": 0.61
+    },
+    {
+     "label": "Over 1.5 goals",
+     "prob": 0.83,
+     "adds": 0.38
+    },
+    {
+     "label": "Barnsley under 1.5 goals",
+     "prob": 0.6869,
+     "adds": 0.4
+    }
+   ],
+   "correlation_effect": 28.6,
+   "stat_line": "Barnsley's home games have gone over 1.5 in 7 of 8, Milton Keynes Dons's away games in 6 of 8."
+  },
+  {
+   "id": "t_8566901_goals_2p5_under",
+   "published_at": "2026-12-14T08:10:22+00:00",
+   "match_id": 8566901,
+   "season_id": 17185,
+   "competition": "England EFL League Two",
+   "tier": 1,
+   "home": "Colchester United",
+   "away": "Port Vale",
+   "kickoff": "2026-12-15T19:45:00+00:00",
+   "kickoff_unix": 1797363900,
+   "market": "goals",
+   "selection": "under",
+   "line": 2.5,
+   "price": 1.78,
+   "model_prob": 0.5768,
+   "edge": 0.015,
+   "evidence": "Under 2.5 goals",
+   "status": "pending",
+   "result": null,
+   "settled_at": null,
+   "profit": null,
+   "note": null,
+   "role": "main",
+   "stat_line": "Colchester United's home games have stayed under 2.5 in 5 of 8, Port Vale's away games in 5 of 9."
+  },
+  {
+   "id": "t_8566901_bet_builder_builder",
+   "published_at": "2026-12-14T08:10:22+00:00",
+   "match_id": 8566901,
+   "season_id": 17185,
+   "competition": "England EFL League Two",
+   "tier": 1,
+   "home": "Colchester United",
+   "away": "Port Vale",
+   "kickoff": "2026-12-15T19:45:00+00:00",
+   "kickoff_unix": 1797363900,
+   "market": "bet_builder",
+   "selection": [
+    {
+     "market": "1x2",
+     "selection": "home",
+     "line": null
+    },
+    {
+     "market": "goals",
+     "selection": "over",
+     "line": 1.5
+    },
+    {
+     "market": "team_total",
+     "selection": "away_under",
+     "line": 1.5
+    }
+   ],
+   "line": null,
+   "price": 4.42,
+   "model_prob": 0.2264,
+   "edge": 0.0002,
+   "evidence": "Colchester United to win + Over 1.5 goals + Port Vale under 1.5 goals",
+   "status": "pending",
+   "result": null,
+   "settled_at": null,
+   "profit": null,
+   "note": null,
+   "price_source": "model_fair",
+   "role": "builder",
+   "naive_prob": 0.164,
+   "leg_detail": [
+    {
+     "label": "Colchester United to win",
+     "prob": 0.3453,
+     "adds": 1.78
+    },
+    {
+     "label": "Over 1.5 goals",
+     "prob": 0.707,
+     "adds": 1.26
+    },
+    {
+     "label": "Port Vale under 1.5 goals",
+     "prob": 0.6719,
+     "adds": 0.5
+    }
+   ],
+   "correlation_effect": 38.0,
+   "stat_line": "Colchester United's home games have gone over 1.5 in 6 of 8, Port Vale's away games in 8 of 9."
+  },
+  {
+   "id": "t_8744597_bet_builder_builder",
+   "published_at": "2026-12-14T08:10:26+00:00",
+   "match_id": 8744597,
+   "season_id": 17111,
+   "competition": "England League Cup",
+   "tier": 1,
+   "home": "Manchester City",
+   "away": "Bradford City",
+   "kickoff": "2026-12-15T20:00:00+00:00",
+   "kickoff_unix": 1797364800,
+   "market": "bet_builder",
+   "selection": [
+    {
+     "market": "1x2",
+     "selection": "home",
+     "line": null
+    },
+    {
+     "market": "goals",
+     "selection": "over",
+     "line": 1.5
+    },
+    {
+     "market": "team_total",
+     "selection": "away_under",
+     "line": 1.5
+    }
+   ],
+   "line": null,
+   "price": 3.17,
+   "model_prob": 0.3154,
+   "edge": -0.0001,
+   "evidence": "Manchester City to win + Over 1.5 goals + Bradford City under 1.5 goals",
+   "status": "pending",
+   "result": null,
+   "settled_at": null,
+   "profit": null,
+   "note": null,
+   "price_source": "model_fair",
+   "role": "builder",
+   "naive_prob": 0.2469,
+   "leg_detail": [
+    {
+     "label": "Manchester City to win",
+     "prob": 0.4843,
+     "adds": 0.83
+    },
+    {
+     "label": "Over 1.5 goals",
+     "prob": 0.7124,
+     "adds": 0.91
+    },
+    {
+     "label": "Bradford City under 1.5 goals",
+     "prob": 0.7157,
+     "adds": 0.37
+    }
+   ],
+   "correlation_effect": 27.8,
+   "stat_line": "Manchester City's home games have gone over 1.5 in 2 of 2, Bradford City's away games in 1 of 1."
+  },
+  {
+   "id": "t_8585982_1x2_home",
+   "published_at": "2026-12-14T08:10:28+00:00",
+   "match_id": 8585982,
+   "season_id": 17279,
+   "competition": "England National League",
+   "tier": 1,
+   "home": "Barrow",
+   "away": "Forest Green Rovers",
+   "kickoff": "2026-12-15T19:45:00+00:00",
+   "kickoff_unix": 1797363900,
+   "market": "1x2",
+   "selection": "home",
+   "line": null,
+   "price": 1.84,
+   "model_prob": 0.6207,
+   "edge": 0.0772,
+   "evidence": "Barrow to win",
+   "status": "pending",
+   "result": null,
+   "settled_at": null,
+   "profit": null,
+   "note": null,
+   "role": "main",
+   "stat_line": "Barrow have won 5 of 9 at home; Forest Green Rovers have lost 2 of 8 away."
+  },
+  {
+   "id": "t_8585982_bet_builder_builder",
+   "published_at": "2026-12-14T08:10:28+00:00",
+   "match_id": 8585982,
+   "season_id": 17279,
+   "competition": "England National League",
+   "tier": 1,
+   "home": "Barrow",
+   "away": "Forest Green Rovers",
+   "kickoff": "2026-12-15T19:45:00+00:00",
+   "kickoff_unix": 1797363900,
+   "market": "bet_builder",
+   "selection": [
+    {
+     "market": "1x2",
+     "selection": "home",
+     "line": null
+    },
+    {
+     "market": "btts",
+     "selection": "no",
+     "line": null
+    },
+    {
+     "market": "goals",
+     "selection": "under",
+     "line": 3.5
+    }
+   ],
+   "line": null,
+   "price": 3.74,
+   "model_prob": 0.2677,
+   "edge": 0.0003,
+   "evidence": "Barrow to win + Both teams to score: no + Under 3.5 goals",
+   "status": "pending",
+   "result": null,
+   "settled_at": null,
+   "profit": null,
+   "note": null,
+   "price_source": "model_fair",
+   "role": "builder",
+   "naive_prob": 0.1759,
+   "leg_detail": [
+    {
+     "label": "Barrow to win",
+     "prob": 0.6207,
+     "adds": 1.19
+    },
+    {
+     "label": "Both teams to score: no",
+     "prob": 0.4506,
+     "adds": 1.01
+    },
+    {
+     "label": "Under 3.5 goals",
+     "prob": 0.6289,
+     "adds": 0.63
+    }
+   ],
+   "correlation_effect": 52.2,
+   "stat_line": "Barrow's home games have stayed under 3.5 in 9 of 9, Forest Green Rovers's away games in 5 of 8."
+  },
+  {
+   "id": "t_8557542_btts_no",
+   "published_at": "2026-12-14T08:10:45+00:00",
+   "match_id": 8557542,
+   "season_id": 17144,
+   "competition": "Scotland Championship",
+   "tier": 1,
+   "home": "Dunfermline Athletic",
+   "away": "Greenock Morton",
+   "kickoff": "2026-12-15T19:45:00+00:00",
+   "kickoff_unix": 1797363900,
+   "market": "btts",
+   "selection": "no",
+   "line": null,
+   "price": 1.8,
+   "model_prob": 0.5657,
+   "edge": 0.0101,
+   "evidence": "Both teams to score: no",
+   "status": "pending",
+   "result": null,
+   "settled_at": null,
+   "profit": null,
+   "note": null,
+   "role": "main",
+   "stat_line": "One side has failed to score in 5 of Dunfermline Athletic's 8 at home and 3 of Greenock Morton's 8 away."
+  },
+  {
+   "id": "t_8557542_bet_builder_builder",
+   "published_at": "2026-12-14T08:10:45+00:00",
+   "match_id": 8557542,
+   "season_id": 17144,
+   "competition": "Scotland Championship",
+   "tier": 1,
+   "home": "Dunfermline Athletic",
+   "away": "Greenock Morton",
+   "kickoff": "2026-12-15T19:45:00+00:00",
+   "kickoff_unix": 1797363900,
+   "market": "bet_builder",
+   "selection": [
+    {
+     "market": "1x2",
+     "selection": "home",
+     "line": null
+    },
+    {
+     "market": "btts",
+     "selection": "no",
+     "line": null
+    },
+    {
+     "market": "goals",
+     "selection": "under",
+     "line": 3.5
+    }
+   ],
+   "line": null,
+   "price": 2.78,
+   "model_prob": 0.3598,
+   "edge": 0.0001,
+   "evidence": "Dunfermline Athletic to win + Both teams to score: no + Under 3.5 goals",
+   "status": "pending",
+   "result": null,
+   "settled_at": null,
+   "profit": null,
+   "note": null,
+   "price_source": "model_fair",
+   "role": "builder",
+   "naive_prob": 0.2762,
+   "leg_detail": [
+    {
+     "label": "Dunfermline Athletic to win",
+     "prob": 0.6898,
+     "adds": 0.73
+    },
+    {
+     "label": "Both teams to score: no",
+     "prob": 0.5657,
+     "adds": 0.57
+    },
+    {
+     "label": "Under 3.5 goals",
+     "prob": 0.7078,
+     "adds": 0.49
+    }
+   ],
+   "correlation_effect": 30.3,
+   "stat_line": "Dunfermline Athletic's home games have stayed under 3.5 in 6 of 8, Greenock Morton's away games in 6 of 8."
+  },
+  {
+   "id": "t_8620630_btts_yes",
+   "published_at": "2026-12-14T08:11:13+00:00",
+   "match_id": 8620630,
+   "season_id": 17426,
+   "competition": "Saudi Arabia Professional League",
+   "tier": 2,
+   "home": "Al Ahli",
+   "away": "Al Ittifaq",
+   "kickoff": "2026-12-15T17:30:00+00:00",
+   "kickoff_unix": 1797355800,
+   "market": "btts",
+   "selection": "yes",
+   "line": null,
+   "price": 1.6,
+   "model_prob": 0.6232,
+   "edge": -0.0018,
+   "evidence": "Both teams to score",
+   "status": "pending",
+   "result": null,
+   "settled_at": null,
+   "profit": null,
+   "note": null,
+   "role": "main",
+   "stat_line": "Both teams have scored in 5 of Al Ahli's 7 at home and 2 of Al Ittifaq's 7 away."
+  },
+  {
+   "id": "t_8620630_bet_builder_builder",
+   "published_at": "2026-12-14T08:11:13+00:00",
+   "match_id": 8620630,
+   "season_id": 17426,
+   "competition": "Saudi Arabia Professional League",
+   "tier": 2,
+   "home": "Al Ahli",
+   "away": "Al Ittifaq",
+   "kickoff": "2026-12-15T17:30:00+00:00",
+   "kickoff_unix": 1797355800,
+   "market": "bet_builder",
+   "selection": [
+    {
+     "market": "1x2",
+     "selection": "home",
+     "line": null
+    },
+    {
+     "market": "btts",
+     "selection": "yes",
+     "line": null
+    },
+    {
+     "market": "team_total",
+     "selection": "away_under",
+     "line": 1.5
+    }
+   ],
+   "line": null,
+   "price": 4.21,
+   "model_prob": 0.2377,
+   "edge": 0.0002,
+   "evidence": "Al Ahli to win + Both teams to score + Al Ittifaq under 1.5 goals",
+   "status": "pending",
+   "result": null,
+   "settled_at": null,
+   "profit": null,
+   "note": null,
+   "price_source": "model_fair",
+   "role": "builder",
+   "naive_prob": 0.2571,
+   "leg_detail": [
+    {
+     "label": "Al Ahli to win",
+     "prob": 0.6034,
+     "adds": 1.27
+    },
+    {
+     "label": "Both teams to score",
+     "prob": 0.6232,
+     "adds": 2.23
+    },
+    {
+     "label": "Al Ittifaq under 1.5 goals",
+     "prob": 0.6836,
+     "adds": 1.22
+    }
+   ],
+   "correlation_effect": -7.5,
+   "stat_line": "Al Ahli have won 7 of 7 at home; Al Ittifaq have lost 1 of 7 away."
+  },
+  {
+   "id": "t_8620630_btts_yes",
+   "published_at": "2026-12-14T08:11:13+00:00",
+   "match_id": 8620630,
+   "season_id": 17426,
+   "competition": "Saudi Arabia Professional League",
+   "tier": 2,
+   "home": "Al Ahli",
+   "away": "Al Ittifaq",
+   "kickoff": "2026-12-15T17:30:00+00:00",
+   "kickoff_unix": 1797355800,
+   "market": "btts",
+   "selection": "yes",
+   "line": null,
+   "price": 1.6,
+   "model_prob": 0.6232,
+   "edge": -0.0018,
+   "evidence": "Both teams to score",
+   "status": "pending",
+   "result": null,
+   "settled_at": null,
+   "profit": null,
+   "note": null,
+   "role": "banker",
+   "stat_line": "Both teams have scored in 5 of Al Ahli's 7 at home and 2 of Al Ittifaq's 7 away."
+  },
+  {
+   "id": "t_8620754_goals_3p5_under",
+   "published_at": "2026-12-14T08:11:13+00:00",
+   "match_id": 8620754,
+   "season_id": 17426,
+   "competition": "Saudi Arabia Professional League",
+   "tier": 2,
+   "home": "Al Hazm",
+   "away": "Al Quadisiya",
+   "kickoff": "2026-12-15T14:50:00+00:00",
+   "kickoff_unix": 1797346200,
+   "market": "goals",
+   "selection": "under",
+   "line": 3.5,
+   "price": 1.72,
+   "model_prob": 0.6427,
+   "edge": 0.0613,
+   "evidence": "Under 3.5 goals",
+   "status": "pending",
+   "result": null,
+   "settled_at": null,
+   "profit": null,
+   "note": null,
+   "role": "main",
+   "stat_line": "Al Hazm's home games have stayed under 3.5 in 5 of 7, Al Quadisiya's away games in 4 of 7."
+  },
+  {
+   "id": "t_8620754_bet_builder_builder",
+   "published_at": "2026-12-14T08:11:13+00:00",
+   "match_id": 8620754,
+   "season_id": 17426,
+   "competition": "Saudi Arabia Professional League",
+   "tier": 2,
+   "home": "Al Hazm",
+   "away": "Al Quadisiya",
+   "kickoff": "2026-12-15T14:50:00+00:00",
+   "kickoff_unix": 1797346200,
+   "market": "bet_builder",
+   "selection": [
+    {
+     "market": "1x2",
+     "selection": "away",
+     "line": null
+    },
+    {
+     "market": "goals",
+     "selection": "over",
+     "line": 1.5
+    },
+    {
+     "market": "team_total",
+     "selection": "home_under",
+     "line": 1.5
+    }
+   ],
+   "line": null,
+   "price": 2.64,
+   "model_prob": 0.3792,
+   "edge": 0.0004,
+   "evidence": "Al Quadisiya to win + Over 1.5 goals + Al Hazm under 1.5 goals",
+   "status": "pending",
+   "result": null,
+   "settled_at": null,
+   "profit": null,
+   "note": null,
+   "price_source": "model_fair",
+   "role": "builder",
+   "naive_prob": 0.2925,
+   "leg_detail": [
+    {
+     "label": "Al Quadisiya to win",
+     "prob": 0.5226,
+     "adds": 0.65
+    },
+    {
+     "label": "Over 1.5 goals",
+     "prob": 0.8227,
+     "adds": 0.42
+    },
+    {
+     "label": "Al Hazm under 1.5 goals",
+     "prob": 0.6803,
+     "adds": 0.42
+    }
+   ],
+   "correlation_effect": 29.6,
+   "stat_line": "Al Quadisiya have won 6 of 7 away; Al Hazm have lost 3 of 7 at home."
+  },
+  {
+   "id": "t_8558241_btts_yes",
+   "published_at": "2026-12-14T08:11:15+00:00",
+   "match_id": 8558241,
+   "season_id": 17147,
+   "competition": "Scotland League One",
+   "tier": 2,
+   "home": "Cove Rangers",
+   "away": "East Kilbride",
+   "kickoff": "2026-12-15T19:45:00+00:00",
+   "kickoff_unix": 1797363900,
+   "market": "btts",
+   "selection": "yes",
+   "line": null,
+   "price": 1.54,
+   "model_prob": 0.5662,
+   "edge": -0.0832,
+   "evidence": "Both teams to score",
+   "status": "pending",
+   "result": null,
+   "settled_at": null,
+   "profit": null,
+   "note": null,
+   "role": "main",
+   "stat_line": "Both teams have scored in 3 of Cove Rangers's 8 at home and 4 of East Kilbride's 8 away."
+  },
+  {
+   "id": "t_8558241_bet_builder_builder",
+   "published_at": "2026-12-14T08:11:15+00:00",
+   "match_id": 8558241,
+   "season_id": 17147,
+   "competition": "Scotland League One",
+   "tier": 2,
+   "home": "Cove Rangers",
+   "away": "East Kilbride",
+   "kickoff": "2026-12-15T19:45:00+00:00",
+   "kickoff_unix": 1797363900,
+   "market": "bet_builder",
+   "selection": [
+    {
+     "market": "1x2",
+     "selection": "home",
+     "line": null
+    },
+    {
+     "market": "goals",
+     "selection": "over",
+     "line": 1.5
+    },
+    {
+     "market": "team_total",
+     "selection": "away_under",
+     "line": 1.5
+    }
+   ],
+   "line": null,
+   "price": 3.96,
+   "model_prob": 0.2526,
+   "edge": 0.0001,
+   "evidence": "Cove Rangers to win + Over 1.5 goals + East Kilbride under 1.5 goals",
+   "status": "pending",
+   "result": null,
+   "settled_at": null,
+   "profit": null,
+   "note": null,
+   "price_source": "model_fair",
+   "role": "builder",
+   "naive_prob": 0.1794,
+   "leg_detail": [
+    {
+     "label": "Cove Rangers to win",
+     "prob": 0.3808,
+     "adds": 1.34
+    },
+    {
+     "label": "Over 1.5 goals",
+     "prob": 0.7686,
+     "adds": 0.97
+    },
+    {
+     "label": "East Kilbride under 1.5 goals",
+     "prob": 0.6128,
+     "adds": 0.61
+    }
+   ],
+   "correlation_effect": 40.8,
+   "stat_line": "Cove Rangers's home games have gone over 1.5 in 7 of 8, East Kilbride's away games in 7 of 8."
+  },
+  {
+   "id": "t_8557085_1x2_home",
+   "published_at": "2026-12-14T08:11:17+00:00",
+   "match_id": 8557085,
+   "season_id": 17140,
+   "competition": "Scotland League Two",
+   "tier": 2,
+   "home": "Spartans",
+   "away": "Dumbarton",
+   "kickoff": "2026-12-15T19:45:00+00:00",
+   "kickoff_unix": 1797363900,
+   "market": "1x2",
+   "selection": "home",
+   "line": null,
+   "price": 1.59,
+   "model_prob": 0.6438,
+   "edge": 0.0149,
+   "evidence": "Spartans to win",
+   "status": "pending",
+   "result": null,
+   "settled_at": null,
+   "profit": null,
+   "note": null,
+   "role": "main",
+   "stat_line": "Spartans have won 3 of 8 at home; Dumbarton have lost 6 of 7 away."
+  },
+  {
+   "id": "t_8557085_bet_builder_builder",
+   "published_at": "2026-12-14T08:11:17+00:00",
+   "match_id": 8557085,
+   "season_id": 17140,
+   "competition": "Scotland League Two",
+   "tier": 2,
+   "home": "Spartans",
+   "away": "Dumbarton",
+   "kickoff": "2026-12-15T19:45:00+00:00",
+   "kickoff_unix": 1797363900,
+   "market": "bet_builder",
+   "selection": [
+    {
+     "market": "1x2",
+     "selection": "home",
+     "line": null
+    },
+    {
+     "market": "btts",
+     "selection": "no",
+     "line": null
+    },
+    {
+     "market": "goals",
+     "selection": "under",
+     "line": 3.5
+    }
+   ],
+   "line": null,
+   "price": 3.9,
+   "model_prob": 0.2564,
+   "edge": -0.0,
+   "evidence": "Spartans to win + Both teams to score: no + Under 3.5 goals",
+   "status": "pending",
+   "result": null,
+   "settled_at": null,
+   "profit": null,
+   "note": null,
+   "price_source": "model_fair",
+   "role": "builder",
+   "naive_prob": 0.1646,
+   "leg_detail": [
+    {
+     "label": "Spartans to win",
+     "prob": 0.6438,
+     "adds": 1.16
+    },
+    {
+     "label": "Both teams to score: no",
+     "prob": 0.431,
+     "adds": 1.08
+    },
+    {
+     "label": "Under 3.5 goals",
+     "prob": 0.5932,
+     "adds": 0.78
+    }
+   ],
+   "correlation_effect": 55.8,
+   "stat_line": "Spartans have won 3 of 8 at home; Dumbarton have lost 6 of 7 away."
+  },
+  {
+   "id": "t_8557085_1x2_home",
+   "published_at": "2026-12-14T08:11:17+00:00",
+   "match_id": 8557085,
+   "season_id": 17140,
+   "competition": "Scotland League Two",
+   "tier": 2,
+   "home": "Spartans",
+   "away": "Dumbarton",
+   "kickoff": "2026-12-15T19:45:00+00:00",
+   "kickoff_unix": 1797363900,
+   "market": "1x2",
+   "selection": "home",
+   "line": null,
+   "price": 1.59,
+   "model_prob": 0.6438,
+   "edge": 0.0149,
+   "evidence": "Spartans to win",
+   "status": "pending",
+   "result": null,
+   "settled_at": null,
+   "profit": null,
+   "note": null,
+   "role": "banker",
+   "stat_line": "Spartans have won 3 of 8 at home; Dumbarton have lost 6 of 7 away."
+  },
+  {
+   "id": "t_8585982_goals_2p5_over",
+   "published_at": "2026-12-14T12:12:31+00:00",
+   "match_id": 8585982,
+   "season_id": 17279,
+   "competition": "England National League",
+   "tier": 1,
+   "home": "Barrow",
+   "away": "Forest Green Rovers",
+   "kickoff": "2026-12-15T19:45:00+00:00",
+   "kickoff_unix": 1797363900,
+   "market": "goals",
+   "selection": "over",
+   "line": 2.5,
+   "price": 1.61,
+   "model_prob": 0.5825,
+   "edge": -0.0386,
+   "evidence": "Over 2.5 goals",
+   "status": "pending",
+   "result": null,
+   "settled_at": null,
+   "profit": null,
+   "note": null,
+   "role": "main",
+   "stat_line": "Barrow's home games have gone over 2.5 in 6 of 9, Forest Green Rovers's away games in 4 of 8."
+  }
+ ]
+}

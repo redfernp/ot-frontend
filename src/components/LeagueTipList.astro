@@ -3,7 +3,7 @@
 //
 // Renders the same rows with or without JavaScript: the build picks the day
 // (today in London) and the page, and that slice is what ships in the HTML.
-// Without JS, "Load more tips" is a plain link to /football/page/N/. With JS,
+// Without JS, "Load more tips" is a plain link to /football-1x2-tips/page/N/. With JS,
 // the same link appends the next rows from the prebuilt day fragment instead,
 // and the date rail swaps the whole list via an "ot:datechange" event. Nothing
 // is shipped hidden.
@@ -110,7 +110,7 @@ const unit = (n: number) => `${n} ${n === 1 ? "tip" : "tips"}`;
     }
 
     function pagePath(page) {
-      return page <= 1 ? "/football/" : `/football/page/${page}/`;
+      return page <= 1 ? "/football-1x2-tips/" : `/football-1x2-tips/page/${page}/`;
     }
 
     function ensurePager(section) {
@@ -181,7 +181,7 @@ const unit = (n: number) => `${n} ${n === 1 ? "tip" : "tips"}`;
         // page in place, so keep the href pointing somewhere sensible.
         more.href = date === builtDate
           ? pagePath(Math.floor(shown / size) + 1)
-          : `/football/?date=${date}`;
+          : `/football-1x2-tips/?date=${date}`;
       } else {
         const more = section.querySelector("[data-load-more]");
         if (more) more.hidden = true;

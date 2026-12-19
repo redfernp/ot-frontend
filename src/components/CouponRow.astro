@@ -1,14 +1,18 @@
 ---
+import type { FootballRow } from "@/lib/footballTree";
+import { leagueChoices } from "@/lib/leagueMarkets";
 import type { WpPost } from "@/lib/graphql";
 import { cleanOdds, extractEventDate, extractTime, findBookmakerLink, summarizeTip } from "@/lib/tips";
 import { featuredBookmaker } from "@/lib/bookmakers";
 
 type Props = {
   post: WpPost;
+  football?: FootballRow;
+  picker?: boolean;
   tipDate?: string | null;
 };
 
-const { post, tipDate } = Astro.props;
+const { post, tipDate, football, picker } = Astro.props;
 const href = post.uri || `/${post.slug}/`;
 const summary = summarizeTip(post);
 const bookmakerUrl = findBookmakerLink(post.content);
@@ -45,7 +49,7 @@ function formatKickoff(dateIso?: string) {
     return null;
   }
 
-  return d.toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit", hour12: false });
+  return d.toLocaleTimeString("en-GB", { timeZone:football ? "Europe/London" : undefined, hour: "2-digit", minute: "2-digit", hour12: false });
 }
 
 function formatEventDate(isoDate?: string | null) {
@@ -81,10 +85,12 @@ const pickLabel = summary.tip;
 const pickKey = summary.couponPick; // "H" | "D" | "A" | null
 const odds = cleanOdds(summary.odds);
 const fixture = summary.fixture || post.title || "Football tip";
-const eventDateLabel = formatEventDate(eventDate);
+const eventDateLabel = formatEventDate(football?.day ?? eventDate);
+const choices = football ? leagueChoices(football.fx,pickLabel,odds).slice(0,picker ? 5 : 1) : [];
+
 ---
 
-<article class="coupon-row" data-tip-date={eventDate || undefined}>
+<article class:list={["coupon-row",{"football-row":football}]} data-tip-date={eventDate || undefined}>
   <a class="row-link" href={href}>
     <span class:list={["event-time", { "is-tbc": !kickoffLabel }]}>
       {eventDateLabel && <span class="event-date">{eventDateLabel}</span>}
@@ -94,6 +100,18 @@ const eventDateLabel = formatEventDate(eventDate);
       <strong>{fixture}</strong>
     </span>
 
+    {football ? choices.map(({id,pick}) => (
+      <span class="selection" data-selection={id} hidden={id !== "1x2"}>
+        <span class="pick">
+          <span class="pick-value">{pick?.label ?? "See tip"}</span>
+          {pick?.chance != null && <small>{pick.chance}%</small>}
+        </span>
+        {pick?.odds && <span class="odds">
+          {pick.ours && <small>Our price</small>}
+          <span class="odds-value">{pick.odds}</span>
+        </span>}
+      </span>
+    )) : <>
     {pickLabel ? (
       <span class="pick">
         <span class="pick-label">Tipster pick</span>
@@ -108,16 +126,17 @@ const eventDateLabel = formatEventDate(eventDate);
       <span class:list={["odds-value", { "is-empty": !odds }]}>{odds || "-"}</span>
     </span>
 
+    </>}
     <span class="row-arrow" aria-hidden="true">&rarr;</span>
   </a>
 
-  {bookmakerUrl && odds && (
+  {(football || (bookmakerUrl && odds)) && (
     <a
       class="quick-bet"
       href={featuredBookmaker.offerHref}
-      rel="nofollow sponsored"
+      rel={football ? "nofollow" : "nofollow sponsored"}
       data-affiliate-location="coupon_row_quick_bet"
-      aria-label={`Back ${pickLabel || "this tip"} on ${featuredBookmaker.brand}`}
+      aria-label={football ? `Bet on ${fixture} at ${featuredBookmaker.brand}` : `Back ${pickLabel || "this tip"} on ${featuredBookmaker.brand}`}
     >
       <span>Bet</span>
     </a>
@@ -305,5 +324,16 @@ const eventDateLabel = formatEventDate(eventDate);
   @media (max-width: 440px) {
     .pick-label, .odds-label { display: none; }
     .pick-value, .odds-value { font-size: 0.88rem; }
+  }
+  .selection { display: contents; }
+  .selection[hidden] { display:none; }
+  .football-row .quick-bet { display:flex; }
+  .football-row .pick-value, .football-row .fixture strong { white-space:normal; overflow-wrap:anywhere; }
+  .football-row small { font-size:.78rem; color:var(--ot-muted); }
+  .football-row .event-time .event-date { color:white; }
+  @media (max-width: 560px) {
+    .football-row .row-link { grid-template-columns:56px minmax(0,1fr) auto; gap:.35rem; padding:.65rem .35rem; }
+    .football-row .event-time { min-width:0; white-space:normal; text-align:center; }
+    .football-row .quick-bet { min-width:40px; }
   }
 </style>

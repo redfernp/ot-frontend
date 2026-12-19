@@ -1,4 +1,11 @@
 let goneSetPromise = null;
+let pairPromise;
+
+async function loadPairs(env, origin) {
+  const response = await env.ASSETS.fetch(new URL("/_gone/football-pairs.json",origin));
+  if (!response.ok) throw Error("Pair map unavailable");
+  return response.json();
+}
 
 export async function onRequest(context) {
   const { request, env } = context;
@@ -13,6 +20,21 @@ export async function onRequest(context) {
   }
 
   const path = normalizePath(url.pathname);
+  if (path.endsWith("-free-fixed-odds-tip-football-betting-prediction/")) {
+    try {
+      pairPromise ??= loadPairs(env,url.origin);
+      const map = await pairPromise;
+      const target = map[path];
+      if (target && /^\/[a-z0-9-]+-football-prediction-\d{2}-\d{2}-\d{4}(?:-\d{4})?\/$/.test(target)) {
+        url.pathname = target;
+        return Response.redirect(url.toString(),301);
+      }
+    } catch {
+      pairPromise = null;
+      // Never cache a false 410 during a transient asset failure.
+      return new Response(null,{status:503,headers:{"retry-after":"60"}});
+    }
+  }
   const slug = oneSegmentSlug(url.pathname);
   const goneSet = await loadGoneSet(env, url.origin);
 

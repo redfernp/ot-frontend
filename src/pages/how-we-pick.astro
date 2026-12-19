@@ -1,0 +1,145 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import JsonLd from "@/components/JsonLd.astro";
+import { publicSiteOrigin } from "@/lib/cmsContent";
+import { absoluteUrl, breadcrumbNode } from "@/lib/schema";
+
+const path = "/how-we-pick/";
+const canonical = `${publicSiteOrigin()}${path}`;
+const title = "How We Pick Our Football Tips | OddsTips Methodology";
+const description =
+  "How we use team form, match statistics and available odds to pick football tips, price a bet builder and record the result of every published selection.";
+
+const crumbs = [
+  { label: "Home", href: "/" },
+  { label: "How We Pick" },
+];
+
+const faq = {
+  "@type": "FAQPage",
+  "@id": `${absoluteUrl(path)}#faq`,
+  mainEntity: [
+    {
+      "@type": "Question",
+      name: "How are OddsTips football tips produced?",
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: "We look at recent results, goals scored and conceded, and the available odds. Our main pick covers the match result, double chance, total goals or both teams to score.",
+      },
+    },
+    {
+      "@type": "Question",
+      name: "How are tips settled?",
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: "Automatically, from the official match result, using settlement rules written once and applied to every tip. A tip is written into the ledger before kick-off and updated in place when the result arrives. Nothing is settled by hand, so no tip can quietly disappear after it loses.",
+      },
+    },
+  ],
+};
+---
+
+<BaseLayout title={title} description={description} canonical={canonical}>
+  <JsonLd nodes={[breadcrumbNode(crumbs, path), faq]} />
+
+  <section class="ot-hero">
+    <nav class="ot-crumbs" aria-label="Breadcrumb">
+      {crumbs.map((c, i) => (
+        <span>
+          {c.href ? <a href={c.href}>{c.label}</a> : <span>{c.label}</span>}
+          {i < crumbs.length - 1 && <span aria-hidden="true"> / </span>}
+        </span>
+      ))}
+    </nav>
+    <h1>How We Pick</h1>
+    <p class="ot-sub">
+      How we choose our football tips, what the prices mean and how we record each result.
+    </p>
+  </section>
+
+  <section class="ot-list">
+    <h2 id="pricing">How we price a match</h2>
+    <p>
+      We look at the available odds and the teams' results. For club matches,
+      we show how the hosts have played at home and how the visitors have
+      travelled. For internationals, we show recent results across competitions.
+    </p>
+    <p>
+      Our main tip covers the match result, double chance, total goals or
+      both teams to score. We leave the main tip blank if no selection qualifies.
+    </p>
+    <p>
+      Our price expresses the chance of a selection as decimal odds. For
+      example, a 40% chance gives a price of 2.50. Check the current odds
+      with your bookmaker. Player prices assume the player starts.
+    </p>
+    <h2>How we price a bet builder</h2>
+    <p>
+      We look at which scorelines would win the whole bet. A 2-1 home win
+      lands both a home win and over 2.5 goals. A 1-0 win only lands the first pick.
+      {" "}<a href="/bet-builder-tips/">See today's bet builders</a>.
+    </p>
+    <p>
+      A high score can come with very few corners, and a goalless draw can
+      have plenty. We price one corner pick separately and combine its chance
+      with the chance of your score picks winning together. Two corner picks
+      can depend on each other, so we limit each builder to one.
+    </p>
+  </section>
+
+  <section class="ot-list">
+    <h2>How a tip is recorded and settled</h2>
+    <ol class="ot-steps">
+      <li>
+        The selection is written into the ledger before kick-off, with the
+        market, the price and the estimated chance of winning.
+      </li>
+      <li>
+        After the match, the settlement rule for that market runs against the
+        official result and marks it won, lost or void.
+      </li>
+      <li>
+        The entry is updated in place. It is never deleted, and the record page
+        counts every settled tip rather than a chosen subset.
+      </li>
+      <li>
+        Bet builders count towards the strike rate but not towards profit,
+        because we price those ourselves and a return measured against our own
+        odds would mean nothing.
+      </li>
+    </ol>
+  </section>
+
+  <p>See the results of our published tips in <a href="/our-record/">our settled record</a>.</p>
+
+  <section class="ot-list">
+    <h2>Who writes this, and how we are paid</h2>
+    <p>
+      Tips are published under JP, Chief Editor at
+      OddsTips, who is responsible for what appears on the site.
+    </p>
+    <p>
+      We are paid by bookmakers through affiliate links. If you open an account
+      through a link here we may receive a commission, at no cost to you. That
+      arrangement has no influence on which tips we publish.
+    </p>
+    <p class="ot-note">
+      18+. Please gamble responsibly. Betting tips are opinions, not
+      guarantees, and no tipping method makes losing impossible.
+      {" "}<a href="https://www.begambleaware.org/" rel="nofollow noopener" target="_blank">BeGambleAware.org</a>
+    </p>
+  </section>
+</BaseLayout>
+
+<style>
+  .ot-hero { background: var(--ot-ink); color: #fff; padding: 2rem 1.25rem; border-radius: 8px; }
+  .ot-hero h1 { margin: .5rem 0 .5rem; font-size: clamp(1.9rem, 4vw, 2.6rem); }
+  .ot-sub { margin: 0; max-width: 62ch; opacity: .92; }
+  .ot-crumbs { font-size: .8rem; opacity: .8; }
+  .ot-crumbs a { color: #fff; }
+  .ot-list { margin: 2rem 0; }
+  .ot-list p { max-width: 68ch; }
+  .ot-steps { max-width: 68ch; }
+  .ot-steps li { margin-bottom: .5rem; }
+  .ot-note { font-size: .82rem; color: var(--ot-muted); }
+</style>

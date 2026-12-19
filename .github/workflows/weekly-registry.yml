@@ -1,0 +1,72 @@
+name: Weekly football league registry
+
+on:
+  schedule:
+    - cron: "40 4 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+# Shared by all three writers. Keep queued runs even when a third job arrives.
+concurrency:
+  group: football-engine-data
+  cancel-in-progress: false
+  queue: max
+
+jobs:
+  registry:
+    if: github.ref_type == 'branch'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          # Resolve the current branch tip after waiting for the previous writer.
+          ref: ${{ github.ref_name }}
+          fetch-depth: 0
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.14.3"
+      - name: Weekly football league registry
+        env:
+          FOOTYSTATS_API_KEY: ${{ secrets.FOOTYSTATS_API_KEY }}
+        run: python engine/build_registry.py
+      - name: Publish changed data
+        shell: bash
+        run: |
+          git add -A -- engine/data/leagues.json
+          if git diff --cached --quiet; then
+            echo "No changes to publish."
+            exit 0
+          fi
+          git config user.name "oddstips-bot"
+          git config user.email "oddstips-bot@users.noreply.github.com"
+          python - <<'PY' > "$RUNNER_TEMP/registry-message"
+          import json
+          import subprocess
+
+          def leagues(ref):
+              data = subprocess.check_output(["git", "show", f"{ref}:engine/data/leagues.json"])
+              return {lg["slug"]: lg for lg in json.loads(data)["leagues"]}
+
+          def season(row):
+              year = str(row["current_season_year"])
+              if len(year) == 8:
+                  year = f"{year[:4]}/{year[-2:]}"
+              return f"{year} (ID {row['current_season_id']})"
+
+          before, after = leagues("HEAD"), leagues("")
+          print("Refresh football league registry")
+          print()
+          for slug, league in after.items():
+              previous = before.get(slug)
+              if not previous:
+                  print(f"Added {league['name']}")
+              elif any(previous[k] != league[k] for k in ("current_season_year", "current_season_id")):
+                  print(f"{league['name']} {season(previous)} -> {season(league)}")
+          for slug in sorted(before.keys() - after.keys()):
+              print(f"Removed {before[slug]['name']}")
+          PY
+          git commit -F "$RUNNER_TEMP/registry-message"
+          git pull --rebase origin "$GITHUB_REF"
+          git push origin "HEAD:$GITHUB_REF"

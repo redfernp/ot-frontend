@@ -95,7 +95,7 @@ export function postToWp(post: SnapshotPost): WpPost {
   return {
     id: post.id,
     slug: post.slug,
-    uri: post.uri,
+    uri: post.redirectTo || post.uri,
     title: post.title,
     excerpt: post.excerpt,
     content: post.content,
@@ -159,29 +159,8 @@ export async function getCategory(slug: string, postLimit = 30) {
   const cat = findCategoryBySlug(snapshot, slug);
   if (!cat) return null;
 
-  let posts;
-  if (slug === "international") {
-    // Special case: /football/international/ in WP is paul365's catch-all
-    // for any league outside our main UK ones, so the hierarchy lookup picks
-    // up foreign domestic leagues (League of Ireland, Albania, Andorra...)
-    // alongside actual international fixtures. Restrict to the curated
-    // TRUE_INTERNATIONAL_SLUGS allowlist instead. Posts accessible at their
-    // own sub-category URLs (e.g. /football/international/league-of-ireland-
-    // premier-division/) still resolve via the regular slug match below.
-    const seen = new Set();
-    const pool = [];
-    for (const intlSlug of TRUE_INTERNATIONAL_SLUGS) {
-      const items = postsForCategory(snapshot, intlSlug, postLimit);
-      for (const p of items) {
-        if (seen.has(p.slug)) continue;
-        seen.add(p.slug);
-        pool.push(p);
-      }
-    }
-    posts = pool.map(postToWp);
-  } else {
-    posts = postsForCategory(snapshot, slug, postLimit).map(postToWp);
-  }
+  // The migrated tree places domestic leagues under their own countries.
+  const posts = postsForCategory(snapshot, slug, postLimit).map(postToWp);
 
   return {
     ...categoryToWp(cat),
@@ -189,17 +168,12 @@ export async function getCategory(slug: string, postLimit = 30) {
   };
 }
 
-// Curated allowlist of category slugs that are genuinely international
-// competitions (national teams or continental club tournaments). The "international"
-// parent slug intentionally NOT used: paul365 dumps foreign domestic leagues
-// (Ireland Premier Division, Albania First Division, etc.) under
-// /football/international/*, which would pollute the featured section and the
-// /football/international/ category page with Irish league matches and similar.
-//
-// Add new international competitions here as they appear in the snapshot.
+// National-team competitions featured on the 1x2 page.
 export const TRUE_INTERNATIONAL_SLUGS = [
+  "uefa-european-championship",
+  "uefa-european-championship-qualifiers",
+  "fifa-arab-cup",
   "world-cup",
-  "fifa-club-world-cup",
   "fifa-u20-world-cup",
   "womens-world-cup",
   "africa-world-cup-qualifying",
@@ -234,7 +208,6 @@ export const TRUE_INTERNATIONAL_SLUGS = [
   "america-friendlies",
   "uk-friendlies",
   "friendlies",
-  "elite-club-friendlies",
 ];
 
 export async function getInternationalTips(limit = 6): Promise<WpPost[]> {

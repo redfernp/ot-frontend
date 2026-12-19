@@ -1,10 +1,10 @@
 node_modules/
 dist/
 .astro/
-.env
-.env.local
-.env.production
-.env.staging
+# Local environment files, including named files such as .footystats.env
+*.env
+*.env.*
+!/.env.example
 .DS_Store
 
 # Per-machine preview/launch config; not shared across the team

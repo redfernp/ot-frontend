@@ -23,8 +23,8 @@ export const categorySeoCopy: Record<string, CategorySeoCopy> = {
 <p>Make sure you add OddsTips to your favourites. Hundreds of new tips are added every day to this site, so come back regularly to find the latest top betting tips.</p>
     `.trim(),
   },
-  football: {
-    top: `<p>Looking for today's best Football 1x2 betting tips and predictions? Oddstips covers every major league, cup and international fixture with odds, value angles and accumulator picks. Pick a league below or browse the latest predictions.</p>`,
+  "football-1x2-tips": {
+    top: `<p>Looking for today's best Football 1x2 betting tips and predictions? Oddstips covers every major league, cup and international fixture with odds and accumulator picks. Pick a league below or browse the latest predictions.</p>`,
     bottom: `
 <h2>What Is 1x2 Betting?</h2>
 <p>In football betting, 1x2 is the simplest market around:</p>
@@ -45,8 +45,8 @@ export const categorySeoCopy: Record<string, CategorySeoCopy> = {
 <p>Form and league tables don't always tell the full story. That's where <a href="https://en.wikipedia.org/wiki/Expected_goals" rel="nofollow"><strong>Expected Goals (xG)</strong></a> comes in.</p>
 <ul>
   <li><strong>xG</strong> measures the <em>quality</em> of chances a team creates and concedes.</li>
-  <li>A side with a high xG but poor results may be <em>undervalued</em> by bookies.</li>
-  <li>Sharp bettors use xG to spot mispriced 1x2 odds.</li>
+  <li>A side with high xG but poor results may be missing good chances.</li>
+  <li>Compare each team's xG with the goals they actually scored.</li>
 </ul>
 <p>See our explainer: <a href="/what-is-expected-goals-in-football-betting/">What Is Expected Goals in Football Betting?</a></p>
 
@@ -54,7 +54,7 @@ export const categorySeoCopy: Record<string, CategorySeoCopy> = {
 <p>Here are three simple approaches you can try today:</p>
 <ol>
   <li><strong>Banker Strategy</strong> &ndash; Back short-odds favourites as singles or doubles.</li>
-  <li><strong>Value Hunter</strong> &ndash; Look for teams with higher xG than results suggest.</li>
+  <li><strong>Expected Goals</strong> &ndash; Look for teams with higher xG than results suggest.</li>
   <li><strong>Acca Builder</strong> &ndash; Combine 4 to 6 strong 1x2 picks for big returns.</li>
 </ol>
 <p>Want more angles? Check out our <a href="/beginners-guide-to-football-1x2-betting/">Beginner's Guide to Football 1x2 Betting</a> for step-by-step strategies.</p>

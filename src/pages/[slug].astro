@@ -1,0 +1,1013 @@
+---
+// Match page for the fixtures people search for: every Premier League and
+// Champions League game, plus English clubs in the Europa and Conference.
+//
+// Copy on this page is written for a reader deciding a bet, not for us. It
+// follows problem, agitate, solution: what you are guessing at, what that
+// guess costs, and what is on the page instead. Nothing on it narrates how
+// the site was built or second-guesses its own numbers in front of the
+// reader; caveats that matter are stated once, plainly, and left alone.
+import { fullName, matchTrail } from "@/lib/footballTree";
+import StatsBrief from "@/components/StatsBrief.astro";
+import MarketChance from "@/components/MarketChance.astro";
+import CheckPrice from "@/components/CheckPrice.astro";
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import JsonLd from "@/components/JsonLd.astro";
+import { publicSiteOrigin } from "@/lib/cmsContent";
+import { breadcrumbNode } from "@/lib/schema";
+import { renderOfferLadder, renderOfferSidebar, renderPartnerGrid } from "@/lib/offerLadder";
+import {
+  statPackFixtures, matchSlug, kickoffLabel,
+  type Fixture, type GridLeg,
+} from "@/lib/engineTips";
+
+export function getStaticPaths() {
+  return statPackFixtures().map((fx) => ({
+    params: { slug: matchSlug(fx) },
+    props: { fx },
+  }));
+}
+
+const { fx } = Astro.props as { fx: Fixture };
+const pack = fx.stat_pack!;
+const history = fx.h2h;
+const last = history?.meetings[0];
+const meetingDate = (seconds: number, short = false) => new Date(seconds * 1000)
+  .toLocaleDateString("en-GB", { timeZone: "Europe/London", year: "numeric",
+    month: short ? "short" : "long", day: short ? "numeric" : undefined });
+const counted = (n: number, word: string) => n + " " + word + (n === 1 ? "" : "s");
+const form = pack.sections.flatMap(section => section.rows).find(row => row.label === "Last five (latest first)");
+const results = { W: "Win", D: "Draw", L: "Loss" };
+const path = `/${matchSlug(fx)}/`;
+const canonical = `${publicSiteOrigin()}${path}`;
+const teams = `${fx.home} vs ${fx.away}`;
+const subtitle = "Prediction, Stats & Betting Tips";
+const fullTitle = `${teams} ${subtitle}`;
+const brandedTitle = `${fullTitle} | OddsTips`;
+const title = Array.from(brandedTitle).length < 65 ? brandedTitle : fullTitle;
+
+const headline = fx.tips.find((t) => t.role === "main") ?? null;
+
+const [top, next] = fx.top_scores ?? [];
+const closeScores = top && next && Math.abs(top.p - next.p) <= .020000001;
+const tipPrice = (tip: Fixture["tips"][number]) =>
+  (fx.pricing || tip.price_source === "model_fair" ? tip.price : 1 / tip.model_prob).toFixed(2);
+
+const roleLabel: Record<string, string> = {
+  main: "Main bet",
+  banker: "Banker of the day",
+  builder: "Bet builder",
+};
+
+const description = fx.international
+  ? `${fx.home} v ${fx.away} in the ${fx.competition}. Compare recent international form and the chances behind the bookmaker prices.`
+  : headline
+  ? `${fx.home} v ${fx.away} prediction: ${headline.evidence}. Full stat pack, our probability for every market, and the reasoning behind the pick.`
+  : `${fx.home} v ${fx.away}: full stat pack and our probability for every market.`;
+
+// Group the probability table for display without losing its order.
+const groups: { name: string; rows: Fixture["probabilities"] }[] = [];
+for (const row of fx.probabilities ?? []) {
+  const last = groups[groups.length - 1];
+  if (last && last.name === row.group) last.rows.push(row);
+  else groups.push({ name: row.group, rows: [row] });
+}
+
+const timingMax = Math.max(
+  1,
+  ...[pack.timing.home, pack.timing.away].flatMap((t) =>
+    t ? [...t.scored, ...t.conceded] : [],
+  ),
+);
+
+// Legs grouped for display, in the order the engine emitted them.
+// Stated rather than asserted: the share of the match the printed scorelines
+// actually account for varies with how open the game is.
+const topScoreCover = Math.round(
+  (fx.top_scores ?? []).reduce((t, s) => t + s.p, 0) * 100,
+);
+const legGroups: { name: string; legs: GridLeg[] }[] = [];
+for (const leg of fx.builder?.legs ?? []) {
+  const group = legGroups.find((g) => g.name === leg.group);
+  if (group) group.legs.push(leg);
+  else legGroups.push({ name: leg.group, legs: [leg] });
+}
+
+// Jump links. Every id below already existed on the page; the only thing
+// missing was something pointing at them. Guards mirror each section's own
+// guard, so a link can never target a section this fixture does not render.
+const jumpLinks = ([
+  fx.tips.length > 0
+    && { href: "#tip", label: fx.tips.length > 1 ? "Our tips" : "Our tip" },
+  { href: "#h2h", label: "Head to head" },
+  fx.builder && legGroups.length > 0
+    && { href: "#builder", label: "Bet builder" },
+  { href: "#statpack", label: "Stats" },
+  (pack.timing.home || pack.timing.away)
+    && { href: "#timing", label: "Goal timings" },
+  groups.length > 0 && { href: "#probs", label: fx.international ? "Markets" : "Every market" },
+  groups.length > 0 && fx.top_scores && fx.top_scores.length > 0
+    && { href: "#score", label: "Correct score" },
+  fx.player_props?.rows.length && { href: "#players", label: "Player picks" },
+  fx.profile && fx.profile.length > 0
+    && { href: "#profile", label: "What to expect" },
+] as (false | 0 | undefined | { href: string; label: string })[])
+  .filter(Boolean) as { href: string; label: string }[];
+
+const playerRows = fx.player_props?.rows ?? [];
+const playerMarkets = [...new Set(playerRows.map((row) => row.group))];
+
+const crumbs = await matchTrail(fx);
+---
+
+<BaseLayout title={title} description={description} canonical={canonical}>
+  <JsonLd nodes={[breadcrumbNode(crumbs, path)]} />
+
+  <section class="ot-hero">
+    <nav class="ot-crumbs" aria-label="Breadcrumb">
+      {crumbs.map((c, i) => (
+        <span>
+          {c.href ? <a href={c.href}>{c.label}</a> : <span>{c.label}</span>}
+          {i < crumbs.length - 1 && <span aria-hidden="true"> / </span>}
+        </span>
+      ))}
+    </nav>
+    <h1>{teams} <span class="h1-sub">{subtitle}</span></h1>
+    <p class="ot-sub">{fullName(fx)} &middot; {kickoffLabel(fx.kickoff)}</p>
+  </section>
+
+  {/* Offers placement (plan section 5). Desktop: content column plus a 340px
+      sidebar with all eight partners, top three as full offers with full
+      terms, the other five brand-only. Mobile: one compact brand-only grid
+      under the intro and the full ladder under the content, nothing else.
+      /go/ links here are rel="nofollow" only. */}
+  <div class="ot-match-layout">
+  <div class="ot-match-main">
+
+  {jumpLinks.length > 1 && (
+    <nav class="ot-jump" aria-label="On this page">
+      <ul>
+        {jumpLinks.map((l) => (
+          <li><a href={l.href}>{l.label}</a></li>
+        ))}
+      </ul>
+    </nav>
+  )}
+
+  <section class="ot-list ot-intro">
+    <div class="ot-intro-grid">
+      <div>
+        <h2>In short</h2>
+        <ul class="ot-short">
+          <li>{headline ? (
+            <>Our tip is <strong>{headline.evidence}</strong> with a {Math.round(headline.model_prob * 100)}% chance.</>
+          ) : "We have no main bet for this match."}</li>
+          {fx.international && <li>Prices cover 90 minutes plus stoppage time. Extra time and penalties do not count.</li>}
+          {top && <li>The most likely score is <strong>{top.score}</strong> ({Math.round(top.p * 100)}%){closeScores && (
+            <>{top.p === next.p ? ", level with " : ", just ahead of "}<strong>{next.score}</strong> ({Math.round(next.p * 100)}%)</>
+          )}.</li>}
+          {(headline?.stat_line || fx.intro_stat) && <li>{headline?.stat_line || fx.intro_stat}</li>}
+          {last && <li>Last meeting: {last.home} {last.home_goals}-{last.away_goals} {last.away}, {meetingDate(last.date)}.</li>}
+        </ul>
+      </div>
+
+      <aside class="ot-verdict">
+        {fx.international && (
+          <>
+            <p class="ot-verdict-label">International form</p>
+            <small>Latest first</small>
+            {(["home", "away"] as const).map(side => {
+              const count = pack[side === "home" ? "home_matches" : "away_matches"] ?? 0;
+              return <div class="ot-form">
+                <strong>{fx[side]}</strong>
+                <span class="ot-results">{Array.from(form?.[side] ?? "").map(code => (
+                  <span class={code} title={results[code as keyof typeof results]}>{code}</span>
+                ))}</span>
+                {count < 5 && <small>only {counted(count, "game")} in the last two years</small>}
+              </div>;
+            })}
+          </>
+        )}
+        {fx.expected_goals && <>
+        <p class="ot-verdict-label">Projected score</p>
+        <table class="ot-verdict-score">
+          <tbody>
+            <tr><th scope="row">{fx.home}</th><td>{fx.expected_goals.home}</td></tr>
+            <tr><th scope="row">{fx.away}</th><td>{fx.expected_goals.away}</td></tr>
+          </tbody>
+        </table>
+        </>}
+        {headline && (
+          <div class="ot-verdict-pick">
+            <p class="ot-verdict-label">{roleLabel[headline.role ?? ""] ?? "Our tip"}</p>
+            <p class="ot-verdict-bet">{headline.evidence}</p>
+            <p class="ot-verdict-figs">
+              Our price {tipPrice(headline)}
+              <span> &middot; </span>{Math.round(headline.model_prob * 100)}% chance
+            </p>
+          </div>
+        )}
+      </aside>
+    </div>
+  </section>
+
+  <Fragment set:html={renderPartnerGrid({ location: "match_grid", rel: "nofollow" })} />
+
+  {fx.tips.length > 0 && (
+    <section class="ot-list" aria-labelledby="tip">
+      <h2 id="tip">
+        Our {fx.home} v {fx.away} {fx.tips.length > 1 ? "tips" : "tip"}
+      </h2>
+      <p class="ot-note">For the {kickoffLabel(fx.kickoff)} kick-off.</p>
+      {fx.tips.map((t) => (
+        <div class="ot-tip">
+          <p class="ot-role">{roleLabel[t.role ?? ""] ?? "Tip"}</p>
+          <p class="ot-pick">{t.evidence}</p>
+          <p class="ot-figs">
+            <MarketChance p={t.model_prob} /> &middot; Our price {tipPrice(t)} &middot;{" "}
+            <CheckPrice location="match-tip" />
+          </p>
+          {(t === headline ? fx.card_stat : t.stat_line) && (
+            <p class="ot-stat-line">{t === headline ? fx.card_stat : t.stat_line}</p>
+          )}
+        </div>
+      ))}
+      {fx.tips.some((t) => t.price_source === "model_fair") && (
+        <p class="ot-note">
+          We count bet builders towards our strike rate only.
+        </p>
+      )}
+      {fx.rationale && (
+        <>
+          <h3 id="why">
+            Why we are backing {headline ? headline.evidence : "this bet"}
+          </h3>
+          <p class="ot-rationale">{fx.rationale}</p>
+        </>
+      )}
+    </section>
+  )}
+
+  <section class="ot-list" aria-labelledby="h2h">
+    <h2 id="h2h">{fx.home} v {fx.away} head to head</h2>
+    {!history ? <p>Head-to-head results are unavailable for this match.</p>
+      : !history.total ? <p>These two have not met in our records.</p>
+      : <>
+        <p>{fx.home} {counted(history.home_wins, "win")}, {fx.away} {counted(history.away_wins, "win")},
+          {" "}{counted(history.draws, "draw")} in {counted(history.total, "meeting")}.</p>
+        <ol class="ot-meetings">
+          {history.meetings.map(game => (
+            <li>
+              <time datetime={new Date(game.date * 1000).toISOString()}>{meetingDate(game.date, true)}</time>
+              <span>{game.home_goals > game.away_goals ? <strong>{game.home}</strong> : game.home}</span>
+              <span class="ot-scoreline">{game.home_goals}-{game.away_goals}</span>
+              <span>{game.away_goals > game.home_goals ? <strong>{game.away}</strong> : game.away}</span>
+            </li>
+          ))}
+        </ol>
+        {!fx.international && history.over25 != null &&
+          <p>Over 2.5 goals in {history.over25} of {counted(history.total, "meeting")}.</p>}
+        {!fx.international && history.btts != null &&
+          <p>Both teams scored in {history.btts} of {counted(history.total, "meeting")}.</p>}
+      </>}
+  </section>
+
+  {fx.builder && legGroups.length > 0 && (
+    <section class="ot-list" aria-labelledby="builder">
+      <h2 id="builder">Build your own bet <CheckPrice location="match-builder" /></h2>
+      <p>
+        Tick the legs you fancy to see how likely they are to come in together.
+        {" "}<a href="/how-we-pick/#pricing">How we price a builder</a>
+      </p>
+
+      {fx.builder.examples && fx.builder.examples.length > 0 && (
+        <>
+          <table class="ot-probs ot-examples">
+            <thead>
+              <tr>
+                <th scope="col">Combination</th>
+                <th scope="col">Our chance</th>
+                <th scope="col">Our price</th>
+              </tr>
+            </thead>
+            <tbody>
+              {fx.builder.examples.map((e) => (
+                <tr>
+                  <th scope="row">{e.legs.join(" and ")}</th>
+                  <td><MarketChance p={e.p} /></td>
+                  <td>{e.fair.toFixed(2)}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+
+        </>
+      )}
+
+      <div class="ot-builder">
+        <form class="ot-legs" id="ot-legs">
+          {legGroups.map((g) => (
+            <fieldset>
+              <legend>{g.name}</legend>
+              {g.name === "Corners" && (
+                <label class="ot-leg">
+                  <input type="radio" name="corner" value="" checked />
+                  <span class="ot-leg-name">No corner selection</span>
+                </label>
+              )}
+              {g.legs.map((leg) => (
+                <label class="ot-leg">
+                  {leg.spec.k === "corner"
+                    ? <input type="radio" name="corner" value={leg.id} />
+                    : <input type="checkbox" value={leg.id} />}
+                  <span class="ot-leg-name">{leg.label}</span>
+                  <span class="ot-leg-p">{Math.round(leg.p * 100)}%</span>
+                </label>
+              ))}
+            </fieldset>
+          ))}
+        </form>
+
+        <aside class="ot-slip">
+          <h3>Your bet</h3>
+          <ul class="ot-slip-legs" id="ot-slip-legs"></ul>
+          <p class="ot-slip-empty" id="ot-slip-empty">
+            Nothing picked yet. Tick a leg to start.
+          </p>
+          <div class="ot-slip-out" id="ot-slip-out" aria-live="polite" hidden>
+            <p class="ot-slip-chance" id="ot-slip-chance"></p>
+            <span class="ot-live-bar" aria-hidden="true"><i id="ot-slip-bar"></i></span>
+            <div class="ot-slip-price">
+              <strong id="ot-slip-fair">&ndash;</strong>
+              <span>Our price</span>
+            </div>
+            <p class="ot-slip-vs" id="ot-slip-vs"></p>
+          </div>
+          <p class="ot-slip-warn" id="ot-slip-warn" hidden></p>
+          <button type="button" class="ot-clear" id="ot-clear" hidden>Clear</button>
+        </aside>
+      </div>
+
+      <script
+        is:inline
+        type="application/json"
+        id="ot-builder-data"
+        set:html={JSON.stringify(fx.builder).replace(/</g, "\\u003c")}
+      />
+
+      <noscript>
+        <p class="ot-warn">
+          The builder prices your selection in the page itself, so it needs
+          JavaScript. Our number for each leg on its own is in the table above.
+        </p>
+      </noscript>
+
+      <p class="ot-note">
+        {legGroups.some(g => g.name === "Corners") && (
+          <>You can add one corner selection to your score picks.{" "}</>
+        )}
+        Cards, half-time markets and players are separate picks.
+      </p>
+    </section>
+  )}
+
+  <section class="ot-list" aria-labelledby="statpack">
+    <h2 id="statpack">{fx.home} v {fx.away} stats</h2>
+    {fx.stats_brief?.length ? <StatsBrief items={fx.stats_brief} home={fx.home} away={fx.away} /> : null}
+    <p class="ot-note">{pack.note}</p>
+    {pack.source?.home && (
+      <p class="ot-note">
+        Numbers from {pack.source.home} for {pack.home}
+        {pack.source.away && <> and {pack.source.away} for {pack.away}</>}.
+        A European group is only a few games, so these come from each club's
+        league season, where there is enough of a sample to read.
+      </p>
+    )}
+    {pack.thin_sample && pack.thin_sample.length > 0 && (
+      <p class="ot-warn">
+        {pack.thin_sample.join(" and ")} have played only a handful of games
+        at this venue this season. Read the splits below as a hint rather than
+        a pattern.
+      </p>
+    )}
+
+    {pack.sections.map((sec) => (
+      <>
+      <h3>{sec.title}</h3>
+      <table class="ot-stats">
+        <thead>
+          <tr>
+            <th scope="col">&nbsp;</th>
+            <th scope="col">{pack.home}{!fx.international && " (home)"}</th>
+            <th scope="col">{pack.away}{!fx.international && " (away)"}</th>
+          </tr>
+        </thead>
+        <tbody>
+          {sec.rows.map((r) => (
+            <tr>
+              <th scope="row">{r.label}</th>
+              <td>{r.home ?? "\u2013"}</td>
+              <td>{r.away ?? "\u2013"}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+      </>
+    ))}
+  </section>
+
+  {(pack.timing.home || pack.timing.away) && (
+    <section class="ot-list" aria-labelledby="timing">
+      <h2 id="timing">When {pack.home} and {pack.away} score and concede</h2>
+      <p>
+        When {pack.home} score and concede across their {pack.home_matches}
+        {" "}home games, and {pack.away} across their {pack.away_matches} away
+        games.
+      </p>
+      <div class="ot-timing">
+        {([["home", pack.timing.home, `${pack.home} at home`],
+           ["away", pack.timing.away, `${pack.away} away`]] as const).map(
+          ([, t, label]) => t && (
+            <figure>
+              <figcaption>{label} <span>({t.matches} games)</span></figcaption>
+              <table class="ot-stats ot-timing-table">
+                <thead>
+                  <tr><th scope="col">Minutes</th><th scope="col">Scored</th><th scope="col">Conceded</th></tr>
+                </thead>
+                <tbody>
+                  {t.buckets.map((b, i) => (
+                    <tr>
+                      <th scope="row">{b}</th>
+                      <td>
+                        <span class="ot-bar ot-bar-for"
+                              style={`width:${Math.round((t.scored[i] / timingMax) * 100)}%`}></span>
+                        <span class="ot-bar-n">{t.scored[i]}</span>
+                      </td>
+                      <td>
+                        <span class="ot-bar ot-bar-against"
+                              style={`width:${Math.round((t.conceded[i] / timingMax) * 100)}%`}></span>
+                        <span class="ot-bar-n">{t.conceded[i]}</span>
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </figure>
+          ),
+        )}
+      </div>
+    </section>
+  )}
+
+  {groups.length > 0 && (
+    <section class="ot-list" aria-labelledby="probs">
+      <h2 id="probs">{fx.home} v {fx.away} odds{!fx.international && " for every market"}</h2>
+      {fx.international ? (
+        <p>The bars show the chances implied by the available odds.
+          You can also check how each team has played in recent internationals.</p>
+      ) : <p>
+        The bars show how likely we think each selection is.
+        {" "}<a href="/how-we-pick/#pricing">How we price a market</a>
+      </p>}
+      <div class="ot-prob-grid">
+        {groups.map((g) => (
+          <table class="ot-stats ot-market">
+            <caption><span class="ot-group">{g.name}<CheckPrice location="match-market" /></span></caption>
+            <thead>
+              <tr>
+                <th scope="col">Selection</th>
+                <th scope="col">Our chance</th>
+                <th scope="col">Our price</th>
+              </tr>
+            </thead>
+            <tbody>
+              {g.rows.map((r) => (
+                <tr>
+                  <th scope="row">{r.selection}</th>
+                  <td><MarketChance p={r.prob} /></td>
+                  <td class="ot-fair">{r.prob > 0 ? (r.price ?? 1 / r.prob).toFixed(2) : "N/A"}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        ))}
+      </div>
+      {fx.top_scores && fx.top_scores.length > 0 && (
+        <>
+          <h3 id="score" class="ot-group">{fx.home} v {fx.away} correct score prediction <CheckPrice location="match-score" /></h3>
+          <p>
+            Our most likely scoreline is
+            {" "}<strong>{fx.home} {fx.top_scores[0].score.split("-")[0]}
+            {" "}{fx.away} {fx.top_scores[0].score.split("-")[1]}</strong>, at
+            {" "}{Math.round(fx.top_scores[0].p * 100)}%. The six we rate
+            highest cover {topScoreCover}% of the match between them, leaving
+            {" "}{100 - topScoreCover}% spread across every other result.
+          </p>
+          <table class="ot-probs">
+            <thead>
+              <tr><th scope="col">Score</th><th scope="col">Our chance</th>
+                <th scope="col">Our price</th></tr>
+            </thead>
+            <tbody>
+              {fx.top_scores.map((s) => (
+                <tr>
+                  <th scope="row">
+                    {fx.home} {s.score.split("-")[0]} {fx.away}
+                    {" "}{s.score.split("-")[1]}
+                  </th>
+                  <td><MarketChance p={s.p} /></td>
+                  <td>{(s.price ?? 1 / s.p).toFixed(2)}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </>
+      )}
+    </section>
+  )}
+
+  {fx.player_props && playerMarkets.length > 0 && (
+    <section class="ot-list" aria-labelledby="players">
+      <h2 id="players">Player picks</h2>
+      <p>{fx.player_props.condition}</p>
+      <p class="ot-note">
+        We include players with at least 270 minutes this season. For a starter,
+        we use their average minutes per appearance, with a minimum of 75 and a maximum of 90.
+      </p>
+      {playerMarkets.map((market) => (
+        <details class="ot-players">
+          <summary>{market} <CheckPrice location="match-player" /></summary>
+          <table class="ot-probs" aria-label={market}>
+            <thead>
+              <tr>
+                <th scope="col">Player</th>
+                <th scope="col">Our chance</th>
+                <th scope="col">Our price</th>
+              </tr>
+            </thead>
+            <tbody>
+              {playerRows.filter(row => row.group === market).map(row => (
+                <tr>
+                  <th scope="row">
+                    {row.selection}
+                    <small>{fx[row.side]} &middot; {row.minutes.toLocaleString("en-GB")} min</small>
+                  </th>
+                  <td><MarketChance p={row.prob} /></td>
+                  <td>{row.price?.toFixed(2)}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </details>
+      ))}
+    </section>
+  )}
+
+  {fx.profile && fx.profile.length > 0 && (
+    <section class="ot-list" aria-labelledby="profile">
+      <h2 id="profile">What kind of game to expect</h2>
+      <dl class="ot-profile">
+        {fx.profile.map((row) => row.value && (
+          <>
+            <dt>{row.label}</dt>
+            <dd>{row.value} <span>{row.detail}</span></dd>
+          </>
+        ))}
+      </dl>
+    </section>
+  )}
+
+  <Fragment set:html={renderOfferLadder({
+    heading: "Betting offers from our partners",
+    location: "match_ladder",
+    count: 8,
+    rel: "nofollow",
+    id: "offers",
+  })} />
+
+  <section class="ot-list">
+    {(!fx.international || headline) && <p class="ot-note">
+      Every tip on this page is settled automatically and counted in
+      {" "}<a href="/our-record/">our published record</a>, win or lose.
+      {" "}<a href="/how-we-pick/">How we pick</a> sets out the method and the
+      rules it follows.
+    </p>}
+    <p class="ot-note">
+      18+. Please gamble responsibly.
+      {" "}<a href="https://www.begambleaware.org/" rel="nofollow noopener" target="_blank">BeGambleAware.org</a>
+    </p>
+  </section>
+
+  </div>
+  <aside class="ot-match-side" aria-label="Betting partners">
+    <Fragment set:html={renderOfferSidebar({ location: "match_sidebar", rel: "nofollow" })} />
+  </aside>
+  </div>
+</BaseLayout>
+
+<script>
+  // Marks the jump link for whichever section you are currently reading.
+  // Without it the nav tells you where you can go but never where you are.
+  // Measured against the sticky header line rather than an IntersectionObserver
+  // band: the targets are headings a few dozen pixels tall, and a band thin
+  // enough to be precise is thin enough to miss them entirely.
+  const jump = document.querySelector<HTMLElement>(".ot-jump");
+  if (jump) {
+    const targets: { el: HTMLElement; link: HTMLAnchorElement }[] = [];
+    jump.querySelectorAll<HTMLAnchorElement>("a[href^='#']").forEach((link) => {
+      const el = document.getElementById((link.getAttribute("href") || "").slice(1));
+      if (el) targets.push({ el, link });
+    });
+    if (targets.length) {
+      let current: HTMLAnchorElement | null = null;
+      let queued = false;
+      const update = () => {
+        queued = false;
+        const line = 96; // just below the sticky header
+        let active: HTMLAnchorElement | null = null;
+        for (const t of targets) {
+          if (t.el.getBoundingClientRect().top <= line) active = t.link;
+        }
+        // At the very bottom the last section may never reach the line.
+        if (window.innerHeight + window.scrollY >= document.body.scrollHeight - 4) {
+          active = targets[targets.length - 1].link;
+        }
+        if (active === current) return;
+        if (current) current.removeAttribute("aria-current");
+        if (active) active.setAttribute("aria-current", "true");
+        current = active;
+      };
+      const onScroll = () => {
+        if (queued) return;
+        queued = true;
+        requestAnimationFrame(update);
+      };
+      addEventListener("scroll", onScroll, { passive: true });
+      addEventListener("resize", onScroll, { passive: true });
+      update();
+    }
+  }
+</script>
+
+<script>
+  // Score legs share a joint grid. One optional corner selection is
+  // priced separately from its margin-free market.
+  const node = document.getElementById("ot-builder-data");
+  const form = document.getElementById("ot-legs") as HTMLFormElement | null;
+  const list = document.getElementById("ot-slip-legs");
+  const empty = document.getElementById("ot-slip-empty");
+  const out = document.getElementById("ot-slip-out");
+  const fairEl = document.getElementById("ot-slip-fair");
+  const chanceEl = document.getElementById("ot-slip-chance");
+  const vsEl = document.getElementById("ot-slip-vs");
+  const warnEl = document.getElementById("ot-slip-warn");
+  const clearBtn = document.getElementById("ot-clear");
+
+  type Spec = { k: string; max?: number; v?: string | number; o?: number; n?: number; s?: string };
+  type Leg = { id: string; label: string; slip: string; p: number; spec: Spec };
+
+  if (node && form && list && empty && out && fairEl && chanceEl && vsEl && warnEl && clearBtn) {
+    let data: {
+      size: number; scale: number; grid: number[]; legs: Leg[];
+    } | null = null;
+    try {
+      data = JSON.parse(node.textContent || "null");
+    } catch {
+      data = null;
+    }
+
+    if (data && Array.isArray(data.grid)) {
+      const size = data.size;
+      const cells = data.grid.map((v) => v / data.scale);
+      const mass = cells.reduce((a, b) => a + b, 0) || 1;
+      const byId = new Map<string, Leg>(data.legs.map((l) => [l.id, l]));
+
+      const hit = (sp: Spec, x: number, y: number): boolean => {
+        const total = x + y;
+        switch (sp.k) {
+          case "res": return sp.v === "h" ? x > y : sp.v === "d" ? x === y : x < y;
+          case "dc": return sp.v === "1X" ? x >= y : sp.v === "X2" ? x <= y : x !== y;
+          case "btts": return sp.v ? x > 0 && y > 0 : x === 0 || y === 0;
+          case "tot": return sp.o ? total > (sp.n as number) : total < (sp.n as number);
+          case "margin": return (sp.s === "h" ? x - y : y - x) >= (sp.n as number);
+          case "range": return total >= (sp.n as number) && (sp.max === undefined || total <= sp.max);
+          case "tm": {
+            const g = sp.s === "h" ? x : y;
+            return sp.o ? g > (sp.n as number) : g < (sp.n as number);
+          }
+          case "cs": return sp.s === "h" ? y === 0 : x === 0;
+          case "wtn": return sp.s === "h" ? x > y && y === 0 : y > x && x === 0;
+          default: return false;
+        }
+      };
+
+      const joint = (specs: Spec[]): number => {
+        let sum = 0;
+        for (let x = 0; x < size; x += 1) {
+          for (let y = 0; y < size; y += 1) {
+            let all = true;
+            for (const sp of specs) {
+              if (!hit(sp, x, y)) { all = false; break; }
+            }
+            if (all) sum += cells[x * size + y];
+          }
+        }
+        return sum / mass;
+      };
+
+      const price = (p: number): string => (p > 0 ? (1 / p).toFixed(2) : "\u2013");
+      const pct = (p: number): string =>
+        (p * 100 >= 10 ? Math.round(p * 100).toString() : (p * 100).toFixed(1)) + "%";
+
+      const update = (): void => {
+        const chosen = Array.from(
+          form.querySelectorAll<HTMLInputElement>("input:checked"),
+        ).map((i) => byId.get(i.value)).filter((l): l is Leg => Boolean(l));
+
+        list.textContent = "";
+        for (const leg of chosen) {
+          const li = document.createElement("li");
+          li.textContent = leg.slip;
+          list.appendChild(li);
+        }
+        empty.hidden = chosen.length > 0;
+        clearBtn.hidden = chosen.length === 0;
+        out.hidden = chosen.length === 0;
+        warnEl.hidden = true;
+        if (chosen.length === 0) {
+          fairEl.textContent = "\u2013";
+          chanceEl.textContent = "";
+          vsEl.textContent = "";
+          return;
+        }
+
+        const score = chosen.filter(l => l.spec.k !== "corner");
+        const corner = chosen.find(l => l.spec.k === "corner");
+        const scoreP = score.length === 0 ? 1
+          : score.length === 1 ? score[0].p : joint(score.map(l => l.spec));
+        const p = scoreP * (corner?.p ?? 1);
+
+        if (!(p > 0)) {
+          // Clear the figures as well as hiding them. Leaving the last price
+          // sitting in the DOM behind the message is how a stale number ends
+          // up on screen the next time someone changes this.
+          fairEl.textContent = "\u2013";
+          chanceEl.textContent = "";
+          vsEl.textContent = "";
+          out.hidden = true;
+          warnEl.hidden = false;
+          warnEl.textContent = "Those legs cannot all happen in the same match.";
+          return;
+        }
+
+        fairEl.textContent = price(p);
+        chanceEl.textContent = "We make that " + pct(p) + " likely.";
+        const fill = document.getElementById("ot-slip-bar");
+        if (fill) fill.style.width = (p * 100) + "%";
+
+        if (score.length > 1) {
+          const naive = score.reduce((acc, l) => acc * l.p, 1);
+          const diff = Math.round((naive / scoreP - 1) * 100);
+          vsEl.hidden = false;
+          vsEl.textContent = Math.abs(diff) < 2
+            ? "Multiplying the score legs happens to give about the same answer here."
+            : "The score legs are " + (diff > 0 ? "less" : "more") + " likely to land together than multiplication suggests.";
+        } else {
+          vsEl.hidden = true;
+        }
+      };
+
+      form.addEventListener("change", update);
+      clearBtn.addEventListener("click", () => {
+        form.reset();
+        update();
+      });
+      update();
+    }
+  }
+</script>
+
+<style>
+  .ot-group { display: flex; justify-content: space-between; align-items: baseline; gap: .3rem .75rem; flex-wrap: wrap; }
+  #builder { flex-wrap: wrap; }
+  #builder :global(a), .ot-players summary :global(a) { margin-left: auto; }
+  .ot-players summary :global(a) { float: right; padding: 0; }
+  .ot-players { border-bottom: 1px solid var(--ot-border); }
+  .ot-players summary { padding: .8rem 0; font-weight: 700; cursor: pointer; }
+  .ot-players small { display: block; color: var(--ot-muted); margin-top: .2rem; }
+  .ot-players .ot-probs tr > :nth-child(2) { width: 22%; text-align: right; }
+
+  .ot-form { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+    gap: .35rem; margin-top: .75rem; }
+  .ot-form small { flex-basis: 100%; }
+  .ot-results { display: flex; gap: .2rem; }
+  .ot-results span { display: grid; place-items: center; width: 1.5rem; height: 1.5rem;
+    font-size: .8rem; border-radius: 4px; font-weight: 700; background: #46566a; color: white; }
+  .ot-results .W { background: #106444; }
+  .ot-results .L { background: #a53139; }
+  .ot-meetings { margin: 1rem 0; padding: 0; }
+  .ot-meetings li { display: grid; grid-template-columns: 7rem 1fr auto 1fr; align-items: center;
+    gap: .6rem; padding: .65rem 0; border-bottom: 1px solid var(--ot-border); overflow-wrap: anywhere; }
+  .ot-meetings time { color: var(--ot-muted); font-size: .85rem; }
+  .ot-meetings time + span { text-align: right; }
+  .ot-scoreline { font-variant-numeric: tabular-nums; white-space: nowrap;
+    border-radius: 4px; background: var(--ot-brand-blue-soft); padding: .15rem .55rem; }
+  @media (max-width: 580px) {
+    .ot-meetings li { grid-template-columns: 1fr auto 1fr; gap: .3rem .5rem; }
+    .ot-meetings time { grid-column: 1 / -1; text-align: center; }
+  }
+  .ot-short { padding-left: 1.15rem; line-height: 1.55; max-width: 62ch; }
+  .ot-short li + li { margin-top: .55rem; }
+  .ot-short li::marker { color: var(--ot-green); }
+  .ot-live-bar { display: block; height: .4rem; margin: .25rem 0 .75rem; background: var(--ot-border); }
+  .ot-live-bar i { display: block; height: 100%; background: var(--ot-green); }
+
+  .ot-hero { background: var(--ot-ink); color: #fff; padding: 2rem 1.25rem; border-radius: 8px; }
+  .ot-hero h1 { margin: .5rem 0 .5rem; font-size: clamp(1.6rem, 3.6vw, 2.4rem); }
+  .ot-hero .h1-sub { display: block; margin-top: .35rem; font-size: .44em; font-weight: 400; line-height: 1.35; }
+  .ot-sub { margin: 0; opacity: .92; font-size: .95rem; }
+  .ot-crumbs { font-size: .8rem; opacity: .8; }
+  .ot-crumbs a { color: #fff; }
+  .ot-list { margin: 2rem 0; }
+  /* Every section used to be transparent, borderless and 32px apart, so eight
+     screens of page read as one continuous block. Only the six H2 sections
+     carry aria-labelledby, so this targets them and leaves the intro and the
+     footer note alone. */
+  .ot-list[aria-labelledby] { margin-top: 3.25rem; padding-top: 1.75rem;
+    border-top: 2px solid var(--ot-border-strong); }
+  .ot-list[aria-labelledby] > h2 { display: flex; align-items: center;
+    gap: .6rem; margin: 0 0 .85rem; font-size: clamp(1.35rem, 2.6vw, 1.7rem);
+    line-height: 1.25; }
+  .ot-list[aria-labelledby] > h2::before { content: ""; flex: none; width: 4px;
+    align-self: stretch; min-height: 1.1em; border-radius: 2px;
+    background: var(--ot-gold); }
+  /* The sticky site header is 63px, so an anchor target has to clear it or the
+     heading you jumped to lands underneath it. The ids sit on the headings,
+     not on the sections, so the headings are what needs the margin. */
+  .ot-list h2[id], .ot-list h3[id] { scroll-margin-top: 5.5rem; }
+
+  .ot-jump { margin: 1.25rem 0 0; }
+  .ot-jump ul { display: flex; flex-wrap: wrap; gap: .5rem; list-style: none;
+    margin: 0; padding: 0; }
+  .ot-jump a { display: inline-block; padding: .4rem .75rem; font-size: .85rem;
+    text-decoration: none; color: var(--ot-ink-2); background: var(--ot-surface);
+    border: 1px solid var(--ot-border); border-radius: 999px;
+    transition: border-color .15s ease, color .15s ease, background .15s ease; }
+  .ot-jump a:hover { border-color: var(--ot-ink-2); background: var(--ot-surface-2); }
+  .ot-jump a[aria-current="true"] { background: var(--ot-ink); color: #fff;
+    border-color: var(--ot-ink); }
+  .ot-list p { max-width: 68ch; }
+  .ot-intro { margin-top: 1.5rem; }
+  .ot-intro p { font-size: 1rem; line-height: 1.6; }
+  .ot-lede { font-size: 1.1rem !important; font-weight: 600; }
+  .ot-lede strong { color: var(--ot-green); }
+  /* The copy column was capped at 68ch and the rest of a desktop screen sat
+     empty. The card fills it with the two things a reader came for. */
+  .ot-intro-grid { display: grid; gap: 1.25rem 2rem; align-items: start; }
+  .ot-intro-grid > div p { max-width: 62ch; }
+  .ot-verdict { background: var(--ot-surface); border: 1px solid var(--ot-border);
+    border-left: 4px solid var(--ot-green); border-radius: 8px; padding: 1rem 1.15rem; }
+  .ot-verdict-label { margin: 0; font-size: .72rem !important; letter-spacing: .06em;
+    text-transform: uppercase; color: var(--ot-muted); }
+  .ot-verdict-score { width: 100%; border-collapse: collapse; margin: .35rem 0 0; }
+  .ot-verdict-score th { text-align: left; font-weight: 500; padding: .2rem 0; }
+  .ot-verdict-score td { text-align: right; font-weight: 700; font-size: 1.15rem;
+    font-variant-numeric: tabular-nums; padding: .2rem 0; }
+  .ot-verdict-pick { margin-top: .9rem; padding-top: .85rem;
+    border-top: 1px solid var(--ot-border); }
+  .ot-verdict-bet { margin: .15rem 0 0; font-size: 1.1rem !important;
+    font-weight: 700; color: var(--ot-green); }
+  .ot-verdict-figs { margin: .2rem 0 0; font-size: .85rem !important; color: var(--ot-muted); }
+  @media (min-width: 48rem) {
+    .ot-intro-grid { grid-template-columns: minmax(0, 1fr) minmax(15rem, 19rem); }
+  }
+  .ot-tip { background: var(--ot-surface); border: 1px solid var(--ot-border);
+    border-left: 4px solid var(--ot-green); border-radius: 8px;
+    padding: 1rem 1.15rem; margin-bottom: .75rem; }
+  .ot-role { margin: 0 0 .15rem; font-size: .72rem; letter-spacing: .06em;
+    text-transform: uppercase; color: var(--ot-muted); }
+  .ot-pick { margin: 0; font-size: 1.2rem; font-weight: 700; color: var(--ot-green); }
+  .ot-figs { margin: .25rem 0 0; font-size: .88rem; color: var(--ot-muted); }
+  .ot-stat-line { margin: .6rem 0 0; font-size: .95rem; }
+  .ot-rationale { color: var(--ot-ink-2); }
+  .ot-stats { width: 100%; border-collapse: collapse; margin: 1.25rem 0; font-size: .9rem; }
+  .ot-stats caption { text-align: left; font-weight: 700; padding-bottom: .4rem; }
+  .ot-stats th, .ot-stats td { text-align: left; padding: .45rem .5rem;
+    border-bottom: 1px solid var(--ot-border); }
+  .ot-stats thead th { font-size: .78rem; color: var(--ot-muted); }
+  .ot-stats tbody th { font-weight: 500; }
+  .ot-stats td { text-align: right; font-variant-numeric: tabular-nums; }
+  /* Equal value columns, or the home figure drifts towards the middle of the
+     table while the away figure hugs the edge, which reads as a misalignment. */
+  .ot-stats thead th:nth-child(2), .ot-stats thead th:nth-child(3),
+  .ot-stats tbody td:nth-child(2), .ot-stats tbody td:nth-child(3) { width: 26%; }
+  .ot-stats thead th:nth-child(2), .ot-stats thead th:nth-child(3) { text-align: right; }
+  .ot-timing-table thead th:nth-child(2), .ot-timing-table thead th:nth-child(3),
+  .ot-timing-table tbody td:nth-child(2), .ot-timing-table tbody td:nth-child(3) { width: 38%; }
+  .ot-prob-grid { display: grid; gap: 0 1.5rem;
+    grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); }
+  .ot-prob-grid:has(.ot-market) { grid-template-columns: repeat(auto-fit, minmax(min(100%, 28rem), 1fr)); }
+  .ot-market th, .ot-market td, .ot-probs th, .ot-probs td { overflow-wrap: anywhere; }
+  .ot-stats.ot-market tr > :is(th,td):nth-child(2),
+  .ot-stats.ot-market tr > :is(th,td):nth-child(3) { width: 18%; }
+  .ot-market tr > :last-child, .ot-probs tr > :last-child { width: 26%; text-align: right; }
+  @media (max-width: 34rem) {
+    .ot-list .ot-market :is(th,td), .ot-list .ot-probs :is(th,td) { padding: .5rem .18rem; }
+  }
+  .ot-fair { color: var(--ot-muted); width: 4.5rem; }
+  /* .ot-probs carried no styles at all, so the odds, correct-score and
+     worked-example tables rendered as browser default: no header, no rules,
+     no padding. They are most of what a reader actually looks at. */
+  .ot-probs { width: 100%; border-collapse: collapse; margin: .75rem 0 1.25rem;
+    font-size: .9rem; }
+  .ot-probs caption { text-align: left; font-weight: 700; padding-bottom: .4rem; }
+  .ot-probs th, .ot-probs td { padding: .45rem .5rem; text-align: left;
+    border-bottom: 1px solid var(--ot-border); }
+  .ot-probs thead th { font-size: .72rem; letter-spacing: .05em;
+    text-transform: uppercase; color: var(--ot-muted);
+    background: var(--ot-surface-2); border-bottom: 2px solid var(--ot-border-strong); }
+  .ot-probs tbody th { font-weight: 500; }
+  .ot-probs td { text-align: right; font-variant-numeric: tabular-nums; }
+  .ot-probs tbody tr:hover { background: var(--ot-surface-2); }
+  .ot-probs tbody tr:last-child th, .ot-probs tbody tr:last-child td {
+    border-bottom: 0; }
+  /* The stat tables had rules and padding but a header smaller than its own
+     data, so the column heading read as the quieter thing. */
+  .ot-stats thead th { font-size: .72rem; letter-spacing: .05em;
+    text-transform: uppercase; background: var(--ot-surface-2);
+    border-bottom: 2px solid var(--ot-border-strong); }
+  .ot-stats tbody tr:hover { background: var(--ot-surface-2); }
+  .ot-timing { display: grid; gap: 0 1.5rem;
+    grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr)); }
+  .ot-timing figure { margin: 0; }
+  .ot-timing figcaption { font-weight: 700; margin-top: 1rem; }
+  .ot-timing figcaption span { font-weight: 400; color: var(--ot-muted); font-size: .8rem; }
+  .ot-timing-table td { text-align: left; white-space: nowrap; }
+  .ot-bar { display: inline-block; height: .6rem; border-radius: 2px;
+    vertical-align: middle; min-width: 1px; }
+  .ot-bar-for { background: var(--ot-green); }
+  .ot-bar-against { background: var(--ot-danger); }
+  .ot-bar-n { font-size: .78rem; color: var(--ot-muted); margin-left: .35rem;
+    font-variant-numeric: tabular-nums; }
+  .ot-profile { display: grid; grid-template-columns: max-content 1fr;
+    gap: .35rem 1rem; max-width: 50rem; }
+  .ot-profile dt { font-weight: 700; }
+  .ot-profile dd { margin: 0; }
+  .ot-profile dd span { color: var(--ot-muted); font-size: .82rem; }
+  .ot-builder { display: grid; gap: 1.5rem; align-items: start; }
+  .ot-legs { display: grid; gap: 1rem; margin: 0;
+    grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); }
+  .ot-legs fieldset { border: 1px solid var(--ot-border); border-radius: 8px;
+    padding: .5rem .75rem .7rem; margin: 0; min-width: 0; }
+  .ot-legs legend { font-size: .72rem; letter-spacing: .06em; padding: 0 .3rem;
+    text-transform: uppercase; color: var(--ot-muted); }
+  .ot-leg { display: flex; align-items: center; gap: .5rem; cursor: pointer;
+    padding: .28rem 0; font-size: .9rem; }
+  .ot-leg input { flex: none; }
+  .ot-leg-name { flex: 1; min-width: 0; }
+  .ot-leg-p { color: var(--ot-muted); font-size: .8rem; font-variant-numeric: tabular-nums; }
+  /* On a narrow screen the slip goes above the legs and sticks there, so the
+     price is still on screen while you are ticking things below it. */
+  .ot-slip { order: -1; position: sticky; top: .5rem; z-index: 2;
+    background: var(--ot-surface); border: 1px solid var(--ot-border);
+    border-left: 4px solid var(--ot-green); border-radius: 8px; padding: 1rem 1.15rem; }
+  .ot-slip h3 { margin: 0 0 .5rem; font-size: 1rem; }
+  .ot-slip-legs { margin: 0 0 .75rem; padding-left: 1.1rem; font-size: .9rem; }
+  .ot-slip-legs li { margin: .15rem 0; }
+  .ot-slip-empty { margin: 0; font-size: .88rem; color: var(--ot-muted); }
+  .ot-slip-price strong { display: block; line-height: 1.1; font-size: 2rem;
+    font-weight: 700; color: var(--ot-green); font-variant-numeric: tabular-nums; }
+  .ot-slip-price span { font-size: .72rem; letter-spacing: .05em;
+    text-transform: uppercase; color: var(--ot-muted); }
+  .ot-slip-chance { margin: .5rem 0 0; font-size: .9rem; }
+  .ot-slip-vs { margin: .5rem 0 0; font-size: .82rem; color: var(--ot-muted); }
+  .ot-slip-warn { margin: 0; font-size: .9rem; color: var(--ot-danger); }
+  .ot-examples { margin-top: .75rem; }
+  .ot-examples th[scope="row"] { font-weight: 600; }
+  .ot-clear { margin-top: .85rem; background: none; font: inherit; font-size: .82rem;
+    border: 1px solid var(--ot-border); border-radius: 6px; padding: .35rem .7rem;
+    cursor: pointer; color: var(--ot-ink-2); }
+  .ot-clear:hover { border-color: var(--ot-ink-2); }
+  @media (min-width: 52rem) {
+    .ot-builder { grid-template-columns: minmax(0, 2fr) minmax(15rem, 1fr); }
+    .ot-slip { order: 0; top: 1rem; }
+  }
+  .ot-note { font-size: .82rem; color: var(--ot-muted); }
+  /* Offers layout. Below 64rem: one column, the sidebar is hidden and the
+     compact partner grid plus the full ladder carry the partners. From 64rem:
+     content column plus a 340px sidebar; at a 1440 viewport main is 1168px
+     wide, so the content column is 1168 - 340 - 28 = 800px. 64rem rather
+     than the tip pages' 880px, because below it the builder and intro card
+     get too narrow beside a 340px column. */
+  .ot-match-side { display: none; }
+  :global(#offers), :global(#offers .ot-ladder__row) { scroll-margin-top: 5.5rem; }
+  @media (min-width: 64rem) {
+    .ot-match-layout { display: grid; grid-template-columns: minmax(0, 1fr) 340px;
+      gap: 1.75rem; align-items: start; }
+    .ot-match-side { display: block; margin-top: 1.25rem; }
+    .ot-match-main :global(.ot-partners) { display: none; }
+  }
+  .ot-warn { background: var(--ot-surface); border: 1px solid var(--ot-border);
+    border-left: 4px solid var(--ot-danger); border-radius: 6px; padding: .75rem 1rem;
+    font-size: .88rem; }
+</style>

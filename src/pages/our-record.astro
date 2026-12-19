@@ -1,0 +1,149 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import JsonLd from "@/components/JsonLd.astro";
+import { publicSiteOrigin } from "@/lib/cmsContent";
+import { absoluteUrl, breadcrumbNode } from "@/lib/schema";
+import { liveRecord, ledgerStart, settledTips } from "@/lib/engineTips";
+
+const path = "/our-record/";
+const canonical = `${publicSiteOrigin()}${path}`;
+const title = "Our Record | Every OddsTips Bet, Settled and Published";
+const description =
+  "Every tip we publish is settled and counted, win or lose. See the latest results, strike rate, stakes and profit or loss for published football tips.";
+
+const live = liveRecord();
+const start = ledgerStart();
+const settled = settledTips(40);
+const dayLabel = (iso: string) =>
+  new Date(`${iso}T00:00:00Z`).toLocaleDateString("en-GB", {
+    day: "numeric", month: "long", year: "numeric", timeZone: "UTC",
+  });
+
+const crumbs = [
+  { label: "Home", href: "/" },
+  { label: "Our Record" },
+];
+
+const faq = {
+  "@type": "FAQPage",
+  "@id": `${absoluteUrl(path)}#faq`,
+  mainEntity: [
+    {
+      "@type": "Question",
+      name: "Which tips count towards the record?",
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: "We count every published football tip once it has been settled. Bet builders count towards the strike rate only. We calculate profit or loss for the other tips using a one-unit stake at the published odds.",
+      },
+    },
+  ],
+};
+---
+
+<BaseLayout title={title} description={description} canonical={canonical}>
+  <JsonLd nodes={[breadcrumbNode(crumbs, path), faq]} />
+
+  <section class="ot-hero">
+    <nav class="ot-crumbs" aria-label="Breadcrumb">
+      {crumbs.map((c, i) => (
+        <span>
+          {c.href ? <a href={c.href}>{c.label}</a> : <span>{c.label}</span>}
+          {i < crumbs.length - 1 && <span aria-hidden="true"> / </span>}
+        </span>
+      ))}
+    </nav>
+    <h1>Our Record</h1>
+    <p class="ot-sub">
+      We count every published football tip once it has been settled, win or lose.
+    </p>
+  </section>
+
+  <section class="ot-list" aria-labelledby="live">
+    <h2 id="live">Live record</h2>
+    <p>
+      Tips that actually appeared on this site{start && <>, from {dayLabel(start)} onwards</>}.
+      This table only grows. Nothing is edited once a result is in.
+    </p>
+    {live && live.overall.settled > 0 ? (
+      <>
+        <div class="ot-record">
+          <div><strong>{live.overall.settled}</strong><span>bets settled</span></div>
+          <div><strong>{live.overall.strike_rate}%</strong><span>strike rate</span></div>
+          <div><strong>{live.overall.staked.toFixed(0)}</strong><span>units staked</span></div>
+          <div class={live.overall.profit >= 0 ? "ot-up" : "ot-down"}>
+            <strong>{live.overall.profit > 0 ? "+" : ""}{live.overall.profit.toFixed(2)}</strong>
+            <span>units profit</span>
+          </div>
+          <div class={(live.overall.roi ?? 0) >= 0 ? "ot-up" : "ot-down"}>
+            <strong>{live.overall.roi}%</strong><span>return</span>
+          </div>
+        </div>
+        {settled.length > 0 && (
+          <table class="ot-settled">
+            <caption>The last {settled.length} settled tips, newest first</caption>
+            <thead>
+              <tr><th>Fixture</th><th>Tip</th><th>Price</th><th>Result</th></tr>
+            </thead>
+            <tbody>
+              {settled.map((t) => (
+                <tr>
+                  <td>{t.home} v {t.away}</td>
+                  <td>{t.evidence}</td>
+                  <td>{t.price_source === "model_fair" ? "Our price " + t.price.toFixed(2) : t.price.toFixed(2)}</td>
+                  <td class={t.result === "won" ? "ot-up" : t.result === "lost" ? "ot-down" : ""}>
+                    {t.result}
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        )}
+      </>
+    ) : (
+      <p class="ot-empty">
+        The public ledger opened{start && <> on {dayLabel(start)}</>} and no tip has been
+        settled yet. Results will appear here after the first settlement.
+      </p>
+    )}
+    <p class="ot-note">
+      Level stakes, one unit a tip, decimal prices, settled at the price we
+      published. Bet builders count towards the strike rate but not towards
+      profit, because we price those ourselves and a return calculated against
+      our own odds would mean nothing.
+    </p>
+  </section>
+
+  <section class="ot-list">
+    <p>Read <a href="/how-we-pick/">how we pick and settle our tips</a>.</p>
+    <p class="ot-note">
+      18+. Please gamble responsibly. Never bet more than you can afford to
+      lose. <a href="https://www.begambleaware.org/" rel="nofollow noopener" target="_blank">BeGambleAware.org</a>
+    </p>
+  </section>
+</BaseLayout>
+
+<style>
+  .ot-hero { background: var(--ot-ink); color: #fff; padding: 2rem 1.25rem; border-radius: 8px; }
+  .ot-hero h1 { margin: .5rem 0 .5rem; font-size: clamp(1.9rem, 4vw, 2.6rem); }
+  .ot-sub { margin: 0; max-width: 62ch; opacity: .92; }
+  .ot-crumbs { font-size: .8rem; opacity: .8; }
+  .ot-crumbs a { color: #fff; }
+  .ot-list { margin: 2rem 0; }
+  .ot-list p { max-width: 68ch; }
+  .ot-record { display: grid; grid-template-columns: repeat(auto-fit, minmax(7.5rem, 1fr));
+    gap: .75rem; margin: 1rem 0; }
+  .ot-record div { background: var(--ot-surface); border: 1px solid var(--ot-border);
+    border-radius: 8px; padding: 1rem; text-align: center; }
+  .ot-record strong { display: block; font-size: 1.5rem; }
+  .ot-record span { font-size: .78rem; color: var(--ot-muted); }
+  .ot-up { color: var(--ot-green); }
+  .ot-down { color: var(--ot-danger); }
+  .ot-settled { width: 100%; border-collapse: collapse; margin: 1.25rem 0; font-size: .9rem; }
+  .ot-settled caption { text-align: left; font-size: .82rem; color: var(--ot-muted);
+    padding-bottom: .4rem; }
+  .ot-settled th, .ot-settled td { text-align: left; padding: .5rem;
+    border-bottom: 1px solid var(--ot-border); }
+  .ot-note { font-size: .82rem; color: var(--ot-muted); }
+  .ot-empty { background: var(--ot-surface); border: 1px solid var(--ot-border);
+    border-radius: 8px; padding: 1rem; }
+</style>
