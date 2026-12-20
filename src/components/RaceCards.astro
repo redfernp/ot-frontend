@@ -1,0 +1,241 @@
+---
+// Full race cards in the tissue page design (signed off by Paul, tissue_page.py):
+// course tabs, filters, one card per race in time order, runners ranked by our
+// chance, power bars for form, connections and conditions. Rendered as static
+// HTML so every runner is in the page source; the filters only hide rows.
+import {
+  type Race, GOING, RACE_TYPE, raceAnchor, dec, isVoid, coursePath, courseName,
+} from "@/lib/racing";
+
+type Props = { races: Race[]; tabs?: boolean; linkCourses?: boolean };
+const { races, tabs = true, linkCourses = true } = Astro.props;
+
+const results = races.some((r) => r.cards.some((x) => x.finish && x.finish !== "Void"));
+const firstTime = (c: string) => races.find((r) => r.course === c)?.time ?? "";
+const courses = [...new Set(races.map((r) => r.course))].sort((a, b) => (firstTime(a) < firstTime(b) ? -1 : 1));
+const types = [...new Set(races.map((r) => RACE_TYPE[r.type ?? ""] || r.type || ""))].filter(Boolean).sort();
+const runners = races.reduce((n, r) => n + r.cards.length, 0);
+const bars = [0, 1, 2, 3, 4];
+const meta = (r: Race) =>
+  [RACE_TYPE[r.type ?? ""] || r.type, r.class ? `Class ${r.class}` : "", GOING[r.going ?? ""] || r.going, `${r.cards.length} runners`]
+    .filter(Boolean).join(" · ");
+const winner = (r: Race) => r.cards.find((x) => x.finish === "1");
+---
+
+<div class="rc" data-results={results ? "1" : "0"}>
+  <div class="rc-bar">
+    {tabs && courses.length > 1 && (
+      <div class="rc-tabs" role="group" aria-label="Course">
+        <button type="button" class="rc-tab" data-c="all" aria-pressed="true">All courses<span>{races.length}</span></button>
+        {courses.map((c) => (
+          <button type="button" class="rc-tab" data-c={c} aria-pressed="false">
+            {c}<span>{races.filter((r) => r.course === c).length}</span>
+          </button>
+        ))}
+      </div>
+    )}
+    <div class="rc-filters">
+      <label><input type="checkbox" data-f="top" /> Top rated only</label>
+      {types.length > 1 && (
+        <label>Race type
+          <select data-f="type"><option value="all">All types</option>{types.map((t) => <option value={t}>{t}</option>)}</select>
+        </label>
+      )}
+      <label>Handicaps
+        <select data-f="hcp"><option value="all">All races</option><option value="no">Non-handicaps</option><option value="yes">Handicaps</option></select>
+      </label>
+      {[["form", "Form"], ["conn", "Connections"], ["cond", "Conditions"]].map(([k, label]) => (
+        <label>{label}
+          <select data-f={k}><option value="0">Any</option>{[2, 3, 4, 5].map((n) => <option value={n}>{n}+ bars</option>)}</select>
+        </label>
+      ))}
+      <input type="search" data-f="q" placeholder="Find a horse" aria-label="Find a horse" />
+      <span class="rc-count" aria-live="polite">{runners} runners in {races.length} races</span>
+    </div>
+  </div>
+
+  <div class="rc-races">
+    {races.map((r) => {
+      const w = winner(r);
+      return (
+        <article class="rc-race" id={raceAnchor(r)} data-c={r.course} data-type={RACE_TYPE[r.type ?? ""] || r.type || ""} data-hcp={r.handicap ? "yes" : "no"}>
+          <header>
+            <div class="rc-time">{r.time}</div>
+            <div>
+              <h3 class="rc-head">
+                {linkCourses
+                  ? <a class="rc-course" href={coursePath(r.course_id)}>{r.course}</a>
+                  : <span class="rc-course">{r.course}</span>}{" "}
+                <span class="rc-title">{r.race}</span>
+              </h3>
+            </div>
+            <div class="rc-meta">{meta(r)}</div>
+            {results && (isVoid(r)
+              ? <div class="rc-winner">Void race</div>
+              : w && <div class="rc-winner">Won by <b>{w.horse}</b>, our {w.rank === 1 ? "top rated" : `number ${w.rank}`}</div>)}
+          </header>
+          <div class="rc-scroll">
+            <table>
+              <thead>
+                <tr>
+                  <th class="l" scope="col">#</th><th class="l" scope="col">Horse</th>
+                  <th scope="col">Form</th><th scope="col">Conn</th><th scope="col">Cond</th>
+                  <th scope="col">Our %</th><th scope="col">Tissue</th><th scope="col">Fcst SP</th>
+                  {results && <th scope="col">Fin</th>}
+                </tr>
+              </thead>
+              <tbody>
+                {r.cards.map((x) => (
+                  <tr
+                    class:list={[x.rank === 1 && "top", x.finish === "1" && "won"]}
+                    data-rank={x.rank} data-horse={x.horse.toLowerCase()}
+                    data-form={x.power.form ?? 0} data-conn={x.power.connections ?? 0} data-cond={x.power.conditions ?? 0}
+                  >
+                    <td class="l rk">{x.rank}</td>
+                    <td class="l horse">
+                      {x.cloth && <span class="cloth">{x.cloth}</span>}
+                      <span class="name">{x.horse}</span>
+                      {x.rank === 1 && <span class="tag">Top rated</span>}
+                      {(x.jockey || x.trainer) && <span class="conn">{[x.jockey, x.trainer].filter(Boolean).join(" / ")}</span>}
+                    </td>
+                    {[x.power.form, x.power.connections, x.power.conditions].map((n) => (
+                      <td>
+                        <span class="bars" role="img" aria-label={`${n ?? 0} of 5`}>
+                          {bars.map((i) => <i class={i < (n ?? 0) ? "on" : ""} />)}
+                        </span>
+                      </td>
+                    ))}
+                    <td class="pct">{x.chance == null ? "" : `${Number(x.chance).toFixed(1)}%`}</td>
+                    <td><span class="price">{x.tissueFrac}</span><span class="dec">{dec(x.tissue)}</span></td>
+                    <td>
+                      {x.forecastFrac
+                        ? <><span class="fc">{x.forecastFrac}</span><span class="dec">{dec(x.forecast)}</span></>
+                        : <span class="dec">Unquoted</span>}
+                    </td>
+                    {results && <td class="fin">{x.finish}</td>}
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </article>
+      );
+    })}
+    <div class="rc-empty" hidden>No runners match these filters. Lower the bar settings or clear the search.</div>
+  </div>
+
+  <div class="rc-key">
+    <span><b>Tissue:</b> our price, fractional with decimal below</span>
+    <span><b>Fcst SP:</b> the forecast starting price</span>
+    <span><b>Our %:</b> the chance behind our price</span>
+    <span><b>Bars:</b> how the horse rates on form, connections and conditions, 1 to 5</span>
+  </div>
+</div>
+
+<script>
+  function setup(root: HTMLElement) {
+    const q = (s: string) => root.querySelector<HTMLInputElement & HTMLSelectElement>(`[data-f="${s}"]`);
+    let course = "all";
+    const render = () => {
+      const top = !!q("top")?.checked;
+      const type = q("type")?.value ?? "all";
+      const hcp = q("hcp")?.value ?? "all";
+      const fm = +(q("form")?.value ?? 0), cm = +(q("conn")?.value ?? 0), dm = +(q("cond")?.value ?? 0);
+      const text = (q("q")?.value ?? "").trim().toLowerCase();
+      let nRaces = 0, nRunners = 0;
+      root.querySelectorAll<HTMLElement>(".rc-race").forEach((race) => {
+        const raceOk = (course === "all" || race.dataset.c === course) && (type === "all" || race.dataset.type === type) &&
+          (hcp === "all" || race.dataset.hcp === hcp);
+        let shown = 0;
+        race.querySelectorAll<HTMLElement>("tbody tr").forEach((tr) => {
+          const d = tr.dataset;
+          const ok = raceOk && (!top || d.rank === "1") && +(d.form ?? 0) >= fm && +(d.conn ?? 0) >= cm && +(d.cond ?? 0) >= dm &&
+            (!text || (d.horse ?? "").includes(text));
+          tr.hidden = !ok;
+          if (ok) shown++;
+        });
+        race.hidden = shown === 0;
+        if (shown) { nRaces++; nRunners += shown; }
+      });
+      const empty = root.querySelector<HTMLElement>(".rc-empty");
+      if (empty) empty.hidden = nRaces > 0;
+      const count = root.querySelector(".rc-count");
+      if (count) count.textContent = `${nRunners} runners in ${nRaces} races`;
+    };
+    root.querySelector(".rc-tabs")?.addEventListener("click", (e) => {
+      const b = (e.target as HTMLElement).closest<HTMLButtonElement>(".rc-tab");
+      if (!b) return;
+      course = b.dataset.c ?? "all";
+      root.querySelectorAll(".rc-tab").forEach((t) => t.setAttribute("aria-pressed", String(t === b)));
+      render();
+    });
+    root.querySelectorAll("select[data-f], input[type=checkbox][data-f]").forEach((el) => el.addEventListener("change", render));
+    q("q")?.addEventListener("input", render);
+  }
+  document.querySelectorAll<HTMLElement>(".rc").forEach(setup);
+</script>
+
+<style>
+  .rc { --rc-turf: var(--ot-green, #1d6b44); --rc-soft: color-mix(in srgb, var(--rc-turf) 10%, transparent);
+    --rc-line: var(--ot-border, #dfe5dd); --rc-muted: var(--ot-muted, #5f6b63); --rc-card: var(--ot-surface, #fff);
+    --rc-off: color-mix(in srgb, var(--rc-muted) 25%, transparent); }
+  .rc-bar { position: sticky; top: 0; z-index: 2; background: var(--ot-bg, #fff); padding-block: .6rem;
+    display: grid; gap: .6rem; border-bottom: 1px solid var(--rc-line); margin-bottom: 1rem; }
+  .rc-tabs { display: flex; gap: .4rem; overflow-x: auto; scrollbar-width: thin; padding-bottom: 2px; }
+  .rc-tab { font: 600 .92rem/1 inherit; white-space: nowrap; padding: .5rem .75rem; border-radius: 6px; min-height: 2.25rem;
+    border: 1px solid var(--rc-line); background: var(--rc-card); color: inherit; cursor: pointer; }
+  .rc-tab span { color: var(--rc-muted); font-weight: 500; margin-left: .35rem; }
+  .rc-tab[aria-pressed="true"] { background: var(--rc-turf); border-color: var(--rc-turf); color: #fff; }
+  .rc-tab[aria-pressed="true"] span { color: inherit; opacity: .85; }
+  .rc-filters { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1rem; font-size: .88rem; }
+  .rc-filters label { display: inline-flex; align-items: center; gap: .35rem; }
+  .rc-filters select, .rc-filters input[type=search] { font: inherit; padding: .3rem .5rem; border-radius: 6px;
+    border: 1px solid var(--rc-line); background: var(--rc-card); color: inherit; }
+  .rc-filters input[type=search] { width: 12em; max-width: 100%; }
+  .rc-count { color: var(--rc-muted); margin-left: auto; }
+  .rc :focus-visible { outline: 2px solid var(--rc-turf); outline-offset: 2px; }
+  .rc-races { display: grid; gap: .9rem; }
+  .rc-race { background: var(--rc-card); border: 1px solid var(--rc-line); border-radius: 8px; overflow: hidden; scroll-margin-top: 7rem; }
+  .rc-race > header { display: grid; grid-template-columns: auto 1fr; gap: 2px .9rem; padding: .75rem .9rem .6rem; align-items: baseline; }
+  .rc-time { font-weight: 800; font-size: 1.6rem; line-height: 1; color: var(--rc-turf); grid-row: span 2; font-variant-numeric: tabular-nums; }
+  .rc-head { margin: 0; font-size: 1rem; font-weight: 400; line-height: 1.3; }
+  .rc-course { font-weight: 800; text-transform: uppercase; letter-spacing: .02em; color: inherit; }
+  a.rc-course { text-decoration: underline; text-decoration-color: var(--rc-line); text-underline-offset: 3px; }
+  .rc-title { font-size: .9rem; }
+  .rc-meta, .rc-winner { grid-column: 2; color: var(--rc-muted); font-size: .82rem; }
+  .rc-winner { color: inherit; }
+  .rc-winner b { color: var(--rc-turf); }
+  .rc-scroll { overflow-x: auto; }
+  .rc table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; }
+  .rc th { font-size: .72rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--rc-muted);
+    text-align: right; padding: .4rem .6rem; border-block: 1px solid var(--rc-line); white-space: nowrap; }
+  .rc td { padding: .45rem .6rem; border-bottom: 1px solid var(--rc-line); text-align: right; white-space: nowrap; vertical-align: middle; }
+  .rc tbody tr:last-child td { border-bottom: 0; }
+  .rc th.l, .rc td.l { text-align: left; }
+  .rc td.rk { color: var(--rc-muted); width: 1.5em; }
+  .rc td.horse { white-space: normal; min-width: 11em; }
+  .rc .name { font-weight: 700; }
+  .rc .tag { margin-left: .5rem; font-size: .68rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--rc-turf); }
+  .rc .cloth { display: inline-block; min-width: 1.6em; margin-right: .4rem; text-align: center; font-size: .72rem; line-height: 1.6;
+    border: 1px solid var(--rc-line); border-radius: 3px; color: var(--rc-muted); }
+  .rc .conn { display: block; color: var(--rc-muted); font-size: .78rem; }
+  .rc tr.top td { background: var(--rc-soft); }
+  .rc tr.won td.fin { color: var(--rc-turf); font-weight: 800; }
+  .rc .pct { color: var(--rc-muted); }
+  .rc .price { font-weight: 800; font-size: 1.05rem; }
+  .rc .fc { font-weight: 600; }
+  .rc .dec { display: block; font-size: .72rem; color: var(--rc-muted); }
+  .rc td.fin { font-weight: 700; }
+  .rc .bars { display: inline-flex; gap: 2px; align-items: flex-end; height: 15px; }
+  .rc .bars i { width: 5px; background: var(--rc-off); border-radius: 1px; }
+  .rc .bars i:nth-child(1) { height: 5px } .rc .bars i:nth-child(2) { height: 7.5px } .rc .bars i:nth-child(3) { height: 10px }
+  .rc .bars i:nth-child(4) { height: 12.5px } .rc .bars i:nth-child(5) { height: 15px }
+  .rc .bars i.on { background: var(--rc-turf); }
+  .rc-empty { padding: 1.75rem; text-align: center; color: var(--rc-muted); border: 1px dashed var(--rc-line); border-radius: 8px; }
+  .rc-key { display: flex; flex-wrap: wrap; gap: .4rem 1.1rem; color: var(--rc-muted); font-size: .8rem; margin-top: 1rem; }
+  [hidden] { display: none !important; }
+  @media (max-width: 560px) {
+    .rc-time { font-size: 1.35rem; } .rc .conn { display: none; } .rc th, .rc td { padding-inline: .4rem; }
+  }
+  @media (prefers-reduced-motion: no-preference) { .rc-tab { transition: background .15s, color .15s; } }
+</style>

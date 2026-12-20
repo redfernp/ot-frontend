@@ -1,0 +1,227 @@
+---
+// OddsTips horse racing hub: the full tissue race cards for the day (plan step 6,
+// tissue/CLOUDFLARE-APP-PLAN.md). Full cards live on OddsTips only, never EveryTip
+// (trade mark). Copy keeps the workings private: no weights, no method, no
+// Dark Horses rule, no "value".
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import JsonLd from "@/components/JsonLd.astro";
+import RaceCards from "@/components/RaceCards.astro";
+import { publicSiteOrigin } from "@/lib/cmsContent";
+import { absoluteUrl, breadcrumbNode } from "@/lib/schema";
+import { renderOfferLadder } from "@/lib/offerLadder";
+import {
+  featuredDay, lastResults, racingCourses, topRated, topRatedRecord, raceAnchor, coursePath, longDate, dec, isVoid,
+} from "@/lib/racing";
+
+const path = "/horse-racing-tips/";
+const canonical = `${publicSiteOrigin()}${path}`;
+const title = "Horse Racing Tips Today | Full Racecards with Our Prices";
+const description =
+  "Free horse racing tips for every UK and Irish race today. Our price for every runner, the top rated in each race, and how our picks did yesterday.";
+
+const day = await featuredDay();
+const results = await lastResults(day.date);
+const allCourses = (await racingCourses()).sort((a, b) => a.course.localeCompare(b.course));
+const todayIds = new Set(day.races.map((r) => r.course_id));
+const record = results ? topRatedRecord(results.races) : null;
+const pct = (n: number, d: number) => (d ? Math.round((100 * n) / d) : 0);
+const when = day.isToday ? "today" : `on ${longDate(day.date)}`;
+const runners = day.races.reduce((n, r) => n + r.cards.length, 0);
+
+const crumbs = [{ label: "Home", href: "/" }, { label: "Horse Racing Tips" }];
+
+const faqs = [
+  {
+    q: "What is a tissue price?",
+    a: "A tissue is the price we think each horse should be, worked out before the betting market forms. If a horse is bigger than our tissue with the bookmakers, we think it has a better chance than the price suggests.",
+  },
+  {
+    q: "What does top rated mean?",
+    a: "The top rated is the horse with the highest chance in our ratings for that race. It is marked in green on every card and listed at the top of the page.",
+  },
+  {
+    q: "What do the bars show?",
+    a: "Each runner gets three scores from 1 to 5: recent form, connections (jockey and trainer) and race conditions (distance and going). Five bars is the best in the race.",
+  },
+  {
+    q: "When are the racecards published?",
+    a: "Every morning, once the day's declarations and forecast prices are in. Results are added after racing, and the record for our top rated is updated with them.",
+  },
+];
+const faqNode = {
+  "@type": "FAQPage",
+  "@id": `${absoluteUrl(path)}#faq`,
+  mainEntity: faqs.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
+};
+---
+
+<BaseLayout title={title} description={description} canonical={canonical}>
+  <JsonLd nodes={[breadcrumbNode(crumbs, path), faqNode]} />
+
+  <section class="ot-hero">
+    <nav class="ot-crumbs" aria-label="Breadcrumb">
+      {crumbs.map((c, i) => (
+        <span>
+          {c.href ? <a href={c.href}>{c.label}</a> : <span>{c.label}</span>}
+          {i < crumbs.length - 1 && <span aria-hidden="true"> / </span>}
+        </span>
+      ))}
+    </nav>
+    <h1>Horse Racing Tips Today</h1>
+    <p class="ot-sub">
+      Our price for every runner in every UK and Irish race, with the top rated in each race marked.
+      Filter the cards by course, race type, or how a horse rates on form, connections and conditions.
+    </p>
+    {day.races.length > 0 && (
+      <p class="ot-stats">
+        <span><b>{day.races.length}</b> races</span>
+        <span><b>{runners}</b> runners</span>
+        <span><b>{todayIds.size}</b> courses</span>
+        <span>{longDate(day.date)}</span>
+      </p>
+    )}
+  </section>
+
+  {!day.isToday && day.races.length > 0 && (
+    <p class="ot-notice">
+      Today's racecards are not up yet. They go up each morning. Below are the latest cards we published, for {longDate(day.date)}.
+    </p>
+  )}
+
+  {day.races.length === 0 ? (
+    <p class="ot-notice">Today's racecards are not up yet. They go up each morning, once the declarations are in.</p>
+  ) : (
+    <>
+      <section class="ot-block" aria-labelledby="top-rated">
+        <h2 id="top-rated">Top rated in every race {when}</h2>
+        <div class="ot-scroll">
+          <table class="ot-table">
+            <thead>
+              <tr><th scope="col">Time</th><th scope="col">Course</th><th scope="col">Top rated</th><th scope="col" class="r">Our price</th><th scope="col" class="r">Fcst SP</th></tr>
+            </thead>
+            <tbody>
+              {day.races.map((r) => {
+                const t = topRated(r);
+                return (
+                  <tr>
+                    <td class="t">{r.time}</td>
+                    <td><a href={coursePath(r.course_id)}>{r.course}</a></td>
+                    <td><a href={`#${raceAnchor(r)}`}><b>{t?.horse}</b></a></td>
+                    <td class="r"><b>{t?.tissueFrac}</b> <span class="d">{dec(t?.tissue ?? null)}</span></td>
+                    <td class="r">{t?.forecastFrac ?? "Unquoted"}</td>
+                  </tr>
+                );
+              })}
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="ot-block" aria-labelledby="racecards">
+        <h2 id="racecards">{day.isToday ? "Today's racecards" : `Racecards for ${longDate(day.date)}`}</h2>
+        <RaceCards races={day.races} />
+      </section>
+    </>
+  )}
+
+  {results && record && record.selections > 0 && (
+    <section class="ot-block" aria-labelledby="results">
+      <h2 id="results">How our top rated did on {longDate(results.date)}</h2>
+      <div class="ot-record">
+        <div><strong>{record.selections}</strong><span>selections</span></div>
+        <div><strong>{record.won}</strong><span>won ({pct(record.won, record.selections)}%)</span></div>
+        <div><strong>{record.placed}</strong><span>placed ({pct(record.placed, record.selections)}%)</span></div>
+      </div>
+      <div class="ot-scroll">
+        <table class="ot-table">
+          <thead>
+            <tr><th scope="col">Time</th><th scope="col">Course</th><th scope="col">Top rated</th><th scope="col" class="r">Our price</th><th scope="col" class="r">Finished</th><th scope="col">Winner</th></tr>
+          </thead>
+          <tbody>
+            {results.races.map((r) => {
+              const t = topRated(r);
+              const w = r.cards.find((x) => x.finish === "1");
+              return (
+                <tr class:list={[t?.finish === "1" && "won"]}>
+                  <td class="t">{r.time}</td>
+                  <td><a href={coursePath(r.course_id)}>{r.course}</a></td>
+                  <td><b>{t?.horse}</b></td>
+                  <td class="r">{t?.tissueFrac}</td>
+                  <td class="r">{isVoid(r) ? "Void" : t?.finish ?? ""}</td>
+                  <td>{isVoid(r) ? "" : w?.horse ?? ""}</td>
+                </tr>
+              );
+            })}
+          </tbody>
+        </table>
+      </div>
+      <p class="ot-note">Placed means in the each-way places for that race. Void races are left out of the record.</p>
+    </section>
+  )}
+
+  <Fragment set:html={renderOfferLadder({ heading: "Today's top betting offers for the racing", location: "racing_hub" })} />
+
+  <section class="ot-block" aria-labelledby="courses">
+    <h2 id="courses">Tips by racecourse</h2>
+    {todayIds.size > 0 && (
+      <p class="ot-chips">
+        <span class="ot-chips-label">Racing {when}:</span>
+        {allCourses.filter((c) => todayIds.has(c.course_id)).map((c) => <a class="ot-chip" href={coursePath(c.course_id)}>{c.course}</a>)}
+      </p>
+    )}
+    <ul class="ot-courses">
+      {allCourses.map((c) => <li><a href={coursePath(c.course_id)}>{c.course} tips</a></li>)}
+    </ul>
+  </section>
+
+  <section class="ot-block" aria-labelledby="faq">
+    <h2 id="faq">How to read our racecards</h2>
+    {faqs.map((f) => (
+      <>
+        <h3>{f.q}</h3>
+        <p>{f.a}</p>
+      </>
+    ))}
+    <p class="ot-note">
+      18+. Ratings and prices are our opinion, not a guarantee. Please bet only what you can afford to lose.
+      See <a href="/safer-gambling/">safer gambling</a>.
+    </p>
+  </section>
+</BaseLayout>
+
+<style>
+  .ot-hero { background: var(--ot-ink); color: #fff; padding: 2rem 1.25rem; border-radius: 8px; }
+  .ot-hero h1 { margin: .5rem 0 .5rem; font-size: clamp(1.9rem, 4vw, 2.6rem); }
+  .ot-sub { margin: 0; max-width: 64ch; opacity: .92; }
+  .ot-crumbs { font-size: .8rem; opacity: .8; }
+  .ot-crumbs a { color: #fff; }
+  .ot-stats { display: flex; flex-wrap: wrap; gap: .25rem 1.1rem; margin: .9rem 0 0; font-size: .9rem; opacity: .92; }
+  .ot-stats b { font-size: 1.15rem; }
+  .ot-notice { margin: 1.25rem 0 0; padding: .75rem 1rem; border-radius: 8px; background: var(--ot-brand-orange-soft, #fff3e6); }
+  .ot-block { margin: 2rem 0; }
+  .ot-block h2 { margin: 0 0 .75rem; }
+  .ot-block h3 { margin: 1.1rem 0 .3rem; font-size: 1.02rem; }
+  .ot-block p { margin: 0 0 .6rem; max-width: 72ch; }
+  .ot-scroll { overflow-x: auto; }
+  .ot-table { width: 100%; border-collapse: collapse; font-size: .9rem; font-variant-numeric: tabular-nums; background: var(--ot-surface); }
+  .ot-table th, .ot-table td { text-align: left; padding: .5rem .6rem; border-bottom: 1px solid var(--ot-border); white-space: nowrap; }
+  .ot-table th { font-size: .72rem; letter-spacing: .06em; text-transform: uppercase; color: var(--ot-muted); }
+  .ot-table .r { text-align: right; }
+  .ot-table .t { font-weight: 700; }
+  .ot-table .d { color: var(--ot-muted); font-size: .78rem; }
+  .ot-table tr.won td { background: color-mix(in srgb, var(--ot-green) 10%, transparent); }
+  .ot-record { display: grid; grid-template-columns: repeat(auto-fit, minmax(8rem, 1fr)); gap: .75rem; margin-bottom: 1rem; }
+  .ot-record div { background: var(--ot-surface); border: 1px solid var(--ot-border); border-radius: 8px; padding: 1rem; text-align: center; }
+  .ot-record strong { display: block; font-size: 1.5rem; }
+  .ot-record span { font-size: .8rem; color: var(--ot-muted); }
+  .ot-note { font-size: .82rem; color: var(--ot-muted); }
+  .ot-chips { display: flex; flex-wrap: wrap; gap: .4rem; align-items: center; }
+  .ot-chips-label { font-weight: 700; margin-right: .25rem; }
+  .ot-chip { padding: .35rem .7rem; border: 1px solid var(--ot-border); border-radius: 999px; background: var(--ot-surface); text-decoration: none; }
+  .ot-courses { list-style: none; padding: 0; margin: 1rem 0 0; columns: 4 10rem; column-gap: 1.5rem; font-size: .9rem; }
+  .ot-courses li { padding: .2rem 0; break-inside: avoid; }
+  @media (max-width: 560px) {
+    .ot-table th, .ot-table td { padding-inline: .35rem; }
+    .ot-table .d, #top-rated + .ot-scroll th:nth-child(5), #top-rated + .ot-scroll td:nth-child(5) { display: none; }
+  }
+</style>
