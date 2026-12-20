@@ -659,11 +659,11 @@
    "model_prob": 0.5998,
    "edge": -0.0538,
    "evidence": "Both teams to score",
-   "status": "pending",
-   "result": null,
-   "settled_at": null,
-   "profit": null,
-   "note": null,
+   "status": "settled",
+   "result": "lost",
+   "settled_at": "2026-12-20T05:06:04+00:00",
+   "profit": -1.0,
+   "note": "FT 3-0",
    "role": "main",
    "stat_line": "Both teams scored in 7 of FC Barcelona's 9 home games. Both teams scored in 7 of Real Sociedad's 8 away games.",
    "line_history": {
@@ -674,7 +674,15 @@
      "books": 5,
      "fair_price": 1.6578498293515356
     },
-    "model_before_anchor": 0.656144868284902
+    "model_before_anchor": 0.656144868284902,
+    "settlement": {
+     "observed_at": "2026-12-20T05:06:05+00:00",
+     "quote": 1.53,
+     "books": 5,
+     "fair_price": 1.651476793248945
+    },
+    "quote_clv_pct": 0.0,
+    "fair_price_clv_pct": 0.385899
    }
   },
   {
@@ -711,11 +719,11 @@
    "model_prob": 0.3908,
    "edge": 0.0002,
    "evidence": "FC Barcelona to win + Both teams to score + Over 3.5 goals",
-   "status": "pending",
-   "result": null,
-   "settled_at": null,
+   "status": "settled",
+   "result": "lost",
+   "settled_at": "2026-12-20T05:06:04+00:00",
    "profit": null,
-   "note": null,
+   "note": "FT 3-0",
    "price_source": "model_fair",
    "role": "builder",
    "naive_prob": 0.3163,
@@ -757,6 +765,26 @@
       "probabilities": [
        0.18796068796068796,
        0.812039312039312
+      ]
+     }
+    },
+    "settlement": {
+     "observed_at": "2026-12-20T05:06:05+00:00",
+     "quote": null,
+     "books": 0,
+     "FT Result": {
+      "books": 14,
+      "probabilities": [
+       0.8292346666750796,
+       0.10170582352440113,
+       0.0690595098005193
+      ]
+     },
+     "Goals Over/Under": {
+      "books": 4,
+      "probabilities": [
+       0.18816326530612243,
+       0.8118367346938776
       ]
      }
     }
