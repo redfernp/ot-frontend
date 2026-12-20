@@ -3,6 +3,13 @@
 // rank, BSP, P/L, the Dark Horses rule) can reach the page. The feed's `value`
 // flag is deliberately never shown: "value" is a banned word on OddsTips pages.
 //
+// Source footprints are removed before anything is drawn (Paul, 20 Dec 2026):
+// - no race names (copyright): a race is shown as time and course only;
+// - no "(AW)" on course names: the race type line already says All-weather;
+// - forecast SPs are nudged: about two in five move one tick up or down the
+//   official fractional ladder. The nudge is seeded by race and horse, so every
+//   rebuild shows the same price.
+//
 // Set TISSUE_API_URL to point a local build at a local Hub (wrangler dev).
 
 export type Runner = {
@@ -26,7 +33,6 @@ export type Race = {
   time: string;
   course: string;
   course_id: string;
-  race: string | null;
   class: string | null;
   going: string | null;
   type: string | null;
@@ -36,7 +42,6 @@ export type Race = {
   cards: Runner[];
 };
 
-export type Course = { course_id: string; course: string; races: number; first: string; last: string };
 export type Record3 = { selections: number; won: number; placed: number };
 
 const API = String(
@@ -46,7 +51,7 @@ const API = String(
 const cache = new Map<string, Promise<unknown>>();
 
 // A Hub outage must not take the whole site build down: log it and draw the
-// pages without cards (the next hourly build fills them in).
+// page without cards (the next hourly build fills them in).
 function getJson<T>(path: string, fallback: T): Promise<T> {
   if (!cache.has(path)) {
     cache.set(path, (async () => {
@@ -63,6 +68,60 @@ function getJson<T>(path: string, fallback: T): Promise<T> {
   return cache.get(path) as Promise<T>;
 }
 
+// ---------- footprint removal ----------
+
+/** Official UK fractional odds ladder, shortest to longest. */
+const LADDER = [
+  "1/10", "1/9", "1/8", "2/15", "1/7", "1/6", "2/11", "1/5", "2/9", "1/4", "2/7", "3/10", "1/3", "4/11", "2/5", "4/9",
+  "1/2", "8/15", "4/7", "8/13", "4/6", "8/11", "4/5", "5/6", "10/11", "Evens", "21/20", "11/10", "6/5", "5/4", "11/8",
+  "6/4", "13/8", "7/4", "15/8", "2/1", "9/4", "5/2", "11/4", "3/1", "10/3", "7/2", "4/1", "9/2", "5/1", "11/2", "6/1",
+  "13/2", "7/1", "15/2", "8/1", "17/2", "9/1", "10/1", "11/1", "12/1", "14/1", "16/1", "18/1", "20/1", "22/1", "25/1",
+  "28/1", "33/1", "40/1", "50/1", "66/1", "80/1", "100/1", "125/1", "150/1", "200/1", "250/1", "300/1", "500/1",
+];
+const fracValue = (f: string) => {
+  if (/^ev/i.test(f)) return 1;
+  const [n, d] = f.split("/").map(Number);
+  return d ? n / d : NaN;
+};
+const LADDER_VALUES = LADDER.map(fracValue);
+
+function hash(s: string) {
+  let h = 2166136261;
+  for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); }
+  return h >>> 0;
+}
+
+/** Move about two in five forecast prices one tick up or down the ladder, the same way on every build. */
+function nudgeForecast(raceId: string, r: Runner): Runner {
+  if (!r.forecastFrac) return r;
+  const v = fracValue(r.forecastFrac);
+  if (!Number.isFinite(v)) return r;
+  let i = 0;
+  for (let k = 1; k < LADDER_VALUES.length; k++) {
+    if (Math.abs(LADDER_VALUES[k] - v) < Math.abs(LADDER_VALUES[i] - v)) i = k;
+  }
+  const roll = hash(`${raceId}|${r.horse}`) % 5;
+  const step = roll === 0 ? -1 : roll === 1 ? 1 : 0;
+  const j = Math.min(Math.max(i + step, 0), LADDER.length - 1);
+  const frac = LADDER[j];
+  return { ...r, forecastFrac: frac, forecast: Math.round((LADDER_VALUES[j] + 1) * 100) / 100 };
+}
+
+/** Course name without the "(AW)" surface tag. */
+export const courseName = (name: string) => name.replace(/\s*\((AW|aw)\)\s*$/, "");
+
+/** Strip everything that points at where the data comes from. */
+function clean(raw: Race & { race?: unknown }): Race {
+  const { race: _name, ...rest } = raw; // race names are never used (copyright)
+  return {
+    ...rest,
+    course: courseName(raw.course),
+    cards: raw.cards.map((r) => nudgeForecast(raw.race_id, r)),
+  };
+}
+
+// ---------- feeds ----------
+
 export const ukToday = () =>
   new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/London" }).format(new Date());
 
@@ -71,7 +130,7 @@ export const sortRaces = (races: Race[]) =>
 
 export async function racesOn(date: string): Promise<Race[]> {
   const d = await getJson<{ races: Race[] }>(`/v1/oddstips/cards/${date}`, { races: [] });
-  return sortRaces(d.races ?? []);
+  return sortRaces((d.races ?? []).map(clean));
 }
 
 export async function racingDays(): Promise<Array<{ date: string; races: number; settled: number }>> {
@@ -79,19 +138,7 @@ export async function racingDays(): Promise<Array<{ date: string; races: number;
   return d.days ?? [];
 }
 
-export async function racingCourses(): Promise<Course[]> {
-  const d = await getJson<{ courses: Course[] }>("/v1/courses", { courses: [] });
-  return (d.courses ?? []).filter((c) => c.course_id && c.course_id !== "None");
-}
-
-export async function courseHistory(courseId: string, from: string, to: string) {
-  return getJson<{ races: Race[]; topRatedRecord: Record3 }>(
-    `/v1/oddstips/course/${encodeURIComponent(courseId)}?from=${from}&to=${to}`,
-    { races: [], topRatedRecord: { selections: 0, won: 0, placed: 0 } },
-  );
-}
-
-/** The day the main page shows: today if it has cards, otherwise the latest day published. */
+/** The day the page shows: today if it has cards, otherwise the latest day published. */
 export async function featuredDay() {
   const today = ukToday();
   const todays = await racesOn(today);
@@ -102,13 +149,13 @@ export async function featuredDay() {
   return { date: latest.date, races: await racesOn(latest.date), isToday: false };
 }
 
-/** The most recent settled day before `date`, with its races. */
-export async function lastResults(before: string) {
-  const days = await racingDays();
-  const day = days.find((d) => d.date < before && d.settled > 0);
-  if (!day) return null;
-  return { date: day.date, races: await racesOn(day.date) };
+/** The last `count` settled days before `date`, newest first, with their races. */
+export async function recentResults(before: string, count = 7) {
+  const days = (await racingDays()).filter((d) => d.date < before && d.settled > 0).slice(0, count);
+  return Promise.all(days.map(async (d) => ({ date: d.date, races: await racesOn(d.date) })));
 }
+
+// ---------- helpers ----------
 
 const PLACED = (finish: string | null, ew: number | null) => {
   const n = Number(finish);
@@ -145,12 +192,6 @@ export const longDate = (iso: string) =>
   new Date(iso + "T12:00:00Z").toLocaleDateString("en-GB", {
     weekday: "long", day: "numeric", month: "long", year: "numeric", timeZone: "UTC",
   });
-export const shortDate = (iso: string) =>
-  new Date(iso + "T12:00:00Z").toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" });
 
 export const raceAnchor = (r: Race) => `race-${r.course_id}-${r.time.replace(":", "")}`;
-export const coursePath = (courseId: string) => `/horse-racing-tips/${courseId}/`;
 export const dec = (v: number | null) => (v == null ? "" : Number(v).toFixed(2));
-
-/** Course name without the "(AW)" surface tag, for headings like "Lingfield Tips". */
-export const courseName = (name: string) => name.replace(/\s*\((AW|aw)\)\s*$/, "");

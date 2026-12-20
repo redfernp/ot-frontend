@@ -3,12 +3,10 @@
 // course tabs, filters, one card per race in time order, runners ranked by our
 // chance, power bars for form, connections and conditions. Rendered as static
 // HTML so every runner is in the page source; the filters only hide rows.
-import {
-  type Race, GOING, RACE_TYPE, raceAnchor, dec, isVoid, coursePath, courseName,
-} from "@/lib/racing";
+import { type Race, GOING, RACE_TYPE, raceAnchor, dec, isVoid } from "@/lib/racing";
 
-type Props = { races: Race[]; tabs?: boolean; linkCourses?: boolean };
-const { races, tabs = true, linkCourses = true } = Astro.props;
+type Props = { races: Race[]; tabs?: boolean };
+const { races, tabs = true } = Astro.props;
 
 const results = races.some((r) => r.cards.some((x) => x.finish && x.finish !== "Void"));
 const firstTime = (c: string) => races.find((r) => r.course === c)?.time ?? "";
@@ -35,7 +33,7 @@ const winner = (r: Race) => r.cards.find((x) => x.finish === "1");
       </div>
     )}
     <div class="rc-filters">
-      <label><input type="checkbox" data-f="top" /> Top rated only</label>
+      <label class="rc-toprated"><input type="checkbox" data-f="top" /> <span>Top rated only</span></label>
       {types.length > 1 && (
         <label>Race type
           <select data-f="type"><option value="all">All types</option>{types.map((t) => <option value={t}>{t}</option>)}</select>
@@ -62,12 +60,7 @@ const winner = (r: Race) => r.cards.find((x) => x.finish === "1");
           <header>
             <div class="rc-time">{r.time}</div>
             <div>
-              <h3 class="rc-head">
-                {linkCourses
-                  ? <a class="rc-course" href={coursePath(r.course_id)}>{r.course}</a>
-                  : <span class="rc-course">{r.course}</span>}{" "}
-                <span class="rc-title">{r.race}</span>
-              </h3>
+              <h3 class="rc-head"><span class="rc-course">{r.course}</span></h3>
             </div>
             <div class="rc-meta">{meta(r)}</div>
             {results && (isVoid(r)
@@ -128,7 +121,7 @@ const winner = (r: Race) => r.cards.find((x) => x.finish === "1");
     <span><b>Tissue:</b> our price, fractional with decimal below</span>
     <span><b>Fcst SP:</b> the forecast starting price</span>
     <span><b>Our %:</b> the chance behind our price</span>
-    <span><b>Bars:</b> how the horse rates on form, connections and conditions, 1 to 5</span>
+    <span><b>Bars:</b> how the horse rates on recent form, connections (trainer, jockey and owner) and today's conditions, 1 to 5</span>
   </div>
 </div>
 
@@ -198,10 +191,13 @@ const winner = (r: Race) => r.cards.find((x) => x.finish === "1");
   .rc-race { background: var(--rc-card); border: 1px solid var(--rc-line); border-radius: 8px; overflow: hidden; scroll-margin-top: 7rem; }
   .rc-race > header { display: grid; grid-template-columns: auto 1fr; gap: 2px .9rem; padding: .75rem .9rem .6rem; align-items: baseline; }
   .rc-time { font-weight: 800; font-size: 1.6rem; line-height: 1; color: var(--rc-turf); grid-row: span 2; font-variant-numeric: tabular-nums; }
-  .rc-head { margin: 0; font-size: 1rem; font-weight: 400; line-height: 1.3; }
+  .rc-head { margin: 0; font-size: 1.05rem; line-height: 1.3; }
   .rc-course { font-weight: 800; text-transform: uppercase; letter-spacing: .02em; color: inherit; }
-  a.rc-course { text-decoration: underline; text-decoration-color: var(--rc-line); text-underline-offset: 3px; }
-  .rc-title { font-size: .9rem; }
+  .rc-toprated { order: -1; font-weight: 800; font-size: .95rem; padding: .45rem .85rem .45rem .7rem; border-radius: 999px;
+    border: 2px solid var(--rc-turf); color: var(--rc-turf); background: var(--rc-soft); cursor: pointer; min-height: 2.5rem; }
+  .rc-toprated input { width: 1.15rem; height: 1.15rem; accent-color: var(--rc-turf); margin: 0; }
+  .rc-toprated:has(input:checked) { background: var(--rc-turf); color: #fff; }
+  .rc-toprated:has(input:checked) input { accent-color: #fff; }
   .rc-meta, .rc-winner { grid-column: 2; color: var(--rc-muted); font-size: .82rem; }
   .rc-winner { color: inherit; }
   .rc-winner b { color: var(--rc-turf); }
