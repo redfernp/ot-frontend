@@ -712,6 +712,561 @@
      }
     }
    }
+  },
+  {
+   "id": "t_8565325_btts_yes",
+   "published_at": "2026-12-20T20:21:48+00:00",
+   "match_id": 8565325,
+   "season_id": 17180,
+   "competition": "England EFL League One",
+   "tier": 1,
+   "home": "Mansfield Town",
+   "away": "Leyton Orient",
+   "kickoff": "2026-12-22T19:45:00+00:00",
+   "kickoff_unix": 1797968700,
+   "market": "btts",
+   "selection": "yes",
+   "line": null,
+   "price": 1.52,
+   "model_prob": 0.6063,
+   "edge": -0.0516,
+   "evidence": "Both teams to score",
+   "status": "pending",
+   "result": null,
+   "settled_at": null,
+   "profit": null,
+   "note": null,
+   "role": "main",
+   "stat_line": "Both teams scored in 5 of Mansfield Town's 9 home games.",
+   "line_history": {
+    "field": "odds_btts_yes",
+    "publication": {
+     "observed_at": "2026-12-20T20:21:48+00:00",
+     "quote": 1.52,
+     "books": 4,
+     "fair_price": 1.6410526315789475
+    },
+    "model_before_anchor": 0.47999760014634824
+   }
+  },
+  {
+   "id": "t_8565325_bet_builder_builder",
+   "published_at": "2026-12-20T20:21:48+00:00",
+   "match_id": 8565325,
+   "season_id": 17180,
+   "competition": "England EFL League One",
+   "tier": 1,
+   "home": "Mansfield Town",
+   "away": "Leyton Orient",
+   "kickoff": "2026-12-22T19:45:00+00:00",
+   "kickoff_unix": 1797968700,
+   "market": "bet_builder",
+   "selection": [
+    {
+     "market": "1x2",
+     "selection": "home",
+     "line": null
+    },
+    {
+     "market": "goals",
+     "selection": "over",
+     "line": 1.5
+    },
+    {
+     "market": "team_total",
+     "selection": "away_under",
+     "line": 1.5
+    }
+   ],
+   "line": null,
+   "price": 3.18,
+   "model_prob": 0.314,
+   "edge": -0.0005,
+   "evidence": "Mansfield Town to win + Over 1.5 goals + Leyton Orient under 1.5 goals",
+   "status": "pending",
+   "result": null,
+   "settled_at": null,
+   "profit": null,
+   "note": null,
+   "price_source": "model_fair",
+   "role": "builder",
+   "naive_prob": 0.2293,
+   "leg_detail": [
+    {
+     "label": "Mansfield Town to win",
+     "prob": 0.4522,
+     "adds": 0.89
+    },
+    {
+     "label": "Over 1.5 goals",
+     "prob": 0.8119,
+     "adds": 0.6
+    },
+    {
+     "label": "Leyton Orient under 1.5 goals",
+     "prob": 0.6244,
+     "adds": 0.55
+    }
+   ],
+   "correlation_effect": 37.0,
+   "stat_line": "There were over 1.5 goals in 7 of Mansfield Town's 9 home games. There were over 1.5 goals in 5 of Leyton Orient's 8 away games.",
+   "line_history": {
+    "field": null,
+    "publication": {
+     "observed_at": "2026-12-20T20:21:48+00:00",
+     "quote": null,
+     "books": 0,
+     "FT Result": {
+      "books": 10,
+      "probabilities": [
+       0.4522218271728498,
+       0.2622734334361056,
+       0.2855047393910447
+      ]
+     },
+     "Goals Over/Under": {
+      "books": 4,
+      "probabilities": [
+       0.42438070404172096,
+       0.575619295958279
+      ]
+     }
+    }
+   }
+  },
+  {
+   "id": "t_8574350_goals_2p5_over",
+   "published_at": "2026-12-20T20:21:56+00:00",
+   "match_id": 8574350,
+   "season_id": 17217,
+   "competition": "Portugal Liga NOS",
+   "tier": 1,
+   "home": "Sporting Braga",
+   "away": "Academico Viseu",
+   "kickoff": "2026-12-22T18:45:00+00:00",
+   "kickoff_unix": 1797965100,
+   "market": "goals",
+   "selection": "over",
+   "line": 2.5,
+   "price": 1.7,
+   "model_prob": 0.5518,
+   "edge": -0.0364,
+   "evidence": "Over 2.5 goals",
+   "status": "pending",
+   "result": null,
+   "settled_at": null,
+   "profit": null,
+   "note": null,
+   "role": "main",
+   "stat_line": "There were over 2.5 goals in 4 of Sporting Braga's 6 home games. There were over 2.5 goals in 4 of Academico Viseu's 7 away games.",
+   "line_history": {
+    "field": "odds_ft_over25",
+    "publication": {
+     "observed_at": "2026-12-20T20:21:56+00:00",
+     "quote": 1.7,
+     "books": 2,
+     "fair_price": 1.8122065727699532
+    },
+    "model_before_anchor": 0.4597011655318204
+   }
+  },
+  {
+   "id": "t_8574350_bet_builder_builder",
+   "published_at": "2026-12-20T20:21:56+00:00",
+   "match_id": 8574350,
+   "season_id": 17217,
+   "competition": "Portugal Liga NOS",
+   "tier": 1,
+   "home": "Sporting Braga",
+   "away": "Academico Viseu",
+   "kickoff": "2026-12-22T18:45:00+00:00",
+   "kickoff_unix": 1797965100,
+   "market": "bet_builder",
+   "selection": [
+    {
+     "market": "1x2",
+     "selection": "home",
+     "line": null
+    },
+    {
+     "market": "btts",
+     "selection": "no",
+     "line": null
+    },
+    {
+     "market": "goals",
+     "selection": "under",
+     "line": 3.5
+    }
+   ],
+   "line": null,
+   "price": 3.16,
+   "model_prob": 0.3169,
+   "edge": 0.0004,
+   "evidence": "Sporting Braga to win + Both teams to score: no + Under 3.5 goals",
+   "status": "pending",
+   "result": null,
+   "settled_at": null,
+   "profit": null,
+   "note": null,
+   "price_source": "model_fair",
+   "role": "builder",
+   "naive_prob": 0.2291,
+   "leg_detail": [
+    {
+     "label": "Sporting Braga to win",
+     "prob": 0.6662,
+     "adds": 0.88
+    },
+    {
+     "label": "Both teams to score: no",
+     "prob": 0.512,
+     "adds": 0.74
+    },
+    {
+     "label": "Under 3.5 goals",
+     "prob": 0.6718,
+     "adds": 0.57
+    }
+   ],
+   "correlation_effect": 38.3,
+   "stat_line": "Sporting Braga won in 4 of their 6 home games.",
+   "line_history": {
+    "field": null,
+    "publication": {
+     "observed_at": "2026-12-20T20:21:56+00:00",
+     "quote": null,
+     "books": 0,
+     "FT Result": {
+      "books": 14,
+      "probabilities": [
+       0.666152116848059,
+       0.2023740203158859,
+       0.13147386283605508
+      ]
+     },
+     "Goals Over/Under": {
+      "books": 2,
+      "probabilities": [
+       0.4481865284974093,
+       0.5518134715025906
+      ]
+     }
+    }
+   }
+  },
+  {
+   "id": "t_8574350_1x2_home",
+   "published_at": "2026-12-20T20:21:56+00:00",
+   "match_id": 8574350,
+   "season_id": 17217,
+   "competition": "Portugal Liga NOS",
+   "tier": 1,
+   "home": "Sporting Braga",
+   "away": "Academico Viseu",
+   "kickoff": "2026-12-22T18:45:00+00:00",
+   "kickoff_unix": 1797965100,
+   "market": "1x2",
+   "selection": "home",
+   "line": null,
+   "price": 1.44,
+   "model_prob": 0.6662,
+   "edge": -0.0282,
+   "evidence": "Sporting Braga to win",
+   "status": "pending",
+   "result": null,
+   "settled_at": null,
+   "profit": null,
+   "note": null,
+   "role": "banker",
+   "stat_line": "Sporting Braga won in 4 of their 6 home games.",
+   "line_history": {
+    "field": "odds_ft_1",
+    "publication": {
+     "observed_at": "2026-12-20T20:21:56+00:00",
+     "quote": 1.44,
+     "books": 14,
+     "fair_price": 1.5011586313521954
+    },
+    "model_before_anchor": 0.45680342468632185
+   }
+  },
+  {
+   "id": "t_8670128_goals_1p5_over",
+   "published_at": "2026-12-20T20:22:12+00:00",
+   "match_id": 8670128,
+   "season_id": 17689,
+   "competition": "Egypt Premier League",
+   "tier": 3,
+   "home": "Ghazl El Mehalla",
+   "away": "Al Mokawloon",
+   "kickoff": "2026-12-22T18:00:00+00:00",
+   "kickoff_unix": 1797962400,
+   "market": "goals",
+   "selection": "over",
+   "line": 1.5,
+   "price": 1.61,
+   "model_prob": 0.5993,
+   "edge": -0.0218,
+   "evidence": "Over 1.5 goals",
+   "status": "pending",
+   "result": null,
+   "settled_at": null,
+   "profit": null,
+   "note": null,
+   "role": "main",
+   "stat_line": "There were over 1.5 goals in 4 of Ghazl El Mehalla's 6 home games.",
+   "line_history": {
+    "field": "odds_ft_over15",
+    "publication": {
+     "observed_at": "2026-12-20T20:22:12+00:00",
+     "quote": 1.61,
+     "books": 2,
+     "fair_price": 1.7511520737327189
+    },
+    "model_before_anchor": 0.68435762808305
+   }
+  },
+  {
+   "id": "t_8670128_bet_builder_builder",
+   "published_at": "2026-12-20T20:22:12+00:00",
+   "match_id": 8670128,
+   "season_id": 17689,
+   "competition": "Egypt Premier League",
+   "tier": 3,
+   "home": "Ghazl El Mehalla",
+   "away": "Al Mokawloon",
+   "kickoff": "2026-12-22T18:00:00+00:00",
+   "kickoff_unix": 1797962400,
+   "market": "bet_builder",
+   "selection": [
+    {
+     "market": "1x2",
+     "selection": "away",
+     "line": null
+    },
+    {
+     "market": "btts",
+     "selection": "no",
+     "line": null
+    },
+    {
+     "market": "team_total",
+     "selection": "away_under",
+     "line": 2.5
+    }
+   ],
+   "line": null,
+   "price": 4.47,
+   "model_prob": 0.2238,
+   "edge": 0.0001,
+   "evidence": "Al Mokawloon to win + Both teams to score: no + Al Mokawloon under 2.5 goals",
+   "status": "pending",
+   "result": null,
+   "settled_at": null,
+   "profit": null,
+   "note": null,
+   "price_source": "model_fair",
+   "role": "builder",
+   "naive_prob": 0.2118,
+   "leg_detail": [
+    {
+     "label": "Al Mokawloon to win",
+     "prob": 0.3927,
+     "adds": 2.67
+    },
+    {
+     "label": "Both teams to score: no",
+     "prob": 0.5992,
+     "adds": 1.1
+    },
+    {
+     "label": "Al Mokawloon under 2.5 goals",
+     "prob": 0.9001,
+     "adds": 0.72
+    }
+   ],
+   "correlation_effect": 5.7,
+   "stat_line": "At least one side failed to score in 4 of Ghazl El Mehalla's 6 home games. At least one side failed to score in 5 of Al Mokawloon's 6 away games.",
+   "line_history": {
+    "field": null,
+    "publication": {
+     "observed_at": "2026-12-20T20:22:12+00:00",
+     "quote": null,
+     "books": 0,
+     "FT Result": {
+      "books": 9,
+      "probabilities": [
+       0.2561567315983681,
+       0.3511843898641431,
+       0.3926588785374888
+      ]
+     },
+     "Goals Over/Under": {
+      "books": 3,
+      "probabilities": [
+       0.691717791411043,
+       0.3082822085889571
+      ]
+     }
+    }
+   }
+  },
+  {
+   "id": "t_8670128_double_chance_X2",
+   "published_at": "2026-12-20T20:22:12+00:00",
+   "match_id": 8670128,
+   "season_id": 17689,
+   "competition": "Egypt Premier League",
+   "tier": 3,
+   "home": "Ghazl El Mehalla",
+   "away": "Al Mokawloon",
+   "kickoff": "2026-12-22T18:00:00+00:00",
+   "kickoff_unix": 1797962400,
+   "market": "double_chance",
+   "selection": "X2",
+   "line": null,
+   "price": 1.3,
+   "model_prob": 0.7438,
+   "edge": -0.0254,
+   "evidence": "Al Mokawloon or draw",
+   "status": "pending",
+   "result": null,
+   "settled_at": null,
+   "profit": null,
+   "note": null,
+   "role": "banker",
+   "stat_line": null,
+   "line_history": {
+    "field": "odds_doublechance_x2",
+    "publication": {
+     "observed_at": "2026-12-20T20:22:12+00:00",
+     "quote": 1.3,
+     "books": 0
+    },
+    "model_before_anchor": 0.7067440729845446
+   }
+  },
+  {
+   "id": "t_8670343_goals_2p5_under",
+   "published_at": "2026-12-20T20:22:13+00:00",
+   "match_id": 8670343,
+   "season_id": 17689,
+   "competition": "Egypt Premier League",
+   "tier": 3,
+   "home": "National Bank of Egypt",
+   "away": "Olympic El Qanah",
+   "kickoff": "2026-12-22T18:00:00+00:00",
+   "kickoff_unix": 1797962400,
+   "market": "goals",
+   "selection": "under",
+   "line": 2.5,
+   "price": 1.72,
+   "model_prob": 0.5504,
+   "edge": -0.031,
+   "evidence": "Under 2.5 goals",
+   "status": "pending",
+   "result": null,
+   "settled_at": null,
+   "profit": null,
+   "note": null,
+   "role": "main",
+   "stat_line": null,
+   "line_history": {
+    "field": "odds_ft_under25",
+    "publication": {
+     "observed_at": "2026-12-20T20:22:13+00:00",
+     "quote": 1.72,
+     "books": 3,
+     "fair_price": 1.8170144462279296
+    },
+    "model_before_anchor": 0.5627885997566845
+   }
+  },
+  {
+   "id": "t_8670343_bet_builder_builder",
+   "published_at": "2026-12-20T20:22:13+00:00",
+   "match_id": 8670343,
+   "season_id": 17689,
+   "competition": "Egypt Premier League",
+   "tier": 3,
+   "home": "National Bank of Egypt",
+   "away": "Olympic El Qanah",
+   "kickoff": "2026-12-22T18:00:00+00:00",
+   "kickoff_unix": 1797962400,
+   "market": "bet_builder",
+   "selection": [
+    {
+     "market": "1x2",
+     "selection": "home",
+     "line": null
+    },
+    {
+     "market": "btts",
+     "selection": "no",
+     "line": null
+    },
+    {
+     "market": "team_total",
+     "selection": "home_under",
+     "line": 2.5
+    }
+   ],
+   "line": null,
+   "price": 4.39,
+   "model_prob": 0.2276,
+   "edge": -0.0002,
+   "evidence": "National Bank of Egypt to win + Both teams to score: no + National Bank of Egypt under 2.5 goals",
+   "status": "pending",
+   "result": null,
+   "settled_at": null,
+   "profit": null,
+   "note": null,
+   "price_source": "model_fair",
+   "role": "builder",
+   "naive_prob": 0.2143,
+   "leg_detail": [
+    {
+     "label": "National Bank of Egypt to win",
+     "prob": 0.5198,
+     "adds": 2.1
+    },
+    {
+     "label": "Both teams to score: no",
+     "prob": 0.5203,
+     "adds": 1.28
+    },
+    {
+     "label": "National Bank of Egypt under 2.5 goals",
+     "prob": 0.7923,
+     "adds": 1.18
+    }
+   ],
+   "correlation_effect": 6.2,
+   "stat_line": "National Bank of Egypt won in 3 of their 5 home games.",
+   "line_history": {
+    "field": null,
+    "publication": {
+     "observed_at": "2026-12-20T20:22:13+00:00",
+     "quote": null,
+     "books": 0,
+     "FT Result": {
+      "books": 10,
+      "probabilities": [
+       0.519752770343637,
+       0.26871571800079186,
+       0.211531511655571
+      ]
+     },
+     "Goals Over/Under": {
+      "books": 3,
+      "probabilities": [
+       0.5503533568904593,
+       0.4496466431095406
+      ]
+     }
+    }
+   }
   }
  ]
 }
