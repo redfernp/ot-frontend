@@ -3,7 +3,7 @@
  "builders": [
   {
    "id": "t_8721871_bet_builder_builder",
-   "published_at": "2026-12-19T20:50:31+00:00",
+   "published_at": "2026-12-20T01:30:30+00:00",
    "match_id": 8721871,
    "season_id": 17964,
    "competition": "India Super League",
@@ -31,8 +31,8 @@
     }
    ],
    "line": null,
-   "price": 2.71,
-   "model_prob": 0.3693,
+   "price": 2.72,
+   "model_prob": 0.3682,
    "evidence": "Mumbai City to win + Both teams to score: no + Under 3.5 goals",
    "status": "pending",
    "result": null,
@@ -41,30 +41,91 @@
    "note": null,
    "price_source": "model_fair",
    "role": "builder",
-   "naive_prob": 0.2855,
+   "naive_prob": 0.2841,
    "leg_detail": [
     {
      "label": "Mumbai City to win",
-     "prob": 0.7068,
-     "adds": 0.67
+     "prob": 0.7051,
+     "adds": 0.68
     },
     {
      "label": "Both teams to score: no",
-     "prob": 0.5753,
+     "prob": 0.5739,
      "adds": 0.54
     },
     {
      "label": "Under 3.5 goals",
      "prob": 0.7022,
-     "adds": 0.5
+     "adds": 0.49
     }
    ],
-   "correlation_effect": 29.3,
+   "correlation_effect": 29.6,
    "stat_line": "Inter Kashi lost in 1 of their 1 away games."
   },
   {
+   "id": "t_8579434_bet_builder_builder",
+   "published_at": "2026-12-20T01:30:38+00:00",
+   "match_id": 8579434,
+   "season_id": 17247,
+   "competition": "Romania Liga I",
+   "tier": 3,
+   "home": "CS U Craiova",
+   "away": "Oţelul Galaţi",
+   "kickoff": "2026-12-21T18:00:00+00:00",
+   "kickoff_unix": 1797876000,
+   "market": "bet_builder",
+   "selection": [
+    {
+     "market": "1x2",
+     "selection": "home",
+     "line": null
+    },
+    {
+     "market": "btts",
+     "selection": "no",
+     "line": null
+    },
+    {
+     "market": "goals",
+     "selection": "under",
+     "line": 3.5
+    }
+   ],
+   "line": null,
+   "price": 2.87,
+   "model_prob": 0.3484,
+   "evidence": "CS U Craiova to win + Both teams to score: no + Under 3.5 goals",
+   "status": "pending",
+   "result": null,
+   "settled_at": null,
+   "profit": null,
+   "note": null,
+   "price_source": "model_fair",
+   "role": "builder",
+   "naive_prob": 0.2627,
+   "leg_detail": [
+    {
+     "label": "CS U Craiova to win",
+     "prob": 0.6904,
+     "adds": 0.75
+    },
+    {
+     "label": "Both teams to score: no",
+     "prob": 0.5502,
+     "adds": 0.61
+    },
+    {
+     "label": "Under 3.5 goals",
+     "prob": 0.6915,
+     "adds": 0.52
+    }
+   ],
+   "correlation_effect": 32.6,
+   "stat_line": "CS U Craiova won in 8 of their 9 home games. Oţelul Galaţi lost in 6 of their 9 away games."
+  },
+  {
    "id": "t_8589107_bet_builder_builder",
-   "published_at": "2026-12-19T20:50:40+00:00",
+   "published_at": "2026-12-20T01:30:45+00:00",
    "match_id": 8589107,
    "season_id": 17290,
    "competition": "Turkey 1. Lig",
@@ -93,7 +154,7 @@
    ],
    "line": null,
    "price": 2.95,
-   "model_prob": 0.3387,
+   "model_prob": 0.3388,
    "evidence": "Mardin BB to win + Over 1.5 goals + Pendikspor under 1.5 goals",
    "status": "pending",
    "result": null,
@@ -106,17 +167,17 @@
    "leg_detail": [
     {
      "label": "Mardin BB to win",
-     "prob": 0.4843,
+     "prob": 0.4841,
      "adds": 0.79
     },
     {
      "label": "Over 1.5 goals",
-     "prob": 0.7904,
+     "prob": 0.7906,
      "adds": 0.6
     },
     {
      "label": "Pendikspor under 1.5 goals",
-     "prob": 0.6718,
+     "prob": 0.6719,
      "adds": 0.44
     }
    ],
@@ -125,7 +186,7 @@
   },
   {
    "id": "t_8570412_bet_builder_builder",
-   "published_at": "2026-12-19T20:50:14+00:00",
+   "published_at": "2026-12-20T01:30:05+00:00",
    "match_id": 8570412,
    "season_id": 17199,
    "competition": "Spain La Liga",
@@ -153,8 +214,8 @@
     }
    ],
    "line": null,
-   "price": 2.99,
-   "model_prob": 0.3345,
+   "price": 2.96,
+   "model_prob": 0.3379,
    "evidence": "Athletic Club Bilbao to win + Over 1.5 goals + Real Betis under 1.5 goals",
    "status": "pending",
    "result": null,
@@ -163,43 +224,43 @@
    "note": null,
    "price_source": "model_fair",
    "role": "builder",
-   "naive_prob": 0.2523,
+   "naive_prob": 0.2555,
    "leg_detail": [
     {
      "label": "Athletic Club Bilbao to win",
-     "prob": 0.4807,
-     "adds": 0.79
+     "prob": 0.4846,
+     "adds": 0.78
     },
     {
      "label": "Over 1.5 goals",
-     "prob": 0.7946,
-     "adds": 0.6
+     "prob": 0.7958,
+     "adds": 0.59
     },
     {
      "label": "Real Betis under 1.5 goals",
-     "prob": 0.6606,
-     "adds": 0.47
+     "prob": 0.6625,
+     "adds": 0.46
     }
    ],
-   "correlation_effect": 32.5,
+   "correlation_effect": 32.2,
    "stat_line": "There were over 1.5 goals in 6 of Athletic Club Bilbao's 8 home games. There were over 1.5 goals in 6 of Real Betis's 8 away games."
   },
   {
-   "id": "t_8579434_bet_builder_builder",
-   "published_at": "2026-12-19T20:50:36+00:00",
-   "match_id": 8579434,
-   "season_id": 17247,
-   "competition": "Romania Liga I",
-   "tier": 3,
-   "home": "CS U Craiova",
-   "away": "Oţelul Galaţi",
-   "kickoff": "2026-12-21T18:00:00+00:00",
-   "kickoff_unix": 1797876000,
+   "id": "t_8574291_bet_builder_builder",
+   "published_at": "2026-12-20T01:30:01+00:00",
+   "match_id": 8574291,
+   "season_id": 17217,
+   "competition": "Portugal Liga NOS",
+   "tier": 1,
+   "home": "Famalicão",
+   "away": "Porto",
+   "kickoff": "2026-12-21T20:45:00+00:00",
+   "kickoff_unix": 1797885900,
    "market": "bet_builder",
    "selection": [
     {
      "market": "1x2",
-     "selection": "home",
+     "selection": "away",
      "line": null
     },
     {
@@ -214,9 +275,9 @@
     }
    ],
    "line": null,
-   "price": 3.0,
-   "model_prob": 0.3333,
-   "evidence": "CS U Craiova to win + Both teams to score: no + Under 3.5 goals",
+   "price": 3.06,
+   "model_prob": 0.3273,
+   "evidence": "Porto to win + Both teams to score: no + Under 3.5 goals",
    "status": "pending",
    "result": null,
    "settled_at": null,
@@ -224,30 +285,30 @@
    "note": null,
    "price_source": "model_fair",
    "role": "builder",
-   "naive_prob": 0.2474,
+   "naive_prob": 0.2416,
    "leg_detail": [
     {
-     "label": "CS U Craiova to win",
-     "prob": 0.6625,
-     "adds": 0.86
+     "label": "Porto to win",
+     "prob": 0.649,
+     "adds": 0.91
     },
     {
      "label": "Both teams to score: no",
-     "prob": 0.5349,
-     "adds": 0.67
+     "prob": 0.5297,
+     "adds": 0.7
     },
     {
      "label": "Under 3.5 goals",
-     "prob": 0.6983,
-     "adds": 0.51
+     "prob": 0.7029,
+     "adds": 0.49
     }
    ],
-   "correlation_effect": 34.7,
-   "stat_line": "CS U Craiova won in 8 of their 9 home games. Oţelul Galaţi lost in 6 of their 9 away games."
+   "correlation_effect": 35.5,
+   "stat_line": "Porto won in 6 of their 7 away games."
   },
   {
    "id": "t_8557789_bet_builder_builder",
-   "published_at": "2026-12-19T20:50:05+00:00",
+   "published_at": "2026-12-20T01:29:52+00:00",
    "match_id": 8557789,
    "season_id": 17146,
    "competition": "England Premier League",
@@ -276,7 +337,7 @@
    ],
    "line": null,
    "price": 3.07,
-   "model_prob": 0.3259,
+   "model_prob": 0.3255,
    "evidence": "Chelsea to win + Over 1.5 goals + Aston Villa under 1.5 goals",
    "status": "pending",
    "result": null,
@@ -285,91 +346,30 @@
    "note": null,
    "price_source": "model_fair",
    "role": "builder",
-   "naive_prob": 0.2369,
+   "naive_prob": 0.2364,
    "leg_detail": [
     {
      "label": "Chelsea to win",
-     "prob": 0.4699,
+     "prob": 0.4694,
      "adds": 0.79
     },
     {
      "label": "Over 1.5 goals",
-     "prob": 0.8352,
+     "prob": 0.8357,
      "adds": 0.52
     },
     {
      "label": "Aston Villa under 1.5 goals",
-     "prob": 0.6037,
-     "adds": 0.59
+     "prob": 0.6027,
+     "adds": 0.6
     }
    ],
-   "correlation_effect": 37.6,
+   "correlation_effect": 37.7,
    "stat_line": "There were over 1.5 goals in 8 of Chelsea's 8 home games. There were over 1.5 goals in 5 of Aston Villa's 7 away games."
   },
   {
-   "id": "t_8574291_bet_builder_builder",
-   "published_at": "2026-12-19T20:50:11+00:00",
-   "match_id": 8574291,
-   "season_id": 17217,
-   "competition": "Portugal Liga NOS",
-   "tier": 1,
-   "home": "Famalicão",
-   "away": "Porto",
-   "kickoff": "2026-12-21T20:45:00+00:00",
-   "kickoff_unix": 1797885900,
-   "market": "bet_builder",
-   "selection": [
-    {
-     "market": "1x2",
-     "selection": "away",
-     "line": null
-    },
-    {
-     "market": "btts",
-     "selection": "no",
-     "line": null
-    },
-    {
-     "market": "goals",
-     "selection": "under",
-     "line": 3.5
-    }
-   ],
-   "line": null,
-   "price": 3.09,
-   "model_prob": 0.3236,
-   "evidence": "Porto to win + Both teams to score: no + Under 3.5 goals",
-   "status": "pending",
-   "result": null,
-   "settled_at": null,
-   "profit": null,
-   "note": null,
-   "price_source": "model_fair",
-   "role": "builder",
-   "naive_prob": 0.2379,
-   "leg_detail": [
-    {
-     "label": "Porto to win",
-     "prob": 0.6446,
-     "adds": 0.93
-    },
-    {
-     "label": "Both teams to score: no",
-     "prob": 0.5258,
-     "adds": 0.71
-    },
-    {
-     "label": "Under 3.5 goals",
-     "prob": 0.702,
-     "adds": 0.49
-    }
-   ],
-   "correlation_effect": 36.0,
-   "stat_line": "Porto won in 6 of their 7 away games."
-  },
-  {
    "id": "t_8589188_bet_builder_builder",
-   "published_at": "2026-12-19T20:50:41+00:00",
+   "published_at": "2026-12-20T01:30:45+00:00",
    "match_id": 8589188,
    "season_id": 17290,
    "competition": "Turkey 1. Lig",
@@ -407,30 +407,30 @@
    "note": null,
    "price_source": "model_fair",
    "role": "builder",
-   "naive_prob": 0.2424,
+   "naive_prob": 0.2426,
    "leg_detail": [
     {
      "label": "Manisa BBSK to win",
-     "prob": 0.467,
+     "prob": 0.4673,
      "adds": 0.86
     },
     {
      "label": "Over 1.5 goals",
-     "prob": 0.7864,
+     "prob": 0.7855,
      "adds": 0.65
     },
     {
      "label": "Sarıyer under 1.5 goals",
-     "prob": 0.66,
+     "prob": 0.661,
      "adds": 0.47
     }
    ],
-   "correlation_effect": 33.2,
+   "correlation_effect": 33.1,
    "stat_line": "There were over 1.5 goals in 6 of Manisa BBSK's 9 home games. There were over 1.5 goals in 7 of Sarıyer's 8 away games."
   },
   {
    "id": "t_8620643_bet_builder_builder",
-   "published_at": "2026-12-19T20:50:21+00:00",
+   "published_at": "2026-12-20T01:30:16+00:00",
    "match_id": 8620643,
    "season_id": 17426,
    "competition": "Saudi Arabia Professional League",
@@ -491,7 +491,7 @@
   },
   {
    "id": "t_8574345_bet_builder_builder",
-   "published_at": "2026-12-19T20:50:11+00:00",
+   "published_at": "2026-12-20T01:30:01+00:00",
    "match_id": 8574345,
    "season_id": 17217,
    "competition": "Portugal Liga NOS",
@@ -520,7 +520,7 @@
    ],
    "line": null,
    "price": 3.27,
-   "model_prob": 0.3057,
+   "model_prob": 0.3058,
    "evidence": "Benfica to win + Both teams to score + Over 3.5 goals",
    "status": "pending",
    "result": null,
@@ -533,13 +533,13 @@
    "leg_detail": [
     {
      "label": "Benfica to win",
-     "prob": 0.8401,
+     "prob": 0.8405,
      "adds": 0.47
     },
     {
      "label": "Both teams to score",
-     "prob": 0.4975,
-     "adds": 1.23
+     "prob": 0.4972,
+     "adds": 1.22
     },
     {
      "label": "Over 3.5 goals",
@@ -547,12 +547,12 @@
      "adds": 0.65
     }
    ],
-   "correlation_effect": 35.3,
+   "correlation_effect": 35.4,
    "stat_line": "There were over 3.5 goals in 5 of Rio Ave FC's 7 home games. There were over 3.5 goals in 5 of Benfica's 7 away games."
   },
   {
    "id": "t_8620543_bet_builder_builder",
-   "published_at": "2026-12-19T20:50:21+00:00",
+   "published_at": "2026-12-20T01:30:15+00:00",
    "match_id": 8620543,
    "season_id": 17426,
    "competition": "Saudi Arabia Professional League",
@@ -580,8 +580,8 @@
     }
    ],
    "line": null,
-   "price": 3.3,
-   "model_prob": 0.3035,
+   "price": 3.36,
+   "model_prob": 0.2979,
    "evidence": "Al Hilal to win + Both teams to score: no + Under 3.5 goals",
    "status": "pending",
    "result": null,
@@ -590,30 +590,30 @@
    "note": null,
    "price_source": "model_fair",
    "role": "builder",
-   "naive_prob": 0.2209,
+   "naive_prob": 0.2141,
    "leg_detail": [
     {
      "label": "Al Hilal to win",
-     "prob": 0.8385,
-     "adds": 0.46
+     "prob": 0.8297,
+     "adds": 0.49
     },
     {
      "label": "Both teams to score: no",
-     "prob": 0.532,
-     "adds": 0.67
+     "prob": 0.5199,
+     "adds": 0.7
     },
     {
      "label": "Under 3.5 goals",
-     "prob": 0.4953,
-     "adds": 1.22
+     "prob": 0.4963,
+     "adds": 1.23
     }
    ],
-   "correlation_effect": 37.4,
+   "correlation_effect": 39.1,
    "stat_line": "At least one side failed to score in 5 of Al Riyadh's 7 home games."
   },
   {
    "id": "t_8583472_bet_builder_builder",
-   "published_at": "2026-12-19T20:50:25+00:00",
+   "published_at": "2026-12-20T01:30:21+00:00",
    "match_id": 8583472,
    "season_id": 17265,
    "competition": "Turkey Süper Lig",
@@ -641,8 +641,8 @@
     }
    ],
    "line": null,
-   "price": 3.61,
-   "model_prob": 0.2772,
+   "price": 3.6,
+   "model_prob": 0.2774,
    "evidence": "Trabzonspor to win + Both teams to score: no + Under 3.5 goals",
    "status": "pending",
    "result": null,
@@ -651,30 +651,30 @@
    "note": null,
    "price_source": "model_fair",
    "role": "builder",
-   "naive_prob": 0.1883,
+   "naive_prob": 0.1887,
    "leg_detail": [
     {
      "label": "Trabzonspor to win",
-     "prob": 0.6426,
+     "prob": 0.6425,
      "adds": 1.08
     },
     {
      "label": "Both teams to score: no",
-     "prob": 0.4619,
+     "prob": 0.4624,
      "adds": 0.95
     },
     {
      "label": "Under 3.5 goals",
-     "prob": 0.6344,
+     "prob": 0.6353,
      "adds": 0.68
     }
    ],
-   "correlation_effect": 47.2,
+   "correlation_effect": 47.0,
    "stat_line": "Trabzonspor won in 7 of their 7 home games."
   },
   {
    "id": "t_8718279_bet_builder_builder",
-   "published_at": "2026-12-19T20:50:28+00:00",
+   "published_at": "2026-12-20T01:30:27+00:00",
    "match_id": 8718279,
    "season_id": 17951,
    "competition": "Ethiopia Premier League",
@@ -735,7 +735,7 @@
   },
   {
    "id": "t_8718243_bet_builder_builder",
-   "published_at": "2026-12-19T20:50:28+00:00",
+   "published_at": "2026-12-20T01:30:27+00:00",
    "match_id": 8718243,
    "season_id": 17951,
    "competition": "Ethiopia Premier League",

@@ -13053,6 +13053,487 @@
     },
     "model_before_anchor": 0.7153970323627962
    }
+  },
+  {
+   "id": "t_8557786_goals_2p5_under",
+   "published_at": "2026-12-20T01:29:52+00:00",
+   "match_id": 8557786,
+   "season_id": 17146,
+   "competition": "England Premier League",
+   "tier": 1,
+   "home": "Sunderland",
+   "away": "Crystal Palace",
+   "kickoff": "2026-12-20T14:00:00+00:00",
+   "kickoff_unix": 1797775200,
+   "market": "goals",
+   "selection": "under",
+   "line": 2.5,
+   "price": 1.82,
+   "model_prob": 0.5291,
+   "edge": -0.0204,
+   "evidence": "Under 2.5 goals",
+   "status": "pending",
+   "result": null,
+   "settled_at": null,
+   "profit": null,
+   "note": null,
+   "role": "main",
+   "stat_line": "There were under 2.5 goals in 6 of Sunderland's 7 home games.",
+   "line_history": {
+    "field": "odds_ft_under25",
+    "publication": {
+     "observed_at": "2026-12-20T01:29:52+00:00",
+     "quote": 1.82,
+     "books": 6,
+     "fair_price": 1.8901734104046246
+    },
+    "model_before_anchor": 0.44624895302834233
+   }
+  },
+  {
+   "id": "t_8570447_goals_2p5_under",
+   "published_at": "2026-12-20T01:30:05+00:00",
+   "match_id": 8570447,
+   "season_id": 17199,
+   "competition": "Spain La Liga",
+   "tier": 1,
+   "home": "Celta de Vigo",
+   "away": "Atlético Madrid",
+   "kickoff": "2026-12-20T15:15:00+00:00",
+   "kickoff_unix": 1797779700,
+   "market": "goals",
+   "selection": "under",
+   "line": 2.5,
+   "price": 1.91,
+   "model_prob": 0.5231,
+   "edge": -0.0005,
+   "evidence": "Under 2.5 goals",
+   "status": "pending",
+   "result": null,
+   "settled_at": null,
+   "profit": null,
+   "note": null,
+   "role": "main",
+   "stat_line": null,
+   "line_history": {
+    "field": "odds_ft_under25",
+    "publication": {
+     "observed_at": "2026-12-20T01:30:05+00:00",
+     "quote": 1.91,
+     "books": 6,
+     "fair_price": 1.911519198664441
+    },
+    "model_before_anchor": 0.5276891705900646
+   }
+  },
+  {
+   "id": "t_8554536_btts_yes",
+   "published_at": "2026-12-20T01:30:20+00:00",
+   "match_id": 8554536,
+   "season_id": 17129,
+   "competition": "Switzerland Super League",
+   "tier": 2,
+   "home": "Servette",
+   "away": "Young Boys",
+   "kickoff": "2026-12-20T15:30:00+00:00",
+   "kickoff_unix": 1797780600,
+   "market": "btts",
+   "selection": "yes",
+   "line": null,
+   "price": 1.5,
+   "model_prob": 0.6189,
+   "edge": -0.0478,
+   "evidence": "Both teams to score",
+   "status": "pending",
+   "result": null,
+   "settled_at": null,
+   "profit": null,
+   "note": null,
+   "role": "main",
+   "stat_line": null,
+   "line_history": {
+    "field": "odds_btts_yes",
+    "publication": {
+     "observed_at": "2026-12-20T01:30:20+00:00",
+     "quote": 1.5,
+     "books": 4,
+     "fair_price": 1.6108273748723185
+    },
+    "model_before_anchor": 0.5732217402565127
+   }
+  },
+  {
+   "id": "t_8595408_1x2_home",
+   "published_at": "2026-12-20T01:30:23+00:00",
+   "match_id": 8595408,
+   "season_id": 17318,
+   "competition": "Albania Superliga",
+   "tier": 3,
+   "home": "Egnatia Rrogozhinë",
+   "away": "Dinamo Tirana",
+   "kickoff": "2026-12-20T17:30:00+00:00",
+   "kickoff_unix": 1797787800,
+   "market": "1x2",
+   "selection": "home",
+   "line": null,
+   "price": 1.7,
+   "model_prob": 0.5303,
+   "edge": -0.0579,
+   "evidence": "Egnatia Rrogozhinë to win",
+   "status": "pending",
+   "result": null,
+   "settled_at": null,
+   "profit": null,
+   "note": null,
+   "role": "main",
+   "stat_line": "Egnatia Rrogozhinë won in 7 of their 8 home games.",
+   "line_history": {
+    "field": "odds_ft_1",
+    "publication": {
+     "observed_at": "2026-12-20T01:30:23+00:00",
+     "quote": 1.7,
+     "books": 3,
+     "fair_price": 1.8856981654210754
+    },
+    "model_before_anchor": 0.6250736180292982
+   }
+  },
+  {
+   "id": "t_8595408_bet_builder_builder",
+   "published_at": "2026-12-20T01:30:23+00:00",
+   "match_id": 8595408,
+   "season_id": 17318,
+   "competition": "Albania Superliga",
+   "tier": 3,
+   "home": "Egnatia Rrogozhinë",
+   "away": "Dinamo Tirana",
+   "kickoff": "2026-12-20T17:30:00+00:00",
+   "kickoff_unix": 1797787800,
+   "market": "bet_builder",
+   "selection": [
+    {
+     "market": "1x2",
+     "selection": "home",
+     "line": null
+    },
+    {
+     "market": "goals",
+     "selection": "over",
+     "line": 1.5
+    },
+    {
+     "market": "team_total",
+     "selection": "away_under",
+     "line": 1.5
+    }
+   ],
+   "line": null,
+   "price": 2.7,
+   "model_prob": 0.3705,
+   "edge": 0.0001,
+   "evidence": "Egnatia Rrogozhinë to win + Over 1.5 goals + Dinamo Tirana under 1.5 goals",
+   "status": "pending",
+   "result": null,
+   "settled_at": null,
+   "profit": null,
+   "note": null,
+   "price_source": "model_fair",
+   "role": "builder",
+   "naive_prob": 0.2958,
+   "leg_detail": [
+    {
+     "label": "Egnatia Rrogozhinë to win",
+     "prob": 0.5303,
+     "adds": 0.67
+    },
+    {
+     "label": "Over 1.5 goals",
+     "prob": 0.7439,
+     "adds": 0.63
+    },
+    {
+     "label": "Dinamo Tirana under 1.5 goals",
+     "prob": 0.7499,
+     "adds": 0.3
+    }
+   ],
+   "correlation_effect": 25.2,
+   "stat_line": "Egnatia Rrogozhinë won in 7 of their 8 home games.",
+   "line_history": {
+    "field": null,
+    "publication": {
+     "observed_at": "2026-12-20T01:30:23+00:00",
+     "quote": null,
+     "books": 0,
+     "FT Result": {
+      "books": 3,
+      "probabilities": [
+       0.5303075637116614,
+       0.2585629612743282,
+       0.21112947501401036
+      ]
+     },
+     "Goals Over/Under": {
+      "books": 1,
+      "probabilities": [
+       0.513157894736842,
+       0.48684210526315796
+      ]
+     }
+    }
+   }
+  },
+  {
+   "id": "t_8663427_btts_no",
+   "published_at": "2026-12-20T01:30:24+00:00",
+   "match_id": 8663427,
+   "season_id": 17662,
+   "competition": "Angola Girabola",
+   "tier": 3,
+   "home": "1º de Maio",
+   "away": "Desportivo Huíla",
+   "kickoff": "2026-12-20T14:30:00+00:00",
+   "kickoff_unix": 1797777000,
+   "market": "btts",
+   "selection": "no",
+   "line": null,
+   "price": 1.66,
+   "model_prob": 0.5493,
+   "edge": -0.0531,
+   "evidence": "Both teams to score: no",
+   "status": "pending",
+   "result": null,
+   "settled_at": null,
+   "profit": null,
+   "note": null,
+   "role": "main",
+   "stat_line": "At least one side failed to score in 6 of Desportivo Huíla's 8 away games.",
+   "line_history": {
+    "field": "odds_btts_no",
+    "publication": {
+     "observed_at": "2026-12-20T01:30:24+00:00",
+     "quote": 1.66,
+     "books": 1,
+     "fair_price": 1.8358208955223883
+    },
+    "model_before_anchor": 0.5692563589378974
+   }
+  },
+  {
+   "id": "t_8621107_1x2_home",
+   "published_at": "2026-12-20T01:30:28+00:00",
+   "match_id": 8621107,
+   "season_id": 17427,
+   "competition": "Ghana Premier League",
+   "tier": 3,
+   "home": "Asante Kotoko",
+   "away": "Port City",
+   "kickoff": "2026-12-20T15:00:00+00:00",
+   "kickoff_unix": 1797778800,
+   "market": "1x2",
+   "selection": "home",
+   "line": null,
+   "price": 1.6,
+   "model_prob": 0.6132,
+   "edge": -0.0118,
+   "evidence": "Asante Kotoko to win",
+   "status": "pending",
+   "result": null,
+   "settled_at": null,
+   "profit": null,
+   "note": null,
+   "role": "main",
+   "stat_line": "Asante Kotoko won in 4 of their 7 home games.",
+   "line_history": {
+    "field": "odds_ft_1",
+    "publication": {
+     "observed_at": "2026-12-20T01:30:28+00:00",
+     "quote": 1.6,
+     "books": 2,
+     "fair_price": 1.630797460126994
+    },
+    "model_before_anchor": 0.3846789245389111
+   }
+  },
+  {
+   "id": "t_8509269_btts_no",
+   "published_at": "2026-12-20T01:30:33+00:00",
+   "match_id": 8509269,
+   "season_id": 16937,
+   "competition": "Malawi Super League",
+   "tier": 3,
+   "home": "Creck",
+   "away": "Chitipa United",
+   "kickoff": "2026-12-20T12:30:00+00:00",
+   "kickoff_unix": 1797769800,
+   "market": "btts",
+   "selection": "no",
+   "line": null,
+   "price": 1.61,
+   "model_prob": 0.5705,
+   "edge": -0.0506,
+   "evidence": "Both teams to score: no",
+   "status": "pending",
+   "result": null,
+   "settled_at": null,
+   "profit": null,
+   "note": null,
+   "role": "main",
+   "stat_line": "At least one side failed to score in 7 of Creck's 11 home games. At least one side failed to score in 8 of Chitipa United's 11 away games.",
+   "line_history": {
+    "field": "odds_btts_no",
+    "publication": {
+     "observed_at": "2026-12-20T01:30:33+00:00",
+     "quote": 1.61,
+     "books": 1,
+     "fair_price": 1.7558685446009392
+    },
+    "model_before_anchor": 0.6775234041986693
+   }
+  },
+  {
+   "id": "t_8663144_goals_2p5_over",
+   "published_at": "2026-12-20T01:30:36+00:00",
+   "match_id": 8663144,
+   "season_id": 17661,
+   "competition": "Nigeria Premier League",
+   "tier": 3,
+   "home": "Rivers United",
+   "away": "Enyimba",
+   "kickoff": "2026-12-20T15:00:00+00:00",
+   "kickoff_unix": 1797778800,
+   "market": "goals",
+   "selection": "over",
+   "line": 2.5,
+   "price": 1.66,
+   "model_prob": 0.5643,
+   "edge": -0.0381,
+   "evidence": "Over 2.5 goals",
+   "status": "pending",
+   "result": null,
+   "settled_at": null,
+   "profit": null,
+   "note": null,
+   "role": "main",
+   "stat_line": null,
+   "line_history": {
+    "field": "odds_ft_over25",
+    "publication": {
+     "observed_at": "2026-12-20T01:30:36+00:00",
+     "quote": 1.66,
+     "books": 1,
+     "fair_price": 1.7720930232558139
+    },
+    "model_before_anchor": 0.5023590758333872
+   }
+  },
+  {
+   "id": "t_8698375_1x2_home",
+   "published_at": "2026-12-20T01:30:39+00:00",
+   "match_id": 8698375,
+   "season_id": 17837,
+   "competition": "Rwanda Premier League",
+   "tier": 3,
+   "home": "Gasogi United",
+   "away": "Amagaju",
+   "kickoff": "2026-12-20T13:00:00+00:00",
+   "kickoff_unix": 1797771600,
+   "market": "1x2",
+   "selection": "home",
+   "line": null,
+   "price": 2.43,
+   "model_prob": 0.3435,
+   "edge": -0.068,
+   "evidence": "Gasogi United to win",
+   "status": "pending",
+   "result": null,
+   "settled_at": null,
+   "profit": null,
+   "note": null,
+   "role": "main",
+   "stat_line": "Amagaju lost in 4 of their 5 away games.",
+   "line_history": {
+    "field": "odds_ft_1",
+    "publication": {
+     "observed_at": "2026-12-20T01:30:39+00:00",
+     "quote": 2.43,
+     "books": 5,
+     "fair_price": 2.911370521263353
+    },
+    "model_before_anchor": 0.2844328450692118
+   }
+  },
+  {
+   "id": "t_8623106_goals_2p5_under",
+   "published_at": "2026-12-20T01:30:42+00:00",
+   "match_id": 8623106,
+   "season_id": 17444,
+   "competition": "South Africa Premier Soccer League",
+   "tier": 3,
+   "home": "Richards Bay",
+   "away": "Siwelele",
+   "kickoff": "2026-12-20T13:30:00+00:00",
+   "kickoff_unix": 1797773400,
+   "market": "goals",
+   "selection": "under",
+   "line": 2.5,
+   "price": 1.53,
+   "model_prob": 0.6005,
+   "edge": -0.0531,
+   "evidence": "Under 2.5 goals",
+   "status": "pending",
+   "result": null,
+   "settled_at": null,
+   "profit": null,
+   "note": null,
+   "role": "main",
+   "stat_line": "There were under 2.5 goals in 4 of Siwelele's 7 away games.",
+   "line_history": {
+    "field": "odds_ft_under25",
+    "publication": {
+     "observed_at": "2026-12-20T01:30:42+00:00",
+     "quote": 1.53,
+     "books": 3,
+     "fair_price": 1.6652421652421652
+    },
+    "model_before_anchor": 0.49124866632190584
+   }
+  },
+  {
+   "id": "t_8695288_goals_1p5_over",
+   "published_at": "2026-12-20T01:30:47+00:00",
+   "match_id": 8695288,
+   "season_id": 17818,
+   "competition": "Zambia Super League",
+   "tier": 3,
+   "home": "Nkwazi",
+   "away": "Green Buffaloes",
+   "kickoff": "2026-12-20T13:00:00+00:00",
+   "kickoff_unix": 1797771600,
+   "market": "goals",
+   "selection": "over",
+   "line": 1.5,
+   "price": 1.56,
+   "model_prob": 0.6225,
+   "edge": -0.0185,
+   "evidence": "Over 1.5 goals",
+   "status": "pending",
+   "result": null,
+   "settled_at": null,
+   "profit": null,
+   "note": null,
+   "role": "main",
+   "stat_line": "There were over 1.5 goals in 5 of Green Buffaloes's 6 away games.",
+   "line_history": {
+    "field": "odds_ft_over15",
+    "publication": {
+     "observed_at": "2026-12-20T01:30:47+00:00",
+     "quote": 1.56,
+     "books": 1,
+     "fair_price": 1.7027027027027026
+    },
+    "model_before_anchor": 0.6217932679829742
+   }
   }
  ]
 }
