@@ -1,0 +1,277 @@
+---
+// One template for the football "best tips" pages (BTTS first; Over 2.5,
+// Over 1.5 and Correct Score follow). Shows our best 10 for today, filled from
+// tier 1 leagues first so UK and Irish readers see the games they follow, then
+// the last 7 days in expanders, then the page's explainer copy from WordPress.
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import HubHero from "@/components/HubHero.astro";
+import OfferBanner from "@/components/OfferBanner.astro";
+import JsonLd from "@/components/JsonLd.astro";
+import { loadSnapshot } from "@/lib/snapshot";
+import type { SeoFields } from "@/lib/graphql";
+import { publicSiteOrigin, rewriteCmsHtml } from "@/lib/cmsContent";
+import { breadcrumbNode } from "@/lib/schema";
+import { STRONG_TIP_PAGES } from "@/lib/strongTips";
+import { featuredBookmaker } from "@/lib/bookmakers";
+import { loadBestTipsPage, pickBest, kickoffText, type BestTip } from "@/lib/bestTips";
+
+type Props = {
+  market: string;          // key in STRONG_TIP_PAGES, e.g. "btts"
+  uri: string;             // WordPress page that holds the plugin tables
+  eyebrow: string;
+  crumb: string;
+  unit: string;            // "BTTS tips"
+  lede: string;            // plain text, shown in the hero
+  count?: number;
+};
+
+const { market, uri, eyebrow, crumb, unit, lede, count = 10 } = Astro.props;
+
+const snapshot = await loadSnapshot();
+const data = snapshot ? loadBestTipsPage(snapshot, uri) : null;
+const now = Date.now();
+const started = (t: BestTip) => Boolean(t.kickoff) && new Date(t.kickoff).getTime() <= now;
+const best = data ? pickBest(data.today, count) : [];
+// Games still to kick off come first; started ones drop to the end.
+const today = [...best.filter(t => !started(t)), ...best.filter(started)];
+const history = (data?.history ?? []).map(day => ({ ...day, tips: pickBest(day.tips, count) }));
+
+const dayMatch = data?.dateLine.match(/Tips for ([^.]+?)(?: \d{4})?\./);
+const dayLabel = dayMatch ? dayMatch[1] : "today";
+const updated = data?.dateLine.match(/Updated ([^.]+)\./)?.[1];
+
+const crumbs = [
+  { label: "Home", href: "/" },
+  { label: "Football", href: "/football/" },
+  { label: crumb },
+];
+const others = STRONG_TIP_PAGES.filter(p => p.market !== market);
+const bookie = featuredBookmaker;
+const powerClass = (p: number) => (p >= 75 ? "is-high" : p >= 55 ? "is-mid" : "is-low");
+---
+
+<BaseLayout
+  title={data?.title || crumb}
+  description={data?.seo?.metaDesc || lede}
+  seo={data?.seo as SeoFields | undefined}
+  canonical={`${publicSiteOrigin()}${uri}`}
+>
+  <JsonLd nodes={[breadcrumbNode(crumbs, uri)]} />
+
+  <nav class="breadcrumbs" aria-label="Breadcrumb">
+    <a href="/">Home</a><span class="sep">/</span>
+    <a href="/football/">Football</a><span class="sep">/</span>
+    <span aria-current="page">{crumb}</span>
+  </nav>
+
+  <HubHero eyebrow={eyebrow} heading={data?.title || crumb} ledeHtml={`<p>${lede}</p>`} />
+
+  <div class="bt-main">
+    <OfferBanner location={`${market}_offer_banner`} />
+
+    <section class="bt-today" aria-labelledby="bt-today-h">
+      <header class="bt-head">
+        <h2 id="bt-today-h">Our {today.length || count} best {unit} for {dayLabel}</h2>
+        {updated && <p class="bt-updated">Updated {updated}</p>}
+      </header>
+
+      {today.length > 0 ? (
+        <ol class="bt-list" data-bt-list>
+          {today.map((t) => (
+            <li class:list={["bt-tip", started(t) && "is-started"]} data-ko={t.kickoff}>
+              <div class="bt-when">
+                <span class="bt-ko">{kickoffText(t)}</span>
+                <span class="bt-started">Started</span>
+              </div>
+              <div class="bt-match">
+                <a class="bt-fixture" href={t.href}>{t.fixture}</a>
+                <span class="bt-league">{t.competition}</span>
+              </div>
+              <div class="bt-pick">
+                <strong>{t.tip}</strong>
+                {t.statsBacked && <span class="bt-badge">Stats-backed</span>}
+              </div>
+              <div class="bt-nums">
+                {t.odds && <span class="bt-odds" title="Odds">{t.odds.toFixed(2)}</span>}
+                <span class:list={["bt-power", powerClass(t.power)]} title={`Power ${t.power} out of 100`}>
+                  <span class="bt-track"><span class="bt-fill" style={`width:${t.power}%`}></span></span>
+                  <span class="bt-num">{t.power}</span>
+                </span>
+              </div>
+              <a class="bt-cta" href={`/go/${bookie.slug}/`} rel="nofollow sponsored"
+                data-affiliate-location={`${market}_tip_row`}>Bet with {bookie.brand}</a>
+            </li>
+          ))}
+        </ol>
+      ) : (
+        <p class="bt-empty">Today's {unit} are not up yet. They go up each morning, so check back shortly.</p>
+      )}
+
+      <p class="bt-legend">
+        <strong>Power</strong> is our rating out of 100. It weighs up how likely the tip is to win,
+        the price and how much data sits behind it. <strong>Stats-backed</strong> tips have the
+        strongest data. Odds were correct when we published and can move, so check the price before
+        you bet. 18+ BeGambleAware.org
+      </p>
+    </section>
+
+    {history.length > 0 && (
+      <section class="bt-history" aria-labelledby="bt-history-h">
+        <h2 id="bt-history-h">Previous {unit}</h2>
+        {history.map((day, i) => (
+          <details class="bt-day" open={i === 0}>
+            <summary>
+              <span class="bt-day-label">{day.label}</span>
+              <span class="bt-day-count">{day.tips.length} tips</span>
+            </summary>
+            <ol class="bt-past">
+              <li class="bt-past-head" aria-hidden="true"><span>Kick-off</span><span>Match</span><span>Odds</span><span>Power</span></li>
+              {day.tips.map((t) => (
+                <li>
+                  <span class="bt-ko">{kickoffText(t)}</span>
+                  <span class="bt-match">
+                    <a class="bt-fixture" href={t.href}>{t.fixture}</a>
+                    <span class="bt-league">{t.competition}</span>
+                  </span>
+                  <span class="bt-odds-sm">{t.odds ? t.odds.toFixed(2) : ""}</span>
+                  <span class="bt-num-sm">{t.power}</span>
+                </li>
+              ))}
+            </ol>
+          </details>
+        ))}
+      </section>
+    )}
+
+    {data?.afterHtml && <section class="bt-copy" set:html={rewriteCmsHtml(data.afterHtml)} />}
+
+    <nav class="bt-others" aria-labelledby="bt-others-h">
+      <h2 id="bt-others-h">More football tips</h2>
+      <ul>
+        {others.map(p => <li><a href={p.href}>{p.label}</a></li>)}
+      </ul>
+    </nav>
+  </div>
+</BaseLayout>
+
+<script>
+  // The page is built every hour or two. Between builds, move games that have
+  // kicked off to the end of the list and mark them, so the top is always live.
+  function markStarted() {
+    const list = document.querySelector<HTMLOListElement>("[data-bt-list]");
+    if (!list) return;
+    const now = Date.now();
+    for (const li of [...list.querySelectorAll<HTMLLIElement>("li[data-ko]")]) {
+      const ko = Date.parse(li.dataset.ko || "");
+      if (Number.isFinite(ko) && ko <= now && !li.classList.contains("is-started")) {
+        li.classList.add("is-started");
+        list.appendChild(li);
+      }
+    }
+  }
+  markStarted();
+  setInterval(markStarted, 60_000);
+</script>
+
+<style>
+  .breadcrumbs { font-size: .85rem; color: var(--ot-muted); margin: 0 0 .75rem; }
+  .breadcrumbs a { color: var(--ot-muted); }
+  .breadcrumbs .sep { margin: 0 .4rem; }
+  .bt-main { display: grid; gap: 1.75rem; margin-top: 1.5rem; }
+
+  .bt-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .25rem 1rem; margin-bottom: .75rem; }
+  .bt-head h2, .bt-history h2, .bt-others h2 { margin: 0; font-size: clamp(1.25rem, 1rem + 1vw, 1.6rem); color: var(--ot-ink); }
+  .bt-updated { margin: 0; font-size: .85rem; color: var(--ot-muted); }
+
+  .bt-list { list-style: none; margin: 0; padding: 0; counter-reset: bt; display: grid; gap: .6rem; }
+  .bt-tip {
+    counter-increment: bt;
+    display: grid;
+    grid-template-columns: 2.25rem 5.5rem minmax(0, 1.6fr) minmax(0, 1fr) auto auto;
+    align-items: center; gap: .75rem 1rem;
+    background: var(--ot-surface); border: 1px solid var(--ot-border); border-radius: 8px;
+    padding: .85rem 1rem;
+  }
+  .bt-tip::before {
+    content: counter(bt);
+    display: grid; place-items: center; width: 2rem; height: 2rem; border-radius: 50%;
+    background: var(--ot-ink); color: #fff; font-weight: 700; font-size: .9rem;
+  }
+  .bt-when { display: grid; gap: .15rem; }
+  .bt-ko { font-weight: 600; color: var(--ot-text); font-size: .92rem; white-space: nowrap; }
+  .bt-started { display: none; font-size: .72rem; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; color: var(--ot-danger); }
+  .bt-tip.is-started { opacity: .62; }
+  .bt-tip.is-started .bt-started { display: block; }
+  .bt-match { display: grid; min-width: 0; }
+  .bt-fixture { font-weight: 700; color: var(--ot-ink-2); text-decoration: none; overflow-wrap: anywhere; }
+  .bt-fixture:hover { text-decoration: underline; }
+  .bt-league { font-size: .8rem; color: var(--ot-muted); }
+  .bt-pick { display: grid; gap: .15rem; min-width: 0; }
+  .bt-pick strong { color: var(--ot-text); font-size: .95rem; }
+  .bt-badge { font-size: .72rem; font-weight: 700; color: var(--ot-green); }
+  .bt-nums { display: flex; align-items: center; gap: .9rem; }
+  .bt-odds { background: var(--ot-ink); color: #fff; font-weight: 700; border-radius: 6px; padding: .3rem .55rem; font-size: .95rem; }
+  .bt-power { display: inline-flex; align-items: center; gap: .45rem; }
+  .bt-track { width: 4.5rem; height: .45rem; background: var(--ot-border); border-radius: 99px; overflow: hidden; }
+  .bt-fill { display: block; height: 100%; background: var(--ot-gold); }
+  .bt-power.is-high .bt-fill { background: var(--ot-green); }
+  .bt-power.is-low .bt-fill { background: var(--ot-muted); }
+  .bt-num { font-weight: 700; color: var(--ot-ink); min-width: 1.6rem; }
+  .bt-cta {
+    background: var(--ot-gold); color: var(--ot-ink); font-weight: 700; text-decoration: none;
+    border-radius: 999px; padding: .6rem 1rem; white-space: nowrap; font-size: .9rem; min-height: 44px;
+    display: inline-flex; align-items: center;
+  }
+  .bt-cta:hover { filter: brightness(.95); }
+  .bt-legend { margin: .9rem 0 0; font-size: .85rem; color: var(--ot-muted); line-height: 1.55; }
+  .bt-empty { background: var(--ot-surface); border: 1px solid var(--ot-border); border-radius: 8px; padding: 1rem; margin: 0; }
+
+  .bt-history { display: grid; gap: .6rem; }
+  .bt-history h2 { margin-bottom: .25rem; }
+  .bt-day { background: var(--ot-surface); border: 1px solid var(--ot-border); border-radius: 8px; }
+  .bt-day summary {
+    cursor: pointer; display: flex; justify-content: space-between; gap: 1rem;
+    padding: .85rem 1rem; font-weight: 700; color: var(--ot-ink); min-height: 44px; align-items: center;
+  }
+  .bt-day-count { font-weight: 500; color: var(--ot-muted); font-size: .9rem; }
+  .bt-past { list-style: none; margin: 0; padding: 0 1rem .75rem; }
+  .bt-past li {
+    display: grid; grid-template-columns: 5.5rem minmax(0, 1fr) 3.5rem 2.5rem; gap: .5rem .9rem; align-items: center;
+    padding: .55rem 0; border-top: 1px solid var(--ot-border); font-size: .92rem;
+  }
+  .bt-past .bt-past-head { border-top: 0; padding-bottom: .25rem; font-size: .75rem; text-transform: uppercase; letter-spacing: .04em; color: var(--ot-muted); font-weight: 700; }
+  .bt-past-head span:nth-child(n+3) { text-align: right; }
+  .bt-odds-sm, .bt-num-sm { text-align: right; font-weight: 600; }
+  .bt-num-sm { color: var(--ot-muted); }
+
+  .bt-copy { background: var(--ot-surface); border: 1px solid var(--ot-border); border-radius: 8px; padding: 1.25rem 1.5rem; line-height: 1.65; }
+  .bt-copy :global(h2) { font-size: 1.25rem; color: var(--ot-ink); margin: 1.25rem 0 .5rem; }
+  .bt-copy :global(h2:first-child) { margin-top: 0; }
+
+  .bt-others ul { list-style: none; padding: 0; margin: .75rem 0 0; display: flex; flex-wrap: wrap; gap: .5rem; }
+  .bt-others a {
+    display: inline-flex; align-items: center; min-height: 44px; padding: 0 1rem; border-radius: 999px;
+    border: 1px solid var(--ot-border); background: var(--ot-surface); color: var(--ot-ink-2); font-weight: 600; text-decoration: none;
+  }
+  .bt-others a:hover { border-color: var(--ot-ink-2); }
+
+  @media (max-width: 900px) {
+    .bt-tip {
+      grid-template-columns: 2.25rem minmax(0, 1fr) auto;
+      grid-template-areas: "n when nums" "n match match" "n pick pick" "n cta cta";
+      gap: .4rem .75rem;
+    }
+    .bt-tip::before { grid-area: n; align-self: start; }
+    .bt-when { grid-area: when; }
+    .bt-match { grid-area: match; }
+    .bt-pick { grid-area: pick; display: flex; flex-wrap: wrap; gap: .5rem; align-items: baseline; }
+    .bt-nums { grid-area: nums; justify-self: end; }
+    .bt-cta { grid-area: cta; justify-content: center; margin-top: .35rem; }
+    .bt-track { width: 3.2rem; }
+  }
+  @media (max-width: 520px) {
+    .bt-past li { grid-template-columns: 3.6rem minmax(0, 1fr) 2.8rem 2rem; font-size: .88rem; }
+    .bt-past .bt-ko { font-size: .82rem; white-space: normal; }
+    .bt-copy { padding: 1rem; }
+  }
+</style>
