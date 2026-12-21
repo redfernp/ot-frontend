@@ -417,11 +417,11 @@
    "model_prob": 0.5802,
    "edge": -0.0222,
    "evidence": "Over 1.5 goals",
-   "status": "pending",
-   "result": null,
-   "settled_at": null,
-   "profit": null,
-   "note": null,
+   "status": "settled",
+   "result": "lost",
+   "settled_at": "2026-12-21T15:28:31+00:00",
+   "profit": -1.0,
+   "note": "FT 0-0",
    "role": "main",
    "stat_line": "There were over 1.5 goals in 4 of Hadiya Hosaena's 5 away games.",
    "line_history": {
@@ -432,7 +432,15 @@
      "books": 3,
      "fair_price": 1.8498349834983496
     },
-    "model_before_anchor": 0.5402361038582854
+    "model_before_anchor": 0.5402361038582854,
+    "settlement": {
+     "observed_at": "2026-12-21T15:28:32+00:00",
+     "quote": 1.66,
+     "books": 1,
+     "fair_price": 1.8097560975609757
+    },
+    "quote_clv_pct": 0.0,
+    "fair_price_clv_pct": 2.214602
    }
   },
   {
@@ -469,11 +477,11 @@
    "model_prob": 0.2365,
    "edge": 0.0001,
    "evidence": "Ethiopia Nigd Bank to win + Both teams to score: no + Ethiopia Nigd Bank under 2.5 goals",
-   "status": "pending",
-   "result": null,
-   "settled_at": null,
+   "status": "settled",
+   "result": "lost",
+   "settled_at": "2026-12-21T15:28:31+00:00",
    "profit": null,
-   "note": null,
+   "note": "FT 0-0",
    "price_source": "model_fair",
    "role": "builder",
    "naive_prob": 0.2235,
@@ -515,6 +523,26 @@
       "probabilities": [
        0.7011299435028249,
        0.29887005649717513
+      ]
+     }
+    },
+    "settlement": {
+     "observed_at": "2026-12-21T15:28:32+00:00",
+     "quote": null,
+     "books": 0,
+     "FT Result": {
+      "books": 14,
+      "probabilities": [
+       0.38501859184691156,
+       0.3489834255904876,
+       0.26599798256260093
+      ]
+     },
+     "Goals Over/Under": {
+      "books": 2,
+      "probabilities": [
+       0.7166123778501629,
+       0.28338762214983715
       ]
      }
     }
@@ -1946,11 +1974,11 @@
    "model_prob": 0.4075,
    "edge": -0.047,
    "evidence": "KCB to win",
-   "status": "pending",
-   "result": null,
-   "settled_at": null,
-   "profit": null,
-   "note": null,
+   "status": "settled",
+   "result": "won",
+   "settled_at": "2026-12-21T15:28:31+00:00",
+   "profit": 1.2,
+   "note": "FT 0-1",
    "role": "main",
    "stat_line": null,
    "line_history": {
@@ -1961,7 +1989,15 @@
      "books": 1,
      "fair_price": 2.454050522648084
     },
-    "model_before_anchor": 0.4895691780145609
+    "model_before_anchor": 0.4895691780145609,
+    "settlement": {
+     "observed_at": "2026-12-21T15:28:33+00:00",
+     "quote": 1.85,
+     "books": 10,
+     "fair_price": 2.142487260562554
+    },
+    "quote_clv_pct": 18.918919,
+    "fair_price_clv_pct": 14.542129
    }
   },
   {
@@ -1998,11 +2034,11 @@
    "model_prob": 0.2182,
    "edge": -0.0001,
    "evidence": "KCB to win + Both teams to score: no + KCB under 2.5 goals",
-   "status": "pending",
-   "result": null,
-   "settled_at": null,
+   "status": "settled",
+   "result": "won",
+   "settled_at": "2026-12-21T15:28:31+00:00",
    "profit": null,
-   "note": null,
+   "note": "FT 0-1",
    "price_source": "model_fair",
    "role": "builder",
    "naive_prob": 0.2053,
@@ -2044,6 +2080,26 @@
       "probabilities": [
        0.645320197044335,
        0.35467980295566504
+      ]
+     }
+    },
+    "settlement": {
+     "observed_at": "2026-12-21T15:28:33+00:00",
+     "quote": null,
+     "books": 0,
+     "FT Result": {
+      "books": 10,
+      "probabilities": [
+       0.22355416714434517,
+       0.3096986001381871,
+       0.4667472327174676
+      ]
+     },
+     "Goals Over/Under": {
+      "books": 3,
+      "probabilities": [
+       0.6372294372294373,
+       0.3627705627705627
       ]
      }
     }
@@ -2309,11 +2365,11 @@
    "model_prob": 0.4166,
    "edge": -0.0485,
    "evidence": "TransMara Sugar to win",
-   "status": "pending",
-   "result": null,
-   "settled_at": null,
-   "profit": null,
-   "note": null,
+   "status": "settled",
+   "result": "lost",
+   "settled_at": "2026-12-21T15:28:31+00:00",
+   "profit": -1.0,
+   "note": "FT 0-1",
    "role": "main",
    "stat_line": "Murang'a SEAL lost in 4 of their 6 away games.",
    "line_history": {
@@ -2324,7 +2380,15 @@
      "books": 1,
      "fair_price": 2.4006440713757784
     },
-    "model_before_anchor": 0.3809644210775377
+    "model_before_anchor": 0.3809644210775377,
+    "settlement": {
+     "observed_at": "2026-12-21T15:28:33+00:00",
+     "quote": 2.3,
+     "books": 10,
+     "fair_price": 2.6442403465996933
+    },
+    "quote_clv_pct": -6.521739,
+    "fair_price_clv_pct": -9.212335
    }
   },
   {
@@ -2361,11 +2425,11 @@
    "model_prob": 0.2225,
    "edge": -0.0002,
    "evidence": "TransMara Sugar to win + Both teams to score: no + TransMara Sugar under 2.5 goals",
-   "status": "pending",
-   "result": null,
-   "settled_at": null,
+   "status": "settled",
+   "result": "lost",
+   "settled_at": "2026-12-21T15:28:31+00:00",
    "profit": null,
-   "note": null,
+   "note": "FT 0-1",
    "price_source": "model_fair",
    "role": "builder",
    "naive_prob": 0.2095,
@@ -2409,6 +2473,26 @@
        0.35467980295566504
       ]
      }
+    },
+    "settlement": {
+     "observed_at": "2026-12-21T15:28:33+00:00",
+     "quote": null,
+     "books": 0,
+     "FT Result": {
+      "books": 10,
+      "probabilities": [
+       0.3781804484172286,
+       0.32258586344119317,
+       0.29923368814157825
+      ]
+     },
+     "Goals Over/Under": {
+      "books": 3,
+      "probabilities": [
+       0.6296943231441048,
+       0.37030567685589516
+      ]
+     }
     }
    }
   },
@@ -2430,11 +2514,11 @@
    "model_prob": 0.4377,
    "edge": -0.0501,
    "evidence": "Migori Youth FC to win",
-   "status": "pending",
-   "result": null,
-   "settled_at": null,
-   "profit": null,
-   "note": null,
+   "status": "settled",
+   "result": "won",
+   "settled_at": "2026-12-21T15:28:31+00:00",
+   "profit": 1.05,
+   "note": "FT 2-1",
    "role": "main",
    "stat_line": "Bandari lost in 4 of their 6 away games.",
    "line_history": {
@@ -2444,7 +2528,14 @@
      "quote": 2.05,
      "books": 0
     },
-    "model_before_anchor": 0.35711364052367234
+    "model_before_anchor": 0.35711364052367234,
+    "settlement": {
+     "observed_at": "2026-12-21T15:28:33+00:00",
+     "quote": 1.97,
+     "books": 10,
+     "fair_price": 2.1787353891778807
+    },
+    "quote_clv_pct": 4.060914
    }
   },
   {
@@ -2481,11 +2572,11 @@
    "model_prob": 0.3104,
    "edge": -0.0002,
    "evidence": "Migori Youth FC to win + Both teams to score: no + Migori Youth FC under 2.5 goals",
-   "status": "pending",
-   "result": null,
-   "settled_at": null,
+   "status": "settled",
+   "result": "lost",
+   "settled_at": "2026-12-21T15:28:31+00:00",
    "profit": null,
-   "note": null,
+   "note": "FT 2-1",
    "price_source": "model_fair",
    "role": "builder",
    "naive_prob": 0.2995,
@@ -2514,6 +2605,26 @@
      "observed_at": "2026-12-20T15:54:23+00:00",
      "quote": null,
      "books": 0
+    },
+    "settlement": {
+     "observed_at": "2026-12-21T15:28:33+00:00",
+     "quote": null,
+     "books": 0,
+     "FT Result": {
+      "books": 10,
+      "probabilities": [
+       0.4589818501903243,
+       0.3250069500247583,
+       0.21601119978491742
+      ]
+     },
+     "Goals Over/Under": {
+      "books": 2,
+      "probabilities": [
+       0.6902761104441777,
+       0.30972388955582236
+      ]
+     }
     }
    }
   },
@@ -2535,11 +2646,11 @@
    "model_prob": 0.4078,
    "edge": -0.0467,
    "evidence": "APS Bomet to win",
-   "status": "pending",
-   "result": null,
-   "settled_at": null,
-   "profit": null,
-   "note": null,
+   "status": "settled",
+   "result": "lost",
+   "settled_at": "2026-12-21T15:28:31+00:00",
+   "profit": -1.0,
+   "note": "FT 3-1",
    "role": "main",
    "stat_line": null,
    "line_history": {
@@ -2550,7 +2661,15 @@
      "books": 1,
      "fair_price": 2.4523809523809526
     },
-    "model_before_anchor": 0.4253072488188079
+    "model_before_anchor": 0.4253072488188079,
+    "settlement": {
+     "observed_at": "2026-12-21T15:28:34+00:00",
+     "quote": 2.02,
+     "books": 10,
+     "fair_price": 2.2986087520451783
+    },
+    "quote_clv_pct": 8.910891,
+    "fair_price_clv_pct": 6.689794
    }
   },
   {
@@ -2587,11 +2706,11 @@
    "model_prob": 0.2247,
    "edge": -0.0,
    "evidence": "APS Bomet to win + Both teams to score: no + APS Bomet under 2.5 goals",
-   "status": "pending",
-   "result": null,
-   "settled_at": null,
+   "status": "settled",
+   "result": "lost",
+   "settled_at": "2026-12-21T15:28:31+00:00",
    "profit": null,
-   "note": null,
+   "note": "FT 3-1",
    "price_source": "model_fair",
    "role": "builder",
    "naive_prob": 0.2118,
@@ -2633,6 +2752,26 @@
       "probabilities": [
        0.6626506024096386,
        0.3373493975903614
+      ]
+     }
+    },
+    "settlement": {
+     "observed_at": "2026-12-21T15:28:34+00:00",
+     "quote": null,
+     "books": 0,
+     "FT Result": {
+      "books": 10,
+      "probabilities": [
+       0.2529393533507715,
+       0.31201488294096213,
+       0.4350457637082665
+      ]
+     },
+     "Goals Over/Under": {
+      "books": 4,
+      "probabilities": [
+       0.6641791044776119,
+       0.3358208955223881
       ]
      }
     }
@@ -2692,11 +2831,11 @@
    "model_prob": 0.6331,
    "edge": -0.0163,
    "evidence": "Over 1.5 goals",
-   "status": "pending",
-   "result": null,
-   "settled_at": null,
-   "profit": null,
-   "note": null,
+   "status": "settled",
+   "result": "lost",
+   "settled_at": "2026-12-21T15:28:31+00:00",
+   "profit": -1.0,
+   "note": "FT 0-1",
    "role": "main",
    "stat_line": "There were over 1.5 goals in 4 of KCB's 6 away games.",
    "line_history": {
@@ -2706,7 +2845,14 @@
      "quote": 1.54,
      "books": 0
     },
-    "model_before_anchor": 0.6803098658449751
+    "model_before_anchor": 0.6803098658449751,
+    "settlement": {
+     "observed_at": "2026-12-21T15:28:33+00:00",
+     "quote": 1.57,
+     "books": 2,
+     "fair_price": 1.6844547563805103
+    },
+    "quote_clv_pct": -1.910828
    }
   },
   {
@@ -2797,11 +2943,11 @@
    "model_prob": 0.6334,
    "edge": -0.016,
    "evidence": "Over 1.5 goals",
-   "status": "pending",
-   "result": null,
-   "settled_at": null,
-   "profit": null,
-   "note": null,
+   "status": "settled",
+   "result": "lost",
+   "settled_at": "2026-12-21T15:28:31+00:00",
+   "profit": -1.0,
+   "note": "FT 0-1",
    "role": "main",
    "stat_line": "There were over 1.5 goals in 5 of Murang'a SEAL's 6 away games.",
    "line_history": {
@@ -2811,7 +2957,14 @@
      "quote": 1.54,
      "books": 0
     },
-    "model_before_anchor": 0.8075718996271738
+    "model_before_anchor": 0.8075718996271738,
+    "settlement": {
+     "observed_at": "2026-12-21T15:28:33+00:00",
+     "quote": 1.55,
+     "books": 2,
+     "fair_price": 1.6613636363636364
+    },
+    "quote_clv_pct": -0.645161
    }
   },
   {
@@ -2832,11 +2985,11 @@
    "model_prob": 0.5763,
    "edge": -0.0189,
    "evidence": "Over 1.5 goals",
-   "status": "pending",
-   "result": null,
-   "settled_at": null,
-   "profit": null,
-   "note": null,
+   "status": "settled",
+   "result": "won",
+   "settled_at": "2026-12-21T15:28:31+00:00",
+   "profit": 0.68,
+   "note": "FT 2-1",
    "role": "main",
    "stat_line": "There were over 1.5 goals in 4 of Migori Youth FC's 6 home games.",
    "line_history": {
@@ -2846,7 +2999,14 @@
      "quote": 1.68,
      "books": 0
     },
-    "model_before_anchor": 0.47244722183429533
+    "model_before_anchor": 0.47244722183429533,
+    "settlement": {
+     "observed_at": "2026-12-21T15:28:33+00:00",
+     "quote": 1.65,
+     "books": 1,
+     "fair_price": 1.8611111111111116
+    },
+    "quote_clv_pct": 1.818182
    }
   },
   {
@@ -2867,11 +3027,11 @@
    "model_prob": 0.6179,
    "edge": -0.019,
    "evidence": "Over 1.5 goals",
-   "status": "pending",
-   "result": null,
-   "settled_at": null,
-   "profit": null,
-   "note": null,
+   "status": "settled",
+   "result": "won",
+   "settled_at": "2026-12-21T15:28:31+00:00",
+   "profit": 0.57,
+   "note": "FT 3-1",
    "role": "main",
    "stat_line": "There were over 1.5 goals in 4 of Ulinzi Stars's 6 home games.",
    "line_history": {
@@ -2881,7 +3041,14 @@
      "quote": 1.57,
      "books": 0
     },
-    "model_before_anchor": 0.5912610084217231
+    "model_before_anchor": 0.5912610084217231,
+    "settlement": {
+     "observed_at": "2026-12-21T15:28:34+00:00",
+     "quote": 1.58,
+     "books": 3,
+     "fair_price": 1.7436305732484079
+    },
+    "quote_clv_pct": -0.632911
    }
   },
   {
@@ -3259,11 +3426,11 @@
    "model_prob": 0.6176,
    "edge": -0.0491,
    "evidence": "Both teams to score: no",
-   "status": "pending",
-   "result": null,
-   "settled_at": null,
-   "profit": null,
-   "note": null,
+   "status": "settled",
+   "result": "won",
+   "settled_at": "2026-12-21T15:28:31+00:00",
+   "profit": 0.5,
+   "note": "FT 0-0",
    "role": "main",
    "stat_line": "At least one side failed to score in 3 of Hadiya Hosaena's 5 away games.",
    "line_history": {
@@ -3274,7 +3441,15 @@
      "books": 3,
      "fair_price": 1.6304044630404464
     },
-    "model_before_anchor": 0.6575523002287474
+    "model_before_anchor": 0.6575523002287474,
+    "settlement": {
+     "observed_at": "2026-12-21T15:28:32+00:00",
+     "quote": 1.5,
+     "books": 3,
+     "fair_price": 1.5893333333333335
+    },
+    "quote_clv_pct": 0.0,
+    "fair_price_clv_pct": 2.584173
    }
   },
   {
