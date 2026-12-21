@@ -45,6 +45,50 @@ function key(day,home,away) {
   return [day,team(home),team(away)].join("|");
 }
 
+// Second pass for names the plugin and FootyStats write differently
+// ("Athletic Club Bilbao" and "Athletic Club", "Rio Ave FC" and "Rio Ave").
+// Only used inside one league on one UK date, and only when exactly one
+// fixture there matches both teams, so it cannot pick the wrong match.
+const FILLER = new Set(["fc","cf","afc","sc","ac","cd","sd","ud","club","de","the","fk","sk","if","bk","cp","sv",
+  "vfl","vfb","tsg","rc","rcd","ca","cs","as","us","ss","ssc","real","sporting","united","city","town","al","el","calcio","1","2"]);
+// Words that tell two clubs from the same city apart. When both names carry
+// some and they share none, they are different clubs (Manchester City and
+// Manchester United), whatever the rest of the name says.
+const SPLITTERS = new Set(["city","united","town","county","rovers","athletic","wanderers","albion","real","sporting","inter","olympic","dynamo","red","star"]);
+function allWords(name) {
+  return slug(name.replace(/&amp;/g,"&").replace(/&#(?:8217|39);/g,"'").replace(/&/g," and ")).split("-").filter(Boolean);
+}
+function words(all) {
+  const core = all.filter(w => !FILLER.has(w));
+  return core.length ? core : all;
+}
+// "ct" for "Caledonian Thistle", "psg" for "Paris Saint Germain".
+function initials(short, all) {
+  if (short.length < 2 || short.length > 4) return false;
+  for (let i = 0; i + short.length <= all.length; i++) {
+    if (all.slice(i, i + short.length).map(w => w[0]).join("") === short) return true;
+  }
+  return false;
+}
+function sameWord(x, y, allY) {
+  if (x === y) return true;
+  if (Math.min(x.length, y.length) >= 3 && (x.startsWith(y) || y.startsWith(x))) return true;
+  if (x.length >= 5 && y.includes(x)) return true;
+  if (y.length >= 5 && x.includes(y)) return true;
+  return initials(x, allY);
+}
+export function likeness(a, b) {
+  const allA = allWords(a), allB = allWords(b);
+  const sa = allA.filter(w => SPLITTERS.has(w)), sb = allB.filter(w => SPLITTERS.has(w));
+  if (sa.length && sb.length && !sa.some(w => sb.includes(w))) return 0;
+  const A = words(allA), B = words(allB);
+  if (!A.length || !B.length) return 0;
+  const [short, long, allLong] = A.length <= B.length ? [A, B, allB] : [B, A, allA];
+  const hit = short.filter(x => long.some(y => sameWord(x, y, allLong))).length;
+  return hit / short.length;
+}
+const SAME_CLUB = 0.75;
+
 export function pairPosts(snapshot, fixtures, registry, previous = {}) {
   const paths = assignPaths(fixtures, [...snapshot.pages,...snapshot.posts].map(p => p.slug));
   const targets = new Set(paths.values());
@@ -68,13 +112,18 @@ export function pairPosts(snapshot, fixtures, registry, previous = {}) {
     leagues.set(name,[...new Set([...leagues.get(name),c.databaseId])]);
     covered.add(c.databaseId);
   }
-  const candidates = new Map(), dates = new Set(), leagueDays = new Set();
+  const candidates = new Map(), dates = new Set(), leagueDays = new Set(), byLeagueDay = new Map();
   for (const f of fixtures) {
     const {day} = londonKickoff(f.kickoff);
     const k = key(day,f.home,f.away);
     const ids = leagues.get(f.competition) ?? leagues.get("International "+f.competition) ?? [];
     dates.add(day);
-    for (const id of ids) leagueDays.add(day+"|"+id);
+    for (const id of ids) {
+      leagueDays.add(day+"|"+id);
+      const list = byLeagueDay.get(day+"|"+id) ?? [];
+      if (!list.some(x => x.match_id === f.match_id)) list.push(f);
+      byLeagueDay.set(day+"|"+id, list);
+    }
     const matches = candidates.get(k) ?? new Map();
     if (!matches.has(f.match_id) || f.stat_pack) matches.set(f.match_id,f);
     candidates.set(k,matches);
@@ -85,7 +134,14 @@ export function pairPosts(snapshot, fixtures, registry, previous = {}) {
     if (!nodes.length || !oldTip.test(p.uri)) continue;
     const day = londonKickoff(p.eventStart)?.day;
     const teams = p.title.match(/^(.+?)\s+v(?:s\.?)?\s+(.+?)\s+(?:[–—-]|&ndash;|&#8211;)\s+\d{2}-\d{2}-\d{4}\b/i);
-    const found = teams && team(teams[1]) && team(teams[2]) && day ? candidates.get(key(day,teams[1],teams[2])) : null;
+    let found = teams && team(teams[1]) && team(teams[2]) && day ? candidates.get(key(day,teams[1],teams[2])) : null;
+    if (!found && teams && day) {
+      const near = new Map();
+      for (const n of nodes) for (const f of byLeagueDay.get(day+"|"+n.databaseId) ?? []) {
+        if (likeness(teams[1],f.home) >= SAME_CLUB && likeness(teams[2],f.away) >= SAME_CLUB) near.set(f.match_id,f);
+      }
+      if (near.size === 1) found = near;
+    }
     let reason;
     if (pairs[p.uri]) reason = "paired";
     else if (!day) reason = "missing kickoff";

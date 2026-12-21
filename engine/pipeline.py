@@ -270,7 +270,10 @@ def run(hours=48, only_season=None, dry_run=False, verbose=True):
             # League rows usually omit comparison prices. Fetch once before
             # deriving any selections, including same-match combinations.
             odds = fx.get("odds_comparison")
-            has_page = lg.get("stat_pack") or statpack.is_big_game(lg["name"], fx["homeID"], fx["awayID"])
+            # Every priced match gets its own page (Paul, 21 December 2026), so
+            # the plugin's old tip post for it can 301 there instead of
+            # staying live as a thin page.
+            has_page = True
             if not odds or (has_page and fx.get("h2h") is None):
                 detail = footystats.match(fx["id"])
                 if not odds:
