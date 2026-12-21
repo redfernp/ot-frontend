@@ -1765,6 +1765,199 @@
      }
     }
    }
+  },
+  {
+   "id": "t_8634889_btts_no",
+   "published_at": "2026-12-21T20:15:18+00:00",
+   "match_id": 8634889,
+   "season_id": 17519,
+   "competition": "Algeria Ligue 1",
+   "tier": 3,
+   "home": "CR Belouizdad",
+   "away": "JS Kabylie",
+   "kickoff": "2026-12-22T19:00:00+00:00",
+   "kickoff_unix": 1797966000,
+   "market": "btts",
+   "selection": "no",
+   "line": null,
+   "price": 1.57,
+   "model_prob": 0.6027,
+   "edge": -0.0342,
+   "evidence": "Both teams to score: no",
+   "status": "pending",
+   "result": null,
+   "settled_at": null,
+   "profit": null,
+   "note": null,
+   "role": "main",
+   "stat_line": "At least one side failed to score in 3 of CR Belouizdad's 3 home games. At least one side failed to score in 4 of JS Kabylie's 5 away games.",
+   "line_history": {
+    "field": "odds_btts_no",
+    "publication": {
+     "observed_at": "2026-12-21T20:15:18+00:00",
+     "quote": 1.57,
+     "books": 3,
+     "fair_price": 1.6539007092198583
+    },
+    "model_before_anchor": 0.5385073811086035
+   }
+  },
+  {
+   "id": "t_8634889_bet_builder_builder",
+   "published_at": "2026-12-21T20:15:18+00:00",
+   "match_id": 8634889,
+   "season_id": 17519,
+   "competition": "Algeria Ligue 1",
+   "tier": 3,
+   "home": "CR Belouizdad",
+   "away": "JS Kabylie",
+   "kickoff": "2026-12-22T19:00:00+00:00",
+   "kickoff_unix": 1797966000,
+   "market": "bet_builder",
+   "selection": [
+    {
+     "market": "1x2",
+     "selection": "home",
+     "line": null
+    },
+    {
+     "market": "btts",
+     "selection": "no",
+     "line": null
+    },
+    {
+     "market": "team_total",
+     "selection": "home_under",
+     "line": 2.5
+    }
+   ],
+   "line": null,
+   "price": 3.59,
+   "model_prob": 0.2782,
+   "edge": -0.0004,
+   "evidence": "CR Belouizdad to win + Both teams to score: no + CR Belouizdad under 2.5 goals",
+   "status": "pending",
+   "result": null,
+   "settled_at": null,
+   "profit": null,
+   "note": null,
+   "price_source": "model_fair",
+   "role": "builder",
+   "naive_prob": 0.2651,
+   "leg_detail": [
+    {
+     "label": "CR Belouizdad to win",
+     "prob": 0.531,
+     "adds": 1.67
+    },
+    {
+     "label": "Both teams to score: no",
+     "prob": 0.6027,
+     "adds": 0.85
+    },
+    {
+     "label": "CR Belouizdad under 2.5 goals",
+     "prob": 0.8282,
+     "adds": 0.83
+    }
+   ],
+   "correlation_effect": 5.0,
+   "stat_line": "CR Belouizdad won in 3 of their 3 home games.",
+   "line_history": {
+    "field": null,
+    "publication": {
+     "observed_at": "2026-12-21T20:15:18+00:00",
+     "quote": null,
+     "books": 0,
+     "FT Result": {
+      "books": 9,
+      "probabilities": [
+       0.5310389951529524,
+       0.2844454156427239,
+       0.18451558920432368
+      ]
+     },
+     "Goals Over/Under": {
+      "books": 3,
+      "probabilities": [
+       0.6371168185584092,
+       0.3628831814415907
+      ]
+     }
+    }
+   }
+  },
+  {
+   "id": "t_8721851_btts_yes",
+   "published_at": "2026-12-21T20:15:27+00:00",
+   "match_id": 8721851,
+   "season_id": 17964,
+   "competition": "India Super League",
+   "tier": 3,
+   "home": "Bengaluru",
+   "away": "Minerva Punjab",
+   "kickoff": "2026-12-22T11:30:00+00:00",
+   "kickoff_unix": 1797939000,
+   "market": "btts",
+   "selection": "yes",
+   "line": null,
+   "price": 1.74,
+   "model_prob": 0.53,
+   "edge": -0.0447,
+   "evidence": "Both teams to score",
+   "status": "pending",
+   "result": null,
+   "settled_at": null,
+   "profit": null,
+   "note": null,
+   "role": "main",
+   "stat_line": null,
+   "line_history": {
+    "field": "odds_btts_yes",
+    "publication": {
+     "observed_at": "2026-12-21T20:15:27+00:00",
+     "quote": 1.74,
+     "books": 4,
+     "fair_price": 1.8680904522613064
+    },
+    "model_before_anchor": 0.4534183929480946
+   }
+  },
+  {
+   "id": "t_8700374_goals_2p5_under",
+   "published_at": "2026-12-21T20:15:42+00:00",
+   "match_id": 8700374,
+   "season_id": 17850,
+   "competition": "Uganda Premier League",
+   "tier": 3,
+   "home": "Police Uganda",
+   "away": "URA",
+   "kickoff": "2026-12-22T13:00:00+00:00",
+   "kickoff_unix": 1797944400,
+   "market": "goals",
+   "selection": "under",
+   "line": 2.5,
+   "price": 1.57,
+   "model_prob": 0.5995,
+   "edge": -0.0374,
+   "evidence": "Under 2.5 goals",
+   "status": "pending",
+   "result": null,
+   "settled_at": null,
+   "profit": null,
+   "note": null,
+   "role": "main",
+   "stat_line": "There were under 2.5 goals in 5 of Police Uganda's 8 home games.",
+   "line_history": {
+    "field": "odds_ft_under25",
+    "publication": {
+     "observed_at": "2026-12-21T20:15:42+00:00",
+     "quote": 1.57,
+     "books": 1,
+     "fair_price": 1.668085106382979
+    },
+    "model_before_anchor": 0.48510286298045474
+   }
   }
  ]
 }
