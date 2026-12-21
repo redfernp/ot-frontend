@@ -38,23 +38,23 @@ export type BestTipsPage = {
   afterHtml: string;
 };
 
-function* elements(node?: Node): Generator<Element> {
+export function* elements(node?: Node): Generator<Element> {
   if (!node) return;
   if ("tagName" in node) yield node;
   if ("childNodes" in node) for (const child of node.childNodes) yield* elements(child);
 }
 
-function text(node?: Node): string {
+export function text(node?: Node): string {
   if (!node) return "";
   if ("value" in node) return node.value;
   return "childNodes" in node ? node.childNodes.map(text).join("").replace(/\s+/g, " ").trim() : "";
 }
 
-const attr = (el: Element, name: string) => el.attrs.find(a => a.name === name)?.value ?? "";
-const hasClass = (el: Element, name: string) => attr(el, "class").split(/\s+/).includes(name);
-const find = (root: Node | undefined, cls: string) => [...elements(root)].find(el => hasClass(el, cls));
+export const attr = (el: Element, name: string) => el.attrs.find(a => a.name === name)?.value ?? "";
+export const hasClass = (el: Element, name: string) => attr(el, "class").split(/\s+/).includes(name);
+export const find = (root: Node | undefined, cls: string) => [...elements(root)].find(el => hasClass(el, cls));
 
-function pathOf(url: string) {
+export function pathOf(url: string) {
   try { return new URL(url, "https://example.org").pathname; } catch { return ""; }
 }
 
