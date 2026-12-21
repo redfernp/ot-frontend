@@ -11,6 +11,7 @@ import { fullName, matchTrail } from "@/lib/footballTree";
 import StatsBrief from "@/components/StatsBrief.astro";
 import MarketChance from "@/components/MarketChance.astro";
 import CheckPrice from "@/components/CheckPrice.astro";
+import NewsletterBox from "@/components/NewsletterBox.astro";
 import BaseLayout from "@/layouts/BaseLayout.astro";
 import JsonLd from "@/components/JsonLd.astro";
 import { publicSiteOrigin } from "@/lib/cmsContent";
@@ -247,6 +248,10 @@ const crumbs = await matchTrail(fx);
       )}
     </section>
   )}
+
+  {/* Signup right after the pick, where the reader has just seen what the
+      emails contain. One form per page. */}
+  <NewsletterBox location="match_page" />
 
   <section class="ot-list" aria-labelledby="h2h">
     <h2 id="h2h">{fx.home} v {fx.away} head to head</h2>

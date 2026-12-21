@@ -5,7 +5,7 @@
 // See newsletter/doors.js for the doors and newsletter/ref.js for refs.
 //
 // Env: SENDFOX_API_TOKEN (secret), NEWSLETTER_LINK_SECRET (secret).
-import { DOORS } from "../../newsletter/doors.js";
+import { DOORS, UK_ONLY_TAGS } from "../../newsletter/doors.js";
 import { readRef } from "../../newsletter/ref.js";
 import TAG_IDS from "../../newsletter/sendfox-tags.js";
 
@@ -24,7 +24,8 @@ export async function onRequestGet({ request, params, env, waitUntil }) {
   if (!door) return Response.redirect(origin + "/", 302);
 
   const ref = new URL(request.url).searchParams.get("r");
-  const tagId = door.tag ? TAG_IDS[door.tag] : null;
+  const ukOnly = UK_ONLY_TAGS.has(door.tag) && request.cf?.country !== "GB";
+  const tagId = door.tag && !ukOnly ? TAG_IDS[door.tag] : null;
   if (ref && tagId && env.SENDFOX_API_TOKEN) {
     const contactId = await readRef(ref, env.NEWSLETTER_LINK_SECRET);
     if (contactId) waitUntil(tag(contactId, tagId, env.SENDFOX_API_TOKEN).catch((err) => console.error("[e]", err)));

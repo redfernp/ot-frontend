@@ -2,7 +2,7 @@
 //
 // Env (Cloudflare Pages project settings, production and preview):
 //   SENDFOX_API_TOKEN  secret, personal access token from sendfox.com/account/oauth
-//   SENDFOX_LIST_ID    the list new subscribers join
+//   SENDFOX_LIST_ID    the list UK subscribers join (starts the welcome sequence)
 //   NEWSLETTER_LINK_SECRET  secret, signs the subscriber ref used in email links
 //
 // Works with and without JavaScript. The homepage script posts with
@@ -10,10 +10,27 @@
 // on to the thank-you page (or back to the homepage with an error flag).
 // Both routes end on the thank-you page, which carries the subscriber's ref
 // so its Betfred button is tracked (see newsletter/ref.js).
+//
+// UK check: the Betfred welcome offer is UK only, so signups from outside the
+// UK (Cloudflare's country code is not GB) join the international list from
+// newsletter/sendfox-lists.js instead, get the `non-uk` tag, and see the
+// thank-you page without the Betfred box.
 import { makeRef } from "../../newsletter/ref.js";
+import LISTS from "../../newsletter/sendfox-lists.js";
+import TAG_IDS from "../../newsletter/sendfox-tags.js";
 
 const THANKS = "/thanks-signing-football-tips-newsletter/";
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+
+function backTo(request) {
+  // No-JS error redirect: back to the page the form was on (same site only).
+  const origin = new URL(request.url).origin;
+  try {
+    const ref = new URL(request.headers.get("Referer") || "");
+    if (ref.origin === origin) return ref.pathname;
+  } catch {}
+  return "/";
+}
 
 function reply(request, status, body) {
   const wantsJson = (request.headers.get("Accept") || "").includes("application/json");
@@ -24,8 +41,9 @@ function reply(request, status, body) {
     });
   }
   const origin = new URL(request.url).origin;
-  const thanks = THANKS + (body.ref ? "?r=" + encodeURIComponent(body.ref) : "");
-  const target = body.ok ? thanks : "/?signup=" + encodeURIComponent(body.error || "failed") + "#newsletter";
+  const target = body.ok
+    ? body.next || THANKS
+    : backTo(request) + "?signup=" + encodeURIComponent(body.error || "failed") + "#newsletter";
   return Response.redirect(origin + target, 303);
 }
 
@@ -58,8 +76,12 @@ export async function onRequestPost({ request, env }) {
     return reply(request, 503, { ok: false, error: "unavailable" });
   }
 
+  const uk = request.cf?.country === "GB";
+  const intlList = Number(LISTS.international);
+  if (!uk && !intlList) console.error("[subscribe] no international list; non-UK signup joins the UK list");
   const ip = request.headers.get("CF-Connecting-IP") || undefined;
-  const payload = { email, lists: [listId] };
+  const payload = { email, lists: [uk || !intlList ? listId : intlList] };
+  if (!uk && TAG_IDS["non-uk"]) payload.contact_tags = [TAG_IDS["non-uk"]];
   if (ip) {
     payload.ip_address = ip;
     // This is the person's own signup, so a previously unsubscribed address
@@ -95,11 +117,14 @@ export async function onRequestPost({ request, env }) {
 
   const contact = await response.json().catch(() => ({}));
   const ref = await saveRef(contact.id, env);
+  const query = new URLSearchParams();
+  if (ref) query.set("r", ref);
+  if (!uk) query.set("intl", "1");
   return reply(request, 200, {
     ok: true,
     status: contact.subscription_status || "subscribed",
     confirm: Boolean(contact.resubscribe_confirmation_sent),
-    ref,
+    next: THANKS + (query.size ? "?" + query : ""),
   });
 }
 

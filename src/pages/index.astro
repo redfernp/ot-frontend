@@ -97,7 +97,7 @@ function toTitleCase(value: string) {
       </button>
     </form>
     <p class="hero-or" aria-hidden="true"><span>or get them by email</span></p>
-    <form id="newsletter" class="hero-signup" action="/api/subscribe" method="post" data-signup>
+    <form id="newsletter" class="hero-signup" action="/api/subscribe" method="post" data-signup="newsletter_hero">
       <label class="sr-only" for="home-signup-email">Email address for the free tips newsletter</label>
       <input
         id="home-signup-email"
@@ -121,55 +121,8 @@ function toTitleCase(value: string) {
   </section>
 
   <script>
-    const form = document.querySelector<HTMLFormElement>("[data-signup]");
-    const status = document.querySelector<HTMLElement>("[data-signup-status]");
-    const messages: Record<string, string> = {
-      email: "That email address does not look right. Please check it and try again.",
-      busy: "Lots of signups right now. Please try again in a minute.",
-      failed: "Something went wrong. Please try again.",
-      unavailable: "Signups are paused for a moment. Please try again later.",
-      invalid: "Something went wrong. Please try again.",
-    };
-    const show = (text: string, state: string) => {
-      if (!status) return;
-      status.textContent = text;
-      status.dataset.state = state;
-    };
-    const flag = new URLSearchParams(location.search).get("signup");
-    if (flag) show(messages[flag] ?? messages.failed, "error");
-    form?.addEventListener("submit", async (event) => {
-      event.preventDefault();
-      const button = form.querySelector("button");
-      if (button) button.disabled = true;
-      show("Signing you up...", "busy");
-      try {
-        const res = await fetch(form.action, {
-          method: "POST",
-          headers: { Accept: "application/json" },
-          body: new FormData(form),
-        });
-        const data = await res.json().catch(() => ({ ok: false, error: "failed" }));
-        if (data.ok) {
-          form.reset();
-          (window as any).gtag?.("event", "sign_up", { method: "newsletter_hero" });
-          if (data.confirm) {
-            // Previously unsubscribed: SendFox has emailed them to confirm.
-            show("Nearly there. Check your inbox and confirm to start getting our tips.", "done");
-          } else {
-            show("You're in. Taking you to today's bet...", "done");
-            const thanks = "/thanks-signing-football-tips-newsletter/"
-              + (data.ref ? "?r=" + encodeURIComponent(data.ref) : "");
-            setTimeout(() => location.assign(thanks), 400);
-          }
-        } else {
-          show(messages[data.error] ?? messages.failed, "error");
-        }
-      } catch {
-        show(messages.failed, "error");
-      } finally {
-        if (button) button.disabled = false;
-      }
-    });
+    import { wireSignupForms } from "@/scripts/newsletterSignup";
+    wireSignupForms();
   </script>
 
   {/* World Cup hero: renders only while the world-cup category has upcoming

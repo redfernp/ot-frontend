@@ -1,5 +1,6 @@
 // Sets up the OddsTips newsletter in SendFox: tags, the `ref` contact field,
-// and the welcome and Betfred automations (created switched off).
+// the international list (non-UK signups, kept out of the Betfred welcome
+// sequence) and the welcome and Betfred automations (created switched off).
 //
 //   node scripts/sendfox-setup.mjs --preview <dir>   write each email as HTML, no API calls
 //   node --env-file=<path to .sendfox.env> scripts/sendfox-setup.mjs           dry run
@@ -10,7 +11,8 @@
 //
 // Safe to run again: existing tags, the field and automations with the same
 // title are left alone. Writes newsletter/sendfox-tags.js with the tag ids
-// the click tracker needs; commit that file after an --apply run.
+// the click tracker needs and newsletter/sendfox-lists.js; commit both after
+// an --apply run.
 //
 // Still done by hand in the SendFox app afterwards (the API cannot do these):
 //   - Welcome: a condition before emails 2 to 5, "has tag betfred", Yes path ends.
@@ -94,6 +96,21 @@ if (APPLY) {
     "// SendFox tag ids by name. Written by scripts/sendfox-setup.mjs; do not edit by hand.\n" +
     `export default ${JSON.stringify(tagIds, null, 2)};\n`);
   console.log("Wrote newsletter/sendfox-tags.js", tagIds);
+}
+
+// 1b. International list for non-UK signups
+const INTL = "OddsTips international";
+const lists = await all("/lists");
+let intl = lists.find((l) => l.name === INTL);
+if (intl) console.log(`List "${INTL}" exists (${intl.id})`);
+else intl = await act(`create list "${INTL}"`, () => api("POST", "/lists", { name: INTL }));
+const intlId = intl?.id ?? intl?.data?.id;
+if (APPLY && intlId) {
+  fs.writeFileSync(path.join(ROOT, "newsletter", "sendfox-lists.js"),
+    "// SendFox list ids. Written by scripts/sendfox-setup.mjs; do not edit by hand.\n" +
+    "// The UK list (welcome sequence) is the SENDFOX_LIST_ID env var.\n" +
+    `export default ${JSON.stringify({ international: intlId }, null, 2)};\n`);
+  console.log("Wrote newsletter/sendfox-lists.js", { international: intlId });
 }
 
 // 2. The `ref` field (signed subscriber id used in every email link)

@@ -20,4 +20,9 @@ export const DOORS = {
   "record":           { tag: "record", to: "/our-record/" },
 };
 
-export const TAG_NAMES = [...new Set(Object.values(DOORS).map((d) => d.tag).filter(Boolean))];
+// Doors whose tag starts the Betfred sequence. The offer is UK only, so the
+// tracker skips these tags for clicks from outside the UK.
+export const UK_ONLY_TAGS = new Set(["betfred"]);
+
+// "non-uk" is set at signup, not by a door.
+export const TAG_NAMES = [...new Set([...Object.values(DOORS).map((d) => d.tag).filter(Boolean), "non-uk"])];

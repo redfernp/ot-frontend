@@ -1,0 +1,65 @@
+---
+// In-content newsletter signup (match pages). Same endpoint and behaviour as
+// the homepage hero form (src/scripts/newsletterSignup.ts); `location` is sent
+// to GA4 as the sign_up method so each placement can be compared.
+// The heading is a <p>, not an <h2>, so it stays out of the page outline.
+// One box per page: the form id "newsletter" is the target of no-JS error
+// redirects (?signup=...#newsletter).
+interface Props {
+  location: string;
+  title?: string;
+  text?: string;
+}
+const {
+  location,
+  title = "Get tomorrow's best bets by 08:00",
+  text = "The banker, the acca and a bet builder, in your inbox every morning. Free.",
+} = Astro.props;
+const id = `nl-${location}`;
+---
+
+<div class="nl-box">
+  <p class="nl-title">{title}</p>
+  <p class="nl-text">{text}</p>
+  <form id="newsletter" class="nl-form" action="/api/subscribe" method="post" data-signup={location}>
+    <label class="nl-sr" for={`${id}-email`}>Email address for the free tips newsletter</label>
+    <input id={`${id}-email`} type="email" name="email" required autocomplete="email"
+      inputmode="email" placeholder="Your email address" />
+    <div class="nl-trap" aria-hidden="true">
+      <label for={`${id}-website`}>Leave this empty</label>
+      <input id={`${id}-website`} type="text" name="website" tabindex="-1" autocomplete="off" />
+    </div>
+    <button type="submit">Get free tips</button>
+  </form>
+  <p class="nl-note" data-signup-status role="status" aria-live="polite">
+    Free tips and bookmaker offers by email. 18+ only. Unsubscribe any time.
+  </p>
+</div>
+
+<script>
+  import { wireSignupForms } from "@/scripts/newsletterSignup";
+  wireSignupForms();
+</script>
+
+<style>
+  .nl-box { background: var(--ot-ink, #0f2747); color: #fff; border-radius: 10px;
+    padding: 1.25rem; margin: 1.5rem 0; }
+  .nl-title { margin: 0 0 .25rem; font-size: 1.2rem; font-weight: 800; }
+  .nl-text { margin: 0 0 .8rem; opacity: .9; }
+  .nl-form { display: flex; gap: .5rem; flex-wrap: wrap; }
+  .nl-form input[type="email"] { flex: 1 1 14rem; min-height: 44px; padding: 0 .9rem;
+    border: 0; border-radius: 999px; font: inherit; color: #10203d; }
+  .nl-form input[type="email"]:focus-visible { outline: 3px solid #f2c94c; outline-offset: 2px; }
+  .nl-form button { min-height: 44px; padding: 0 1.3rem; border: 0; border-radius: 999px;
+    background: #f2c94c; color: #0f2747; font: inherit; font-weight: 800; cursor: pointer; }
+  .nl-form button:hover { background: #e5b92e; }
+  .nl-form button:disabled { cursor: wait; opacity: .75; }
+  .nl-form button:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+  .nl-trap, .nl-sr { position: absolute; width: 1px; height: 1px; overflow: hidden;
+    clip: rect(0 0 0 0); white-space: nowrap; }
+  .nl-trap { left: -9999px; }
+  .nl-note { margin: .6rem 0 0; font-size: .8rem; opacity: .85; }
+  .nl-note[data-state="done"] { opacity: 1; font-weight: 700; }
+  .nl-note[data-state="error"] { opacity: 1; color: #ffd3c2; font-weight: 700; }
+  @media (max-width: 30rem) { .nl-form button { flex: 1 1 100%; } }
+</style>

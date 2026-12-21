@@ -14,18 +14,32 @@ const description = "Thanks for signing up to OddsTips. Here's today's bet.";
 ---
 
 <BaseLayout title={title} description={description} noindex>
+  {/* Signups from outside the UK arrive with ?intl=1: the Betfred welcome
+      offer is UK only, so they see today's tips instead of the offer. */}
+  <script is:inline>
+    if (new URLSearchParams(location.search).get("intl") === "1") document.documentElement.classList.add("ot-intl");
+  </script>
   <section class="ty-hero">
     <h1>You're in. Here's today's bet.</h1>
-    <p>
+    <p data-intl-only>
+      Your first tips email arrives tomorrow at 08:00. If it is not in your inbox, look in spam or
+      promotions and move it to your inbox so our tips reach you.
+    </p>
+    <p data-uk-only>
       Your first email is on its way now. Check your inbox, and if it is not there in a few
       minutes, look in spam or promotions and move it to your inbox so tomorrow's tips reach you.
       Then here's something for today.
     </p>
   </section>
 
-  <BetfredWelcomeBox />
+  <div data-uk-only><BetfredWelcomeBox /></div>
 
-  <section class="ty-why" aria-labelledby="ty-why-title">
+  <section class="ty-intl" data-intl-only aria-labelledby="ty-intl-title">
+    <h2 id="ty-intl-title">Today's best bets</h2>
+    <p>Our strongest picks for today are on the <a href="/banker-bet-of-the-day/">Banker Bet of the Day</a> page, and every match we cover is on <a href="/football/">today's football tips</a>.</p>
+  </section>
+
+  <section class="ty-why" data-uk-only aria-labelledby="ty-why-title">
     <h2 id="ty-why-title">Why Betfred</h2>
     <ul>
       <li>A good mobile app with Cash Out and Bet Builder on the big matches.</li>
@@ -49,7 +63,7 @@ const description = "Thanks for signing up to OddsTips. Here's today's bet.";
   </section>
 
   <p class="ty-footer">
-    #Ad. 18+. Please gamble responsibly.
+    <span data-uk-only>#Ad.</span> 18+. Please gamble responsibly.
     <a href="https://www.begambleaware.org/" rel="nofollow noopener" target="_blank">BeGambleAware.org</a>.
     <a href="/safer-gambling/">Safer gambling</a>.
   </p>
@@ -61,9 +75,13 @@ const description = "Thanks for signing up to OddsTips. Here's today's bet.";
   .ty-hero { background: var(--ot-ink); color: #fff; padding: 2rem 1.25rem; border-radius: 8px; }
   .ty-hero h1 { margin: 0 0 .6rem; font-size: clamp(1.8rem, 4vw, 2.5rem); }
   .ty-hero p { margin: 0; max-width: 64ch; opacity: .92; }
-  .ty-why, .ty-what { background: var(--ot-surface); border: 1px solid var(--ot-border);
+  :global(html.ot-intl) [data-uk-only] { display: none; }
+  [data-intl-only] { display: none; }
+  :global(html.ot-intl) [data-intl-only] { display: block; }
+  .ty-intl, .ty-why, .ty-what { background: var(--ot-surface); border: 1px solid var(--ot-border);
     border-radius: 8px; padding: 1.1rem 1.25rem; margin: 0 0 1.25rem; }
-  .ty-why h2, .ty-what h2 { margin: 0 0 .6rem; font-size: 1.2rem; }
+  .ty-intl { margin-top: 1.25rem; }
+  .ty-intl h2, .ty-why h2, .ty-what h2 { margin: 0 0 .6rem; font-size: 1.2rem; }
   .ty-why ul, .ty-what ul { margin: 0 0 .8rem; padding-left: 1.2rem; }
   .ty-why li, .ty-what li { margin: .3rem 0; }
   .ty-small { font-size: .88rem; color: var(--ot-muted); margin: 0; }
