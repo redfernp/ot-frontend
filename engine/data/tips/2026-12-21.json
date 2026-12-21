@@ -1042,11 +1042,11 @@
    "model_prob": 0.5349,
    "edge": -0.0533,
    "evidence": "Both teams to score: no",
-   "status": "pending",
-   "result": null,
-   "settled_at": null,
-   "profit": null,
-   "note": null,
+   "status": "settled",
+   "result": "won",
+   "settled_at": "2026-12-21T23:03:38+00:00",
+   "profit": 0.7,
+   "note": "FT 6-0",
    "role": "main",
    "stat_line": "At least one side failed to score in 6 of CS U Craiova's 9 home games.",
    "line_history": {
@@ -1057,7 +1057,15 @@
      "books": 4,
      "fair_price": 1.8592777085927774
     },
-    "model_before_anchor": 0.5433281584179782
+    "model_before_anchor": 0.5433281584179782,
+    "settlement": {
+     "observed_at": "2026-12-21T23:03:40+00:00",
+     "quote": 1.5,
+     "books": 4,
+     "fair_price": 1.7
+    },
+    "quote_clv_pct": 13.333333,
+    "fair_price_clv_pct": 9.369277
    }
   },
   {
@@ -1094,11 +1102,11 @@
    "model_prob": 0.3333,
    "edge": -0.0,
    "evidence": "CS U Craiova to win + Both teams to score: no + Under 3.5 goals",
-   "status": "pending",
-   "result": null,
-   "settled_at": null,
+   "status": "settled",
+   "result": "lost",
+   "settled_at": "2026-12-21T23:03:38+00:00",
    "profit": null,
-   "note": null,
+   "note": "FT 6-0",
    "price_source": "model_fair",
    "role": "builder",
    "naive_prob": 0.2474,
@@ -1140,6 +1148,26 @@
       "probabilities": [
        0.47634910059960023,
        0.5236508994003998
+      ]
+     }
+    },
+    "settlement": {
+     "observed_at": "2026-12-21T23:03:40+00:00",
+     "quote": null,
+     "books": 0,
+     "FT Result": {
+      "books": 14,
+      "probabilities": [
+       0.7517197513416402,
+       0.16510092949763858,
+       0.0831793191607212
+      ]
+     },
+     "Goals Over/Under": {
+      "books": 4,
+      "probabilities": [
+       0.44451783355350066,
+       0.5554821664464994
       ]
      }
     }
@@ -1461,11 +1489,11 @@
    "model_prob": 0.6148,
    "edge": -0.0475,
    "evidence": "Over 2.5 goals",
-   "status": "pending",
-   "result": null,
-   "settled_at": null,
-   "profit": null,
-   "note": null,
+   "status": "settled",
+   "result": "lost",
+   "settled_at": "2026-12-21T23:03:38+00:00",
+   "profit": -1.0,
+   "note": "FT 0-2",
    "role": "main",
    "stat_line": "There were over 2.5 goals in 6 of Chelsea's 8 home games. There were over 2.5 goals in 5 of Aston Villa's 7 away games.",
    "line_history": {
@@ -1476,7 +1504,15 @@
      "books": 5,
      "fair_price": 1.6265356265356263
     },
-    "model_before_anchor": 0.7500076001627771
+    "model_before_anchor": 0.7500076001627771,
+    "settlement": {
+     "observed_at": "2026-12-21T23:03:39+00:00",
+     "quote": 1.54,
+     "books": 5,
+     "fair_price": 1.653781512605042
+    },
+    "quote_clv_pct": -1.948052,
+    "fair_price_clv_pct": -1.64749
    }
   },
   {
@@ -1513,11 +1549,11 @@
    "model_prob": 0.3259,
    "edge": 0.0002,
    "evidence": "Chelsea to win + Over 1.5 goals + Aston Villa under 1.5 goals",
-   "status": "pending",
-   "result": null,
-   "settled_at": null,
+   "status": "settled",
+   "result": "lost",
+   "settled_at": "2026-12-21T23:03:38+00:00",
    "profit": null,
-   "note": null,
+   "note": "FT 0-2",
    "price_source": "model_fair",
    "role": "builder",
    "naive_prob": 0.2369,
@@ -1559,6 +1595,26 @@
       "probabilities": [
        0.38519637462235645,
        0.6148036253776435
+      ]
+     }
+    },
+    "settlement": {
+     "observed_at": "2026-12-21T23:03:39+00:00",
+     "quote": null,
+     "books": 0,
+     "FT Result": {
+      "books": 15,
+      "probabilities": [
+       0.46358668076519366,
+       0.2539655980447977,
+       0.2824477211900087
+      ]
+     },
+     "Goals Over/Under": {
+      "books": 5,
+      "probabilities": [
+       0.3953252032520326,
+       0.6046747967479675
       ]
      }
     }
@@ -1703,11 +1759,11 @@
    "model_prob": 0.5405,
    "edge": -0.0182,
    "evidence": "Over 3.5 goals",
-   "status": "pending",
-   "result": null,
-   "settled_at": null,
-   "profit": null,
-   "note": null,
+   "status": "settled",
+   "result": "won",
+   "settled_at": "2026-12-21T23:03:38+00:00",
+   "profit": 0.79,
+   "note": "FT 2-5",
    "role": "main",
    "stat_line": "There were over 3.5 goals in 5 of Rio Ave FC's 7 home games. There were over 3.5 goals in 5 of Benfica's 7 away games.",
    "line_history": {
@@ -1718,7 +1774,15 @@
      "books": 4,
      "fair_price": 1.8255675029868579
     },
-    "model_before_anchor": 0.4816994282633475
+    "model_before_anchor": 0.4816994282633475,
+    "settlement": {
+     "observed_at": "2026-12-21T23:03:39+00:00",
+     "quote": 1.57,
+     "books": 4,
+     "fair_price": 1.731543624161074
+    },
+    "quote_clv_pct": 14.012739,
+    "fair_price_clv_pct": 5.430061
    }
   },
   {
@@ -1755,11 +1819,11 @@
    "model_prob": 0.3057,
    "edge": -0.0001,
    "evidence": "Benfica to win + Both teams to score + Over 3.5 goals",
-   "status": "pending",
-   "result": null,
-   "settled_at": null,
+   "status": "settled",
+   "result": "won",
+   "settled_at": "2026-12-21T23:03:38+00:00",
    "profit": null,
-   "note": null,
+   "note": "FT 2-5",
    "price_source": "model_fair",
    "role": "builder",
    "naive_prob": 0.2259,
@@ -1803,6 +1867,26 @@
        0.7420998980632009
       ]
      }
+    },
+    "settlement": {
+     "observed_at": "2026-12-21T23:03:39+00:00",
+     "quote": null,
+     "books": 0,
+     "FT Result": {
+      "books": 14,
+      "probabilities": [
+       0.04594824285327381,
+       0.08907608543384668,
+       0.8649756717128795
+      ]
+     },
+     "Goals Over/Under": {
+      "books": 4,
+      "probabilities": [
+       0.2328897338403042,
+       0.7671102661596959
+      ]
+     }
     }
    }
   },
@@ -1824,11 +1908,11 @@
    "model_prob": 0.5809,
    "edge": -0.048,
    "evidence": "Both teams to score",
-   "status": "pending",
-   "result": null,
-   "settled_at": null,
-   "profit": null,
-   "note": null,
+   "status": "settled",
+   "result": "won",
+   "settled_at": "2026-12-21T23:03:38+00:00",
+   "profit": 0.59,
+   "note": "FT 2-1",
    "role": "main",
    "stat_line": "Both teams scored in 5 of Real Betis's 8 away games.",
    "line_history": {
@@ -1839,7 +1923,15 @@
      "books": 5,
      "fair_price": 1.7009760425909497
     },
-    "model_before_anchor": 0.5551984821864513
+    "model_before_anchor": 0.5551984821864513,
+    "settlement": {
+     "observed_at": "2026-12-21T23:03:39+00:00",
+     "quote": 1.48,
+     "books": 5,
+     "fair_price": 1.6581196581196582
+    },
+    "quote_clv_pct": 7.432432,
+    "fair_price_clv_pct": 2.584638
    }
   },
   {
@@ -1876,11 +1968,11 @@
    "model_prob": 0.3345,
    "edge": 0.0001,
    "evidence": "Athletic Club Bilbao to win + Over 1.5 goals + Real Betis under 1.5 goals",
-   "status": "pending",
-   "result": null,
-   "settled_at": null,
+   "status": "settled",
+   "result": "won",
+   "settled_at": "2026-12-21T23:03:38+00:00",
    "profit": null,
-   "note": null,
+   "note": "FT 2-1",
    "price_source": "model_fair",
    "role": "builder",
    "naive_prob": 0.2523,
@@ -1922,6 +2014,26 @@
       "probabilities": [
        0.44502344971339236,
        0.5549765502866076
+      ]
+     }
+    },
+    "settlement": {
+     "observed_at": "2026-12-21T23:03:39+00:00",
+     "quote": null,
+     "books": 0,
+     "FT Result": {
+      "books": 15,
+      "probabilities": [
+       0.4878426039422661,
+       0.2510839670049891,
+       0.26107342905274494
+      ]
+     },
+     "Goals Over/Under": {
+      "books": 3,
+      "probabilities": [
+       0.42514970059880236,
+       0.5748502994011976
       ]
      }
     }
@@ -3125,11 +3237,11 @@
    "model_prob": 0.7138,
    "edge": -0.0614,
    "evidence": "CS U Craiova to win",
-   "status": "pending",
-   "result": null,
-   "settled_at": null,
-   "profit": null,
-   "note": null,
+   "status": "settled",
+   "result": "won",
+   "settled_at": "2026-12-21T23:03:38+00:00",
+   "profit": 0.29,
+   "note": "FT 6-0",
    "role": "banker",
    "stat_line": "CS U Craiova won in 8 of their 9 home games. Oţelul Galaţi lost in 6 of their 9 away games.",
    "line_history": {
@@ -3140,7 +3252,15 @@
      "books": 13,
      "fair_price": 1.4009626956145034
     },
-    "model_before_anchor": 0.8160056295613191
+    "model_before_anchor": 0.8160056295613191,
+    "settlement": {
+     "observed_at": "2026-12-21T23:03:40+00:00",
+     "quote": 1.18,
+     "books": 14,
+     "fair_price": 1.3302829920528747
+    },
+    "quote_clv_pct": 9.322034,
+    "fair_price_clv_pct": 5.313133
    }
   },
   {
@@ -3545,11 +3665,11 @@
    "model_prob": 0.6376,
    "edge": -0.0521,
    "evidence": "Both teams to score",
-   "status": "pending",
-   "result": null,
-   "settled_at": null,
-   "profit": null,
-   "note": null,
+   "status": "settled",
+   "result": "lost",
+   "settled_at": "2026-12-21T23:03:38+00:00",
+   "profit": -1.0,
+   "note": "FT 0-2",
    "role": "banker",
    "stat_line": "Both teams scored in 5 of Chelsea's 8 home games.",
    "line_history": {
@@ -3560,7 +3680,15 @@
      "books": 5,
      "fair_price": 1.555470543228768
     },
-    "model_before_anchor": 0.7237880588292989
+    "model_before_anchor": 0.7237880588292989,
+    "settlement": {
+     "observed_at": "2026-12-21T23:03:39+00:00",
+     "quote": 1.44,
+     "books": 5,
+     "fair_price": 1.5773762765121757
+    },
+    "quote_clv_pct": 0.694444,
+    "fair_price_clv_pct": -1.388745
    }
   },
   {
@@ -3669,11 +3797,11 @@
    "model_prob": 0.6586,
    "edge": 0.0134,
    "evidence": "Under 4.5 goals",
-   "status": "pending",
-   "result": null,
-   "settled_at": null,
-   "profit": null,
-   "note": null,
+   "status": "settled",
+   "result": "lost",
+   "settled_at": "2026-12-21T23:03:38+00:00",
+   "profit": -1.0,
+   "note": "FT 2-5",
    "role": "main",
    "stat_line": null,
    "line_history": {
@@ -3684,7 +3812,15 @@
      "books": 2,
      "fair_price": 1.5646387832699622
     },
-    "model_before_anchor": 0.6977989816112115
+    "model_before_anchor": 0.6977989816112115,
+    "settlement": {
+     "observed_at": "2026-12-21T23:03:39+00:00",
+     "quote": 1.55,
+     "books": 3,
+     "fair_price": 1.686246418338109
+    },
+    "quote_clv_pct": 0.0,
+    "fair_price_clv_pct": -7.211736
    }
   },
   {
@@ -3705,11 +3841,11 @@
    "model_prob": 0.6586,
    "edge": 0.0176,
    "evidence": "Under 3.5 goals",
-   "status": "pending",
-   "result": null,
-   "settled_at": null,
-   "profit": null,
-   "note": null,
+   "status": "settled",
+   "result": "won",
+   "settled_at": "2026-12-21T23:03:38+00:00",
+   "profit": 0.56,
+   "note": "FT 2-1",
    "role": "main",
    "stat_line": "There were under 3.5 goals in 6 of Athletic Club Bilbao's 8 home games. There were under 3.5 goals in 6 of Real Betis's 8 away games.",
    "line_history": {
@@ -3720,7 +3856,15 @@
      "books": 3,
      "fair_price": 1.5527638190954771
     },
-    "model_before_anchor": 0.6966172001854269
+    "model_before_anchor": 0.6966172001854269,
+    "settlement": {
+     "observed_at": "2026-12-21T23:03:39+00:00",
+     "quote": 1.67,
+     "books": 1,
+     "fair_price": 1.5830115830115827
+    },
+    "quote_clv_pct": -6.586826,
+    "fair_price_clv_pct": -1.910773
    }
   },
   {
