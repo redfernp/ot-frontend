@@ -5,7 +5,7 @@ import { builtCategoryMoves, moves, resolveCategoryRedirects } from "../scripts/
 import test from "node:test";
 import assert from "node:assert/strict";
 import registryData from "../engine/data/leagues.json" with {type:"json"};
-import { categoryIds, assignPaths, oldTip, pairPosts, projectCategories, categoryRedirects } from "../src/lib/footballRoutes.mjs";
+import { categoryIds, assignPaths, oldTip, pairPosts, projectCategories, categoryRedirects, likeness } from "../src/lib/footballRoutes.mjs";
 import { onRequest } from "../functions/[[path]].js";
 import plan from "../scripts/football-categories.json" with {type:"json"};
 
@@ -114,4 +114,19 @@ test("category moves use the closest built ancestor for every missing destinatio
   assert.equal(emitted, raw.replaceAll(moves[source], country));
   page(moves[source]);
   assert.equal(new Map(builtCategoryMoves(dir)).get(source), moves[source]);
+});
+
+test("Names written differently pair inside one league and day, rivals never do",()=>{
+  assert.equal(likeness("Athletic Club Bilbao","Athletic Club"),1);
+  assert.equal(likeness("Inverness CT","Inverness Caledonian Thistle"),1);
+  assert.equal(likeness("Manchester City","Manchester United"),0);
+  assert.equal(likeness("Real Madrid","Real Sociedad"),0);
+  const g = {...f,home:"Athletic Club",away:"Real Betis",match_id:2};
+  const p = {...post,uri:"/athletic-club-bilbao-v-real-betis-12-07-2026-free-fixed-odds-tip-football-betting-prediction/",
+    title:"Athletic Club Bilbao v Real Betis – 12-07-2026 Free Fixed Odds Tip"};
+  assert.equal(pair([p],[g])[p.uri],"/athletic-club-v-real-betis-football-prediction-12-07-2026/");
+  const city = {...f,home:"Manchester City",away:"Tottenham Hotspur",match_id:3};
+  const q = {...post,uri:"/manchester-united-v-spurs-x-12-07-2026-free-fixed-odds-tip-football-betting-prediction/",
+    title:"Manchester United v Spurs – 12-07-2026 Free Fixed Odds Tip"};
+  assert.equal(pair([q],[city])[q.uri],undefined);
 });
