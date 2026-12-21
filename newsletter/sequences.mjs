@@ -1,12 +1,16 @@
 // Soap opera sequences loaded into SendFox by scripts/sendfox-setup.mjs.
-// Copy approved by Paul, 19 December 2026; offer wording removed 21 December.
+// Copy approved by Paul, 19 December 2026; offer rules applied 21 December.
 //
-// Rules for every email (Paul, 21 December 2026):
-//   - Never link straight to Betfred. Every Betfred link goes to our
-//     /betfred-offer/ bridge page (door "betfred").
-//   - Never state the Betfred welcome offer or any promotion's figures or
-//     terms in an email. Emails name Betfred and its features; the bridge
-//     page connects the bookmaker to the offer details and full terms.
+// Offer rules for every email (Paul, 21 December 2026, same as the EveryTip
+// newsletter):
+//   1. Never link straight to a bookmaker. Offer links go to our bridge page
+//      (/betfred-offer/, door "offer"); Betfred's name links to our review.
+//   2. Never put a bookmaker's offer next to its name. Offer lines are
+//      unbranded hooks; the bridge page names the bookmaker and shows the terms.
+//   3. An offer line that states a benefit carries a "Key terms:" line in the
+//      email (CAP significant conditions), shown small and grey.
+//   4. Emails that name Betfred state no offer figures, and the "Already with
+//      Betfred?" link only goes in emails without an offer line.
 //
 // Automation emails are fixed text, so anything that changes daily (today's
 // pick) is a link to a page that always shows it. Every link is a tracked
@@ -15,10 +19,26 @@
 // Markup in `body`: one paragraph per array item. Inside a paragraph:
 //   [[door|link text]]   tracked link      **bold**
 //   lines starting "- "  bullet list      lines starting "1. " numbered list
-//   ">> door|Button text" a button
-// `promo: true` marks an email that promotes Betfred (adds #Ad to the footer).
+//   ">> door|Button text" a button         "Key terms: ..." small grey line
+// `promo: true` marks an email that promotes a bookmaker (adds #Ad to the footer).
 
 const SITE = "https://www.oddstips.co.uk";
+
+const WELCOME_TERMS =
+  "Key terms: New customers only, 18+. Deposit with a debit card and place a first bet of £10+ " +
+  "at evens (2.0)+ on sports, settled within 7 days, to get £30 in Sports Free Bets and £20 in " +
+  "Bet Builder Free Bets. Free bets expire after 7 days. T&Cs apply.";
+const ACCA_TERMS =
+  "Key terms: Football accas of 5+ legs at 1/2+ per leg, pre-match or in-play. All win: cash " +
+  "bonus from 5% (5 legs) to 100% (20 legs), max £35,000. One leg loses: stake back in cash, " +
+  "£0.50 to £10. First qualifying acca of the day only. 18+. T&Cs apply.";
+const LUCKY_TERMS =
+  "Key terms: Win or each way Lucky 15, 31 or 63 on horse racing or greyhounds, all selections " +
+  "must run. Only one wins: paid at 3x (Lucky 15), 4x (Lucky 31) or 5x (Lucky 63) its odds. All " +
+  "win: 10%, 20% or 25% bonus on winnings (also Yankee, Canadian, Heinz and virtuals). Paid in " +
+  "cash. 18+. T&Cs apply.";
+
+const OFFER_BET = "**Today's offer bet:** one of our picks qualifies for £50 in free bets for new customers when you bet £10. [[offer|See the bet and the offer]].";
 
 const ALREADY = "Already with Betfred? [[betfred-customer|Tell us here]].";
 
@@ -38,7 +58,8 @@ export const welcome = {
         "Today's strongest picks are on our [[banker|Banker Bet of the Day]] page.",
         "One thing you'll notice about us: we publish every tip we've ever given, including the ones that lost. Most tipping sites don't. Tomorrow we'll tell you why we decided to.",
         "OddsTips",
-        "P.S. New to Betfred? Every day we match one of our bets to a Betfred offer. [[betfred|See today's Betfred bet]].",
+        "P.S. " + OFFER_BET,
+        WELCOME_TERMS,
       ],
     },
     {
@@ -86,14 +107,15 @@ export const welcome = {
     {
       delayHours: 24,
       subject: "The bookie we'd pick today",
-      preview: "And it isn't because of the sign-up offer",
+      preview: "And it isn't because of a sign-up offer",
       promo: true,
       body: [
         "Hi,",
-        "If we were opening one new betting account today, it would be Betfred. Here's why:",
-        "- A decent app with Cash Out and Bet Builder on the big matches.\n- Extras on football accas and on Lucky 15s, the bets most of us place anyway.\n- Best Odds Guaranteed on UK and Irish races.",
-        "Every day we match one of our bets to a Betfred offer, and put the bet, the offer and its full terms together on one page.",
-        ">> betfred|See today's Betfred bet",
+        "If we were opening one new betting account today, it would be [[review|Betfred]]. Here's why:",
+        "- A heritage UK bookmaker, around since 1967 and licensed by the UK Gambling Commission.\n- A good mobile app with Cash Out, Bet Builder and live streaming.\n- Strong on horse racing as well as football.",
+        "Our [[review|full Betfred review]] has the scores, the pros and the cons.",
+        "We also pick one bet every day that qualifies for a bookmaker offer, with the offer and its full terms on one page.",
+        ">> offer|See today's offer bet",
         "From tomorrow it's just the 08:00 email. See you then.",
         "OddsTips",
       ],
@@ -107,15 +129,15 @@ export const betfred = {
   emails: [
     {
       delayHours: 1,
-      subject: "How our Betfred bet works",
+      subject: "How our offer bet works",
       preview: "One bet a day, matched to an offer, everything on one page",
       promo: true,
       body: [
         "Hi,",
-        "You had a look at our Betfred page, so here's how it works.",
-        "1. Every day we pick one of our bets that fits a current Betfred offer.\n2. Our Betfred page shows the bet, the reason we like it, and the offer with its full terms, all in one place.\n3. You decide. If it suits you, the button takes you to Betfred.",
+        "You had a look at our offer page, so here's how it works.",
+        "1. Every day we pick one of our bets that qualifies for a current bookmaker offer.\n2. The page shows the bet, the reason we like it, and the offer with its full terms, all in one place.\n3. You decide. If it suits you, the button takes you on to sign up.",
         "One tip before you sign up anywhere: read the terms first, especially how you're asked to pay in and the minimum odds. That's what trips most people up.",
-        ">> betfred|See today's Betfred bet",
+        ">> offer|See today's offer bet",
         "Tomorrow: the mistake that costs people more than any sign-up offer is worth.",
         "OddsTips",
         ALREADY,
@@ -130,7 +152,7 @@ export const betfred = {
         "A reader told us this one. He opened an account purely for the biggest welcome offer he could find, used the free bets, and stayed.",
         "Then came the first Saturday. Accas in the afternoon, racing in between. The app kept logging him out, Cash Out wasn't there when he wanted it, and there was nothing extra on accas or racing. Over a season the missing extras cost him far more than the welcome offer ever gave him.",
         "The welcome offer is one week. The bookie is the next few years.",
-        "Tomorrow: the three things worth checking before you pick a bookie, and how Betfred does on each.",
+        "Tomorrow: the three things worth checking before you pick a bookie.",
         "OddsTips",
         ALREADY,
       ],
@@ -143,11 +165,12 @@ export const betfred = {
       body: [
         "Hi,",
         "Here's what matters week to week:",
-        "1. **The app on a Saturday afternoon.** Betfred's app is practical: Cash Out, Bet Builder and in-play on the big matches, and it handles the football coupons and racing cards well.\n2. **What you get on accas.** Betfred's Acca Flex gives you something back on football accas of five legs or more, whether they all come in or one leg lets you down.\n3. **What you get on racing.** Best Odds Guaranteed on UK and Irish races.",
-        "The details and terms for Acca Flex are on [[betfred|our Betfred page]], and our [[review|full Betfred review]] has the scores, the pros and the cons.",
+        "1. **The app on a Saturday afternoon.** Cash Out, Bet Builder and in-play on the big matches, and football coupons and racing cards that are quick to use.\n2. **What you get on accas.** Some bookies give you something back on accas, whether they all come in or one leg lets you down.\n3. **What you get on racing.** Look for best odds guaranteed on UK and Irish races.",
+        "Our [[review|top-rated bookmaker review]] scores our pick on all three, with the pros and the cons.",
         "Tomorrow: the Lucky 15 extras, which most people don't know are there.",
         "OddsTips",
-        ALREADY,
+        "P.S. **An acca offer we rate:** a cash bonus of up to 100% when every leg of a 5+ leg football acca wins, and your stake back in cash if one leg loses. [[offer|See the offer]].",
+        ACCA_TERMS,
       ],
     },
     {
@@ -157,13 +180,13 @@ export const betfred = {
       promo: true,
       body: [
         "Hi,",
-        "If you ever do a Lucky 15 on the horses, Betfred has two extras worth knowing:",
-        "- **Multiply Your Odds.** Pays you more when only one of your selections wins.\n- **Lucky Bonus.** Adds a bonus to your winnings when they all win.",
-        "Both cover horse racing and greyhounds. The figures and full terms are on [[betfred|our Betfred page]].",
-        "Add Acca Flex on football and Best Odds Guaranteed on the races, and you're getting something extra on the bets most of us place anyway.",
+        "If you ever do a Lucky 15 on the horses, one bookie we rate has two extras worth knowing:",
+        "- **Only one winner?** That winner is paid at 3x its odds (4x on a Lucky 31, 5x on a Lucky 63), in cash.\n- **All four win?** You get a 10% cash bonus on the winnings (20% on a Lucky 31, 25% on a Lucky 63).",
+        "Both work win or each way, on horse racing and greyhounds. All selections have to run.",
+        ">> offer|See the Lucky 15 offers",
+        LUCKY_TERMS,
         "Tomorrow: why the weekend is the time to decide.",
         "OddsTips",
-        ALREADY,
       ],
     },
     {
@@ -174,11 +197,11 @@ export const betfred = {
       body: [
         "Hi,",
         "Last one on this. If you're betting this weekend anyway, now is the time to choose where.",
-        "- Check today's bet and offer on our Betfred page.\n- Try our [[builder|bet builder tips]] on the big matches.\n- Keep the account for Acca Flex, the Lucky 15 extras and Best Odds Guaranteed.",
-        ">> betfred|See today's Betfred bet",
+        OFFER_BET,
+        WELCOME_TERMS,
+        "And whichever bookie you use, try our [[builder|bet builder tips]] on the big matches.",
         "If it's not for you, no problem. You'll keep getting our tips every morning as normal.",
         "OddsTips",
-        ALREADY,
       ],
     },
   ],
@@ -210,7 +233,7 @@ function block(text) {
   if (lines.every((l) => /^\d+\. /.test(l))) {
     return `<ol style="margin:0 0 16px;padding-left:22px;">${lines.map((l) => `<li style="margin:0 0 8px;">${inline(l.replace(/^\d+\. /, ""))}</li>`).join("")}</ol>`;
   }
-  const small = text.startsWith("Already with Betfred?");
+  const small = text.startsWith("Key terms:") || text.startsWith("Already with Betfred?");
   return `<p style="margin:0 0 16px;${small ? "font-size:13px;color:#4a5568;" : ""}">${inline(text)}</p>`;
 }
 

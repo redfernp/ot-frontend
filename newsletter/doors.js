@@ -8,6 +8,8 @@
 
 export const DOORS = {
   "betfred":          { tag: "betfred", to: "/betfred-offer/" },
+  // Unbranded offer links in emails ("See today's offer bet"); same page and tag.
+  "offer":            { tag: "betfred", to: "/betfred-offer/" },
   "betfred-go":       { tag: "betfred", to: "/go/betfred-email/" },
   "betfred-customer": { tag: "betfred-customer", to: "/email-preferences-saved/" },
   "review":           { tag: "review", to: "/reviews/betfred/" },
