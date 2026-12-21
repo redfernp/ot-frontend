@@ -34,10 +34,16 @@ jobs:
         env:
           FOOTYSTATS_API_KEY: ${{ secrets.FOOTYSTATS_API_KEY }}
         run: python engine/settle.py
+      - name: Fetch results for the market pages
+        env:
+          FOOTYSTATS_API_KEY: ${{ secrets.FOOTYSTATS_API_KEY }}
+        # Final scores for the last 8 UK days. The BTTS, Over 2.5, Over 1.5,
+        # Correct Score and Acca pages settle the plugin's tips against them.
+        run: python engine/results.py
       - name: Publish changed data
         shell: bash
         run: |
-          git add -A -- engine/data/tips engine/data/record.json
+          git add -A -- engine/data/tips engine/data/record.json engine/data/results
           if git diff --cached --quiet; then
             echo "No changes to publish."
             exit 0

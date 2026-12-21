@@ -14,7 +14,8 @@ import { publicSiteOrigin, rewriteCmsHtml } from "@/lib/cmsContent";
 import { breadcrumbNode } from "@/lib/schema";
 import { STRONG_TIP_PAGES } from "@/lib/strongTips";
 import { featuredBookmaker } from "@/lib/bookmakers";
-import { loadAccaPage, orderAccas, legKickoff, type AccaLeg } from "@/lib/accaTips";
+import { loadAccaPage, orderAccas, legKickoff, type Acca, type AccaLeg } from "@/lib/accaTips";
+import { tipResult, dayFromLabel, tipDay, type TipResult } from "@/lib/tipResults";
 
 const uri = "/football-acca-tips/";
 const crumb = "Acca Tips";
@@ -23,8 +24,22 @@ const lede =
 
 const snapshot = await loadSnapshot();
 const data = snapshot ? loadAccaPage(snapshot, uri) : null;
-const today = orderAccas(data?.today ?? []);
-const history = (data?.history ?? []).map(day => ({ ...day, accas: orderAccas(day.accas) }));
+// Every leg has to win: one lost leg loses the acca, and it is only won once all legs are won.
+const settle = (acca: Acca, day: string | null) => {
+  const legs = acca.legs.map(leg => {
+    const d = tipDay(leg.kickoff, day);
+    return { ...leg, result: d ? tipResult(d, leg.fixture, leg.pick) : null };
+  });
+  const outcome = legs.some(l => l.result?.outcome === "lost") ? "lost"
+    : legs.every(l => l.result?.outcome === "won") ? "won" : null;
+  return { ...acca, legs, outcome };
+};
+const today = orderAccas(data?.today ?? []).map(a => settle(a, data ? dayFromLabel(data.dateLine) : null));
+const history = (data?.history ?? []).map(day => {
+  const accas = orderAccas(day.accas).map(a => settle(a, dayFromLabel(day.label)));
+  return { ...day, accas, won: accas.filter(a => a.outcome === "won").length, settled: accas.filter(a => a.outcome).length };
+});
+const resultText = (r: TipResult) => `${r.outcome === "won" ? "Won" : "Lost"} ${r.score}`;
 const now = Date.now();
 const started = (leg: AccaLeg) => Boolean(leg.kickoff) && new Date(leg.kickoff).getTime() <= now;
 
@@ -74,7 +89,10 @@ const legsText = (n: number) => `${n} ${n === 1 ? "leg" : "legs"}`;
               <header class="ac-card-head">
                 <div>
                   <h3 id={`ac-${i}`}>{acca.name}</h3>
-                  <p class="ac-meta">{legsText(acca.legs.length)}{acca.power != null && <> · Power {acca.power}/100</>}</p>
+                  <p class="ac-meta">
+                    {legsText(acca.legs.length)}{acca.power != null && <> · Power {acca.power}/100</>}
+                    {acca.outcome && <span class:list={["ac-outcome", `is-${acca.outcome}`]}>{acca.outcome === "won" ? "Acca won" : "Acca lost"}</span>}
+                  </p>
                 </div>
                 {acca.odds && (
                   <p class="ac-total"><span>Combined odds</span><strong>{acca.odds.toFixed(2)}</strong></p>
@@ -85,7 +103,9 @@ const legsText = (n: number) => `${n} ${n === 1 ? "leg" : "legs"}`;
                   <li class:list={["ac-leg", started(leg) && "is-started"]} data-ko={leg.kickoff}>
                     <span class="ac-when">
                       <span class="ac-ko">{legKickoff(leg)}</span>
-                      <span class="ac-started">Started</span>
+                      {leg.result
+                        ? <span class:list={["ac-result", `is-${leg.result.outcome}`]}>{resultText(leg.result)}</span>
+                        : <span class="ac-started">Started</span>}
                     </span>
                     <span class="ac-match">
                       <a class="ac-fixture" href={leg.href}>{leg.fixture}</a>
@@ -139,20 +159,28 @@ const legsText = (n: number) => `${n} ${n === 1 ? "leg" : "legs"}`;
           <details class="ac-day" open={i === 0}>
             <summary>
               <span>{day.label}</span>
-              <span class="ac-day-count">{day.accas.length} {day.accas.length === 1 ? "acca" : "accas"}</span>
+              <span class="ac-day-count">
+                {day.settled > 0 ? `${day.won} of ${day.settled} won` : `${day.accas.length} ${day.accas.length === 1 ? "acca" : "accas"}`}
+              </span>
             </summary>
             <div class="ac-past">
               {day.accas.map(acca => (
                 <div class="ac-past-acca">
                   <p class="ac-past-head">
                     <strong>{acca.name}</strong>
-                    <span>{legsText(acca.legs.length)}{acca.odds && <> · odds {acca.odds.toFixed(2)}</>}</span>
+                    <span>
+                      {legsText(acca.legs.length)}{acca.odds && <> · odds {acca.odds.toFixed(2)}</>}
+                      {acca.outcome && <span class:list={["ac-outcome", `is-${acca.outcome}`]}>{acca.outcome === "won" ? "Won" : "Lost"}</span>}
+                    </span>
                   </p>
                   <ul>
                     {acca.legs.map(leg => (
                       <li>
                         <a class="ac-fixture" href={leg.href}>{leg.fixture}</a>
-                        <span class="ac-past-pick">{leg.pick}{leg.odds && <> @ {leg.odds.toFixed(2)}</>}</span>
+                        <span class="ac-past-pick">
+                          {leg.pick}{leg.odds && <> @ {leg.odds.toFixed(2)}</>}
+                          {leg.result && <span class:list={["ac-result", `is-${leg.result.outcome}`]}>{resultText(leg.result)}</span>}
+                        </span>
                       </li>
                     ))}
                   </ul>
@@ -225,6 +253,13 @@ const legsText = (n: number) => `${n} ${n === 1 ? "leg" : "legs"}`;
   .ac-leg.is-started { opacity: .62; }
   .ac-leg.is-started .ac-started { display: block; }
   .ac-match { display: grid; min-width: 0; }
+  .ac-result { font-size: .72rem; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; white-space: nowrap; margin-left: .4rem; }
+  .ac-when .ac-result { margin-left: 0; }
+  .ac-outcome { display: inline-block; margin-left: .5rem; padding: .05rem .45rem; border-radius: 999px; font-size: .75rem; font-weight: 700; color: #fff; }
+  .ac-outcome.is-won { background: var(--ot-green); }
+  .ac-outcome.is-lost { background: var(--ot-danger); }
+  .ac-result.is-won { color: var(--ot-green); }
+  .ac-result.is-lost { color: var(--ot-danger); }
   .ac-fixture { font-weight: 700; color: var(--ot-ink-2); text-decoration: none; overflow-wrap: anywhere; }
   .ac-fixture:hover { text-decoration: underline; }
   .ac-league { font-size: .8rem; color: var(--ot-muted); }

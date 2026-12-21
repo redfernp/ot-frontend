@@ -14,6 +14,7 @@ import { breadcrumbNode } from "@/lib/schema";
 import { STRONG_TIP_PAGES } from "@/lib/strongTips";
 import { featuredBookmaker } from "@/lib/bookmakers";
 import { loadBestTipsPage, pickBest, kickoffText, type BestTip } from "@/lib/bestTips";
+import { tipResult, dayFromLabel, tipDay, type TipResult } from "@/lib/tipResults";
 
 type Props = {
   market: string;          // key in STRONG_TIP_PAGES, e.g. "btts"
@@ -33,8 +34,19 @@ const now = Date.now();
 const started = (t: BestTip) => Boolean(t.kickoff) && new Date(t.kickoff).getTime() <= now;
 const best = data ? pickBest(data.today, count) : [];
 // Games still to kick off come first; started ones drop to the end.
-const today = [...best.filter(t => !started(t)), ...best.filter(started)];
-const history = (data?.history ?? []).map(day => ({ ...day, tips: pickBest(day.tips, count) }));
+const todayDay = data ? dayFromLabel(data.dateLine) : null;
+const withResult = (t: BestTip, day: string | null) => {
+  const d = tipDay(t.kickoff, day);
+  return { ...t, result: d ? tipResult(d, t.fixture, t.tip) : null };
+};
+const today = [...best.filter(t => !started(t)), ...best.filter(started)].map(t => withResult(t, todayDay));
+const history = (data?.history ?? []).map(day => {
+  const tips = pickBest(day.tips, count).map(t => withResult(t, dayFromLabel(day.label)));
+  const won = tips.filter(t => t.result?.outcome === "won").length;
+  const settled = tips.filter(t => t.result).length;
+  return { ...day, tips, won, settled };
+});
+const resultText = (r: TipResult) => `${r.outcome === "won" ? "Won" : "Lost"} ${r.score}`;
 
 const dayMatch = data?.dateLine.match(/Tips for ([^.]+?)(?: \d{4})?\./);
 const dayLabel = dayMatch ? dayMatch[1] : "today";
@@ -81,7 +93,9 @@ const powerClass = (p: number) => (p >= 75 ? "is-high" : p >= 55 ? "is-mid" : "i
             <li class:list={["bt-tip", started(t) && "is-started"]} data-ko={t.kickoff}>
               <div class="bt-when">
                 <span class="bt-ko">{kickoffText(t)}</span>
-                <span class="bt-started">Started</span>
+                {t.result
+                  ? <span class:list={["bt-result", `is-${t.result.outcome}`]}>{resultText(t.result)}</span>
+                  : <span class="bt-started">Started</span>}
               </div>
               <div class="bt-match">
                 <a class="bt-fixture" href={t.href}>{t.fixture}</a>
@@ -122,10 +136,12 @@ const powerClass = (p: number) => (p >= 75 ? "is-high" : p >= 55 ? "is-mid" : "i
           <details class="bt-day" open={i === 0}>
             <summary>
               <span class="bt-day-label">{day.label}</span>
-              <span class="bt-day-count">{day.tips.length} tips</span>
+              <span class="bt-day-count">
+                {day.settled > 0 ? `${day.won} of ${day.settled} won` : `${day.tips.length} tips`}
+              </span>
             </summary>
             <ol class="bt-past">
-              <li class="bt-past-head" aria-hidden="true"><span>Kick-off</span><span>Match</span><span>Odds</span><span>Power</span></li>
+              <li class="bt-past-head" aria-hidden="true"><span>Kick-off</span><span>Match</span><span>Odds</span><span>Power</span><span>Result</span></li>
               {day.tips.map((t) => (
                 <li>
                   <span class="bt-ko">{kickoffText(t)}</span>
@@ -135,6 +151,7 @@ const powerClass = (p: number) => (p >= 75 ? "is-high" : p >= 55 ? "is-mid" : "i
                   </span>
                   <span class="bt-odds-sm">{t.odds ? t.odds.toFixed(2) : ""}</span>
                   <span class="bt-num-sm">{t.power}</span>
+                  <span class:list={["bt-result-sm", t.result && `is-${t.result.outcome}`]}>{t.result ? resultText(t.result) : ""}</span>
                 </li>
               ))}
             </ol>
@@ -236,13 +253,17 @@ const powerClass = (p: number) => (p >= 75 ? "is-high" : p >= 55 ? "is-mid" : "i
   .bt-day-count { font-weight: 500; color: var(--ot-muted); font-size: .9rem; }
   .bt-past { list-style: none; margin: 0; padding: 0 1rem .75rem; }
   .bt-past li {
-    display: grid; grid-template-columns: 5.5rem minmax(0, 1fr) 3.5rem 2.5rem; gap: .5rem .9rem; align-items: center;
+    display: grid; grid-template-columns: 5.5rem minmax(0, 1fr) 3.5rem 2.5rem 5.5rem; gap: .5rem .9rem; align-items: center;
     padding: .55rem 0; border-top: 1px solid var(--ot-border); font-size: .92rem;
   }
   .bt-past .bt-past-head { border-top: 0; padding-bottom: .25rem; font-size: .75rem; text-transform: uppercase; letter-spacing: .04em; color: var(--ot-muted); font-weight: 700; }
   .bt-past-head span:nth-child(n+3) { text-align: right; }
   .bt-odds-sm, .bt-num-sm { text-align: right; font-weight: 600; }
   .bt-num-sm { color: var(--ot-muted); }
+  .bt-result-sm { text-align: right; font-weight: 700; font-size: .85rem; white-space: nowrap; }
+  .bt-result { font-size: .72rem; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; white-space: nowrap; }
+  .bt-result.is-won, .bt-result-sm.is-won { color: var(--ot-green); }
+  .bt-result.is-lost, .bt-result-sm.is-lost { color: var(--ot-danger); }
 
   .bt-copy { background: var(--ot-surface); border: 1px solid var(--ot-border); border-radius: 8px; padding: 1.25rem 1.5rem; line-height: 1.65; }
   .bt-copy :global(h2) { font-size: 1.25rem; color: var(--ot-ink); margin: 1.25rem 0 .5rem; }
@@ -270,7 +291,9 @@ const powerClass = (p: number) => (p >= 75 ? "is-high" : p >= 55 ? "is-mid" : "i
     .bt-track { width: 3.2rem; }
   }
   @media (max-width: 520px) {
-    .bt-past li { grid-template-columns: 3.6rem minmax(0, 1fr) 2.8rem 2rem; font-size: .88rem; }
+    .bt-past li { grid-template-columns: 3.4rem minmax(0, 1fr) 2.6rem 4.4rem; font-size: .88rem; }
+    .bt-past li > :nth-child(4) { display: none; }
+    .bt-result-sm { font-size: .8rem; }
     .bt-past .bt-ko { font-size: .82rem; white-space: normal; }
     .bt-copy { padding: 1rem; }
   }
