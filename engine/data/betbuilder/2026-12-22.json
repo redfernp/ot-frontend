@@ -3,7 +3,7 @@
  "builders": [
   {
    "id": "t_8721851_bet_builder_builder",
-   "published_at": "2026-12-21T20:15:27+00:00",
+   "published_at": "2026-12-21T23:19:37+00:00",
    "match_id": 8721851,
    "season_id": 17964,
    "competition": "India Super League",
@@ -63,8 +63,69 @@
    "stat_line": "There were over 1.5 goals in 4 of Bengaluru's 4 home games. There were over 1.5 goals in 4 of Minerva Punjab's 6 away games."
   },
   {
+   "id": "t_8628627_bet_builder_builder",
+   "published_at": "2026-12-21T23:19:46+00:00",
+   "match_id": 8628627,
+   "season_id": 17480,
+   "competition": "Tunisia Ligue 1",
+   "tier": 3,
+   "home": "ES Tunis",
+   "away": "Zarzis",
+   "kickoff": "2026-12-22T13:00:00+00:00",
+   "kickoff_unix": 1797944400,
+   "market": "bet_builder",
+   "selection": [
+    {
+     "market": "1x2",
+     "selection": "home",
+     "line": null
+    },
+    {
+     "market": "btts",
+     "selection": "no",
+     "line": null
+    },
+    {
+     "market": "team_total",
+     "selection": "home_under",
+     "line": 2.5
+    }
+   ],
+   "line": null,
+   "price": 3.11,
+   "model_prob": 0.3216,
+   "evidence": "ES Tunis to win + Both teams to score: no + ES Tunis under 2.5 goals",
+   "status": "pending",
+   "result": null,
+   "settled_at": null,
+   "profit": null,
+   "note": null,
+   "price_source": "model_fair",
+   "role": "builder",
+   "naive_prob": 0.3208,
+   "leg_detail": [
+    {
+     "label": "ES Tunis to win",
+     "prob": 0.7578,
+     "adds": 0.84
+    },
+    {
+     "label": "Both teams to score: no",
+     "prob": 0.6592,
+     "adds": 0.63
+    },
+    {
+     "label": "ES Tunis under 2.5 goals",
+     "prob": 0.6422,
+     "adds": 1.26
+    }
+   ],
+   "correlation_effect": 0.3,
+   "stat_line": "ES Tunis won in 5 of their 5 home games. Zarzis lost in 5 of their 5 away games."
+  },
+  {
    "id": "t_8574350_bet_builder_builder",
-   "published_at": "2026-12-21T20:14:57+00:00",
+   "published_at": "2026-12-21T23:19:18+00:00",
    "match_id": 8574350,
    "season_id": 17217,
    "competition": "Portugal Liga NOS",
@@ -125,7 +186,7 @@
   },
   {
    "id": "t_8565325_bet_builder_builder",
-   "published_at": "2026-12-21T20:14:50+00:00",
+   "published_at": "2026-12-21T23:19:12+00:00",
    "match_id": 8565325,
    "season_id": 17180,
    "competition": "England EFL League One",
@@ -186,7 +247,7 @@
   },
   {
    "id": "t_8721878_bet_builder_builder",
-   "published_at": "2026-12-21T20:15:27+00:00",
+   "published_at": "2026-12-21T23:19:38+00:00",
    "match_id": 8721878,
    "season_id": 17964,
    "competition": "India Super League",
@@ -247,7 +308,7 @@
   },
   {
    "id": "t_8574370_bet_builder_builder",
-   "published_at": "2026-12-21T20:14:57+00:00",
+   "published_at": "2026-12-21T23:19:18+00:00",
    "match_id": 8574370,
    "season_id": 17217,
    "competition": "Portugal Liga NOS",
@@ -308,7 +369,7 @@
   },
   {
    "id": "t_8634889_bet_builder_builder",
-   "published_at": "2026-12-21T20:15:18+00:00",
+   "published_at": "2026-12-21T23:19:31+00:00",
    "match_id": 8634889,
    "season_id": 17519,
    "competition": "Algeria Ligue 1",
@@ -369,7 +430,7 @@
   },
   {
    "id": "t_8700305_bet_builder_builder",
-   "published_at": "2026-12-21T20:15:41+00:00",
+   "published_at": "2026-12-21T23:19:48+00:00",
    "match_id": 8700305,
    "season_id": 17850,
    "competition": "Uganda Premier League",
@@ -429,69 +490,8 @@
    "stat_line": "At least one side failed to score in 5 of Mbarara City's 7 home games. At least one side failed to score in 6 of BUL's 8 away games."
   },
   {
-   "id": "t_8628627_bet_builder_builder",
-   "published_at": "2026-12-21T20:15:39+00:00",
-   "match_id": 8628627,
-   "season_id": 17480,
-   "competition": "Tunisia Ligue 1",
-   "tier": 3,
-   "home": "ES Tunis",
-   "away": "Zarzis",
-   "kickoff": "2026-12-22T13:00:00+00:00",
-   "kickoff_unix": 1797944400,
-   "market": "bet_builder",
-   "selection": [
-    {
-     "market": "1x2",
-     "selection": "home",
-     "line": null
-    },
-    {
-     "market": "goals",
-     "selection": "over",
-     "line": 1.5
-    },
-    {
-     "market": "team_total",
-     "selection": "home_under",
-     "line": 2.5
-    }
-   ],
-   "line": null,
-   "price": 3.9,
-   "model_prob": 0.2565,
-   "evidence": "ES Tunis to win + Over 1.5 goals + ES Tunis under 2.5 goals",
-   "status": "pending",
-   "result": null,
-   "settled_at": null,
-   "profit": null,
-   "note": null,
-   "price_source": "model_fair",
-   "role": "builder",
-   "naive_prob": 0.3404,
-   "leg_detail": [
-    {
-     "label": "ES Tunis to win",
-     "prob": 0.7578,
-     "adds": 0.99
-    },
-    {
-     "label": "Over 1.5 goals",
-     "prob": 0.6211,
-     "adds": 1.82
-    },
-    {
-     "label": "ES Tunis under 2.5 goals",
-     "prob": 0.7232,
-     "adds": 2.02
-    }
-   ],
-   "correlation_effect": -24.6,
-   "stat_line": "ES Tunis won in 5 of their 5 home games. Zarzis lost in 5 of their 5 away games."
-  },
-  {
    "id": "t_8670131_bet_builder_builder",
-   "published_at": "2026-12-21T20:15:23+00:00",
+   "published_at": "2026-12-21T23:19:35+00:00",
    "match_id": 8670131,
    "season_id": 17689,
    "competition": "Egypt Premier League",
@@ -552,7 +552,7 @@
   },
   {
    "id": "t_8670343_bet_builder_builder",
-   "published_at": "2026-12-21T20:15:24+00:00",
+   "published_at": "2026-12-21T23:19:36+00:00",
    "match_id": 8670343,
    "season_id": 17689,
    "competition": "Egypt Premier League",
@@ -613,7 +613,7 @@
   },
   {
    "id": "t_8670323_bet_builder_builder",
-   "published_at": "2026-12-21T20:15:24+00:00",
+   "published_at": "2026-12-21T23:19:36+00:00",
    "match_id": 8670323,
    "season_id": 17689,
    "competition": "Egypt Premier League",
@@ -674,7 +674,7 @@
   },
   {
    "id": "t_8670128_bet_builder_builder",
-   "published_at": "2026-12-21T20:15:23+00:00",
+   "published_at": "2026-12-21T23:19:35+00:00",
    "match_id": 8670128,
    "season_id": 17689,
    "competition": "Egypt Premier League",
@@ -735,7 +735,7 @@
   },
   {
    "id": "t_8700399_bet_builder_builder",
-   "published_at": "2026-12-21T20:15:42+00:00",
+   "published_at": "2026-12-21T23:19:48+00:00",
    "match_id": 8700399,
    "season_id": 17850,
    "competition": "Uganda Premier League",
@@ -796,7 +796,7 @@
   },
   {
    "id": "t_8700374_bet_builder_builder",
-   "published_at": "2026-12-21T20:15:42+00:00",
+   "published_at": "2026-12-21T23:19:48+00:00",
    "match_id": 8700374,
    "season_id": 17850,
    "competition": "Uganda Premier League",
