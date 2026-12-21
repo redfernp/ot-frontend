@@ -114,6 +114,461 @@
      }
     }
    }
+  },
+  {
+   "id": "t_8749712_goals_2p5_under",
+   "published_at": "2026-12-21T12:25:32+00:00",
+   "match_id": 8749712,
+   "season_id": 17478,
+   "competition": "Iran Persian Gulf Pro League",
+   "tier": 3,
+   "home": "Mes Shahr-e Babak",
+   "away": "Esteghlal Khuzestan",
+   "kickoff": "2026-12-23T11:30:00+00:00",
+   "kickoff_unix": 1798025400,
+   "market": "goals",
+   "selection": "under",
+   "line": 2.5,
+   "price": 1.52,
+   "model_prob": 0.6031,
+   "edge": -0.0548,
+   "evidence": "Under 2.5 goals",
+   "status": "pending",
+   "result": null,
+   "settled_at": null,
+   "profit": null,
+   "note": null,
+   "role": "main",
+   "stat_line": "There were under 2.5 goals in 4 of Mes Shahr-e Babak's 7 home games.",
+   "line_history": {
+    "field": "odds_ft_under25",
+    "publication": {
+     "observed_at": "2026-12-21T12:25:32+00:00",
+     "quote": 1.52,
+     "books": 0
+    },
+    "model_before_anchor": 0.5329089565969971
+   }
+  },
+  {
+   "id": "t_8749712_bet_builder_builder",
+   "published_at": "2026-12-21T12:25:32+00:00",
+   "match_id": 8749712,
+   "season_id": 17478,
+   "competition": "Iran Persian Gulf Pro League",
+   "tier": 3,
+   "home": "Mes Shahr-e Babak",
+   "away": "Esteghlal Khuzestan",
+   "kickoff": "2026-12-23T11:30:00+00:00",
+   "kickoff_unix": 1798025400,
+   "market": "bet_builder",
+   "selection": [
+    {
+     "market": "1x2",
+     "selection": "away",
+     "line": null
+    },
+    {
+     "market": "btts",
+     "selection": "no",
+     "line": null
+    },
+    {
+     "market": "team_total",
+     "selection": "away_under",
+     "line": 2.5
+    }
+   ],
+   "line": null,
+   "price": 4.89,
+   "model_prob": 0.2046,
+   "edge": 0.0001,
+   "evidence": "Esteghlal Khuzestan to win + Both teams to score: no + Esteghlal Khuzestan under 2.5 goals",
+   "status": "pending",
+   "result": null,
+   "settled_at": null,
+   "profit": null,
+   "note": null,
+   "price_source": "model_fair",
+   "role": "builder",
+   "naive_prob": 0.1914,
+   "leg_detail": [
+    {
+     "label": "Esteghlal Khuzestan to win",
+     "prob": 0.4073,
+     "adds": 2.86
+    },
+    {
+     "label": "Both teams to score: no",
+     "prob": 0.5399,
+     "adds": 1.4
+    },
+    {
+     "label": "Esteghlal Khuzestan under 2.5 goals",
+     "prob": 0.8705,
+     "adds": 0.9
+    }
+   ],
+   "correlation_effect": 6.9,
+   "stat_line": null,
+   "line_history": {
+    "field": null,
+    "publication": {
+     "observed_at": "2026-12-21T12:25:32+00:00",
+     "quote": null,
+     "books": 0,
+     "FT Result": {
+      "books": 2,
+      "probabilities": [
+       0.30412844036697245,
+       0.28853211009174307,
+       0.40733944954128437
+      ]
+     }
+    }
+   }
+  },
+  {
+   "id": "t_8749712_double_chance_12",
+   "published_at": "2026-12-21T12:25:32+00:00",
+   "match_id": 8749712,
+   "season_id": 17478,
+   "competition": "Iran Persian Gulf Pro League",
+   "tier": 3,
+   "home": "Mes Shahr-e Babak",
+   "away": "Esteghlal Khuzestan",
+   "kickoff": "2026-12-23T11:30:00+00:00",
+   "kickoff_unix": 1798025400,
+   "market": "double_chance",
+   "selection": "12",
+   "line": null,
+   "price": 1.25,
+   "model_prob": 0.7115,
+   "edge": -0.0885,
+   "evidence": "Either team to win",
+   "status": "pending",
+   "result": null,
+   "settled_at": null,
+   "profit": null,
+   "note": null,
+   "role": "banker",
+   "stat_line": null,
+   "line_history": {
+    "field": "odds_doublechance_12",
+    "publication": {
+     "observed_at": "2026-12-21T12:25:32+00:00",
+     "quote": 1.25,
+     "books": 0
+    },
+    "model_before_anchor": 0.6775279135781462
+   }
+  },
+  {
+   "id": "t_8749726_btts_no",
+   "published_at": "2026-12-21T12:25:32+00:00",
+   "match_id": 8749726,
+   "season_id": 17478,
+   "competition": "Iran Persian Gulf Pro League",
+   "tier": 3,
+   "home": "Malavan",
+   "away": "Esteghlal",
+   "kickoff": "2026-12-23T11:45:00+00:00",
+   "kickoff_unix": 1798026300,
+   "market": "btts",
+   "selection": "no",
+   "line": null,
+   "price": 1.52,
+   "model_prob": 0.6048,
+   "edge": -0.0531,
+   "evidence": "Both teams to score: no",
+   "status": "pending",
+   "result": null,
+   "settled_at": null,
+   "profit": null,
+   "note": null,
+   "role": "main",
+   "stat_line": null,
+   "line_history": {
+    "field": "odds_btts_no",
+    "publication": {
+     "observed_at": "2026-12-21T12:25:32+00:00",
+     "quote": 1.52,
+     "books": 1,
+     "fair_price": 1.663755458515284
+    },
+    "model_before_anchor": 0.5719865871025978
+   }
+  },
+  {
+   "id": "t_8749726_bet_builder_builder",
+   "published_at": "2026-12-21T12:25:32+00:00",
+   "match_id": 8749726,
+   "season_id": 17478,
+   "competition": "Iran Persian Gulf Pro League",
+   "tier": 3,
+   "home": "Malavan",
+   "away": "Esteghlal",
+   "kickoff": "2026-12-23T11:45:00+00:00",
+   "kickoff_unix": 1798026300,
+   "market": "bet_builder",
+   "selection": [
+    {
+     "market": "1x2",
+     "selection": "away",
+     "line": null
+    },
+    {
+     "market": "btts",
+     "selection": "no",
+     "line": null
+    },
+    {
+     "market": "goals",
+     "selection": "under",
+     "line": 3.5
+    }
+   ],
+   "line": null,
+   "price": 2.75,
+   "model_prob": 0.3636,
+   "edge": -0.0,
+   "evidence": "Esteghlal to win + Both teams to score: no + Under 3.5 goals",
+   "status": "pending",
+   "result": null,
+   "settled_at": null,
+   "profit": null,
+   "note": null,
+   "price_source": "model_fair",
+   "role": "builder",
+   "naive_prob": 0.2894,
+   "leg_detail": [
+    {
+     "label": "Esteghlal to win",
+     "prob": 0.5957,
+     "adds": 0.97
+    },
+    {
+     "label": "Both teams to score: no",
+     "prob": 0.6048,
+     "adds": 0.54
+    },
+    {
+     "label": "Under 3.5 goals",
+     "prob": 0.8032,
+     "adds": 0.28
+    }
+   ],
+   "correlation_effect": 25.7,
+   "stat_line": "There were under 3.5 goals in 8 of Malavan's 8 home games. There were under 3.5 goals in 6 of Esteghlal's 7 away games.",
+   "line_history": {
+    "field": null,
+    "publication": {
+     "observed_at": "2026-12-21T12:25:32+00:00",
+     "quote": null,
+     "books": 0,
+     "FT Result": {
+      "books": 2,
+      "probabilities": [
+       0.151678719664115,
+       0.2526558448337646,
+       0.5956654355021205
+      ]
+     }
+    }
+   }
+  },
+  {
+   "id": "t_8749726_1x2_away",
+   "published_at": "2026-12-21T12:25:32+00:00",
+   "match_id": 8749726,
+   "season_id": 17478,
+   "competition": "Iran Persian Gulf Pro League",
+   "tier": 3,
+   "home": "Malavan",
+   "away": "Esteghlal",
+   "kickoff": "2026-12-23T11:45:00+00:00",
+   "kickoff_unix": 1798026300,
+   "market": "1x2",
+   "selection": "away",
+   "line": null,
+   "price": 1.51,
+   "model_prob": 0.5957,
+   "edge": -0.0666,
+   "evidence": "Esteghlal to win",
+   "status": "pending",
+   "result": null,
+   "settled_at": null,
+   "profit": null,
+   "note": null,
+   "role": "banker",
+   "stat_line": "Malavan lost in 6 of their 8 home games.",
+   "line_history": {
+    "field": "odds_ft_2",
+    "publication": {
+     "observed_at": "2026-12-21T12:25:32+00:00",
+     "quote": 1.51,
+     "books": 2,
+     "fair_price": 1.6787947401330123
+    },
+    "model_before_anchor": 0.5380940896315277
+   }
+  },
+  {
+   "id": "t_8749732_goals_1p5_over",
+   "published_at": "2026-12-21T12:25:32+00:00",
+   "match_id": 8749732,
+   "season_id": 17478,
+   "competition": "Iran Persian Gulf Pro League",
+   "tier": 3,
+   "home": "Aluminium Arak",
+   "away": "Tractor Sazi",
+   "kickoff": "2026-12-23T11:30:00+00:00",
+   "kickoff_unix": 1798025400,
+   "market": "goals",
+   "selection": "over",
+   "line": 1.5,
+   "price": 1.62,
+   "model_prob": 0.5638,
+   "edge": -0.0535,
+   "evidence": "Over 1.5 goals",
+   "status": "pending",
+   "result": null,
+   "settled_at": null,
+   "profit": null,
+   "note": null,
+   "role": "main",
+   "stat_line": null,
+   "line_history": {
+    "field": "odds_ft_over15",
+    "publication": {
+     "observed_at": "2026-12-21T12:25:32+00:00",
+     "quote": 1.62,
+     "books": 1,
+     "fair_price": 1.7714285714285714
+    },
+    "model_before_anchor": 0.4536012300604835
+   }
+  },
+  {
+   "id": "t_8749732_bet_builder_builder",
+   "published_at": "2026-12-21T12:25:32+00:00",
+   "match_id": 8749732,
+   "season_id": 17478,
+   "competition": "Iran Persian Gulf Pro League",
+   "tier": 3,
+   "home": "Aluminium Arak",
+   "away": "Tractor Sazi",
+   "kickoff": "2026-12-23T11:30:00+00:00",
+   "kickoff_unix": 1798025400,
+   "market": "bet_builder",
+   "selection": [
+    {
+     "market": "1x2",
+     "selection": "away",
+     "line": null
+    },
+    {
+     "market": "btts",
+     "selection": "no",
+     "line": null
+    },
+    {
+     "market": "team_total",
+     "selection": "away_under",
+     "line": 2.5
+    }
+   ],
+   "line": null,
+   "price": 3.91,
+   "model_prob": 0.2554,
+   "edge": -0.0004,
+   "evidence": "Tractor Sazi to win + Both teams to score: no + Tractor Sazi under 2.5 goals",
+   "status": "pending",
+   "result": null,
+   "settled_at": null,
+   "profit": null,
+   "note": null,
+   "price_source": "model_fair",
+   "role": "builder",
+   "naive_prob": 0.2417,
+   "leg_detail": [
+    {
+     "label": "Tractor Sazi to win",
+     "prob": 0.4224,
+     "adds": 2.22
+    },
+    {
+     "label": "Both teams to score: no",
+     "prob": 0.6347,
+     "adds": 0.86
+    },
+    {
+     "label": "Tractor Sazi under 2.5 goals",
+     "prob": 0.9014,
+     "adds": 0.58
+    }
+   ],
+   "correlation_effect": 5.7,
+   "stat_line": "At least one side failed to score in 7 of Tractor Sazi's 7 away games.",
+   "line_history": {
+    "field": null,
+    "publication": {
+     "observed_at": "2026-12-21T12:25:32+00:00",
+     "quote": null,
+     "books": 0,
+     "FT Result": {
+      "books": 2,
+      "probabilities": [
+       0.25854187650112337,
+       0.319051677384365,
+       0.42240644611451145
+      ]
+     },
+     "Goals Over/Under": {
+      "books": 1,
+      "probabilities": [
+       0.7081447963800904,
+       0.2918552036199095
+      ]
+     }
+    }
+   }
+  },
+  {
+   "id": "t_8749732_goals_2p5_under",
+   "published_at": "2026-12-21T12:25:32+00:00",
+   "match_id": 8749732,
+   "season_id": 17478,
+   "competition": "Iran Persian Gulf Pro League",
+   "tier": 3,
+   "home": "Aluminium Arak",
+   "away": "Tractor Sazi",
+   "kickoff": "2026-12-23T11:30:00+00:00",
+   "kickoff_unix": 1798025400,
+   "market": "goals",
+   "selection": "under",
+   "line": 2.5,
+   "price": 1.29,
+   "model_prob": 0.7081,
+   "edge": -0.0671,
+   "evidence": "Under 2.5 goals",
+   "status": "pending",
+   "result": null,
+   "settled_at": null,
+   "profit": null,
+   "note": null,
+   "role": "banker",
+   "stat_line": "There were under 2.5 goals in 7 of Aluminium Arak's 8 home games. There were under 2.5 goals in 7 of Tractor Sazi's 7 away games.",
+   "line_history": {
+    "field": "odds_ft_under25",
+    "publication": {
+     "observed_at": "2026-12-21T12:25:32+00:00",
+     "quote": 1.29,
+     "books": 1,
+     "fair_price": 1.4121405750798723
+    },
+    "model_before_anchor": 0.8187022552161823
+   }
   }
  ]
 }

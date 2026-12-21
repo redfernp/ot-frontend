@@ -2,8 +2,69 @@
  "date": "2026-12-22",
  "builders": [
   {
+   "id": "t_8721851_bet_builder_builder",
+   "published_at": "2026-12-21T12:25:30+00:00",
+   "match_id": 8721851,
+   "season_id": 17964,
+   "competition": "India Super League",
+   "tier": 3,
+   "home": "Bengaluru",
+   "away": "Minerva Punjab",
+   "kickoff": "2026-12-22T11:30:00+00:00",
+   "kickoff_unix": 1797939000,
+   "market": "bet_builder",
+   "selection": [
+    {
+     "market": "1x2",
+     "selection": "home",
+     "line": null
+    },
+    {
+     "market": "goals",
+     "selection": "over",
+     "line": 1.5
+    },
+    {
+     "market": "team_total",
+     "selection": "away_under",
+     "line": 1.5
+    }
+   ],
+   "line": null,
+   "price": 2.63,
+   "model_prob": 0.3808,
+   "evidence": "Bengaluru to win + Over 1.5 goals + Minerva Punjab under 1.5 goals",
+   "status": "pending",
+   "result": null,
+   "settled_at": null,
+   "profit": null,
+   "note": null,
+   "price_source": "model_fair",
+   "role": "builder",
+   "naive_prob": 0.3051,
+   "leg_detail": [
+    {
+     "label": "Bengaluru to win",
+     "prob": 0.5429,
+     "adds": 0.62
+    },
+    {
+     "label": "Over 1.5 goals",
+     "prob": 0.7525,
+     "adds": 0.6
+    },
+    {
+     "label": "Minerva Punjab under 1.5 goals",
+     "prob": 0.7469,
+     "adds": 0.3
+    }
+   ],
+   "correlation_effect": 24.8,
+   "stat_line": "There were over 1.5 goals in 4 of Bengaluru's 4 home games. There were over 1.5 goals in 4 of Minerva Punjab's 6 away games."
+  },
+  {
    "id": "t_8574350_bet_builder_builder",
-   "published_at": "2026-12-21T01:39:10+00:00",
+   "published_at": "2026-12-21T12:25:17+00:00",
    "match_id": 8574350,
    "season_id": 17217,
    "competition": "Portugal Liga NOS",
@@ -64,7 +125,7 @@
   },
   {
    "id": "t_8565325_bet_builder_builder",
-   "published_at": "2026-12-21T01:39:06+00:00",
+   "published_at": "2026-12-21T12:25:13+00:00",
    "match_id": 8565325,
    "season_id": 17180,
    "competition": "England EFL League One",
@@ -125,7 +186,7 @@
   },
   {
    "id": "t_8721878_bet_builder_builder",
-   "published_at": "2026-12-21T01:39:22+00:00",
+   "published_at": "2026-12-21T12:25:31+00:00",
    "match_id": 8721878,
    "season_id": 17964,
    "competition": "India Super League",
@@ -186,7 +247,7 @@
   },
   {
    "id": "t_8574370_bet_builder_builder",
-   "published_at": "2026-12-21T01:39:10+00:00",
+   "published_at": "2026-12-21T12:25:17+00:00",
    "match_id": 8574370,
    "season_id": 17217,
    "competition": "Portugal Liga NOS",
@@ -247,7 +308,7 @@
   },
   {
    "id": "t_8700374_bet_builder_builder",
-   "published_at": "2026-12-21T01:39:30+00:00",
+   "published_at": "2026-12-21T12:25:40+00:00",
    "match_id": 8700374,
    "season_id": 17850,
    "competition": "Uganda Premier League",
@@ -285,7 +346,7 @@
    "note": null,
    "price_source": "model_fair",
    "role": "builder",
-   "naive_prob": 0.1872,
+   "naive_prob": 0.1873,
    "leg_detail": [
     {
      "label": "Police Uganda to win",
@@ -299,7 +360,7 @@
     },
     {
      "label": "URA under 1.5 goals",
-     "prob": 0.6271,
+     "prob": 0.6272,
      "adds": 0.57
     }
    ],
@@ -308,7 +369,7 @@
   },
   {
    "id": "t_8700305_bet_builder_builder",
-   "published_at": "2026-12-21T01:39:30+00:00",
+   "published_at": "2026-12-21T12:25:39+00:00",
    "match_id": 8700305,
    "season_id": 17850,
    "competition": "Uganda Premier League",
@@ -369,7 +430,7 @@
   },
   {
    "id": "t_8628627_bet_builder_builder",
-   "published_at": "2026-12-21T01:39:28+00:00",
+   "published_at": "2026-12-21T12:25:37+00:00",
    "match_id": 8628627,
    "season_id": 17480,
    "competition": "Tunisia Ligue 1",
@@ -429,69 +490,8 @@
    "stat_line": "ES Tunis won in 5 of their 5 home games. Zarzis lost in 5 of their 5 away games."
   },
   {
-   "id": "t_8721851_bet_builder_builder",
-   "published_at": "2026-12-21T01:39:22+00:00",
-   "match_id": 8721851,
-   "season_id": 17964,
-   "competition": "India Super League",
-   "tier": 3,
-   "home": "Bengaluru",
-   "away": "Minerva Punjab",
-   "kickoff": "2026-12-22T11:30:00+00:00",
-   "kickoff_unix": 1797939000,
-   "market": "bet_builder",
-   "selection": [
-    {
-     "market": "1x2",
-     "selection": "home",
-     "line": null
-    },
-    {
-     "market": "btts",
-     "selection": "no",
-     "line": null
-    },
-    {
-     "market": "team_total",
-     "selection": "home_under",
-     "line": 2.5
-    }
-   ],
-   "line": null,
-   "price": 3.98,
-   "model_prob": 0.2515,
-   "evidence": "Bengaluru to win + Both teams to score: no + Bengaluru under 2.5 goals",
-   "status": "pending",
-   "result": null,
-   "settled_at": null,
-   "profit": null,
-   "note": null,
-   "price_source": "model_fair",
-   "role": "builder",
-   "naive_prob": 0.2367,
-   "leg_detail": [
-    {
-     "label": "Bengaluru to win",
-     "prob": 0.5429,
-     "adds": 1.81
-    },
-    {
-     "label": "Both teams to score: no",
-     "prob": 0.5495,
-     "adds": 1.07
-    },
-    {
-     "label": "Bengaluru under 2.5 goals",
-     "prob": 0.7936,
-     "adds": 1.03
-    }
-   ],
-   "correlation_effect": 6.2,
-   "stat_line": "Bengaluru won in 3 of their 4 home games."
-  },
-  {
    "id": "t_8670131_bet_builder_builder",
-   "published_at": "2026-12-21T01:39:20+00:00",
+   "published_at": "2026-12-21T12:25:28+00:00",
    "match_id": 8670131,
    "season_id": 17689,
    "competition": "Egypt Premier League",
@@ -552,7 +552,7 @@
   },
   {
    "id": "t_8670343_bet_builder_builder",
-   "published_at": "2026-12-21T01:39:20+00:00",
+   "published_at": "2026-12-21T12:25:28+00:00",
    "match_id": 8670343,
    "season_id": 17689,
    "competition": "Egypt Premier League",
@@ -613,7 +613,7 @@
   },
   {
    "id": "t_8670323_bet_builder_builder",
-   "published_at": "2026-12-21T01:39:20+00:00",
+   "published_at": "2026-12-21T12:25:28+00:00",
    "match_id": 8670323,
    "season_id": 17689,
    "competition": "Egypt Premier League",
@@ -674,7 +674,7 @@
   },
   {
    "id": "t_8700399_bet_builder_builder",
-   "published_at": "2026-12-21T01:39:30+00:00",
+   "published_at": "2026-12-21T12:25:40+00:00",
    "match_id": 8700399,
    "season_id": 17850,
    "competition": "Uganda Premier League",
@@ -735,7 +735,7 @@
   },
   {
    "id": "t_8670128_bet_builder_builder",
-   "published_at": "2026-12-21T01:39:20+00:00",
+   "published_at": "2026-12-21T12:25:28+00:00",
    "match_id": 8670128,
    "season_id": 17689,
    "competition": "Egypt Premier League",
