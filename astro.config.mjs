@@ -1,5 +1,6 @@
 import { publicCopyCheck } from "./scripts/public-copy.mjs";
 import { resolveCategoryRedirects, moves, prepareFootball, priorPairs } from "./scripts/football-build.mjs";
+import { oldTip } from "./src/lib/footballRoutes.mjs";
 let pairs = {};
 import { defineConfig, envField } from "astro/config";
 import sitemap from "@astrojs/sitemap";
@@ -221,6 +222,9 @@ const snapshotPrefetchForSitemap = {
         process.env.OT_SNAPSHOT_FILE = path.resolve(".astro/football-snapshot.json");
         fs.writeFileSync(process.env.OT_SNAPSHOT_FILE,JSON.stringify(snap));
         for (const source of Object.keys(pairs)) sitemapData.noindexUris.add(source);
+        // Old-format football tip posts are noindex (Paul, 21 December 2026):
+        // keep them out of the sitemap too, so both signals agree.
+        for (const post of snap.posts ?? []) if (oldTip.test(post.uri ?? "")) sitemapData.noindexUris.add(post.uri);
         for (const [from,to] of Object.entries(moves)) mojibakeRedirects.set(from,to);
         console.log("[football] Permanent pairs:",Object.keys(pairs).length);
 
