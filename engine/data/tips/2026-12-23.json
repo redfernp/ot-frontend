@@ -1,0 +1,119 @@
+{
+ "date": "2026-12-23",
+ "tips": [
+  {
+   "id": "t_8695406_1x2_home",
+   "published_at": "2026-12-21T01:39:31+00:00",
+   "match_id": 8695406,
+   "season_id": 17818,
+   "competition": "Zambia Super League",
+   "tier": 3,
+   "home": "Nkana",
+   "away": "Konkola Blades",
+   "kickoff": "2026-12-23T00:00:00+00:00",
+   "kickoff_unix": 1797984000,
+   "market": "1x2",
+   "selection": "home",
+   "line": null,
+   "price": 2.1,
+   "model_prob": 0.4261,
+   "edge": -0.0501,
+   "evidence": "Nkana to win",
+   "status": "pending",
+   "result": null,
+   "settled_at": null,
+   "profit": null,
+   "note": null,
+   "role": "main",
+   "stat_line": "Nkana won in 5 of their 5 home games.",
+   "line_history": {
+    "field": "odds_ft_1",
+    "publication": {
+     "observed_at": "2026-12-21T01:39:31+00:00",
+     "quote": 2.1,
+     "books": 1,
+     "fair_price": 2.346813725490196
+    },
+    "model_before_anchor": 0.40480990134247175
+   }
+  },
+  {
+   "id": "t_8695406_bet_builder_builder",
+   "published_at": "2026-12-21T01:39:31+00:00",
+   "match_id": 8695406,
+   "season_id": 17818,
+   "competition": "Zambia Super League",
+   "tier": 3,
+   "home": "Nkana",
+   "away": "Konkola Blades",
+   "kickoff": "2026-12-23T00:00:00+00:00",
+   "kickoff_unix": 1797984000,
+   "market": "bet_builder",
+   "selection": [
+    {
+     "market": "1x2",
+     "selection": "home",
+     "line": null
+    },
+    {
+     "market": "btts",
+     "selection": "no",
+     "line": null
+    },
+    {
+     "market": "team_total",
+     "selection": "home_under",
+     "line": 2.5
+    }
+   ],
+   "line": null,
+   "price": 4.07,
+   "model_prob": 0.2457,
+   "edge": -0.0,
+   "evidence": "Nkana to win + Both teams to score: no + Nkana under 2.5 goals",
+   "status": "pending",
+   "result": null,
+   "settled_at": null,
+   "profit": null,
+   "note": null,
+   "price_source": "model_fair",
+   "role": "builder",
+   "naive_prob": 0.2318,
+   "leg_detail": [
+    {
+     "label": "Nkana to win",
+     "prob": 0.4261,
+     "adds": 2.29
+    },
+    {
+     "label": "Both teams to score: no",
+     "prob": 0.6107,
+     "adds": 0.96
+    },
+    {
+     "label": "Nkana under 2.5 goals",
+     "prob": 0.8908,
+     "adds": 0.66
+    }
+   ],
+   "correlation_effect": 6.0,
+   "stat_line": "Nkana won in 5 of their 5 home games.",
+   "line_history": {
+    "field": null,
+    "publication": {
+     "observed_at": "2026-12-21T01:39:31+00:00",
+     "quote": null,
+     "books": 0,
+     "FT Result": {
+      "books": 1,
+      "probabilities": [
+       0.4261096605744125,
+       0.31070496083550914,
+       0.26318537859007834
+      ]
+     }
+    }
+   }
+  }
+ ]
+}

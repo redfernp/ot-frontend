@@ -2988,6 +2988,114 @@
      "books": 0
     }
    }
+  },
+  {
+   "id": "t_8557789_btts_yes",
+   "published_at": "2026-12-21T01:39:08+00:00",
+   "match_id": 8557789,
+   "season_id": 17146,
+   "competition": "England Premier League",
+   "tier": 1,
+   "home": "Chelsea",
+   "away": "Aston Villa",
+   "kickoff": "2026-12-21T20:00:00+00:00",
+   "kickoff_unix": 1797883200,
+   "market": "btts",
+   "selection": "yes",
+   "line": null,
+   "price": 1.45,
+   "model_prob": 0.6376,
+   "edge": -0.0521,
+   "evidence": "Both teams to score",
+   "status": "pending",
+   "result": null,
+   "settled_at": null,
+   "profit": null,
+   "note": null,
+   "role": "banker",
+   "stat_line": "Both teams scored in 5 of Chelsea's 8 home games.",
+   "line_history": {
+    "field": "odds_btts_yes",
+    "publication": {
+     "observed_at": "2026-12-21T01:39:08+00:00",
+     "quote": 1.45,
+     "books": 5,
+     "fair_price": 1.555470543228768
+    },
+    "model_before_anchor": 0.7237880588292989
+   }
+  },
+  {
+   "id": "t_8736874_goals_2p5_over",
+   "published_at": "2026-12-21T01:39:19+00:00",
+   "match_id": 8736874,
+   "season_id": 18011,
+   "competition": "Cameroon Elite One",
+   "tier": 3,
+   "home": "Aigle Royal de Moungo",
+   "away": "Dynamo de Douala",
+   "kickoff": "2026-12-21T14:30:00+00:00",
+   "kickoff_unix": 1797863400,
+   "market": "goals",
+   "selection": "over",
+   "line": 2.5,
+   "price": 1.7,
+   "model_prob": 0.5526,
+   "edge": -0.0356,
+   "evidence": "Over 2.5 goals",
+   "status": "pending",
+   "result": null,
+   "settled_at": null,
+   "profit": null,
+   "note": null,
+   "role": "main",
+   "stat_line": null,
+   "line_history": {
+    "field": "odds_ft_over25",
+    "publication": {
+     "observed_at": "2026-12-21T01:39:19+00:00",
+     "quote": 1.7,
+     "books": 1,
+     "fair_price": 1.8095238095238093
+    },
+    "model_before_anchor": 0.5345092307600972
+   }
+  },
+  {
+   "id": "t_8718279_btts_no",
+   "published_at": "2026-12-21T01:39:21+00:00",
+   "match_id": 8718279,
+   "season_id": 17951,
+   "competition": "Ethiopia Premier League",
+   "tier": 3,
+   "home": "Negele Arsi Ketema",
+   "away": "Welwalo Adigrat Uni",
+   "kickoff": "2026-12-21T13:00:00+00:00",
+   "kickoff_unix": 1797858000,
+   "market": "btts",
+   "selection": "no",
+   "line": null,
+   "price": 1.53,
+   "model_prob": 0.6154,
+   "edge": -0.0382,
+   "evidence": "Both teams to score: no",
+   "status": "pending",
+   "result": null,
+   "settled_at": null,
+   "profit": null,
+   "note": null,
+   "role": "main",
+   "stat_line": "At least one side failed to score in 3 of Negele Arsi Ketema's 5 home games.",
+   "line_history": {
+    "field": "odds_btts_no",
+    "publication": {
+     "observed_at": "2026-12-21T01:39:21+00:00",
+     "quote": 1.53,
+     "books": 3,
+     "fair_price": 1.6187845303867403
+    },
+    "model_before_anchor": 0.6372883006665178
+   }
   }
  ]
 }

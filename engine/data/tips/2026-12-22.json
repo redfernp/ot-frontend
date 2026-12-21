@@ -1267,6 +1267,504 @@
      }
     }
    }
+  },
+  {
+   "id": "t_8565325_double_chance_12",
+   "published_at": "2026-12-21T01:39:06+00:00",
+   "match_id": 8565325,
+   "season_id": 17180,
+   "competition": "England EFL League One",
+   "tier": 1,
+   "home": "Mansfield Town",
+   "away": "Leyton Orient",
+   "kickoff": "2026-12-22T19:45:00+00:00",
+   "kickoff_unix": 1797968700,
+   "market": "double_chance",
+   "selection": "12",
+   "line": null,
+   "price": 1.25,
+   "model_prob": 0.7376,
+   "edge": -0.0624,
+   "evidence": "Either team to win",
+   "status": "pending",
+   "result": null,
+   "settled_at": null,
+   "profit": null,
+   "note": null,
+   "role": "banker",
+   "stat_line": null,
+   "line_history": {
+    "field": "odds_doublechance_12",
+    "publication": {
+     "observed_at": "2026-12-21T01:39:06+00:00",
+     "quote": 1.25,
+     "books": 0
+    },
+    "model_before_anchor": 0.690570632277924
+   }
+  },
+  {
+   "id": "t_8574370_goals_3p5_under",
+   "published_at": "2026-12-21T01:39:10+00:00",
+   "match_id": 8574370,
+   "season_id": 17217,
+   "competition": "Portugal Liga NOS",
+   "tier": 1,
+   "home": "Sporting CP",
+   "away": "GD Estoril Praia",
+   "kickoff": "2026-12-22T20:45:00+00:00",
+   "kickoff_unix": 1797972300,
+   "market": "goals",
+   "selection": "under",
+   "line": 3.5,
+   "price": 1.8,
+   "model_prob": 0.5204,
+   "edge": -0.0352,
+   "evidence": "Under 3.5 goals",
+   "status": "pending",
+   "result": null,
+   "settled_at": null,
+   "profit": null,
+   "note": null,
+   "role": "main",
+   "stat_line": "There were under 3.5 goals in 4 of GD Estoril Praia's 6 away games.",
+   "line_history": {
+    "field": "odds_ft_under35",
+    "publication": {
+     "observed_at": "2026-12-21T01:39:10+00:00",
+     "quote": 1.8,
+     "books": 3,
+     "fair_price": 1.960344827586207
+    },
+    "model_before_anchor": 0.6475187125654613
+   }
+  },
+  {
+   "id": "t_8574370_bet_builder_builder",
+   "published_at": "2026-12-21T01:39:10+00:00",
+   "match_id": 8574370,
+   "season_id": 17217,
+   "competition": "Portugal Liga NOS",
+   "tier": 1,
+   "home": "Sporting CP",
+   "away": "GD Estoril Praia",
+   "kickoff": "2026-12-22T20:45:00+00:00",
+   "kickoff_unix": 1797972300,
+   "market": "bet_builder",
+   "selection": [
+    {
+     "market": "1x2",
+     "selection": "home",
+     "line": null
+    },
+    {
+     "market": "btts",
+     "selection": "no",
+     "line": null
+    },
+    {
+     "market": "goals",
+     "selection": "under",
+     "line": 3.5
+    }
+   ],
+   "line": null,
+   "price": 3.41,
+   "model_prob": 0.2931,
+   "edge": -0.0002,
+   "evidence": "Sporting CP to win + Both teams to score: no + Under 3.5 goals",
+   "status": "pending",
+   "result": null,
+   "settled_at": null,
+   "profit": null,
+   "note": null,
+   "price_source": "model_fair",
+   "role": "builder",
+   "naive_prob": 0.2053,
+   "leg_detail": [
+    {
+     "label": "Sporting CP to win",
+     "prob": 0.7954,
+     "adds": 0.58
+    },
+    {
+     "label": "Both teams to score: no",
+     "prob": 0.496,
+     "adds": 0.77
+    },
+    {
+     "label": "Under 3.5 goals",
+     "prob": 0.5204,
+     "adds": 1.11
+    }
+   ],
+   "correlation_effect": 42.8,
+   "stat_line": "Sporting CP won in 5 of their 7 home games. GD Estoril Praia lost in 6 of their 6 away games.",
+   "line_history": {
+    "field": null,
+    "publication": {
+     "observed_at": "2026-12-21T01:39:10+00:00",
+     "quote": null,
+     "books": 0,
+     "FT Result": {
+      "books": 14,
+      "probabilities": [
+       0.7953596563813868,
+       0.12617841766942156,
+       0.07846192594919155
+      ]
+     },
+     "Goals Over/Under": {
+      "books": 3,
+      "probabilities": [
+       0.3070507960576194,
+       0.6929492039423806
+      ]
+     }
+    }
+   }
+  },
+  {
+   "id": "t_8670128_btts_no",
+   "published_at": "2026-12-21T01:39:20+00:00",
+   "match_id": 8670128,
+   "season_id": 17689,
+   "competition": "Egypt Premier League",
+   "tier": 3,
+   "home": "Ghazl El Mehalla",
+   "away": "Al Mokawloon",
+   "kickoff": "2026-12-22T18:00:00+00:00",
+   "kickoff_unix": 1797962400,
+   "market": "btts",
+   "selection": "no",
+   "line": null,
+   "price": 1.53,
+   "model_prob": 0.598,
+   "edge": -0.0556,
+   "evidence": "Both teams to score: no",
+   "status": "pending",
+   "result": null,
+   "settled_at": null,
+   "profit": null,
+   "note": null,
+   "role": "main",
+   "stat_line": "At least one side failed to score in 4 of Ghazl El Mehalla's 6 home games. At least one side failed to score in 5 of Al Mokawloon's 6 away games.",
+   "line_history": {
+    "field": "odds_btts_no",
+    "publication": {
+     "observed_at": "2026-12-21T01:39:20+00:00",
+     "quote": 1.53,
+     "books": 3,
+     "fair_price": 1.6623748211731044
+    },
+    "model_before_anchor": 0.5222415741397742
+   }
+  },
+  {
+   "id": "t_8721851_1x2_home",
+   "published_at": "2026-12-21T01:39:22+00:00",
+   "match_id": 8721851,
+   "season_id": 17964,
+   "competition": "India Super League",
+   "tier": 3,
+   "home": "Bengaluru",
+   "away": "Minerva Punjab",
+   "kickoff": "2026-12-22T11:30:00+00:00",
+   "kickoff_unix": 1797939000,
+   "market": "1x2",
+   "selection": "home",
+   "line": null,
+   "price": 1.65,
+   "model_prob": 0.5429,
+   "edge": -0.0632,
+   "evidence": "Bengaluru to win",
+   "status": "pending",
+   "result": null,
+   "settled_at": null,
+   "profit": null,
+   "note": null,
+   "role": "main",
+   "stat_line": "Bengaluru won in 3 of their 4 home games.",
+   "line_history": {
+    "field": "odds_ft_1",
+    "publication": {
+     "observed_at": "2026-12-21T01:39:22+00:00",
+     "quote": 1.65,
+     "books": 1,
+     "fair_price": 1.8420542635658914
+    },
+    "model_before_anchor": 0.5293887516268082
+   }
+  },
+  {
+   "id": "t_8721851_bet_builder_builder",
+   "published_at": "2026-12-21T01:39:22+00:00",
+   "match_id": 8721851,
+   "season_id": 17964,
+   "competition": "India Super League",
+   "tier": 3,
+   "home": "Bengaluru",
+   "away": "Minerva Punjab",
+   "kickoff": "2026-12-22T11:30:00+00:00",
+   "kickoff_unix": 1797939000,
+   "market": "bet_builder",
+   "selection": [
+    {
+     "market": "1x2",
+     "selection": "home",
+     "line": null
+    },
+    {
+     "market": "btts",
+     "selection": "no",
+     "line": null
+    },
+    {
+     "market": "team_total",
+     "selection": "home_under",
+     "line": 2.5
+    }
+   ],
+   "line": null,
+   "price": 3.98,
+   "model_prob": 0.2515,
+   "edge": 0.0002,
+   "evidence": "Bengaluru to win + Both teams to score: no + Bengaluru under 2.5 goals",
+   "status": "pending",
+   "result": null,
+   "settled_at": null,
+   "profit": null,
+   "note": null,
+   "price_source": "model_fair",
+   "role": "builder",
+   "naive_prob": 0.2367,
+   "leg_detail": [
+    {
+     "label": "Bengaluru to win",
+     "prob": 0.5429,
+     "adds": 1.81
+    },
+    {
+     "label": "Both teams to score: no",
+     "prob": 0.5495,
+     "adds": 1.07
+    },
+    {
+     "label": "Bengaluru under 2.5 goals",
+     "prob": 0.7936,
+     "adds": 1.03
+    }
+   ],
+   "correlation_effect": 6.2,
+   "stat_line": "Bengaluru won in 3 of their 4 home games.",
+   "line_history": {
+    "field": null,
+    "publication": {
+     "observed_at": "2026-12-21T01:39:22+00:00",
+     "quote": null,
+     "books": 0,
+     "FT Result": {
+      "books": 1,
+      "probabilities": [
+       0.542872172540768,
+       0.24881641241451868,
+       0.20831141504471332
+      ]
+     }
+    }
+   }
+  },
+  {
+   "id": "t_8628627_bet_builder_builder",
+   "published_at": "2026-12-21T01:39:28+00:00",
+   "match_id": 8628627,
+   "season_id": 17480,
+   "competition": "Tunisia Ligue 1",
+   "tier": 3,
+   "home": "ES Tunis",
+   "away": "Zarzis",
+   "kickoff": "2026-12-22T13:00:00+00:00",
+   "kickoff_unix": 1797944400,
+   "market": "bet_builder",
+   "selection": [
+    {
+     "market": "1x2",
+     "selection": "home",
+     "line": null
+    },
+    {
+     "market": "goals",
+     "selection": "over",
+     "line": 1.5
+    },
+    {
+     "market": "team_total",
+     "selection": "home_under",
+     "line": 2.5
+    }
+   ],
+   "line": null,
+   "price": 3.9,
+   "model_prob": 0.2565,
+   "edge": 0.0001,
+   "evidence": "ES Tunis to win + Over 1.5 goals + ES Tunis under 2.5 goals",
+   "status": "pending",
+   "result": null,
+   "settled_at": null,
+   "profit": null,
+   "note": null,
+   "price_source": "model_fair",
+   "role": "builder",
+   "naive_prob": 0.3404,
+   "leg_detail": [
+    {
+     "label": "ES Tunis to win",
+     "prob": 0.7578,
+     "adds": 0.99
+    },
+    {
+     "label": "Over 1.5 goals",
+     "prob": 0.6211,
+     "adds": 1.82
+    },
+    {
+     "label": "ES Tunis under 2.5 goals",
+     "prob": 0.7232,
+     "adds": 2.02
+    }
+   ],
+   "correlation_effect": -24.6,
+   "stat_line": "ES Tunis won in 5 of their 5 home games. Zarzis lost in 5 of their 5 away games.",
+   "line_history": {
+    "field": null,
+    "publication": {
+     "observed_at": "2026-12-21T01:39:28+00:00",
+     "quote": null,
+     "books": 0,
+     "FT Result": {
+      "books": 1,
+      "probabilities": [
+       0.7578415549785981,
+       0.16700582415269102,
+       0.07515262086871097
+      ]
+     }
+    }
+   }
+  },
+  {
+   "id": "t_8700374_1x2_home",
+   "published_at": "2026-12-21T01:39:30+00:00",
+   "match_id": 8700374,
+   "season_id": 17850,
+   "competition": "Uganda Premier League",
+   "tier": 3,
+   "home": "Police Uganda",
+   "away": "URA",
+   "kickoff": "2026-12-22T13:00:00+00:00",
+   "kickoff_unix": 1797944400,
+   "market": "1x2",
+   "selection": "home",
+   "line": null,
+   "price": 2.3,
+   "model_prob": 0.3842,
+   "edge": -0.0506,
+   "evidence": "Police Uganda to win",
+   "status": "pending",
+   "result": null,
+   "settled_at": null,
+   "profit": null,
+   "note": null,
+   "role": "main",
+   "stat_line": null,
+   "line_history": {
+    "field": "odds_ft_1",
+    "publication": {
+     "observed_at": "2026-12-21T01:39:30+00:00",
+     "quote": 2.3,
+     "books": 1,
+     "fair_price": 2.6030303030303026
+    },
+    "model_before_anchor": 0.282481206386468
+   }
+  },
+  {
+   "id": "t_8700374_bet_builder_builder",
+   "published_at": "2026-12-21T01:39:30+00:00",
+   "match_id": 8700374,
+   "season_id": 17850,
+   "competition": "Uganda Premier League",
+   "tier": 3,
+   "home": "Police Uganda",
+   "away": "URA",
+   "kickoff": "2026-12-22T13:00:00+00:00",
+   "kickoff_unix": 1797944400,
+   "market": "bet_builder",
+   "selection": [
+    {
+     "market": "1x2",
+     "selection": "home",
+     "line": null
+    },
+    {
+     "market": "goals",
+     "selection": "over",
+     "line": 1.5
+    },
+    {
+     "market": "team_total",
+     "selection": "away_under",
+     "line": 1.5
+    }
+   ],
+   "line": null,
+   "price": 3.79,
+   "model_prob": 0.2638,
+   "edge": -0.0001,
+   "evidence": "Police Uganda to win + Over 1.5 goals + URA under 1.5 goals",
+   "status": "pending",
+   "result": null,
+   "settled_at": null,
+   "profit": null,
+   "note": null,
+   "price_source": "model_fair",
+   "role": "builder",
+   "naive_prob": 0.1872,
+   "leg_detail": [
+    {
+     "label": "Police Uganda to win",
+     "prob": 0.3842,
+     "adds": 1.32
+    },
+    {
+     "label": "Over 1.5 goals",
+     "prob": 0.7772,
+     "adds": 0.83
+    },
+    {
+     "label": "URA under 1.5 goals",
+     "prob": 0.6271,
+     "adds": 0.57
+    }
+   ],
+   "correlation_effect": 40.9,
+   "stat_line": "There were over 1.5 goals in 5 of Police Uganda's 8 home games. There were over 1.5 goals in 5 of URA's 7 away games.",
+   "line_history": {
+    "field": null,
+    "publication": {
+     "observed_at": "2026-12-21T01:39:30+00:00",
+     "quote": null,
+     "books": 0,
+     "FT Result": {
+      "books": 1,
+      "probabilities": [
+       0.38416763678696164,
+       0.29452852153667053,
+       0.3213038416763679
+      ]
+     }
+    }
+   }
   }
  ]
 }
