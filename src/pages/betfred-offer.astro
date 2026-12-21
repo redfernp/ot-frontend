@@ -13,16 +13,48 @@ const description = "Today's OddsTips pick matched to the Betfred welcome offer,
 <BaseLayout title={title} description={description} noindex>
   <BetfredWelcomeBox />
 
-  <section class="bo-more">
+  {/* Every Betfred promotion our emails mention is detailed here with its key
+      terms: the emails name them but never state figures or terms (Paul,
+      21 December 2026). Terms from Betfred's promotions pages; re-check them
+      against betfred.com before launch and whenever Betfred changes them. */}
+  <section class="bo-more" aria-labelledby="bo-more-title">
+    <h2 id="bo-more-title">More Betfred offers</h2>
+
+    <h3>Acca Flex (football)</h3>
     <p>
-      Betfred also runs Acca Flex on football accas of five legs or more, two Lucky 15 bonuses on
-      horse racing and greyhounds, and Best Odds Guaranteed on UK and Irish races from 08:00 on
-      race day. <a href="/e/review/" data-door>Read our full Betfred review</a>.
+      Football accas of 5 or more legs at 1/2 or bigger per leg, pre-match or in-play, no opt-in
+      needed. If every leg wins, Betfred adds a cash bonus to your winnings: 5% for 5 legs, rising
+      to 100% for 20 legs, up to a maximum bonus of £35,000. If one leg loses, you get your stake
+      back in cash, from £0.50 up to £10. First qualifying acca of the day only. T&amp;Cs apply. 18+.
     </p>
+
+    <h3>Multiply Your Odds (Lucky 15, 31 and 63)</h3>
+    <p>
+      Win or each way Lucky 15, Lucky 31 or Lucky 63 on horse racing or greyhounds. If all your
+      selections run and only one wins, Betfred pays that winner at 3x the odds on a Lucky 15, 4x on
+      a Lucky 31 and 5x on a Lucky 63, in cash on your winnings. T&amp;Cs apply. 18+.
+    </p>
+
+    <h3>Lucky Bonus (Lucky 15, 31 and 63)</h3>
+    <p>
+      Win or each way Lucky 15 or Yankee: 10% bonus. Lucky 31 or Canadian: 20%. Lucky 63 or Heinz:
+      25%. Paid in cash on your winnings when all selections run and all win. Horse racing,
+      greyhounds and virtuals. T&amp;Cs apply. 18+.
+    </p>
+
+    <h3>Best Odds Guaranteed (horse racing)</h3>
+    <p>
+      On UK and Irish races from 08:00 on race day. Excludes Free Bets, ante-post, Tote, Lucky
+      15, 31 and 63, Super Extra Place races and horse racing Turbo Boosts. T&amp;Cs apply. 18+.
+    </p>
+
+    <p><a href="/e/review/" data-door>Read our full Betfred review</a>.</p>
     <p class="bo-small">
       Already bet with Betfred? <a href="/e/betfred-customer/" data-door>Tell us</a> and we'll only
       send you offers for existing customers.
     </p>
+    <p class="bo-small">#Ad. 18+ only. Please gamble responsibly.
+      <a href="https://www.begambleaware.org/" rel="nofollow noopener" target="_blank">BeGambleAware.org</a></p>
   </section>
 
   <TrackedLinks />
@@ -31,6 +63,8 @@ const description = "Today's OddsTips pick matched to the Betfred welcome offer,
 <style>
   .bo-more { background: var(--ot-surface); border: 1px solid var(--ot-border);
     border-radius: 8px; padding: 1.1rem 1.25rem; margin: 0 0 1.25rem; }
+  .bo-more h2 { margin: 0 0 .5rem; font-size: 1.25rem; }
+  .bo-more h3 { margin: 1rem 0 .3rem; font-size: 1.02rem; }
   .bo-more p { margin: 0 0 .6rem; max-width: 68ch; }
   .bo-small { font-size: .88rem; color: var(--ot-muted); }
 </style>
