@@ -237,16 +237,16 @@ function block(text) {
   return `<p style="margin:0 0 16px;${small ? "font-size:13px;color:#4a5568;" : ""}">${inline(text)}</p>`;
 }
 
-// Email header: the site logo (gold "OT" badge, white wordmark on navy) in
-// HTML and CSS rather than an image, so it shows even when images are blocked.
+// Email header: gold "OT" badge and white text on navy, in HTML and CSS rather
+// than an image so it shows with images off. No link: mail apps colour link text.
 const HEADER = `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background:#0b1f3f;border-radius:10px 10px 0 0;">
 <tr><td style="padding:16px 22px;">
-<a href="${SITE}/" style="text-decoration:none;"><table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr>
+<table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr>
 <td style="background:#d8ad55;border-radius:8px;width:40px;height:40px;text-align:center;vertical-align:middle;font:800 17px/40px Arial,Helvetica,sans-serif;color:#0b1f3f;letter-spacing:0.5px;">OT</td>
 <td style="padding-left:12px;font:800 22px/1 Arial,Helvetica,sans-serif;color:#ffffff;letter-spacing:-0.2px;">OddsTips</td>
-</tr></table></a>
+</tr></table>
 </td>
-<td align="right" style="padding:16px 22px;font:700 12px/1.3 Arial,Helvetica,sans-serif;color:#d8ad55;text-transform:uppercase;letter-spacing:0.8px;">Free football tips</td></tr>
+<td align="right" style="padding:16px 22px;font:700 12px/1.3 Arial,Helvetica,sans-serif;color:#ffffff;text-transform:uppercase;letter-spacing:0.8px;">Free football tips</td></tr>
 </table>`;
 
 export function emailHtml(email) {
