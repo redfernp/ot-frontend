@@ -97,10 +97,37 @@ function toTitleCase(value: string) {
   description="Free 1x2 football betting tips, predictions and bookmaker odds from the Oddstips team. Coverage across football, tennis, cricket, snooker, darts and basketball."
 >
   <section class="home-hero" aria-labelledby="hero-heading">
+    <p class="hero-eyebrow">Free email &middot; 08:00 daily</p>
     <h1 id="hero-heading">Daily Free Betting Tips For All Your Favourite Sports</h1>
     <p class="hero-lede">
-      Browse today's free predictions across every major sport. Pick a league or sport below and jump straight to the latest tips.
+      Get our best bets in your inbox every morning: the banker, the acca and a bet builder. Free, and every tip goes on our public record, win or lose.
     </p>
+    <form id="newsletter" class="hero-signup" action="/api/subscribe" method="post" data-signup="newsletter_hero">
+      <label class="sr-only" for="home-signup-email">Email address for the free tips newsletter</label>
+      <input
+        id="home-signup-email"
+        type="email"
+        name="email"
+        required
+        autocomplete="email"
+        inputmode="email"
+        placeholder="Your email address"
+      />
+      <div class="hero-signup-trap" aria-hidden="true">
+        <label for="home-signup-website">Leave this empty</label>
+        <input id="home-signup-website" type="text" name="website" tabindex="-1" autocomplete="off" />
+      </div>
+      <button type="submit">Send me the tips</button>
+    </form>
+    <p class="hero-signup-note" data-signup-status role="status" aria-live="polite">
+      Free tips and bookmaker offers by email. 18+ only. Unsubscribe any time.
+    </p>
+    <ul class="hero-points">
+      <li>Banker bet of the day</li>
+      <li>Acca and bet builder</li>
+      <li>Every result published</li>
+    </ul>
+    <p class="hero-or" aria-hidden="true"><span>or search today's tips</span></p>
     <form class="hero-search" role="search" action="/search/" method="get">
       <label class="sr-only" for="home-search">Search Oddstips</label>
       <input
@@ -118,27 +145,6 @@ function toTitleCase(value: string) {
         <span>Search</span>
       </button>
     </form>
-    <p class="hero-or" aria-hidden="true"><span>or get them by email</span></p>
-    <form id="newsletter" class="hero-signup" action="/api/subscribe" method="post" data-signup="newsletter_hero">
-      <label class="sr-only" for="home-signup-email">Email address for the free tips newsletter</label>
-      <input
-        id="home-signup-email"
-        type="email"
-        name="email"
-        required
-        autocomplete="email"
-        inputmode="email"
-        placeholder="Your email address"
-      />
-      <div class="hero-signup-trap" aria-hidden="true">
-        <label for="home-signup-website">Leave this empty</label>
-        <input id="home-signup-website" type="text" name="website" tabindex="-1" autocomplete="off" />
-      </div>
-      <button type="submit">Get free tips</button>
-    </form>
-    <p class="hero-signup-note" data-signup-status role="status" aria-live="polite">
-      Free tips and bookmaker offers by email. 18+ only. Unsubscribe any time.
-    </p>
     <p class="hero-be">18+ &middot; Please gamble responsibly &middot; BeGambleAware.org</p>
   </section>
 
@@ -286,10 +292,43 @@ function toTitleCase(value: string) {
     margin: 0 auto 1.5rem;
     max-width: 48ch;
   }
+  .hero-eyebrow {
+    background: rgba(242, 201, 76, 0.16);
+    border: 1px solid rgba(242, 201, 76, 0.55);
+    border-radius: 999px;
+    color: #f2c94c;
+    display: inline-block;
+    font-size: 0.78rem;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    margin: 0 0 0.9rem;
+    padding: 0.3rem 0.85rem;
+    text-transform: uppercase;
+  }
+  .hero-points {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem 1.25rem;
+    justify-content: center;
+    list-style: none;
+    margin: 0 auto 1.4rem;
+    padding: 0;
+  }
+  .hero-points li {
+    color: #fff;
+    font-size: 0.9rem;
+    font-weight: 700;
+  }
+  .hero-points li::before {
+    color: #f2c94c;
+    content: "\2713";
+    font-weight: 900;
+    margin-right: 0.4rem;
+  }
   .hero-search {
     display: flex;
     margin: 0 auto 1rem;
-    max-width: 520px;
+    max-width: 420px;
     overflow: hidden;
   }
   .hero-search input {
@@ -299,8 +338,8 @@ function toTitleCase(value: string) {
     color: var(--ot-text);
     flex: 1;
     font: inherit;
-    font-size: 0.95rem;
-    padding: 0.85rem 1.1rem;
+    font-size: 0.9rem;
+    padding: 0.65rem 1rem;
   }
   .hero-search input:focus { outline: 0; }
   .hero-search button {
@@ -339,9 +378,11 @@ function toTitleCase(value: string) {
     height: 1px;
   }
   .hero-signup {
+    box-shadow: 0 10px 28px rgba(5, 20, 45, 0.35);
+    border-radius: 999px;
     display: flex;
     margin: 0 auto 0.5rem;
-    max-width: 520px;
+    max-width: 540px;
     position: relative;
   }
   .hero-signup input[type="email"] {
@@ -351,9 +392,9 @@ function toTitleCase(value: string) {
     color: var(--ot-text);
     flex: 1;
     font: inherit;
-    font-size: 0.95rem;
+    font-size: 1rem;
     min-width: 0;
-    padding: 0.85rem 1.1rem;
+    padding: 1rem 1.25rem;
   }
   .hero-signup input[type="email"]:focus { outline: 0; }
   .hero-signup button {
@@ -363,9 +404,9 @@ function toTitleCase(value: string) {
     color: #0f2747;
     cursor: pointer;
     font: inherit;
-    font-size: 0.92rem;
+    font-size: 1rem;
     font-weight: 900;
-    padding: 0 1.4rem;
+    padding: 0 1.6rem;
     transition: background 120ms ease;
     white-space: nowrap;
   }
@@ -393,8 +434,12 @@ function toTitleCase(value: string) {
   .hero-signup-note[data-state="done"] { color: #fff; font-weight: 700; }
   .hero-signup-note[data-state="error"] { color: #ffd3c2; font-weight: 700; }
   @media (max-width: 480px) {
+    .home-hero { padding: 1.75rem 1.1rem 1.6rem; }
     .hero-search button span { display: none; }
-    .hero-signup button { padding: 0 1rem; }
+    .hero-signup { background: #fff; border-radius: 16px; flex-direction: column; gap: 0.4rem; padding: 0.4rem; }
+    .hero-signup input[type="email"] { border-radius: 12px; padding: 0.85rem 0.9rem; text-align: center; }
+    .hero-signup button { border-radius: 12px; padding: 0.95rem 1rem; }
+    .hero-signup:focus-within { border-radius: 16px; }
   }
   .hero-be {
     color: #c8d8ec;
