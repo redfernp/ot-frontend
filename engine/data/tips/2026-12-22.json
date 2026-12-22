@@ -1993,6 +1993,1117 @@
     },
     "model_before_anchor": 0.6329566820191409
    }
+  },
+  {
+   "id": "t_8565325_goals_3p5_under",
+   "published_at": "2026-12-22T07:38:07+00:00",
+   "match_id": 8565325,
+   "season_id": 17180,
+   "competition": "England EFL League One",
+   "tier": 1,
+   "home": "Mansfield Town",
+   "away": "Leyton Orient",
+   "kickoff": "2026-12-22T19:45:00+00:00",
+   "kickoff_unix": 1797968700,
+   "market": "goals",
+   "selection": "under",
+   "line": 3.5,
+   "price": 1.5,
+   "model_prob": 0.6498,
+   "edge": -0.0169,
+   "evidence": "Under 3.5 goals",
+   "status": "pending",
+   "result": null,
+   "settled_at": null,
+   "profit": null,
+   "note": null,
+   "role": "main",
+   "stat_line": "There were under 3.5 goals in 8 of Mansfield Town's 9 home games. There were under 3.5 goals in 7 of Leyton Orient's 8 away games.",
+   "line_history": {
+    "field": "odds_ft_under35",
+    "publication": {
+     "observed_at": "2026-12-22T07:38:07+00:00",
+     "quote": 1.5,
+     "books": 3,
+     "fair_price": 1.5851063829787235
+    },
+    "model_before_anchor": 0.7907668494622128
+   }
+  },
+  {
+   "id": "t_8641561_btts_yes",
+   "published_at": "2026-12-22T07:38:38+00:00",
+   "match_id": 8641561,
+   "season_id": 17539,
+   "competition": "Indonesia Liga 1",
+   "tier": 3,
+   "home": "Persebaya Surabaya",
+   "away": "Persik Kediri",
+   "kickoff": "2026-12-22T12:00:00+00:00",
+   "kickoff_unix": 1797940800,
+   "market": "btts",
+   "selection": "yes",
+   "line": null,
+   "price": 1.7,
+   "model_prob": 0.5403,
+   "edge": -0.0479,
+   "evidence": "Both teams to score",
+   "status": "pending",
+   "result": null,
+   "settled_at": null,
+   "profit": null,
+   "note": null,
+   "role": "main",
+   "stat_line": "Both teams scored in 6 of Persebaya Surabaya's 8 home games. Both teams scored in 4 of Persik Kediri's 7 away games.",
+   "line_history": {
+    "field": "odds_btts_yes",
+    "publication": {
+     "observed_at": "2026-12-22T07:38:38+00:00",
+     "quote": 1.7,
+     "books": 4,
+     "fair_price": 1.8482587064676619
+    },
+    "model_before_anchor": 0.46546161828685073
+   }
+  },
+  {
+   "id": "t_8641561_bet_builder_builder",
+   "published_at": "2026-12-22T07:38:38+00:00",
+   "match_id": 8641561,
+   "season_id": 17539,
+   "competition": "Indonesia Liga 1",
+   "tier": 3,
+   "home": "Persebaya Surabaya",
+   "away": "Persik Kediri",
+   "kickoff": "2026-12-22T12:00:00+00:00",
+   "kickoff_unix": 1797940800,
+   "market": "bet_builder",
+   "selection": [
+    {
+     "market": "1x2",
+     "selection": "home",
+     "line": null
+    },
+    {
+     "market": "goals",
+     "selection": "over",
+     "line": 1.5
+    },
+    {
+     "market": "team_total",
+     "selection": "away_under",
+     "line": 1.5
+    }
+   ],
+   "line": null,
+   "price": 3.21,
+   "model_prob": 0.3115,
+   "edge": -0.0,
+   "evidence": "Persebaya Surabaya to win + Over 1.5 goals + Persik Kediri under 1.5 goals",
+   "status": "pending",
+   "result": null,
+   "settled_at": null,
+   "profit": null,
+   "note": null,
+   "price_source": "model_fair",
+   "role": "builder",
+   "naive_prob": 0.2364,
+   "leg_detail": [
+    {
+     "label": "Persebaya Surabaya to win",
+     "prob": 0.4545,
+     "adds": 0.96
+    },
+    {
+     "label": "Over 1.5 goals",
+     "prob": 0.7542,
+     "adds": 0.76
+    },
+    {
+     "label": "Persik Kediri under 1.5 goals",
+     "prob": 0.6895,
+     "adds": 0.42
+    }
+   ],
+   "correlation_effect": 31.8,
+   "stat_line": "There were over 1.5 goals in 7 of Persebaya Surabaya's 8 home games. There were over 1.5 goals in 6 of Persik Kediri's 7 away games.",
+   "line_history": {
+    "field": null,
+    "publication": {
+     "observed_at": "2026-12-22T07:38:38+00:00",
+     "quote": null,
+     "books": 0,
+     "FT Result": {
+      "books": 16,
+      "probabilities": [
+       0.45454823404171985,
+       0.2766739442995875,
+       0.26877782165869274
+      ]
+     },
+     "Goals Over/Under": {
+      "books": 4,
+      "probabilities": [
+       0.5046728971962617,
+       0.4953271028037384
+      ]
+     }
+    }
+   }
+  },
+  {
+   "id": "t_8641595_goals_3p5_under",
+   "published_at": "2026-12-22T07:38:38+00:00",
+   "match_id": 8641595,
+   "season_id": 17539,
+   "competition": "Indonesia Liga 1",
+   "tier": 3,
+   "home": "Dewa United",
+   "away": "Bali United",
+   "kickoff": "2026-12-22T08:30:00+00:00",
+   "kickoff_unix": 1797928200,
+   "market": "goals",
+   "selection": "under",
+   "line": 3.5,
+   "price": 1.62,
+   "model_prob": 0.5889,
+   "edge": -0.0284,
+   "evidence": "Under 3.5 goals",
+   "status": "pending",
+   "result": null,
+   "settled_at": null,
+   "profit": null,
+   "note": null,
+   "role": "main",
+   "stat_line": "There were under 3.5 goals in 6 of Dewa United's 7 home games. There were under 3.5 goals in 5 of Bali United's 7 away games.",
+   "line_history": {
+    "field": "odds_ft_under35",
+    "publication": {
+     "observed_at": "2026-12-22T07:38:38+00:00",
+     "quote": 1.62,
+     "books": 3,
+     "fair_price": 1.761609907120743
+    },
+    "model_before_anchor": 0.5822642413632892
+   }
+  },
+  {
+   "id": "t_8641595_bet_builder_builder",
+   "published_at": "2026-12-22T07:38:38+00:00",
+   "match_id": 8641595,
+   "season_id": 17539,
+   "competition": "Indonesia Liga 1",
+   "tier": 3,
+   "home": "Dewa United",
+   "away": "Bali United",
+   "kickoff": "2026-12-22T08:30:00+00:00",
+   "kickoff_unix": 1797928200,
+   "market": "bet_builder",
+   "selection": [
+    {
+     "market": "1x2",
+     "selection": "home",
+     "line": null
+    },
+    {
+     "market": "goals",
+     "selection": "over",
+     "line": 1.5
+    },
+    {
+     "market": "team_total",
+     "selection": "away_under",
+     "line": 1.5
+    }
+   ],
+   "line": null,
+   "price": 2.57,
+   "model_prob": 0.389,
+   "edge": -0.0001,
+   "evidence": "Dewa United to win + Over 1.5 goals + Bali United under 1.5 goals",
+   "status": "pending",
+   "result": null,
+   "settled_at": null,
+   "profit": null,
+   "note": null,
+   "price_source": "model_fair",
+   "role": "builder",
+   "naive_prob": 0.2989,
+   "leg_detail": [
+    {
+     "label": "Dewa United to win",
+     "prob": 0.5439,
+     "adds": 0.55
+    },
+    {
+     "label": "Over 1.5 goals",
+     "prob": 0.8476,
+     "adds": 0.38
+    },
+    {
+     "label": "Bali United under 1.5 goals",
+     "prob": 0.6484,
+     "adds": 0.48
+    }
+   ],
+   "correlation_effect": 30.1,
+   "stat_line": "There were over 1.5 goals in 6 of Dewa United's 7 home games. There were over 1.5 goals in 6 of Bali United's 7 away games.",
+   "line_history": {
+    "field": null,
+    "publication": {
+     "observed_at": "2026-12-22T07:38:38+00:00",
+     "quote": null,
+     "books": 0,
+     "FT Result": {
+      "books": 16,
+      "probabilities": [
+       0.5438896101645665,
+       0.23627551605275293,
+       0.21983487378268068
+      ]
+     },
+     "Goals Over/Under": {
+      "books": 4,
+      "probabilities": [
+       0.36727045596502184,
+       0.6327295440349782
+      ]
+     }
+    }
+   }
+  },
+  {
+   "id": "t_8641595_btts_yes",
+   "published_at": "2026-12-22T07:38:38+00:00",
+   "match_id": 8641595,
+   "season_id": 17539,
+   "competition": "Indonesia Liga 1",
+   "tier": 3,
+   "home": "Dewa United",
+   "away": "Bali United",
+   "kickoff": "2026-12-22T08:30:00+00:00",
+   "kickoff_unix": 1797928200,
+   "market": "btts",
+   "selection": "yes",
+   "line": null,
+   "price": 1.49,
+   "model_prob": 0.6274,
+   "edge": -0.0437,
+   "evidence": "Both teams to score",
+   "status": "pending",
+   "result": null,
+   "settled_at": null,
+   "profit": null,
+   "note": null,
+   "role": "banker",
+   "stat_line": "Both teams scored in 5 of Dewa United's 7 home games. Both teams scored in 4 of Bali United's 7 away games.",
+   "line_history": {
+    "field": "odds_btts_yes",
+    "publication": {
+     "observed_at": "2026-12-22T07:38:38+00:00",
+     "quote": 1.49,
+     "books": 4,
+     "fair_price": 1.6168898043254378
+    },
+    "model_before_anchor": 0.5927253970835539
+   }
+  },
+  {
+   "id": "t_8641620_goals_3p5_under",
+   "published_at": "2026-12-22T07:38:38+00:00",
+   "match_id": 8641620,
+   "season_id": 17539,
+   "competition": "Indonesia Liga 1",
+   "tier": 3,
+   "home": "Malut United",
+   "away": "PSS Sleman",
+   "kickoff": "2026-12-22T08:30:00+00:00",
+   "kickoff_unix": 1797928200,
+   "market": "goals",
+   "selection": "under",
+   "line": 3.5,
+   "price": 1.78,
+   "model_prob": 0.5313,
+   "edge": -0.0305,
+   "evidence": "Under 3.5 goals",
+   "status": "pending",
+   "result": null,
+   "settled_at": null,
+   "profit": null,
+   "note": null,
+   "role": "main",
+   "stat_line": "There were under 3.5 goals in 6 of Malut United's 7 home games.",
+   "line_history": {
+    "field": "odds_ft_under35",
+    "publication": {
+     "observed_at": "2026-12-22T07:38:38+00:00",
+     "quote": 1.78,
+     "books": 3,
+     "fair_price": 1.9359861591695502
+    },
+    "model_before_anchor": 0.5754166876572829
+   }
+  },
+  {
+   "id": "t_8641620_bet_builder_builder",
+   "published_at": "2026-12-22T07:38:38+00:00",
+   "match_id": 8641620,
+   "season_id": 17539,
+   "competition": "Indonesia Liga 1",
+   "tier": 3,
+   "home": "Malut United",
+   "away": "PSS Sleman",
+   "kickoff": "2026-12-22T08:30:00+00:00",
+   "kickoff_unix": 1797928200,
+   "market": "bet_builder",
+   "selection": [
+    {
+     "market": "1x2",
+     "selection": "home",
+     "line": null
+    },
+    {
+     "market": "btts",
+     "selection": "yes",
+     "line": null
+    },
+    {
+     "market": "goals",
+     "selection": "over",
+     "line": 3.5
+    }
+   ],
+   "line": null,
+   "price": 3.8,
+   "model_prob": 0.2629,
+   "edge": -0.0003,
+   "evidence": "Malut United to win + Both teams to score + Over 3.5 goals",
+   "status": "pending",
+   "result": null,
+   "settled_at": null,
+   "profit": null,
+   "note": null,
+   "price_source": "model_fair",
+   "role": "builder",
+   "naive_prob": 0.1877,
+   "leg_detail": [
+    {
+     "label": "Malut United to win",
+     "prob": 0.6417,
+     "adds": 1.29
+    },
+    {
+     "label": "Both teams to score",
+     "prob": 0.624,
+     "adds": 0.79
+    },
+    {
+     "label": "Over 3.5 goals",
+     "prob": 0.4687,
+     "adds": 1.01
+    }
+   ],
+   "correlation_effect": 40.1,
+   "stat_line": "Malut United won in 5 of their 7 home games. PSS Sleman lost in 7 of their 8 away games.",
+   "line_history": {
+    "field": null,
+    "publication": {
+     "observed_at": "2026-12-22T07:38:38+00:00",
+     "quote": null,
+     "books": 0,
+     "FT Result": {
+      "books": 15,
+      "probabilities": [
+       0.6416681350912241,
+       0.1938276483908136,
+       0.16450421651796227
+      ]
+     },
+     "Goals Over/Under": {
+      "books": 4,
+      "probabilities": [
+       0.31624927198602215,
+       0.6837507280139778
+      ]
+     }
+    }
+   }
+  },
+  {
+   "id": "t_8641719_goals_3p5_under",
+   "published_at": "2026-12-22T07:38:38+00:00",
+   "match_id": 8641719,
+   "season_id": 17539,
+   "competition": "Indonesia Liga 1",
+   "tier": 3,
+   "home": "Persijap",
+   "away": "Persija",
+   "kickoff": "2026-12-22T12:00:00+00:00",
+   "kickoff_unix": 1797940800,
+   "market": "goals",
+   "selection": "under",
+   "line": 3.5,
+   "price": 1.62,
+   "model_prob": 0.581,
+   "edge": -0.0363,
+   "evidence": "Under 3.5 goals",
+   "status": "pending",
+   "result": null,
+   "settled_at": null,
+   "profit": null,
+   "note": null,
+   "role": "main",
+   "stat_line": "There were under 3.5 goals in 6 of Persijap's 7 home games. There were under 3.5 goals in 5 of Persija's 7 away games.",
+   "line_history": {
+    "field": "odds_ft_under35",
+    "publication": {
+     "observed_at": "2026-12-22T07:38:38+00:00",
+     "quote": 1.62,
+     "books": 3,
+     "fair_price": 1.7892234548335972
+    },
+    "model_before_anchor": 0.7098822141436789
+   }
+  },
+  {
+   "id": "t_8641719_bet_builder_builder",
+   "published_at": "2026-12-22T07:38:38+00:00",
+   "match_id": 8641719,
+   "season_id": 17539,
+   "competition": "Indonesia Liga 1",
+   "tier": 3,
+   "home": "Persijap",
+   "away": "Persija",
+   "kickoff": "2026-12-22T12:00:00+00:00",
+   "kickoff_unix": 1797940800,
+   "market": "bet_builder",
+   "selection": [
+    {
+     "market": "1x2",
+     "selection": "away",
+     "line": null
+    },
+    {
+     "market": "btts",
+     "selection": "no",
+     "line": null
+    },
+    {
+     "market": "goals",
+     "selection": "under",
+     "line": 3.5
+    }
+   ],
+   "line": null,
+   "price": 3.36,
+   "model_prob": 0.2979,
+   "edge": 0.0003,
+   "evidence": "Persija to win + Both teams to score: no + Under 3.5 goals",
+   "status": "pending",
+   "result": null,
+   "settled_at": null,
+   "profit": null,
+   "note": null,
+   "price_source": "model_fair",
+   "role": "builder",
+   "naive_prob": 0.2084,
+   "leg_detail": [
+    {
+     "label": "Persija to win",
+     "prob": 0.7364,
+     "adds": 0.73
+    },
+    {
+     "label": "Both teams to score: no",
+     "prob": 0.4872,
+     "adds": 0.8
+    },
+    {
+     "label": "Under 3.5 goals",
+     "prob": 0.581,
+     "adds": 0.88
+    }
+   ],
+   "correlation_effect": 42.9,
+   "stat_line": "Persijap lost in 6 of their 7 home games.",
+   "line_history": {
+    "field": null,
+    "publication": {
+     "observed_at": "2026-12-22T07:38:38+00:00",
+     "quote": null,
+     "books": 0,
+     "FT Result": {
+      "books": 15,
+      "probabilities": [
+       0.09949587937657592,
+       0.16414837628822365,
+       0.7363557443352005
+      ]
+     },
+     "Goals Over/Under": {
+      "books": 4,
+      "probabilities": [
+       0.35997521685254025,
+       0.6400247831474598
+      ]
+     }
+    }
+   }
+  },
+  {
+   "id": "t_8641719_1x2_away",
+   "published_at": "2026-12-22T07:38:38+00:00",
+   "match_id": 8641719,
+   "season_id": 17539,
+   "competition": "Indonesia Liga 1",
+   "tier": 3,
+   "home": "Persijap",
+   "away": "Persija",
+   "kickoff": "2026-12-22T12:00:00+00:00",
+   "kickoff_unix": 1797940800,
+   "market": "1x2",
+   "selection": "away",
+   "line": null,
+   "price": 1.3,
+   "model_prob": 0.7364,
+   "edge": -0.0328,
+   "evidence": "Persija to win",
+   "status": "pending",
+   "result": null,
+   "settled_at": null,
+   "profit": null,
+   "note": null,
+   "role": "banker",
+   "stat_line": "Persijap lost in 6 of their 7 home games.",
+   "line_history": {
+    "field": "odds_ft_2",
+    "publication": {
+     "observed_at": "2026-12-22T07:38:38+00:00",
+     "quote": 1.3,
+     "books": 15,
+     "fair_price": 1.358039246238004
+    },
+    "model_before_anchor": 0.6638671836762791
+   }
+  },
+  {
+   "id": "t_8641793_btts_yes",
+   "published_at": "2026-12-22T07:38:39+00:00",
+   "match_id": 8641793,
+   "season_id": 17539,
+   "competition": "Indonesia Liga 1",
+   "tier": 3,
+   "home": "PSIM Yogyakarta",
+   "away": "Garudayaksa FC",
+   "kickoff": "2026-12-22T08:30:00+00:00",
+   "kickoff_unix": 1797928200,
+   "market": "btts",
+   "selection": "yes",
+   "line": null,
+   "price": 1.63,
+   "model_prob": 0.5661,
+   "edge": -0.0474,
+   "evidence": "Both teams to score",
+   "status": "pending",
+   "result": null,
+   "settled_at": null,
+   "profit": null,
+   "note": null,
+   "role": "main",
+   "stat_line": "Both teams scored in 6 of PSIM Yogyakarta's 8 home games. Both teams scored in 6 of Garudayaksa FC's 8 away games.",
+   "line_history": {
+    "field": "odds_btts_yes",
+    "publication": {
+     "observed_at": "2026-12-22T07:38:39+00:00",
+     "quote": 1.63,
+     "books": 4,
+     "fair_price": 1.7810650887573964
+    },
+    "model_before_anchor": 0.5122392944395593
+   }
+  },
+  {
+   "id": "t_8641793_bet_builder_builder",
+   "published_at": "2026-12-22T07:38:39+00:00",
+   "match_id": 8641793,
+   "season_id": 17539,
+   "competition": "Indonesia Liga 1",
+   "tier": 3,
+   "home": "PSIM Yogyakarta",
+   "away": "Garudayaksa FC",
+   "kickoff": "2026-12-22T08:30:00+00:00",
+   "kickoff_unix": 1797928200,
+   "market": "bet_builder",
+   "selection": [
+    {
+     "market": "1x2",
+     "selection": "home",
+     "line": null
+    },
+    {
+     "market": "goals",
+     "selection": "over",
+     "line": 1.5
+    },
+    {
+     "market": "team_total",
+     "selection": "away_under",
+     "line": 1.5
+    }
+   ],
+   "line": null,
+   "price": 2.91,
+   "model_prob": 0.344,
+   "edge": 0.0004,
+   "evidence": "PSIM Yogyakarta to win + Over 1.5 goals + Garudayaksa FC under 1.5 goals",
+   "status": "pending",
+   "result": null,
+   "settled_at": null,
+   "profit": null,
+   "note": null,
+   "price_source": "model_fair",
+   "role": "builder",
+   "naive_prob": 0.2632,
+   "leg_detail": [
+    {
+     "label": "PSIM Yogyakarta to win",
+     "prob": 0.4905,
+     "adds": 0.77
+    },
+    {
+     "label": "Over 1.5 goals",
+     "prob": 0.7851,
+     "adds": 0.6
+    },
+    {
+     "label": "Garudayaksa FC under 1.5 goals",
+     "prob": 0.6835,
+     "adds": 0.42
+    }
+   ],
+   "correlation_effect": 30.7,
+   "stat_line": "There were over 1.5 goals in 8 of PSIM Yogyakarta's 8 home games. There were over 1.5 goals in 8 of Garudayaksa FC's 8 away games.",
+   "line_history": {
+    "field": null,
+    "publication": {
+     "observed_at": "2026-12-22T07:38:39+00:00",
+     "quote": null,
+     "books": 0,
+     "FT Result": {
+      "books": 15,
+      "probabilities": [
+       0.49050855153244566,
+       0.26262247739636,
+       0.24686897107119432
+      ]
+     },
+     "Goals Over/Under": {
+      "books": 3,
+      "probabilities": [
+       0.4620141342756184,
+       0.5379858657243816
+      ]
+     }
+    }
+   }
+  },
+  {
+   "id": "t_8641793_double_chance_1X",
+   "published_at": "2026-12-22T07:38:39+00:00",
+   "match_id": 8641793,
+   "season_id": 17539,
+   "competition": "Indonesia Liga 1",
+   "tier": 3,
+   "home": "PSIM Yogyakarta",
+   "away": "Garudayaksa FC",
+   "kickoff": "2026-12-22T08:30:00+00:00",
+   "kickoff_unix": 1797928200,
+   "market": "double_chance",
+   "selection": "1X",
+   "line": null,
+   "price": 1.25,
+   "model_prob": 0.7531,
+   "edge": -0.0469,
+   "evidence": "PSIM Yogyakarta or draw",
+   "status": "pending",
+   "result": null,
+   "settled_at": null,
+   "profit": null,
+   "note": null,
+   "role": "banker",
+   "stat_line": null,
+   "line_history": {
+    "field": "odds_doublechance_1x",
+    "publication": {
+     "observed_at": "2026-12-22T07:38:39+00:00",
+     "quote": 1.25,
+     "books": 0
+    },
+    "model_before_anchor": 0.7909198268813642
+   }
+  },
+  {
+   "id": "t_8574088_btts_yes",
+   "published_at": "2026-12-22T07:38:47+00:00",
+   "match_id": 8574088,
+   "season_id": 17215,
+   "competition": "Portugal LigaPro",
+   "tier": 3,
+   "home": "Porto II",
+   "away": "Sporting CP II",
+   "kickoff": "2026-12-22T18:00:00+00:00",
+   "kickoff_unix": 1797962400,
+   "market": "btts",
+   "selection": "yes",
+   "line": null,
+   "price": 1.62,
+   "model_prob": 0.5689,
+   "edge": -0.0484,
+   "evidence": "Both teams to score",
+   "status": "pending",
+   "result": null,
+   "settled_at": null,
+   "profit": null,
+   "note": null,
+   "role": "main",
+   "stat_line": "Both teams scored in 4 of Porto II's 6 home games. Both teams scored in 4 of Sporting CP II's 7 away games.",
+   "line_history": {
+    "field": "odds_btts_yes",
+    "publication": {
+     "observed_at": "2026-12-22T07:38:47+00:00",
+     "quote": 1.62,
+     "books": 4,
+     "fair_price": 1.7572590011614402
+    },
+    "model_before_anchor": 0.5894020024875133
+   }
+  },
+  {
+   "id": "t_8574088_bet_builder_builder",
+   "published_at": "2026-12-22T07:38:47+00:00",
+   "match_id": 8574088,
+   "season_id": 17215,
+   "competition": "Portugal LigaPro",
+   "tier": 3,
+   "home": "Porto II",
+   "away": "Sporting CP II",
+   "kickoff": "2026-12-22T18:00:00+00:00",
+   "kickoff_unix": 1797962400,
+   "market": "bet_builder",
+   "selection": [
+    {
+     "market": "1x2",
+     "selection": "away",
+     "line": null
+    },
+    {
+     "market": "goals",
+     "selection": "over",
+     "line": 1.5
+    },
+    {
+     "market": "team_total",
+     "selection": "home_under",
+     "line": 1.5
+    }
+   ],
+   "line": null,
+   "price": 2.88,
+   "model_prob": 0.3474,
+   "edge": 0.0002,
+   "evidence": "Sporting CP II to win + Over 1.5 goals + Porto II under 1.5 goals",
+   "status": "pending",
+   "result": null,
+   "settled_at": null,
+   "profit": null,
+   "note": null,
+   "price_source": "model_fair",
+   "role": "builder",
+   "naive_prob": 0.2661,
+   "leg_detail": [
+    {
+     "label": "Sporting CP II to win",
+     "prob": 0.4949,
+     "adds": 0.75
+    },
+    {
+     "label": "Over 1.5 goals",
+     "prob": 0.7884,
+     "adds": 0.58
+    },
+    {
+     "label": "Porto II under 1.5 goals",
+     "prob": 0.6821,
+     "adds": 0.42
+    }
+   ],
+   "correlation_effect": 30.5,
+   "stat_line": "There were over 1.5 goals in 5 of Porto II's 6 home games. There were over 1.5 goals in 6 of Sporting CP II's 7 away games.",
+   "line_history": {
+    "field": null,
+    "publication": {
+     "observed_at": "2026-12-22T07:38:47+00:00",
+     "quote": null,
+     "books": 0,
+     "FT Result": {
+      "books": 15,
+      "probabilities": [
+       0.24533530719306892,
+       0.25980259916304194,
+       0.4948620936438892
+      ]
+     },
+     "Goals Over/Under": {
+      "books": 4,
+      "probabilities": [
+       0.4565361645653616,
+       0.5434638354346383
+      ]
+     }
+    }
+   }
+  },
+  {
+   "id": "t_8700460_goals_2p5_under",
+   "published_at": "2026-12-22T07:38:55+00:00",
+   "match_id": 8700460,
+   "season_id": 17693,
+   "competition": "Vietnam V.League 1",
+   "tier": 3,
+   "home": "Phu Dong",
+   "away": "Viettel",
+   "kickoff": "2026-12-22T11:00:00+00:00",
+   "kickoff_unix": 1797937200,
+   "market": "goals",
+   "selection": "under",
+   "line": 2.5,
+   "price": 1.78,
+   "model_prob": 0.5314,
+   "edge": -0.0304,
+   "evidence": "Under 2.5 goals",
+   "status": "pending",
+   "result": null,
+   "settled_at": null,
+   "profit": null,
+   "note": null,
+   "role": "main",
+   "stat_line": "There were under 2.5 goals in 3 of Viettel's 5 away games.",
+   "line_history": {
+    "field": "odds_ft_under25",
+    "publication": {
+     "observed_at": "2026-12-22T07:38:55+00:00",
+     "quote": 1.78,
+     "books": 3,
+     "fair_price": 1.8816666666666668
+    },
+    "model_before_anchor": 0.5458189661235232
+   }
+  },
+  {
+   "id": "t_8700460_bet_builder_builder",
+   "published_at": "2026-12-22T07:38:55+00:00",
+   "match_id": 8700460,
+   "season_id": 17693,
+   "competition": "Vietnam V.League 1",
+   "tier": 3,
+   "home": "Phu Dong",
+   "away": "Viettel",
+   "kickoff": "2026-12-22T11:00:00+00:00",
+   "kickoff_unix": 1797937200,
+   "market": "bet_builder",
+   "selection": [
+    {
+     "market": "1x2",
+     "selection": "home",
+     "line": null
+    },
+    {
+     "market": "goals",
+     "selection": "over",
+     "line": 1.5
+    },
+    {
+     "market": "team_total",
+     "selection": "away_under",
+     "line": 1.5
+    }
+   ],
+   "line": null,
+   "price": 2.99,
+   "model_prob": 0.3348,
+   "edge": 0.0004,
+   "evidence": "Phu Dong to win + Over 1.5 goals + Viettel under 1.5 goals",
+   "status": "pending",
+   "result": null,
+   "settled_at": null,
+   "profit": null,
+   "note": null,
+   "price_source": "model_fair",
+   "role": "builder",
+   "naive_prob": 0.2614,
+   "leg_detail": [
+    {
+     "label": "Phu Dong to win",
+     "prob": 0.4844,
+     "adds": 0.86
+    },
+    {
+     "label": "Over 1.5 goals",
+     "prob": 0.7357,
+     "adds": 0.73
+    },
+    {
+     "label": "Viettel under 1.5 goals",
+     "prob": 0.7336,
+     "adds": 0.33
+    }
+   ],
+   "correlation_effect": 28.1,
+   "stat_line": "There were over 1.5 goals in 3 of Phu Dong's 5 home games. There were over 1.5 goals in 4 of Viettel's 5 away games.",
+   "line_history": {
+    "field": null,
+    "publication": {
+     "observed_at": "2026-12-22T07:38:55+00:00",
+     "quote": null,
+     "books": 0,
+     "FT Result": {
+      "books": 13,
+      "probabilities": [
+       0.48437614947765967,
+       0.281897768756313,
+       0.23372608176602735
+      ]
+     },
+     "Goals Over/Under": {
+      "books": 3,
+      "probabilities": [
+       0.5314437555358724,
+       0.4685562444641275
+      ]
+     }
+    }
+   }
+  },
+  {
+   "id": "t_8700501_btts_no",
+   "published_at": "2026-12-22T07:38:55+00:00",
+   "match_id": 8700501,
+   "season_id": 17693,
+   "competition": "Vietnam V.League 1",
+   "tier": 3,
+   "home": "Hoang Anh Gia Lai",
+   "away": "Hà Nội II",
+   "kickoff": "2026-12-22T10:00:00+00:00",
+   "kickoff_unix": 1797933600,
+   "market": "btts",
+   "selection": "no",
+   "line": null,
+   "price": 1.67,
+   "model_prob": 0.5379,
+   "edge": -0.0609,
+   "evidence": "Both teams to score: no",
+   "status": "pending",
+   "result": null,
+   "settled_at": null,
+   "profit": null,
+   "note": null,
+   "role": "main",
+   "stat_line": "At least one side failed to score in 3 of Hoang Anh Gia Lai's 5 home games.",
+   "line_history": {
+    "field": "odds_btts_no",
+    "publication": {
+     "observed_at": "2026-12-22T07:38:55+00:00",
+     "quote": 1.67,
+     "books": 4,
+     "fair_price": 1.8304668304668303
+    },
+    "model_before_anchor": 0.41940720651354896
+   }
+  },
+  {
+   "id": "t_8700501_bet_builder_builder",
+   "published_at": "2026-12-22T07:38:55+00:00",
+   "match_id": 8700501,
+   "season_id": 17693,
+   "competition": "Vietnam V.League 1",
+   "tier": 3,
+   "home": "Hoang Anh Gia Lai",
+   "away": "Hà Nội II",
+   "kickoff": "2026-12-22T10:00:00+00:00",
+   "kickoff_unix": 1797933600,
+   "market": "bet_builder",
+   "selection": [
+    {
+     "market": "1x2",
+     "selection": "home",
+     "line": null
+    },
+    {
+     "market": "btts",
+     "selection": "no",
+     "line": null
+    },
+    {
+     "market": "team_total",
+     "selection": "home_under",
+     "line": 2.5
+    }
+   ],
+   "line": null,
+   "price": 5.39,
+   "model_prob": 0.1854,
+   "edge": -0.0001,
+   "evidence": "Hoang Anh Gia Lai to win + Both teams to score: no + Hoang Anh Gia Lai under 2.5 goals",
+   "status": "pending",
+   "result": null,
+   "settled_at": null,
+   "profit": null,
+   "note": null,
+   "price_source": "model_fair",
+   "role": "builder",
+   "naive_prob": 0.1754,
+   "leg_detail": [
+    {
+     "label": "Hoang Anh Gia Lai to win",
+     "prob": 0.3673,
+     "adds": 3.39
+    },
+    {
+     "label": "Both teams to score: no",
+     "prob": 0.5379,
+     "adds": 1.59
+    },
+    {
+     "label": "Hoang Anh Gia Lai under 2.5 goals",
+     "prob": 0.8878,
+     "adds": 0.94
+    }
+   ],
+   "correlation_effect": 5.7,
+   "stat_line": "Hà Nội II lost in 3 of their 5 away games.",
+   "line_history": {
+    "field": null,
+    "publication": {
+     "observed_at": "2026-12-22T07:38:55+00:00",
+     "quote": null,
+     "books": 0,
+     "FT Result": {
+      "books": 15,
+      "probabilities": [
+       0.367330785408987,
+       0.32265541961600214,
+       0.3100137949750107
+      ]
+     },
+     "Goals Over/Under": {
+      "books": 2,
+      "probabilities": [
+       0.6205583756345178,
+       0.3794416243654822
+      ]
+     }
+    }
+   }
   }
  ]
 }
