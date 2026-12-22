@@ -97,10 +97,10 @@ function toTitleCase(value: string) {
   description="Free 1x2 football betting tips, predictions and bookmaker odds from the Oddstips team. Coverage across football, tennis, cricket, snooker, darts and basketball."
 >
   <section class="home-hero" aria-labelledby="hero-heading">
-    <p class="hero-eyebrow">Free email &middot; 08:00 daily</p>
-    <h1 id="hero-heading">Daily Free Betting Tips For All Your Favourite Sports</h1>
+    <p class="hero-eyebrow">Free betting tips email &middot; 08:00 daily</p>
+    <h1 id="hero-heading">Our best tips aren&rsquo;t on the site. They&rsquo;re in the email.</h1>
     <p class="hero-lede">
-      Get our best bets in your inbox every morning: the banker, the acca and a bet builder. Free, and every tip goes on our public record, win or lose.
+      Everything on OddsTips is free. Our strongest football and racing picks of the day go to subscribers first, every morning at 8, with yesterday&rsquo;s results so you can see how we did.
     </p>
     <form id="newsletter" class="hero-signup" action="/api/subscribe" method="post" data-signup="newsletter_hero">
       <label class="sr-only" for="home-signup-email">Email address for the free tips newsletter</label>
@@ -120,29 +120,28 @@ function toTitleCase(value: string) {
       <button type="submit">Send me the tips</button>
     </form>
     <p class="hero-signup-note" data-signup-status role="status" aria-live="polite">
-      Free tips and bookmaker offers by email. 18+ only. Unsubscribe any time.
+      Free. Tips plus the occasional bookmaker offer. 18+ only. Unsubscribe any time.
     </p>
-    <ul class="hero-points">
-      <li>Banker bet of the day</li>
-      <li>Acca and bet builder</li>
-      <li>Every result published</li>
+    <ul class="hero-email" aria-label="What's in the email">
+      <li><strong>Best football bets</strong><span>The banker, the acca and a bet builder</span></li>
+      <li><strong>Best racing bet</strong><span>Our NAP of the day, with the reasons</span></li>
+      <li><strong>Yesterday&rsquo;s results</strong><span>How every pick did, winners and losers</span></li>
     </ul>
-    <p class="hero-or" aria-hidden="true"><span>or search today's tips</span></p>
+    <p class="hero-proof">We publish our losers too. <a href="/our-record/">See every result</a></p>
     <form class="hero-search" role="search" action="/search/" method="get">
-      <label class="sr-only" for="home-search">Search Oddstips</label>
+      <label class="sr-only" for="home-search">Search OddsTips</label>
       <input
         id="home-search"
         type="search"
         name="s"
-        placeholder="Search latest free tips, leagues or fixtures"
+        placeholder="Search a team or league"
         autocomplete="off"
       />
-      <button type="submit">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <button type="submit" aria-label="Search">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <circle cx="11" cy="11" r="7" />
           <path d="m21 21-4.3-4.3" />
         </svg>
-        <span>Search</span>
       </button>
     </form>
     <p class="hero-be">18+ &middot; Please gamble responsibly &middot; BeGambleAware.org</p>
@@ -284,7 +283,7 @@ function toTitleCase(value: string) {
     font-size: clamp(1.85rem, 4vw, 2.6rem);
     line-height: 1.15;
     margin: 0 auto 0.85rem;
-    max-width: 22ch;
+    max-width: 24ch;
   }
   .hero-lede {
     color: #d5e7f7;
@@ -305,78 +304,76 @@ function toTitleCase(value: string) {
     padding: 0.3rem 0.85rem;
     text-transform: uppercase;
   }
-  .hero-points {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.4rem 1.25rem;
-    justify-content: center;
+  .hero-email {
+    display: grid;
+    gap: 0.6rem;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     list-style: none;
-    margin: 0 auto 1.4rem;
+    margin: 0.4rem auto 1rem;
+    max-width: 620px;
     padding: 0;
+    text-align: left;
   }
-  .hero-points li {
+  .hero-email li {
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    border-radius: 12px;
+    padding: 0.7rem 0.85rem;
+  }
+  .hero-email strong {
+    color: #f2c94c;
+    display: block;
+    font-size: 0.92rem;
+    font-weight: 900;
+    margin-bottom: 0.15rem;
+  }
+  .hero-email span {
+    color: #d5e7f7;
+    display: block;
+    font-size: 0.82rem;
+    line-height: 1.35;
+  }
+  .hero-proof {
     color: #fff;
     font-size: 0.9rem;
     font-weight: 700;
+    margin: 0 auto 1.4rem;
   }
-  .hero-points li::before {
+  .hero-proof a {
     color: #f2c94c;
-    content: "\2713";
-    font-weight: 900;
-    margin-right: 0.4rem;
+    text-underline-offset: 3px;
   }
   .hero-search {
+    background: rgba(255, 255, 255, 0.12);
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    border-radius: 999px;
     display: flex;
-    margin: 0 auto 1rem;
-    max-width: 420px;
+    margin: 0 auto 0.9rem;
+    max-width: 260px;
     overflow: hidden;
   }
   .hero-search input {
-    background: #fff;
+    background: transparent;
     border: 0;
-    border-radius: 999px 0 0 999px;
-    color: var(--ot-text);
+    color: #fff;
     flex: 1;
     font: inherit;
-    font-size: 0.9rem;
-    padding: 0.65rem 1rem;
+    font-size: 0.82rem;
+    min-width: 0;
+    padding: 0.42rem 0.85rem;
   }
+  .hero-search input::placeholder { color: #c8d8ec; }
   .hero-search input:focus { outline: 0; }
   .hero-search button {
     align-items: center;
-    background: var(--ot-brand-orange);
+    background: transparent;
     border: 0;
-    border-radius: 0 999px 999px 0;
     color: #fff;
     cursor: pointer;
     display: flex;
-    font: inherit;
-    font-size: 0.92rem;
-    font-weight: 900;
-    gap: 0.4rem;
-    padding: 0 1.4rem;
-    transition: background 120ms ease;
+    padding: 0 0.8rem;
   }
-  .hero-search button:hover { background: #d95800; }
-  .hero-or {
-    align-items: center;
-    color: #c8d8ec;
-    display: flex;
-    font-size: 0.8rem;
-    font-weight: 700;
-    gap: 0.75rem;
-    letter-spacing: 0.06em;
-    margin: 0 auto 0.85rem;
-    max-width: 520px;
-    text-transform: uppercase;
-  }
-  .hero-or::before,
-  .hero-or::after {
-    background: rgba(255, 255, 255, 0.25);
-    content: "";
-    flex: 1;
-    height: 1px;
-  }
+  .hero-search button:hover { color: #f2c94c; }
   .hero-signup {
     box-shadow: 0 10px 28px rgba(5, 20, 45, 0.35);
     border-radius: 999px;
@@ -435,7 +432,9 @@ function toTitleCase(value: string) {
   .hero-signup-note[data-state="error"] { color: #ffd3c2; font-weight: 700; }
   @media (max-width: 480px) {
     .home-hero { padding: 1.75rem 1.1rem 1.6rem; }
-    .hero-search button span { display: none; }
+    .hero-email { grid-template-columns: 1fr; gap: 0.45rem; }
+    .hero-email li { align-items: baseline; display: flex; gap: 0.5rem; padding: 0.55rem 0.8rem; }
+    .hero-email strong { flex: none; margin: 0; }
     .hero-signup { background: #fff; border-radius: 16px; flex-direction: column; gap: 0.4rem; padding: 0.4rem; }
     .hero-signup input[type="email"] { border-radius: 12px; padding: 0.85rem 0.9rem; text-align: center; }
     .hero-signup button { border-radius: 12px; padding: 0.95rem 1rem; }
