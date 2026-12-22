@@ -460,6 +460,8 @@ export default defineConfig({
         try {
           const url = new URL(page);
           if (url.pathname.startsWith("/go/")) return false;
+          // Daily Shortlist email builds (noindex, read by scripts/sendfox-daily.mjs).
+          if (url.pathname.startsWith("/email/")) return false;
           // Newsletter pages (noindex): thank-you, Betfred bridge, preferences.
           if (["/thanks-signing-football-tips-newsletter/", "/betfred-offer/", "/email-preferences-saved/"]
             .includes(url.pathname)) return false;
