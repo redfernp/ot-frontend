@@ -1,0 +1,135 @@
+---
+// Tomorrow's horse racing tips: the same cards as /horse-racing-tips/, for
+// tomorrow's date, once they are uploaded to the Hub (usually the evening
+// before). Targets "horse racing tips tomorrow" / "racing tips tomorrow"
+// (about 4,900 UK searches a month together, Ahrefs, Dec 2026).
+// The page always exists: with no cards yet it keeps its SEO text and says when
+// they go up, so it holds its place in search (same rule as league pages).
+// Copy keeps the workings private: no weights, no method, no Dark Horses rule,
+// no "value". Race names are never shown (copyright).
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import JsonLd from "@/components/JsonLd.astro";
+import RaceCards from "@/components/RaceCards.astro";
+import RacingDayNav from "@/components/RacingDayNav.astro";
+import RacingNap from "@/components/RacingNap.astro";
+import { publicSiteOrigin } from "@/lib/cmsContent";
+import { absoluteUrl, breadcrumbNode } from "@/lib/schema";
+import { tomorrowDay, longDate } from "@/lib/racing";
+
+const path = "/horse-racing-tips/tomorrow/";
+const canonical = `${publicSiteOrigin()}${path}`;
+const title = "Horse Racing Tips Tomorrow | Free Tips for Every Race";
+const description =
+  "Free horse racing tips for tomorrow: our tissue price for every runner in every UK and Irish race, plus tomorrow's Top Rated NAP. Cards go up the evening before.";
+
+const day = await tomorrowDay();
+const runners = day.races.reduce((n, r) => n + r.cards.length, 0);
+const courses = [...new Set(day.races.map((r) => r.course))];
+
+const crumbs = [
+  { label: "Home", href: "/" },
+  { label: "Horse Racing Tips", href: "/horse-racing-tips/" },
+  { label: "Tomorrow" },
+];
+
+const faqs = [
+  {
+    q: "When are tomorrow's horse racing tips published?",
+    a: "The evening before racing, once the next day's runners are declared and our ratings are worked out. On some days they go up early the next morning instead.",
+  },
+  {
+    q: "Can tomorrow's tips change?",
+    a: "Non-runners are announced on the morning of racing, and going reports can change overnight. Check the cards again on the day: a horse marked as a non-runner is out of the race, and the race may then have a different top rated.",
+  },
+  {
+    q: "What is the Top Rated NAP?",
+    a: "Our NAP is the single horse we rate most likely to win across every race on the card: the runner with the shortest of all our tissue prices that day. No bet is a certainty, and the NAP can lose like any other horse.",
+  },
+  {
+    q: "Where can I see how your tips did?",
+    a: "Once a day's racing is over, the results go on our horse racing tips page, with how every top rated horse finished, winners and losers alike.",
+  },
+];
+const faqNode = {
+  "@type": "FAQPage",
+  "@id": `${absoluteUrl(path)}#faq`,
+  mainEntity: faqs.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
+};
+---
+
+<BaseLayout title={title} description={description} canonical={canonical}>
+  <JsonLd nodes={[breadcrumbNode(crumbs, path), faqNode]} />
+
+  <section class="ot-hero">
+    <nav class="ot-crumbs" aria-label="Breadcrumb">
+      {crumbs.map((c, i) => (
+        <span>
+          {c.href ? <a href={c.href}>{c.label}</a> : <span>{c.label}</span>}
+          {i < crumbs.length - 1 && <span aria-hidden="true"> / </span>}
+        </span>
+      ))}
+    </nav>
+    <h1>Horse Racing Tips Tomorrow</h1>
+    <p class="ot-sub">
+      Our tissue price for every runner in tomorrow's UK and Irish races, published the evening before.
+      Each horse is rated on recent form, connections (the trainer, jockey and owner) and the race conditions,
+      and the top rated in each race is shaded green.
+    </p>
+    {day.races.length > 0 && (
+      <p class="ot-stats">
+        <span><b>{day.races.length}</b> races</span>
+        <span><b>{runners}</b> runners</span>
+        <span><b>{courses.length}</b> courses</span>
+        <span>{longDate(day.date)}</span>
+      </p>
+    )}
+    <RacingDayNav current="tomorrow" />
+  </section>
+
+  {day.races.length === 0 ? (
+    <section class="ot-block" aria-labelledby="racecards">
+      <h2 id="racecards">Tomorrow's racecards</h2>
+      <p class="ot-notice">
+        Tomorrow's cards are not up yet. They go up the evening before racing, once the runners are declared.
+        Today's cards and yesterday's results are on <a href="/horse-racing-tips/">today's horse racing tips</a>.
+      </p>
+    </section>
+  ) : (
+    <section class="ot-block" aria-labelledby="racecards">
+      <RacingNap races={day.races} label="Tomorrow's Top Rated NAP" />
+      <h2 id="racecards">Racecards for {longDate(day.date)}</h2>
+      <p>Racing at {courses.join(", ").replace(/, ([^,]*)$/, " and $1")}. Non-runners are announced on the morning of racing, so check the cards again on the day.</p>
+      <RaceCards races={day.races} />
+    </section>
+  )}
+
+  <section class="ot-block" aria-labelledby="faq">
+    <h2 id="faq">About tomorrow's tips</h2>
+    {faqs.map((f) => (
+      <>
+        <h3>{f.q}</h3>
+        <p>{f.a}</p>
+      </>
+    ))}
+    <p class="ot-note">
+      18+. Ratings and prices are our opinion, not a guarantee. Please bet only what you can afford to lose.
+      See <a href="/safer-gambling/">safer gambling</a>.
+    </p>
+  </section>
+</BaseLayout>
+
+<style>
+  .ot-hero { background: var(--ot-ink); color: #fff; padding: 2rem 1.25rem; border-radius: 8px; }
+  .ot-hero h1 { margin: .5rem 0 .5rem; font-size: clamp(1.9rem, 4vw, 2.6rem); }
+  .ot-sub { margin: 0; max-width: 66ch; opacity: .92; }
+  .ot-crumbs { font-size: .8rem; opacity: .8; }
+  .ot-crumbs a { color: #fff; }
+  .ot-stats { display: flex; flex-wrap: wrap; gap: .25rem 1.1rem; margin: .9rem 0 0; font-size: .9rem; opacity: .92; }
+  .ot-stats b { font-size: 1.15rem; }
+  .ot-notice { margin: 0 0 1rem; padding: .75rem 1rem; border-radius: 8px; background: var(--ot-brand-orange-soft, #fff3e6); }
+  .ot-block { margin: 1.5rem 0 2rem; }
+  .ot-block h2 { margin: 0 0 .75rem; }
+  .ot-block h3 { margin: 1.1rem 0 .3rem; font-size: 1.02rem; }
+  .ot-block p { margin: 0 0 .6rem; max-width: 72ch; }
+  .ot-note { font-size: .82rem; color: var(--ot-muted); }
+</style>

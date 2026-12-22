@@ -1,0 +1,33 @@
+---
+// The Top Rated NAP box: our shortest tissue price across a day's races.
+// Copy keeps the workings private (no weights, no method).
+import { topRatedNap, courseName, raceAnchor, GOING, type Race } from "@/lib/racing";
+
+type Props = { races: Race[]; label: string };
+const { races, label } = Astro.props;
+const nap = topRatedNap(races);
+const going = nap?.race.going ? GOING[nap.race.going] ?? nap.race.going : null;
+---
+
+{nap && (
+  <aside class="nap" aria-labelledby="nap-heading">
+    <p class="nap-kicker" id="nap-heading">{label}</p>
+    <p class="nap-horse">{nap.runner.horse}</p>
+    <p class="nap-meta">
+      <a href={`#${raceAnchor(nap.race)}`}>{`${nap.race.time} ${courseName(nap.race.course)}`}</a>
+      {going && <> &middot; {going}</>}
+      {nap.runner.tissueFrac && <> &middot; our price <b>{nap.runner.tissueFrac}</b></>}
+      {nap.runner.chance != null && <> &middot; a {Math.round(nap.runner.chance)}% chance</>}
+    </p>
+    <p class="nap-note">Our highest-rated runner across every race on the card. No bet is a certainty.</p>
+  </aside>
+)}
+
+<style>
+  .nap { margin: 1.25rem 0 1.5rem; padding: 1rem 1.15rem; border-radius: 10px; border: 2px solid #d8ad55; background: #fffaf0; }
+  .nap-kicker { margin: 0; font-size: .75rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: #8a6414; }
+  .nap-horse { margin: .2rem 0 .15rem; font-size: 1.45rem; font-weight: 800; color: var(--ot-ink); }
+  .nap-meta { margin: 0; font-size: .95rem; }
+  .nap-meta a { font-weight: 700; }
+  .nap-note { margin: .4rem 0 0; font-size: .82rem; color: var(--ot-muted); }
+</style>

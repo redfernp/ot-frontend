@@ -8,10 +8,12 @@
 import BaseLayout from "@/layouts/BaseLayout.astro";
 import JsonLd from "@/components/JsonLd.astro";
 import RaceCards from "@/components/RaceCards.astro";
+import RacingDayNav from "@/components/RacingDayNav.astro";
+import RacingNap from "@/components/RacingNap.astro";
 import { publicSiteOrigin } from "@/lib/cmsContent";
 import { absoluteUrl, breadcrumbNode } from "@/lib/schema";
 import { renderOfferLadder } from "@/lib/offerLadder";
-import { featuredDay, recentResults, topRated, topRatedRecord, longDate, isVoid } from "@/lib/racing";
+import { featuredDay, tomorrowDay, recentResults, topRated, topRatedRecord, longDate, isVoid } from "@/lib/racing";
 
 const path = "/horse-racing-tips/";
 const canonical = `${publicSiteOrigin()}${path}`;
@@ -20,6 +22,7 @@ const description =
   "Free horse racing tips for every UK and Irish race today. Our tissue price for every runner, rated on form, connections and conditions, plus our daily results.";
 
 const day = await featuredDay();
+const tomorrow = await tomorrowDay();
 const results = await recentResults(day.date, 7);
 const runners = day.races.reduce((n, r) => n + r.cards.length, 0);
 const courses = new Set(day.races.map((r) => r.course)).size;
@@ -42,7 +45,7 @@ const faqs = [
   },
   {
     q: "When are the racecards published?",
-    a: "Every morning, once the day's runners are declared. Results go in after racing, and the record for our top rated updates with them.",
+    a: "The evening before racing where we can, on our tomorrow's tips page, or otherwise first thing in the morning, once the runners are declared. Results go in after racing, and the record for our top rated updates with them.",
   },
 ];
 const faqNode = {
@@ -78,6 +81,7 @@ const faqNode = {
         <span>{longDate(day.date)}</span>
       </p>
     )}
+    <RacingDayNav current="today" tomorrowReady={tomorrow.races.length > 0} />
   </section>
 
   {day.races.length === 0 ? (
@@ -89,6 +93,7 @@ const faqNode = {
           Today's racecards are not up yet. They go up each morning. Below are the latest cards we published, for {longDate(day.date)}.
         </p>
       )}
+      {day.isToday && <RacingNap races={day.races} label="Today's Top Rated NAP" />}
       <h2 id="racecards" class="ot-visually-hidden">{day.isToday ? "Today's racecards" : `Racecards for ${longDate(day.date)}`}</h2>
       <RaceCards races={day.races} />
     </section>

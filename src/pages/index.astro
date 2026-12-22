@@ -8,7 +8,7 @@ import { cmsLinkToPath } from "@/lib/cmsContent";
 import { homeLatestSections } from "@/lib/siteNav";
 import { placeholderRelatedTips } from "@/lib/relatedTips";
 import { loadSnapshot, postsForCategory } from "@/lib/snapshot";
-import { featuredDay, longDate, raceAnchor, sortRaces } from "@/lib/racing";
+import { featuredDay, tomorrowDay, longDate, raceAnchor, sortRaces } from "@/lib/racing";
 
 import { WPGRAPHQL_ENDPOINT } from "astro:env/server";
 const hasWpGraphQL = Boolean(WPGRAPHQL_ENDPOINT);
@@ -65,6 +65,7 @@ homeSportTiles.splice(homeSportTiles.findIndex((tile) => tile.path === "/footbal
 // course only, never race names or picks). If today's cards are not up yet,
 // show the latest day published, as the racecards page does.
 const racingDay = await featuredDay();
+const tomorrowRacing = await tomorrowDay();
 const racesByCourse = new Map<string, typeof racingDay.races>();
 for (const race of sortRaces(racingDay.races)) {
   racesByCourse.set(race.course_id, [...(racesByCourse.get(race.course_id) ?? []), race]);
@@ -157,7 +158,12 @@ function toTitleCase(value: string) {
             ? <>{racingDayLabel}: {racingMeetings.map((m) => m.course).join(", ")}.</>
             : <>Ratings for every runner on the day&rsquo;s UK cards.</>}
         </p>
-        <a class="hero-tile-cta" href={RACING_PATH}>Racing tips <span aria-hidden="true">&rarr;</span></a>
+        <div class="hero-tile-ctas">
+          <a class="hero-tile-cta" href={RACING_PATH}>Racing tips <span aria-hidden="true">&rarr;</span></a>
+          {tomorrowRacing.races.length > 0 && (
+            <a class="hero-tile-link" href="/horse-racing-tips/tomorrow/">Tomorrow&rsquo;s tips</a>
+          )}
+        </div>
       </div>
     </div>
     <p class="hero-be">18+ &middot; Please gamble responsibly &middot; BeGambleAware.org</p>
@@ -343,6 +349,10 @@ function toTitleCase(value: string) {
     text-decoration: none;
   }
   .hero-tile-cta:hover { background: #f2c94c; }
+  .hero-tile-ctas { align-items: center; display: flex; flex-wrap: wrap; gap: 0.5rem 1rem; margin-top: auto; }
+  .hero-tile-ctas .hero-tile-cta { margin-top: 0; }
+  .hero-tile-link { color: #fff; font-size: 0.9rem; font-weight: 800; text-underline-offset: 3px; }
+  .hero-tile-link:hover { color: #f2c94c; }
   .hero-lede {
     color: #d5e7f7;
     font-size: 1rem;

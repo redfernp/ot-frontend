@@ -28,7 +28,7 @@ import { fileURLToPath } from "node:url";
 import { coreBet } from "./coreBets";
 import { matchSlug, statPackFixtures, type EngineTip } from "./engineTips";
 import { betfredPick } from "./betfredPick";
-import { LADDER, fracValue, racesOn, isVoid, courseName, raceAnchor, type Race, type Runner } from "./racing";
+import { LADDER, fracValue, racesOn, topRatedNap, courseName, raceAnchor, type Race, type Runner } from "./racing";
 import { emailShell, masthead, SITE, WELCOME_TERMS } from "../../newsletter/sequences.mjs";
 
 /** The daily email's own name, shown under "OddsTips" in the masthead. */
@@ -100,19 +100,9 @@ export function footballPicks(day: string): FootballPicks {
   };
 }
 
-/** Top Rated NAP of the day: the horse with our shortest tissue price across
- *  the day's races, i.e. the highest win chance we give any runner. */
+/** Top Rated NAP of the day (see topRatedNap in racing.ts). */
 export async function racingPick(day: string): Promise<RacingPick> {
-  let best: RacingPick = null;
-  const chanceOf = (r: Runner) => (r.tissue ? 100 / r.tissue : r.chance ?? 0);
-  for (const race of await racesOn(day)) {
-    if (isVoid(race)) continue;
-    for (const runner of race.cards) {
-      if (runner.finish === "NR" || (!runner.tissue && runner.chance == null)) continue;
-      if (!best || chanceOf(runner) > chanceOf(best.runner)) best = { race, runner };
-    }
-  }
-  return best;
+  return topRatedNap(await racesOn(day));
 }
 
 // ---------------------------------------------------------------- wording

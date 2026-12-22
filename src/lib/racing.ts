@@ -149,6 +149,35 @@ export async function featuredDay() {
   return { date: latest.date, races: await racesOn(latest.date), isToday: false };
 }
 
+/** Tomorrow's date in the UK. */
+export const ukTomorrow = () => {
+  const d = new Date(`${ukToday()}T12:00:00Z`);
+  d.setUTCDate(d.getUTCDate() + 1);
+  return d.toISOString().slice(0, 10);
+};
+
+/** Tomorrow's cards, if they have been uploaded yet (usually the evening before). */
+export async function tomorrowDay() {
+  const date = ukTomorrow();
+  return { date, races: await racesOn(date) };
+}
+
+/** Top Rated NAP: the runner with our shortest tissue price across these races,
+ *  i.e. the highest win chance we give any horse that day. Void races and
+ *  non-runners are left out. */
+export function topRatedNap(races: Race[]): { race: Race; runner: Runner } | null {
+  let best: { race: Race; runner: Runner } | null = null;
+  const chanceOf = (r: Runner) => (r.tissue ? 100 / r.tissue : r.chance ?? 0);
+  for (const race of races) {
+    if (isVoid(race)) continue;
+    for (const runner of race.cards) {
+      if (runner.finish === "NR" || (!runner.tissue && runner.chance == null)) continue;
+      if (!best || chanceOf(runner) > chanceOf(best.runner)) best = { race, runner };
+    }
+  }
+  return best;
+}
+
 /** The last `count` settled days before `date`, newest first, with their races. */
 export async function recentResults(before: string, count = 7) {
   const days = (await racingDays()).filter((d) => d.date < before && d.settled > 0).slice(0, count);

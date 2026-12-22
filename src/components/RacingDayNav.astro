@@ -1,0 +1,28 @@
+---
+// Today / Tomorrow switch for the horse racing tips pages. Two real links, so
+// each day keeps its own URL for search ("horse racing tips tomorrow").
+type Props = { current: "today" | "tomorrow"; tomorrowReady?: boolean };
+const { current, tomorrowReady = false } = Astro.props;
+const days = [
+  { key: "today", label: "Today", href: "/horse-racing-tips/" },
+  { key: "tomorrow", label: "Tomorrow", href: "/horse-racing-tips/tomorrow/" },
+] as const;
+---
+
+<nav class="rd-nav" aria-label="Racing day">
+  {days.map((d) => (
+    <a href={d.href} aria-current={d.key === current ? "page" : undefined} class:list={[d.key === current && "on"]}>
+      {d.label}
+      {d.key === "tomorrow" && tomorrowReady && current !== "tomorrow" && <span class="rd-dot">cards up</span>}
+    </a>
+  ))}
+</nav>
+
+<style>
+  .rd-nav { display: inline-flex; gap: .25rem; margin: 1rem 0 0; padding: .25rem; border-radius: 999px; background: rgba(255, 255, 255, .12); }
+  .rd-nav a { display: inline-flex; align-items: center; gap: .4rem; min-height: 40px; padding: .35rem 1.1rem; border-radius: 999px; color: #fff; font-weight: 700; text-decoration: none; }
+  .rd-nav a:hover { background: rgba(255, 255, 255, .14); }
+  .rd-nav a:focus-visible { outline: 2px solid #f2c94c; outline-offset: 2px; }
+  .rd-nav a.on { background: #fff; color: var(--ot-ink); }
+  .rd-dot { font-size: .68rem; font-weight: 800; letter-spacing: .04em; text-transform: uppercase; padding: .1rem .45rem; border-radius: 999px; background: #f2c94c; color: #0b1f3f; }
+</style>
