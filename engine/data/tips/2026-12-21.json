@@ -19,11 +19,11 @@
    "model_prob": 0.532,
    "edge": -0.0562,
    "evidence": "Both teams to score: no",
-   "status": "pending",
-   "result": null,
-   "settled_at": null,
-   "profit": null,
-   "note": null,
+   "status": "settled",
+   "result": "won",
+   "settled_at": "2026-12-21T19:55:47+00:00",
+   "profit": 0.7,
+   "note": "FT 0-4",
    "role": "main",
    "stat_line": "At least one side failed to score in 5 of Al Riyadh's 7 home games.",
    "line_history": {
@@ -34,7 +34,15 @@
      "books": 3,
      "fair_price": 1.807383627608347
     },
-    "model_before_anchor": 0.5027869500703726
+    "model_before_anchor": 0.5027869500703726,
+    "settlement": {
+     "observed_at": "2026-12-21T19:55:49+00:00",
+     "quote": 1.44,
+     "books": 4,
+     "fair_price": 1.6118488253319714
+    },
+    "quote_clv_pct": 18.055556,
+    "fair_price_clv_pct": 12.131088
    }
   },
   {
@@ -71,11 +79,11 @@
    "model_prob": 0.3035,
    "edge": 0.0005,
    "evidence": "Al Hilal to win + Both teams to score: no + Under 3.5 goals",
-   "status": "pending",
-   "result": null,
-   "settled_at": null,
+   "status": "settled",
+   "result": "lost",
+   "settled_at": "2026-12-21T19:55:47+00:00",
    "profit": null,
-   "note": null,
+   "note": "FT 0-4",
    "price_source": "model_fair",
    "role": "builder",
    "naive_prob": 0.2209,
@@ -119,6 +127,26 @@
        0.713663581927055
       ]
      }
+    },
+    "settlement": {
+     "observed_at": "2026-12-21T19:55:49+00:00",
+     "quote": null,
+     "books": 0,
+     "FT Result": {
+      "books": 16,
+      "probabilities": [
+       0.049285567116678905,
+       0.09903510602668639,
+       0.8516793268566347
+      ]
+     },
+     "Goals Over/Under": {
+      "books": 5,
+      "probabilities": [
+       0.31875290832945563,
+       0.6812470916705443
+      ]
+     }
     }
    }
   },
@@ -140,11 +168,11 @@
    "model_prob": 0.5741,
    "edge": -0.032,
    "evidence": "Under 3.5 goals",
-   "status": "pending",
-   "result": null,
-   "settled_at": null,
-   "profit": null,
-   "note": null,
+   "status": "settled",
+   "result": "lost",
+   "settled_at": "2026-12-21T19:55:47+00:00",
+   "profit": -1.0,
+   "note": "FT 4-4",
    "role": "main",
    "stat_line": "There were under 3.5 goals in 6 of Al Ittihad's 7 home games. There were under 3.5 goals in 5 of Al Shabab's 6 away games.",
    "line_history": {
@@ -155,7 +183,15 @@
      "books": 2,
      "fair_price": 1.7408256880733943
     },
-    "model_before_anchor": 0.7334054138259387
+    "model_before_anchor": 0.7334054138259387,
+    "settlement": {
+     "observed_at": "2026-12-21T19:55:49+00:00",
+     "quote": 1.67,
+     "books": 2,
+     "fair_price": 1.7777777777777777
+    },
+    "quote_clv_pct": -1.197605,
+    "fair_price_clv_pct": -2.078555
    }
   },
   {
@@ -192,11 +228,11 @@
    "model_prob": 0.3167,
    "edge": 0.0002,
    "evidence": "Al Ittihad to win + Over 1.5 goals + Al Shabab under 1.5 goals",
-   "status": "pending",
-   "result": null,
-   "settled_at": null,
+   "status": "settled",
+   "result": "lost",
+   "settled_at": "2026-12-21T19:55:47+00:00",
    "profit": null,
-   "note": null,
+   "note": "FT 4-4",
    "price_source": "model_fair",
    "role": "builder",
    "naive_prob": 0.2245,
@@ -240,6 +276,26 @@
        0.6462378640776698
       ]
      }
+    },
+    "settlement": {
+     "observed_at": "2026-12-21T19:55:49+00:00",
+     "quote": null,
+     "books": 0,
+     "FT Result": {
+      "books": 15,
+      "probabilities": [
+       0.467656528127364,
+       0.24343089898662015,
+       0.2889125728860158
+      ]
+     },
+     "Goals Over/Under": {
+      "books": 4,
+      "probabilities": [
+       0.343956704750451,
+       0.6560432952495491
+      ]
+     }
     }
    }
   },
@@ -261,11 +317,11 @@
    "model_prob": 0.755,
    "edge": -0.045,
    "evidence": "Either team to win",
-   "status": "pending",
-   "result": null,
-   "settled_at": null,
-   "profit": null,
-   "note": null,
+   "status": "settled",
+   "result": "lost",
+   "settled_at": "2026-12-21T19:55:47+00:00",
+   "profit": -1.0,
+   "note": "FT 4-4",
    "role": "banker",
    "stat_line": null,
    "line_history": {
@@ -275,7 +331,13 @@
      "quote": 1.25,
      "books": 0
     },
-    "model_before_anchor": 0.7103329559402797
+    "model_before_anchor": 0.7103329559402797,
+    "settlement": {
+     "observed_at": "2026-12-21T19:55:49+00:00",
+     "quote": 1.25,
+     "books": 0
+    },
+    "quote_clv_pct": 0.0
    }
   },
   {
@@ -296,11 +358,11 @@
    "model_prob": 0.5896,
    "edge": -0.0315,
    "evidence": "Over 2.5 goals",
-   "status": "pending",
-   "result": null,
-   "settled_at": null,
-   "profit": null,
-   "note": null,
+   "status": "settled",
+   "result": "lost",
+   "settled_at": "2026-12-21T19:55:47+00:00",
+   "profit": -1.0,
+   "note": "FT 0-1",
    "role": "main",
    "stat_line": "There were over 2.5 goals in 4 of Trabzonspor's 7 home games.",
    "line_history": {
@@ -311,7 +373,15 @@
      "books": 4,
      "fair_price": 1.6961748633879785
     },
-    "model_before_anchor": 0.4040664703097553
+    "model_before_anchor": 0.4040664703097553,
+    "settlement": {
+     "observed_at": "2026-12-21T19:55:48+00:00",
+     "quote": 1.81,
+     "books": 4,
+     "fair_price": 1.8126491646778045
+    },
+    "quote_clv_pct": -11.049724,
+    "fair_price_clv_pct": -6.42564
    }
   },
   {
@@ -348,11 +418,11 @@
    "model_prob": 0.2772,
    "edge": 0.0002,
    "evidence": "Trabzonspor to win + Both teams to score: no + Under 3.5 goals",
-   "status": "pending",
-   "result": null,
-   "settled_at": null,
+   "status": "settled",
+   "result": "lost",
+   "settled_at": "2026-12-21T19:55:47+00:00",
    "profit": null,
-   "note": null,
+   "note": "FT 0-1",
    "price_source": "model_fair",
    "role": "builder",
    "naive_prob": 0.1883,
@@ -396,6 +466,26 @@
        0.589561855670103
       ]
      }
+    },
+    "settlement": {
+     "observed_at": "2026-12-21T19:55:48+00:00",
+     "quote": null,
+     "books": 0,
+     "FT Result": {
+      "books": 15,
+      "probabilities": [
+       0.6211364702238821,
+       0.21972240623798148,
+       0.15914112353813656
+      ]
+     },
+     "Goals Over/Under": {
+      "books": 4,
+      "probabilities": [
+       0.4483212639894667,
+       0.5516787360105332
+      ]
+     }
     }
    }
   },
@@ -417,11 +507,11 @@
    "model_prob": 0.5802,
    "edge": -0.0222,
    "evidence": "Over 1.5 goals",
-   "status": "pending",
-   "result": null,
-   "settled_at": null,
-   "profit": null,
-   "note": null,
+   "status": "settled",
+   "result": "lost",
+   "settled_at": "2026-12-21T15:28:31+00:00",
+   "profit": -1.0,
+   "note": "FT 0-0",
    "role": "main",
    "stat_line": "There were over 1.5 goals in 4 of Hadiya Hosaena's 5 away games.",
    "line_history": {
@@ -432,7 +522,15 @@
      "books": 3,
      "fair_price": 1.8498349834983496
     },
-    "model_before_anchor": 0.5402361038582854
+    "model_before_anchor": 0.5402361038582854,
+    "settlement": {
+     "observed_at": "2026-12-21T15:28:32+00:00",
+     "quote": 1.66,
+     "books": 1,
+     "fair_price": 1.8097560975609757
+    },
+    "quote_clv_pct": 0.0,
+    "fair_price_clv_pct": 2.214602
    }
   },
   {
@@ -469,11 +567,11 @@
    "model_prob": 0.2365,
    "edge": 0.0001,
    "evidence": "Ethiopia Nigd Bank to win + Both teams to score: no + Ethiopia Nigd Bank under 2.5 goals",
-   "status": "pending",
-   "result": null,
-   "settled_at": null,
+   "status": "settled",
+   "result": "lost",
+   "settled_at": "2026-12-21T15:28:31+00:00",
    "profit": null,
-   "note": null,
+   "note": "FT 0-0",
    "price_source": "model_fair",
    "role": "builder",
    "naive_prob": 0.2235,
@@ -517,6 +615,26 @@
        0.29887005649717513
       ]
      }
+    },
+    "settlement": {
+     "observed_at": "2026-12-21T15:28:32+00:00",
+     "quote": null,
+     "books": 0,
+     "FT Result": {
+      "books": 14,
+      "probabilities": [
+       0.38501859184691156,
+       0.3489834255904876,
+       0.26599798256260093
+      ]
+     },
+     "Goals Over/Under": {
+      "books": 2,
+      "probabilities": [
+       0.7166123778501629,
+       0.28338762214983715
+      ]
+     }
     }
    }
   },
@@ -538,11 +656,11 @@
    "model_prob": 0.4298,
    "edge": -0.051,
    "evidence": "Negele Arsi Ketema to win",
-   "status": "pending",
-   "result": null,
-   "settled_at": null,
-   "profit": null,
-   "note": null,
+   "status": "settled",
+   "result": "won",
+   "settled_at": "2026-12-21T19:55:47+00:00",
+   "profit": 1.08,
+   "note": "FT 2-0",
    "role": "main",
    "stat_line": null,
    "line_history": {
@@ -553,7 +671,15 @@
      "books": 2,
      "fair_price": 2.3263956639566397
     },
-    "model_before_anchor": 0.34447841790240424
+    "model_before_anchor": 0.34447841790240424,
+    "settlement": {
+     "observed_at": "2026-12-21T19:55:49+00:00",
+     "quote": 2.0,
+     "books": 14,
+     "fair_price": 2.247713484766342
+    },
+    "quote_clv_pct": 4.0,
+    "fair_price_clv_pct": 3.500543
    }
   },
   {
@@ -590,11 +716,11 @@
    "model_prob": 0.2584,
    "edge": 0.0,
    "evidence": "Negele Arsi Ketema to win + Both teams to score: no + Negele Arsi Ketema under 2.5 goals",
-   "status": "pending",
-   "result": null,
-   "settled_at": null,
+   "status": "settled",
+   "result": "won",
+   "settled_at": "2026-12-21T19:55:47+00:00",
    "profit": null,
-   "note": null,
+   "note": "FT 2-0",
    "price_source": "model_fair",
    "role": "builder",
    "naive_prob": 0.2448,
@@ -638,6 +764,26 @@
        0.2903930131004367
       ]
      }
+    },
+    "settlement": {
+     "observed_at": "2026-12-21T19:55:49+00:00",
+     "quote": null,
+     "books": 0,
+     "FT Result": {
+      "books": 14,
+      "probabilities": [
+       0.44489656122873406,
+       0.33491946146957574,
+       0.22018397730169018
+      ]
+     },
+     "Goals Over/Under": {
+      "books": 4,
+      "probabilities": [
+       0.6996587030716723,
+       0.3003412969283276
+      ]
+     }
     }
    }
   },
@@ -659,11 +805,11 @@
    "model_prob": 0.7096,
    "edge": -0.0423,
    "evidence": "Under 2.5 goals",
-   "status": "pending",
-   "result": null,
-   "settled_at": null,
-   "profit": null,
-   "note": null,
+   "status": "settled",
+   "result": "won",
+   "settled_at": "2026-12-21T19:55:47+00:00",
+   "profit": 0.33,
+   "note": "FT 2-0",
    "role": "banker",
    "stat_line": "There were under 2.5 goals in 5 of Negele Arsi Ketema's 5 home games. There were under 2.5 goals in 4 of Welwalo Adigrat Uni's 4 away games.",
    "line_history": {
@@ -674,7 +820,15 @@
      "books": 1,
      "fair_price": 1.4092307692307693
     },
-    "model_before_anchor": 0.742984803260111
+    "model_before_anchor": 0.742984803260111,
+    "settlement": {
+     "observed_at": "2026-12-21T19:55:49+00:00",
+     "quote": 1.36,
+     "books": 4,
+     "fair_price": 1.429268292682927
+    },
+    "quote_clv_pct": -2.205882,
+    "fair_price_clv_pct": -1.401943
    }
   },
   {
@@ -695,11 +849,11 @@
    "model_prob": 0.5753,
    "edge": -0.0497,
    "evidence": "Both teams to score: no",
-   "status": "pending",
-   "result": null,
-   "settled_at": null,
-   "profit": null,
-   "note": null,
+   "status": "settled",
+   "result": "won",
+   "settled_at": "2026-12-21T19:55:47+00:00",
+   "profit": 0.6,
+   "note": "FT 1-0",
    "role": "main",
    "stat_line": "At least one side failed to score in 1 of Inter Kashi's 1 away games.",
    "line_history": {
@@ -710,7 +864,15 @@
      "books": 3,
      "fair_price": 1.7151424287856072
     },
-    "model_before_anchor": 0.560621534321792
+    "model_before_anchor": 0.560621534321792,
+    "settlement": {
+     "observed_at": "2026-12-21T19:55:49+00:00",
+     "quote": 1.67,
+     "books": 4,
+     "fair_price": 1.722222222222222
+    },
+    "quote_clv_pct": -4.191617,
+    "fair_price_clv_pct": -0.411085
    }
   },
   {
@@ -747,11 +909,11 @@
    "model_prob": 0.3693,
    "edge": 0.0003,
    "evidence": "Mumbai City to win + Both teams to score: no + Under 3.5 goals",
-   "status": "pending",
-   "result": null,
-   "settled_at": null,
+   "status": "settled",
+   "result": "won",
+   "settled_at": "2026-12-21T19:55:47+00:00",
    "profit": null,
-   "note": null,
+   "note": "FT 1-0",
    "price_source": "model_fair",
    "role": "builder",
    "naive_prob": 0.2855,
@@ -795,6 +957,26 @@
        0.5195035460992907
       ]
      }
+    },
+    "settlement": {
+     "observed_at": "2026-12-21T19:55:49+00:00",
+     "quote": null,
+     "books": 0,
+     "FT Result": {
+      "books": 15,
+      "probabilities": [
+       0.7086315736679557,
+       0.19059131558224862,
+       0.10077711074979565
+      ]
+     },
+     "Goals Over/Under": {
+      "books": 4,
+      "probabilities": [
+       0.4899866488651536,
+       0.5100133511348465
+      ]
+     }
     }
    }
   },
@@ -816,11 +998,11 @@
    "model_prob": 0.7068,
    "edge": -0.0806,
    "evidence": "Mumbai City to win",
-   "status": "pending",
-   "result": null,
-   "settled_at": null,
-   "profit": null,
-   "note": null,
+   "status": "settled",
+   "result": "won",
+   "settled_at": "2026-12-21T19:55:47+00:00",
+   "profit": 0.27,
+   "note": "FT 1-0",
    "role": "banker",
    "stat_line": "Inter Kashi lost in 1 of their 1 away games.",
    "line_history": {
@@ -831,7 +1013,15 @@
      "books": 9,
      "fair_price": 1.4149061969777907
     },
-    "model_before_anchor": 0.5484388470813297
+    "model_before_anchor": 0.5484388470813297,
+    "settlement": {
+     "observed_at": "2026-12-21T19:55:49+00:00",
+     "quote": 1.33,
+     "books": 15,
+     "fair_price": 1.411170539331022
+    },
+    "quote_clv_pct": -4.511278,
+    "fair_price_clv_pct": 0.26472
    }
   },
   {
@@ -852,11 +1042,11 @@
    "model_prob": 0.5349,
    "edge": -0.0533,
    "evidence": "Both teams to score: no",
-   "status": "pending",
-   "result": null,
-   "settled_at": null,
-   "profit": null,
-   "note": null,
+   "status": "settled",
+   "result": "won",
+   "settled_at": "2026-12-21T23:03:38+00:00",
+   "profit": 0.7,
+   "note": "FT 6-0",
    "role": "main",
    "stat_line": "At least one side failed to score in 6 of CS U Craiova's 9 home games.",
    "line_history": {
@@ -867,7 +1057,15 @@
      "books": 4,
      "fair_price": 1.8592777085927774
     },
-    "model_before_anchor": 0.5433281584179782
+    "model_before_anchor": 0.5433281584179782,
+    "settlement": {
+     "observed_at": "2026-12-21T23:03:40+00:00",
+     "quote": 1.5,
+     "books": 4,
+     "fair_price": 1.7
+    },
+    "quote_clv_pct": 13.333333,
+    "fair_price_clv_pct": 9.369277
    }
   },
   {
@@ -904,11 +1102,11 @@
    "model_prob": 0.3333,
    "edge": -0.0,
    "evidence": "CS U Craiova to win + Both teams to score: no + Under 3.5 goals",
-   "status": "pending",
-   "result": null,
-   "settled_at": null,
+   "status": "settled",
+   "result": "lost",
+   "settled_at": "2026-12-21T23:03:38+00:00",
    "profit": null,
-   "note": null,
+   "note": "FT 6-0",
    "price_source": "model_fair",
    "role": "builder",
    "naive_prob": 0.2474,
@@ -952,6 +1150,26 @@
        0.5236508994003998
       ]
      }
+    },
+    "settlement": {
+     "observed_at": "2026-12-21T23:03:40+00:00",
+     "quote": null,
+     "books": 0,
+     "FT Result": {
+      "books": 14,
+      "probabilities": [
+       0.7517197513416402,
+       0.16510092949763858,
+       0.0831793191607212
+      ]
+     },
+     "Goals Over/Under": {
+      "books": 4,
+      "probabilities": [
+       0.44451783355350066,
+       0.5554821664464994
+      ]
+     }
     }
    }
   },
@@ -973,11 +1191,11 @@
    "model_prob": 0.5741,
    "edge": -0.0283,
    "evidence": "Both teams to score",
-   "status": "pending",
-   "result": null,
-   "settled_at": null,
-   "profit": null,
-   "note": null,
+   "status": "settled",
+   "result": "won",
+   "settled_at": "2026-12-21T19:55:47+00:00",
+   "profit": 0.66,
+   "note": "FT 1-1",
    "role": "main",
    "stat_line": "Both teams scored in 5 of Mardin BB's 9 home games.",
    "line_history": {
@@ -988,7 +1206,15 @@
      "books": 3,
      "fair_price": 1.7755102040816326
     },
-    "model_before_anchor": 0.441453050754427
+    "model_before_anchor": 0.441453050754427,
+    "settlement": {
+     "observed_at": "2026-12-21T19:55:48+00:00",
+     "quote": 1.62,
+     "books": 4,
+     "fair_price": 1.7560975609756098
+    },
+    "quote_clv_pct": 2.469136,
+    "fair_price_clv_pct": 1.105442
    }
   },
   {
@@ -1025,11 +1251,11 @@
    "model_prob": 0.3387,
    "edge": -0.0003,
    "evidence": "Mardin BB to win + Over 1.5 goals + Pendikspor under 1.5 goals",
-   "status": "pending",
-   "result": null,
-   "settled_at": null,
+   "status": "settled",
+   "result": "lost",
+   "settled_at": "2026-12-21T19:55:47+00:00",
    "profit": null,
-   "note": null,
+   "note": "FT 1-1",
    "price_source": "model_fair",
    "role": "builder",
    "naive_prob": 0.2572,
@@ -1073,6 +1299,26 @@
        0.5461741424802111
       ]
      }
+    },
+    "settlement": {
+     "observed_at": "2026-12-21T19:55:48+00:00",
+     "quote": null,
+     "books": 0,
+     "FT Result": {
+      "books": 15,
+      "probabilities": [
+       0.48947817531701304,
+       0.2590750731405065,
+       0.2514467515424804
+      ]
+     },
+     "Goals Over/Under": {
+      "books": 2,
+      "probabilities": [
+       0.45039164490861616,
+       0.5496083550913837
+      ]
+     }
     }
    }
   },
@@ -1094,11 +1340,11 @@
    "model_prob": 0.5745,
    "edge": -0.039,
    "evidence": "Both teams to score",
-   "status": "pending",
-   "result": null,
-   "settled_at": null,
-   "profit": null,
-   "note": null,
+   "status": "settled",
+   "result": "won",
+   "settled_at": "2026-12-21T19:55:47+00:00",
+   "profit": 0.63,
+   "note": "FT 6-2",
    "role": "main",
    "stat_line": "Both teams scored in 5 of Manisa BBSK's 9 home games. Both teams scored in 6 of Sarıyer's 8 away games.",
    "line_history": {
@@ -1109,7 +1355,15 @@
      "books": 3,
      "fair_price": 1.736681887366819
     },
-    "model_before_anchor": 0.4996232527757341
+    "model_before_anchor": 0.4996232527757341,
+    "settlement": {
+     "observed_at": "2026-12-21T19:55:49+00:00",
+     "quote": 1.73,
+     "books": 4,
+     "fair_price": 1.8486352357320102
+    },
+    "quote_clv_pct": -5.780347,
+    "fair_price_clv_pct": -6.056
    }
   },
   {
@@ -1146,11 +1400,11 @@
    "model_prob": 0.323,
    "edge": 0.0004,
    "evidence": "Manisa BBSK to win + Over 1.5 goals + Sarıyer under 1.5 goals",
-   "status": "pending",
-   "result": null,
-   "settled_at": null,
+   "status": "settled",
+   "result": "lost",
+   "settled_at": "2026-12-21T19:55:47+00:00",
    "profit": null,
-   "note": null,
+   "note": "FT 6-2",
    "price_source": "model_fair",
    "role": "builder",
    "naive_prob": 0.2424,
@@ -1194,7 +1448,2671 @@
        0.5427807486631016
       ]
      }
+    },
+    "settlement": {
+     "observed_at": "2026-12-21T19:55:49+00:00",
+     "quote": null,
+     "books": 0,
+     "FT Result": {
+      "books": 15,
+      "probabilities": [
+       0.4689546572482626,
+       0.2685031601224011,
+       0.26254218262933615
+      ]
+     },
+     "Goals Over/Under": {
+      "books": 4,
+      "probabilities": [
+       0.49832999331997335,
+       0.5016700066800268
+      ]
+     }
     }
+   }
+  },
+  {
+   "id": "t_8557789_goals_2p5_over",
+   "published_at": "2026-12-19T20:50:05+00:00",
+   "match_id": 8557789,
+   "season_id": 17146,
+   "competition": "England Premier League",
+   "tier": 1,
+   "home": "Chelsea",
+   "away": "Aston Villa",
+   "kickoff": "2026-12-21T20:00:00+00:00",
+   "kickoff_unix": 1797883200,
+   "market": "goals",
+   "selection": "over",
+   "line": 2.5,
+   "price": 1.51,
+   "model_prob": 0.6148,
+   "edge": -0.0475,
+   "evidence": "Over 2.5 goals",
+   "status": "settled",
+   "result": "lost",
+   "settled_at": "2026-12-21T23:03:38+00:00",
+   "profit": -1.0,
+   "note": "FT 0-2",
+   "role": "main",
+   "stat_line": "There were over 2.5 goals in 6 of Chelsea's 8 home games. There were over 2.5 goals in 5 of Aston Villa's 7 away games.",
+   "line_history": {
+    "field": "odds_ft_over25",
+    "publication": {
+     "observed_at": "2026-12-19T20:50:05+00:00",
+     "quote": 1.51,
+     "books": 5,
+     "fair_price": 1.6265356265356263
+    },
+    "model_before_anchor": 0.7500076001627771,
+    "settlement": {
+     "observed_at": "2026-12-21T23:03:39+00:00",
+     "quote": 1.54,
+     "books": 5,
+     "fair_price": 1.653781512605042
+    },
+    "quote_clv_pct": -1.948052,
+    "fair_price_clv_pct": -1.64749
+   }
+  },
+  {
+   "id": "t_8557789_bet_builder_builder",
+   "published_at": "2026-12-19T20:50:05+00:00",
+   "match_id": 8557789,
+   "season_id": 17146,
+   "competition": "England Premier League",
+   "tier": 1,
+   "home": "Chelsea",
+   "away": "Aston Villa",
+   "kickoff": "2026-12-21T20:00:00+00:00",
+   "kickoff_unix": 1797883200,
+   "market": "bet_builder",
+   "selection": [
+    {
+     "market": "1x2",
+     "selection": "home",
+     "line": null
+    },
+    {
+     "market": "goals",
+     "selection": "over",
+     "line": 1.5
+    },
+    {
+     "market": "team_total",
+     "selection": "away_under",
+     "line": 1.5
+    }
+   ],
+   "line": null,
+   "price": 3.07,
+   "model_prob": 0.3259,
+   "edge": 0.0002,
+   "evidence": "Chelsea to win + Over 1.5 goals + Aston Villa under 1.5 goals",
+   "status": "settled",
+   "result": "lost",
+   "settled_at": "2026-12-21T23:03:38+00:00",
+   "profit": null,
+   "note": "FT 0-2",
+   "price_source": "model_fair",
+   "role": "builder",
+   "naive_prob": 0.2369,
+   "leg_detail": [
+    {
+     "label": "Chelsea to win",
+     "prob": 0.4699,
+     "adds": 0.79
+    },
+    {
+     "label": "Over 1.5 goals",
+     "prob": 0.8352,
+     "adds": 0.52
+    },
+    {
+     "label": "Aston Villa under 1.5 goals",
+     "prob": 0.6037,
+     "adds": 0.59
+    }
+   ],
+   "correlation_effect": 37.6,
+   "stat_line": "There were over 1.5 goals in 8 of Chelsea's 8 home games. There were over 1.5 goals in 5 of Aston Villa's 7 away games.",
+   "line_history": {
+    "field": null,
+    "publication": {
+     "observed_at": "2026-12-19T20:50:05+00:00",
+     "quote": null,
+     "books": 0,
+     "FT Result": {
+      "books": 13,
+      "probabilities": [
+       0.4698815145146978,
+       0.24881709526236545,
+       0.28130139022293676
+      ]
+     },
+     "Goals Over/Under": {
+      "books": 5,
+      "probabilities": [
+       0.38519637462235645,
+       0.6148036253776435
+      ]
+     }
+    },
+    "settlement": {
+     "observed_at": "2026-12-21T23:03:39+00:00",
+     "quote": null,
+     "books": 0,
+     "FT Result": {
+      "books": 15,
+      "probabilities": [
+       0.46358668076519366,
+       0.2539655980447977,
+       0.2824477211900087
+      ]
+     },
+     "Goals Over/Under": {
+      "books": 5,
+      "probabilities": [
+       0.3953252032520326,
+       0.6046747967479675
+      ]
+     }
+    }
+   }
+  },
+  {
+   "id": "t_8574291_btts_no",
+   "published_at": "2026-12-19T20:50:11+00:00",
+   "match_id": 8574291,
+   "season_id": 17217,
+   "competition": "Portugal Liga NOS",
+   "tier": 1,
+   "home": "Famalicão",
+   "away": "Porto",
+   "kickoff": "2026-12-21T20:45:00+00:00",
+   "kickoff_unix": 1797885900,
+   "market": "btts",
+   "selection": "no",
+   "line": null,
+   "price": 1.75,
+   "model_prob": 0.5258,
+   "edge": -0.0456,
+   "evidence": "Both teams to score: no",
+   "status": "settled",
+   "result": "lost",
+   "settled_at": "2026-12-22T03:56:51+00:00",
+   "profit": -1.0,
+   "note": "FT 3-4",
+   "role": "main",
+   "stat_line": null,
+   "line_history": {
+    "field": "odds_btts_no",
+    "publication": {
+     "observed_at": "2026-12-19T20:50:11+00:00",
+     "quote": 1.75,
+     "books": 4,
+     "fair_price": 1.9379042690815007
+    },
+    "model_before_anchor": 0.47202005728417706,
+    "settlement": {
+     "observed_at": "2026-12-22T03:56:52+00:00",
+     "quote": 1.75,
+     "books": 4,
+     "fair_price": 1.9404915912031044
+    },
+    "quote_clv_pct": 0.0,
+    "fair_price_clv_pct": -0.133333
+   }
+  },
+  {
+   "id": "t_8574291_bet_builder_builder",
+   "published_at": "2026-12-19T20:50:11+00:00",
+   "match_id": 8574291,
+   "season_id": 17217,
+   "competition": "Portugal Liga NOS",
+   "tier": 1,
+   "home": "Famalicão",
+   "away": "Porto",
+   "kickoff": "2026-12-21T20:45:00+00:00",
+   "kickoff_unix": 1797885900,
+   "market": "bet_builder",
+   "selection": [
+    {
+     "market": "1x2",
+     "selection": "away",
+     "line": null
+    },
+    {
+     "market": "btts",
+     "selection": "no",
+     "line": null
+    },
+    {
+     "market": "goals",
+     "selection": "under",
+     "line": 3.5
+    }
+   ],
+   "line": null,
+   "price": 3.09,
+   "model_prob": 0.3236,
+   "edge": -0.0,
+   "evidence": "Porto to win + Both teams to score: no + Under 3.5 goals",
+   "status": "settled",
+   "result": "lost",
+   "settled_at": "2026-12-22T03:56:51+00:00",
+   "profit": null,
+   "note": "FT 3-4",
+   "price_source": "model_fair",
+   "role": "builder",
+   "naive_prob": 0.2379,
+   "leg_detail": [
+    {
+     "label": "Porto to win",
+     "prob": 0.6446,
+     "adds": 0.93
+    },
+    {
+     "label": "Both teams to score: no",
+     "prob": 0.5258,
+     "adds": 0.71
+    },
+    {
+     "label": "Under 3.5 goals",
+     "prob": 0.702,
+     "adds": 0.49
+    }
+   ],
+   "correlation_effect": 36.0,
+   "stat_line": "Porto won in 6 of their 7 away games.",
+   "line_history": {
+    "field": null,
+    "publication": {
+     "observed_at": "2026-12-19T20:50:11+00:00",
+     "quote": null,
+     "books": 0,
+     "FT Result": {
+      "books": 13,
+      "probabilities": [
+       0.13981043416311187,
+       0.21562454495213462,
+       0.6445650208847534
+      ]
+     },
+     "Goals Over/Under": {
+      "books": 4,
+      "probabilities": [
+       0.4802890932982918,
+       0.5197109067017083
+      ]
+     }
+    },
+    "settlement": {
+     "observed_at": "2026-12-22T03:56:52+00:00",
+     "quote": null,
+     "books": 0,
+     "FT Result": {
+      "books": 14,
+      "probabilities": [
+       0.11832084538736955,
+       0.19346489987000726,
+       0.6882142547426231
+      ]
+     },
+     "Goals Over/Under": {
+      "books": 3,
+      "probabilities": [
+       0.44415127528583986,
+       0.55584872471416
+      ]
+     }
+    }
+   }
+  },
+  {
+   "id": "t_8574345_goals_3p5_over",
+   "published_at": "2026-12-19T20:50:11+00:00",
+   "match_id": 8574345,
+   "season_id": 17217,
+   "competition": "Portugal Liga NOS",
+   "tier": 1,
+   "home": "Rio Ave FC",
+   "away": "Benfica",
+   "kickoff": "2026-12-21T18:45:00+00:00",
+   "kickoff_unix": 1797878700,
+   "market": "goals",
+   "selection": "over",
+   "line": 3.5,
+   "price": 1.79,
+   "model_prob": 0.5405,
+   "edge": -0.0182,
+   "evidence": "Over 3.5 goals",
+   "status": "settled",
+   "result": "won",
+   "settled_at": "2026-12-21T23:03:38+00:00",
+   "profit": 0.79,
+   "note": "FT 2-5",
+   "role": "main",
+   "stat_line": "There were over 3.5 goals in 5 of Rio Ave FC's 7 home games. There were over 3.5 goals in 5 of Benfica's 7 away games.",
+   "line_history": {
+    "field": "odds_ft_over35",
+    "publication": {
+     "observed_at": "2026-12-19T20:50:11+00:00",
+     "quote": 1.79,
+     "books": 4,
+     "fair_price": 1.8255675029868579
+    },
+    "model_before_anchor": 0.4816994282633475,
+    "settlement": {
+     "observed_at": "2026-12-21T23:03:39+00:00",
+     "quote": 1.57,
+     "books": 4,
+     "fair_price": 1.731543624161074
+    },
+    "quote_clv_pct": 14.012739,
+    "fair_price_clv_pct": 5.430061
+   }
+  },
+  {
+   "id": "t_8574345_bet_builder_builder",
+   "published_at": "2026-12-19T20:50:11+00:00",
+   "match_id": 8574345,
+   "season_id": 17217,
+   "competition": "Portugal Liga NOS",
+   "tier": 1,
+   "home": "Rio Ave FC",
+   "away": "Benfica",
+   "kickoff": "2026-12-21T18:45:00+00:00",
+   "kickoff_unix": 1797878700,
+   "market": "bet_builder",
+   "selection": [
+    {
+     "market": "1x2",
+     "selection": "away",
+     "line": null
+    },
+    {
+     "market": "btts",
+     "selection": "yes",
+     "line": null
+    },
+    {
+     "market": "goals",
+     "selection": "over",
+     "line": 3.5
+    }
+   ],
+   "line": null,
+   "price": 3.27,
+   "model_prob": 0.3057,
+   "edge": -0.0001,
+   "evidence": "Benfica to win + Both teams to score + Over 3.5 goals",
+   "status": "settled",
+   "result": "won",
+   "settled_at": "2026-12-21T23:03:38+00:00",
+   "profit": null,
+   "note": "FT 2-5",
+   "price_source": "model_fair",
+   "role": "builder",
+   "naive_prob": 0.2259,
+   "leg_detail": [
+    {
+     "label": "Benfica to win",
+     "prob": 0.8401,
+     "adds": 0.47
+    },
+    {
+     "label": "Both teams to score",
+     "prob": 0.4975,
+     "adds": 1.23
+    },
+    {
+     "label": "Over 3.5 goals",
+     "prob": 0.5405,
+     "adds": 0.65
+    }
+   ],
+   "correlation_effect": 35.3,
+   "stat_line": "There were over 3.5 goals in 5 of Rio Ave FC's 7 home games. There were over 3.5 goals in 5 of Benfica's 7 away games.",
+   "line_history": {
+    "field": null,
+    "publication": {
+     "observed_at": "2026-12-19T20:50:11+00:00",
+     "quote": null,
+     "books": 0,
+     "FT Result": {
+      "books": 13,
+      "probabilities": [
+       0.056497529985470155,
+       0.10335462742067876,
+       0.8401478425938511
+      ]
+     },
+     "Goals Over/Under": {
+      "books": 4,
+      "probabilities": [
+       0.2579001019367992,
+       0.7420998980632009
+      ]
+     }
+    },
+    "settlement": {
+     "observed_at": "2026-12-21T23:03:39+00:00",
+     "quote": null,
+     "books": 0,
+     "FT Result": {
+      "books": 14,
+      "probabilities": [
+       0.04594824285327381,
+       0.08907608543384668,
+       0.8649756717128795
+      ]
+     },
+     "Goals Over/Under": {
+      "books": 4,
+      "probabilities": [
+       0.2328897338403042,
+       0.7671102661596959
+      ]
+     }
+    }
+   }
+  },
+  {
+   "id": "t_8570412_btts_yes",
+   "published_at": "2026-12-19T20:50:14+00:00",
+   "match_id": 8570412,
+   "season_id": 17199,
+   "competition": "Spain La Liga",
+   "tier": 1,
+   "home": "Athletic Club Bilbao",
+   "away": "Real Betis",
+   "kickoff": "2026-12-21T20:00:00+00:00",
+   "kickoff_unix": 1797883200,
+   "market": "btts",
+   "selection": "yes",
+   "line": null,
+   "price": 1.59,
+   "model_prob": 0.5809,
+   "edge": -0.048,
+   "evidence": "Both teams to score",
+   "status": "settled",
+   "result": "won",
+   "settled_at": "2026-12-21T23:03:38+00:00",
+   "profit": 0.59,
+   "note": "FT 2-1",
+   "role": "main",
+   "stat_line": "Both teams scored in 5 of Real Betis's 8 away games.",
+   "line_history": {
+    "field": "odds_btts_yes",
+    "publication": {
+     "observed_at": "2026-12-19T20:50:14+00:00",
+     "quote": 1.59,
+     "books": 5,
+     "fair_price": 1.7009760425909497
+    },
+    "model_before_anchor": 0.5551984821864513,
+    "settlement": {
+     "observed_at": "2026-12-21T23:03:39+00:00",
+     "quote": 1.48,
+     "books": 5,
+     "fair_price": 1.6581196581196582
+    },
+    "quote_clv_pct": 7.432432,
+    "fair_price_clv_pct": 2.584638
+   }
+  },
+  {
+   "id": "t_8570412_bet_builder_builder",
+   "published_at": "2026-12-19T20:50:14+00:00",
+   "match_id": 8570412,
+   "season_id": 17199,
+   "competition": "Spain La Liga",
+   "tier": 1,
+   "home": "Athletic Club Bilbao",
+   "away": "Real Betis",
+   "kickoff": "2026-12-21T20:00:00+00:00",
+   "kickoff_unix": 1797883200,
+   "market": "bet_builder",
+   "selection": [
+    {
+     "market": "1x2",
+     "selection": "home",
+     "line": null
+    },
+    {
+     "market": "goals",
+     "selection": "over",
+     "line": 1.5
+    },
+    {
+     "market": "team_total",
+     "selection": "away_under",
+     "line": 1.5
+    }
+   ],
+   "line": null,
+   "price": 2.99,
+   "model_prob": 0.3345,
+   "edge": 0.0001,
+   "evidence": "Athletic Club Bilbao to win + Over 1.5 goals + Real Betis under 1.5 goals",
+   "status": "settled",
+   "result": "won",
+   "settled_at": "2026-12-21T23:03:38+00:00",
+   "profit": null,
+   "note": "FT 2-1",
+   "price_source": "model_fair",
+   "role": "builder",
+   "naive_prob": 0.2523,
+   "leg_detail": [
+    {
+     "label": "Athletic Club Bilbao to win",
+     "prob": 0.4807,
+     "adds": 0.79
+    },
+    {
+     "label": "Over 1.5 goals",
+     "prob": 0.7946,
+     "adds": 0.6
+    },
+    {
+     "label": "Real Betis under 1.5 goals",
+     "prob": 0.6606,
+     "adds": 0.47
+    }
+   ],
+   "correlation_effect": 32.5,
+   "stat_line": "There were over 1.5 goals in 6 of Athletic Club Bilbao's 8 home games. There were over 1.5 goals in 6 of Real Betis's 8 away games.",
+   "line_history": {
+    "field": null,
+    "publication": {
+     "observed_at": "2026-12-19T20:50:14+00:00",
+     "quote": null,
+     "books": 0,
+     "FT Result": {
+      "books": 14,
+      "probabilities": [
+       0.480677100712233,
+       0.25651698195596406,
+       0.26280591733180286
+      ]
+     },
+     "Goals Over/Under": {
+      "books": 5,
+      "probabilities": [
+       0.44502344971339236,
+       0.5549765502866076
+      ]
+     }
+    },
+    "settlement": {
+     "observed_at": "2026-12-21T23:03:39+00:00",
+     "quote": null,
+     "books": 0,
+     "FT Result": {
+      "books": 15,
+      "probabilities": [
+       0.4878426039422661,
+       0.2510839670049891,
+       0.26107342905274494
+      ]
+     },
+     "Goals Over/Under": {
+      "books": 3,
+      "probabilities": [
+       0.42514970059880236,
+       0.5748502994011976
+      ]
+     }
+    }
+   }
+  },
+  {
+   "id": "t_8583472_1x2_home",
+   "published_at": "2026-12-20T10:29:22+00:00",
+   "match_id": 8583472,
+   "season_id": 17265,
+   "competition": "Turkey Süper Lig",
+   "tier": 2,
+   "home": "Trabzonspor",
+   "away": "Kocaelispor",
+   "kickoff": "2026-12-21T17:00:00+00:00",
+   "kickoff_unix": 1797872400,
+   "market": "1x2",
+   "selection": "home",
+   "line": null,
+   "price": 1.5,
+   "model_prob": 0.6425,
+   "edge": -0.0242,
+   "evidence": "Trabzonspor to win",
+   "status": "settled",
+   "result": "lost",
+   "settled_at": "2026-12-21T19:55:47+00:00",
+   "profit": -1.0,
+   "note": "FT 0-1",
+   "role": "main",
+   "stat_line": "Trabzonspor won in 7 of their 7 home games.",
+   "line_history": {
+    "field": "odds_ft_1",
+    "publication": {
+     "observed_at": "2026-12-20T10:29:22+00:00",
+     "quote": 1.5,
+     "books": 14,
+     "fair_price": 1.5564296880761497
+    },
+    "model_before_anchor": 0.5754886344227421,
+    "settlement": {
+     "observed_at": "2026-12-21T19:55:48+00:00",
+     "quote": 1.57,
+     "books": 15,
+     "fair_price": 1.60995215695443
+    },
+    "quote_clv_pct": -4.458599,
+    "fair_price_clv_pct": -3.324476
+   }
+  },
+  {
+   "id": "t_8620643_btts_yes",
+   "published_at": "2026-12-20T15:54:12+00:00",
+   "match_id": 8620643,
+   "season_id": 17426,
+   "competition": "Saudi Arabia Professional League",
+   "tier": 2,
+   "home": "Al Ittihad",
+   "away": "Al Shabab",
+   "kickoff": "2026-12-21T17:00:00+00:00",
+   "kickoff_unix": 1797872400,
+   "market": "btts",
+   "selection": "yes",
+   "line": null,
+   "price": 1.42,
+   "model_prob": 0.6601,
+   "edge": -0.0441,
+   "evidence": "Both teams to score",
+   "status": "settled",
+   "result": "won",
+   "settled_at": "2026-12-21T19:55:47+00:00",
+   "profit": 0.42,
+   "note": "FT 4-4",
+   "role": "banker",
+   "stat_line": "Both teams scored in 5 of Al Ittihad's 7 home games. Both teams scored in 4 of Al Shabab's 6 away games.",
+   "line_history": {
+    "field": "odds_btts_yes",
+    "publication": {
+     "observed_at": "2026-12-20T15:54:12+00:00",
+     "quote": 1.42,
+     "books": 4,
+     "fair_price": 1.5411542100283824
+    },
+    "model_before_anchor": 0.5242819388457213,
+    "settlement": {
+     "observed_at": "2026-12-21T19:55:49+00:00",
+     "quote": 1.39,
+     "books": 4,
+     "fair_price": 1.5327102803738317
+    },
+    "quote_clv_pct": 2.158273,
+    "fair_price_clv_pct": 0.550915
+   }
+  },
+  {
+   "id": "t_8736874_1x2_away",
+   "published_at": "2026-12-20T15:54:18+00:00",
+   "match_id": 8736874,
+   "season_id": 18011,
+   "competition": "Cameroon Elite One",
+   "tier": 3,
+   "home": "Aigle Royal de Moungo",
+   "away": "Dynamo de Douala",
+   "kickoff": "2026-12-21T14:30:00+00:00",
+   "kickoff_unix": 1797863400,
+   "market": "1x2",
+   "selection": "away",
+   "line": null,
+   "price": 1.5,
+   "model_prob": 0.5987,
+   "edge": -0.068,
+   "evidence": "Dynamo de Douala to win",
+   "status": "settled",
+   "result": "won",
+   "settled_at": "2026-12-21T19:55:47+00:00",
+   "profit": 0.5,
+   "note": "FT 0-5",
+   "role": "main",
+   "stat_line": null,
+   "line_history": {
+    "field": "odds_ft_2",
+    "publication": {
+     "observed_at": "2026-12-20T15:54:18+00:00",
+     "quote": 1.5,
+     "books": 0
+    },
+    "model_before_anchor": 0.36625293411919496,
+    "settlement": {
+     "observed_at": "2026-12-21T19:55:49+00:00",
+     "quote": 1.53,
+     "books": 6,
+     "fair_price": 1.602879254079254
+    },
+    "quote_clv_pct": -1.960784
+   }
+  },
+  {
+   "id": "t_8736874_bet_builder_builder",
+   "published_at": "2026-12-20T15:54:18+00:00",
+   "match_id": 8736874,
+   "season_id": 18011,
+   "competition": "Cameroon Elite One",
+   "tier": 3,
+   "home": "Aigle Royal de Moungo",
+   "away": "Dynamo de Douala",
+   "kickoff": "2026-12-21T14:30:00+00:00",
+   "kickoff_unix": 1797863400,
+   "market": "bet_builder",
+   "selection": [
+    {
+     "market": "1x2",
+     "selection": "away",
+     "line": null
+    },
+    {
+     "market": "btts",
+     "selection": "no",
+     "line": null
+    },
+    {
+     "market": "goals",
+     "selection": "under",
+     "line": 3.5
+    }
+   ],
+   "line": null,
+   "price": 3.47,
+   "model_prob": 0.288,
+   "edge": -0.0002,
+   "evidence": "Dynamo de Douala to win + Both teams to score: no + Under 3.5 goals",
+   "status": "settled",
+   "result": "lost",
+   "settled_at": "2026-12-21T19:55:47+00:00",
+   "profit": null,
+   "note": "FT 0-5",
+   "price_source": "model_fair",
+   "role": "builder",
+   "naive_prob": 0.2032,
+   "leg_detail": [
+    {
+     "label": "Dynamo de Douala to win",
+     "prob": 0.5987,
+     "adds": 1.19
+    },
+    {
+     "label": "Both teams to score: no",
+     "prob": 0.4894,
+     "adds": 0.89
+    },
+    {
+     "label": "Under 3.5 goals",
+     "prob": 0.6937,
+     "adds": 0.51
+    }
+   ],
+   "correlation_effect": 41.7,
+   "stat_line": "There were under 3.5 goals in 4 of Aigle Royal de Moungo's 4 home games. There were under 3.5 goals in 4 of Dynamo de Douala's 4 away games.",
+   "line_history": {
+    "field": null,
+    "publication": {
+     "observed_at": "2026-12-20T15:54:18+00:00",
+     "quote": null,
+     "books": 0
+    },
+    "settlement": {
+     "observed_at": "2026-12-21T19:55:49+00:00",
+     "quote": null,
+     "books": 0,
+     "FT Result": {
+      "books": 6,
+      "probabilities": [
+       0.15851428199138148,
+       0.21760840631776848,
+       0.62387731169085
+      ]
+     },
+     "Goals Over/Under": {
+      "books": 1,
+      "probabilities": [
+       0.4170984455958549,
+       0.582901554404145
+      ]
+     }
+    }
+   }
+  },
+  {
+   "id": "t_8718279_goals_1p5_over",
+   "published_at": "2026-12-20T15:54:20+00:00",
+   "match_id": 8718279,
+   "season_id": 17951,
+   "competition": "Ethiopia Premier League",
+   "tier": 3,
+   "home": "Negele Arsi Ketema",
+   "away": "Welwalo Adigrat Uni",
+   "kickoff": "2026-12-21T13:00:00+00:00",
+   "kickoff_unix": 1797858000,
+   "market": "goals",
+   "selection": "over",
+   "line": 1.5,
+   "price": 1.69,
+   "model_prob": 0.571,
+   "edge": -0.0207,
+   "evidence": "Over 1.5 goals",
+   "status": "settled",
+   "result": "won",
+   "settled_at": "2026-12-21T19:55:47+00:00",
+   "profit": 0.69,
+   "note": "FT 2-0",
+   "role": "main",
+   "stat_line": "There were over 1.5 goals in 3 of Negele Arsi Ketema's 5 home games. There were over 1.5 goals in 4 of Welwalo Adigrat Uni's 4 away games.",
+   "line_history": {
+    "field": "odds_ft_over15",
+    "publication": {
+     "observed_at": "2026-12-20T15:54:20+00:00",
+     "quote": 1.69,
+     "books": 0
+    },
+    "model_before_anchor": 0.5446720725826922,
+    "settlement": {
+     "observed_at": "2026-12-21T19:55:49+00:00",
+     "quote": 1.79,
+     "books": 3,
+     "fair_price": 1.865
+    },
+    "quote_clv_pct": -5.586592
+   }
+  },
+  {
+   "id": "t_8718279_double_chance_1X",
+   "published_at": "2026-12-20T15:54:20+00:00",
+   "match_id": 8718279,
+   "season_id": 17951,
+   "competition": "Ethiopia Premier League",
+   "tier": 3,
+   "home": "Negele Arsi Ketema",
+   "away": "Welwalo Adigrat Uni",
+   "kickoff": "2026-12-21T13:00:00+00:00",
+   "kickoff_unix": 1797858000,
+   "market": "double_chance",
+   "selection": "1X",
+   "line": null,
+   "price": 1.25,
+   "model_prob": 0.7617,
+   "edge": -0.0383,
+   "evidence": "Negele Arsi Ketema or draw",
+   "status": "settled",
+   "result": "won",
+   "settled_at": "2026-12-21T19:55:47+00:00",
+   "profit": 0.25,
+   "note": "FT 2-0",
+   "role": "banker",
+   "stat_line": null,
+   "line_history": {
+    "field": "odds_doublechance_1x",
+    "publication": {
+     "observed_at": "2026-12-20T15:54:20+00:00",
+     "quote": 1.25,
+     "books": 0
+    },
+    "model_before_anchor": 0.7331827909090953,
+    "settlement": {
+     "observed_at": "2026-12-21T19:55:49+00:00",
+     "quote": 1.18,
+     "books": 0
+    },
+    "quote_clv_pct": 5.932203
+   }
+  },
+  {
+   "id": "t_8736119_1x2_away",
+   "published_at": "2026-12-20T15:54:23+00:00",
+   "match_id": 8736119,
+   "season_id": 17940,
+   "competition": "Kenya Premier League",
+   "tier": 3,
+   "home": "Shabana",
+   "away": "KCB",
+   "kickoff": "2026-12-21T11:00:00+00:00",
+   "kickoff_unix": 1797850800,
+   "market": "1x2",
+   "selection": "away",
+   "line": null,
+   "price": 2.2,
+   "model_prob": 0.4075,
+   "edge": -0.047,
+   "evidence": "KCB to win",
+   "status": "settled",
+   "result": "won",
+   "settled_at": "2026-12-21T15:28:31+00:00",
+   "profit": 1.2,
+   "note": "FT 0-1",
+   "role": "main",
+   "stat_line": null,
+   "line_history": {
+    "field": "odds_ft_2",
+    "publication": {
+     "observed_at": "2026-12-20T15:54:23+00:00",
+     "quote": 2.2,
+     "books": 1,
+     "fair_price": 2.454050522648084
+    },
+    "model_before_anchor": 0.4895691780145609,
+    "settlement": {
+     "observed_at": "2026-12-21T15:28:33+00:00",
+     "quote": 1.85,
+     "books": 10,
+     "fair_price": 2.142487260562554
+    },
+    "quote_clv_pct": 18.918919,
+    "fair_price_clv_pct": 14.542129
+   }
+  },
+  {
+   "id": "t_8736119_bet_builder_builder",
+   "published_at": "2026-12-20T15:54:23+00:00",
+   "match_id": 8736119,
+   "season_id": 17940,
+   "competition": "Kenya Premier League",
+   "tier": 3,
+   "home": "Shabana",
+   "away": "KCB",
+   "kickoff": "2026-12-21T11:00:00+00:00",
+   "kickoff_unix": 1797850800,
+   "market": "bet_builder",
+   "selection": [
+    {
+     "market": "1x2",
+     "selection": "away",
+     "line": null
+    },
+    {
+     "market": "btts",
+     "selection": "no",
+     "line": null
+    },
+    {
+     "market": "team_total",
+     "selection": "away_under",
+     "line": 2.5
+    }
+   ],
+   "line": null,
+   "price": 4.58,
+   "model_prob": 0.2182,
+   "edge": -0.0001,
+   "evidence": "KCB to win + Both teams to score: no + KCB under 2.5 goals",
+   "status": "settled",
+   "result": "won",
+   "settled_at": "2026-12-21T15:28:31+00:00",
+   "profit": null,
+   "note": "FT 0-1",
+   "price_source": "model_fair",
+   "role": "builder",
+   "naive_prob": 0.2053,
+   "leg_detail": [
+    {
+     "label": "KCB to win",
+     "prob": 0.4075,
+     "adds": 2.68
+    },
+    {
+     "label": "Both teams to score: no",
+     "prob": 0.5706,
+     "adds": 1.21
+    },
+    {
+     "label": "KCB under 2.5 goals",
+     "prob": 0.8832,
+     "adds": 0.8
+    }
+   ],
+   "correlation_effect": 6.3,
+   "stat_line": "At least one side failed to score in 4 of Shabana's 6 home games. At least one side failed to score in 4 of KCB's 6 away games.",
+   "line_history": {
+    "field": null,
+    "publication": {
+     "observed_at": "2026-12-20T15:54:23+00:00",
+     "quote": null,
+     "books": 0,
+     "FT Result": {
+      "books": 1,
+      "probabilities": [
+       0.28014908155115803,
+       0.3123613452835211,
+       0.40748957316532075
+      ]
+     },
+     "Goals Over/Under": {
+      "books": 1,
+      "probabilities": [
+       0.645320197044335,
+       0.35467980295566504
+      ]
+     }
+    },
+    "settlement": {
+     "observed_at": "2026-12-21T15:28:33+00:00",
+     "quote": null,
+     "books": 0,
+     "FT Result": {
+      "books": 10,
+      "probabilities": [
+       0.22355416714434517,
+       0.3096986001381871,
+       0.4667472327174676
+      ]
+     },
+     "Goals Over/Under": {
+      "books": 3,
+      "probabilities": [
+       0.6372294372294373,
+       0.3627705627705627
+      ]
+     }
+    }
+   }
+  },
+  {
+   "id": "t_8736191_1x2_away",
+   "published_at": "2026-12-20T15:54:23+00:00",
+   "match_id": 8736191,
+   "season_id": 17940,
+   "competition": "Kenya Premier League",
+   "tier": 3,
+   "home": "Police",
+   "away": "Gor Mahia",
+   "kickoff": "2026-12-21T13:00:00+00:00",
+   "kickoff_unix": 1797858000,
+   "market": "1x2",
+   "selection": "away",
+   "line": null,
+   "price": 2.25,
+   "model_prob": 0.3989,
+   "edge": -0.0455,
+   "evidence": "Gor Mahia to win",
+   "status": "settled",
+   "result": "lost",
+   "settled_at": "2026-12-21T19:55:47+00:00",
+   "profit": -1.0,
+   "note": "FT 2-2",
+   "role": "main",
+   "stat_line": "Gor Mahia won in 5 of their 5 away games.",
+   "line_history": {
+    "field": "odds_ft_2",
+    "publication": {
+     "observed_at": "2026-12-20T15:54:23+00:00",
+     "quote": 2.25,
+     "books": 1,
+     "fair_price": 2.506696428571429
+    },
+    "model_before_anchor": 0.40851062595006826,
+    "settlement": {
+     "observed_at": "2026-12-21T19:55:49+00:00",
+     "quote": 2.22,
+     "books": 8,
+     "fair_price": 2.5060024333715525
+    },
+    "quote_clv_pct": 1.351351,
+    "fair_price_clv_pct": 0.027693
+   }
+  },
+  {
+   "id": "t_8736191_bet_builder_builder",
+   "published_at": "2026-12-20T15:54:23+00:00",
+   "match_id": 8736191,
+   "season_id": 17940,
+   "competition": "Kenya Premier League",
+   "tier": 3,
+   "home": "Police",
+   "away": "Gor Mahia",
+   "kickoff": "2026-12-21T13:00:00+00:00",
+   "kickoff_unix": 1797858000,
+   "market": "bet_builder",
+   "selection": [
+    {
+     "market": "1x2",
+     "selection": "away",
+     "line": null
+    },
+    {
+     "market": "btts",
+     "selection": "no",
+     "line": null
+    },
+    {
+     "market": "team_total",
+     "selection": "away_under",
+     "line": 2.5
+    }
+   ],
+   "line": null,
+   "price": 4.54,
+   "model_prob": 0.2204,
+   "edge": 0.0001,
+   "evidence": "Gor Mahia to win + Both teams to score: no + Gor Mahia under 2.5 goals",
+   "status": "settled",
+   "result": "lost",
+   "settled_at": "2026-12-21T19:55:47+00:00",
+   "profit": null,
+   "note": "FT 2-2",
+   "price_source": "model_fair",
+   "role": "builder",
+   "naive_prob": 0.2076,
+   "leg_detail": [
+    {
+     "label": "Gor Mahia to win",
+     "prob": 0.3989,
+     "adds": 2.69
+    },
+    {
+     "label": "Both teams to score: no",
+     "prob": 0.5834,
+     "adds": 1.17
+    },
+    {
+     "label": "Gor Mahia under 2.5 goals",
+     "prob": 0.8921,
+     "adds": 0.75
+    }
+   ],
+   "correlation_effect": 6.1,
+   "stat_line": "Gor Mahia won in 5 of their 5 away games.",
+   "line_history": {
+    "field": null,
+    "publication": {
+     "observed_at": "2026-12-20T15:54:23+00:00",
+     "quote": null,
+     "books": 0,
+     "FT Result": {
+      "books": 1,
+      "probabilities": [
+       0.2804986642920748,
+       0.3205699020480855,
+       0.3989314336598397
+      ]
+     },
+     "Goals Over/Under": {
+      "books": 1,
+      "probabilities": [
+       0.6626506024096386,
+       0.3373493975903614
+      ]
+     }
+    },
+    "settlement": {
+     "observed_at": "2026-12-21T19:55:49+00:00",
+     "quote": null,
+     "books": 0,
+     "FT Result": {
+      "books": 8,
+      "probabilities": [
+       0.28496193724374375,
+       0.3159961517495659,
+       0.3990419110066902
+      ]
+     },
+     "Goals Over/Under": {
+      "books": 3,
+      "probabilities": [
+       0.6236193712829228,
+       0.37638062871707734
+      ]
+     }
+    }
+   }
+  },
+  {
+   "id": "t_8736195_1x2_home",
+   "published_at": "2026-12-20T15:54:23+00:00",
+   "match_id": 8736195,
+   "season_id": 17940,
+   "competition": "Kenya Premier League",
+   "tier": 3,
+   "home": "Tusker",
+   "away": "3K",
+   "kickoff": "2026-12-21T13:00:00+00:00",
+   "kickoff_unix": 1797858000,
+   "market": "1x2",
+   "selection": "home",
+   "line": null,
+   "price": 1.95,
+   "model_prob": 0.4615,
+   "edge": -0.0513,
+   "evidence": "Tusker to win",
+   "status": "settled",
+   "result": "lost",
+   "settled_at": "2026-12-21T19:55:47+00:00",
+   "profit": -1.0,
+   "note": "FT 0-0",
+   "role": "main",
+   "stat_line": "Tusker won in 3 of their 3 home games.",
+   "line_history": {
+    "field": "odds_ft_1",
+    "publication": {
+     "observed_at": "2026-12-20T15:54:23+00:00",
+     "quote": 1.95,
+     "books": 1,
+     "fair_price": 2.166942508710801
+    },
+    "model_before_anchor": 0.4320607999891082,
+    "settlement": {
+     "observed_at": "2026-12-21T19:55:49+00:00",
+     "quote": 1.78,
+     "books": 8,
+     "fair_price": 2.0056514145700937
+    },
+    "quote_clv_pct": 9.550562,
+    "fair_price_clv_pct": 8.041831
+   }
+  },
+  {
+   "id": "t_8736195_bet_builder_builder",
+   "published_at": "2026-12-20T15:54:23+00:00",
+   "match_id": 8736195,
+   "season_id": 17940,
+   "competition": "Kenya Premier League",
+   "tier": 3,
+   "home": "Tusker",
+   "away": "3K",
+   "kickoff": "2026-12-21T13:00:00+00:00",
+   "kickoff_unix": 1797858000,
+   "market": "bet_builder",
+   "selection": [
+    {
+     "market": "1x2",
+     "selection": "home",
+     "line": null
+    },
+    {
+     "market": "btts",
+     "selection": "no",
+     "line": null
+    },
+    {
+     "market": "team_total",
+     "selection": "home_under",
+     "line": 2.5
+    }
+   ],
+   "line": null,
+   "price": 4.11,
+   "model_prob": 0.243,
+   "edge": -0.0003,
+   "evidence": "Tusker to win + Both teams to score: no + Tusker under 2.5 goals",
+   "status": "settled",
+   "result": "lost",
+   "settled_at": "2026-12-21T19:55:47+00:00",
+   "profit": null,
+   "note": "FT 0-0",
+   "price_source": "model_fair",
+   "role": "builder",
+   "naive_prob": 0.2298,
+   "leg_detail": [
+    {
+     "label": "Tusker to win",
+     "prob": 0.4615,
+     "adds": 2.18
+    },
+    {
+     "label": "Both teams to score: no",
+     "prob": 0.5797,
+     "adds": 1.05
+    },
+    {
+     "label": "Tusker under 2.5 goals",
+     "prob": 0.8591,
+     "adds": 0.83
+    }
+   ],
+   "correlation_effect": 5.8,
+   "stat_line": "Tusker won in 3 of their 3 home games.",
+   "line_history": {
+    "field": null,
+    "publication": {
+     "observed_at": "2026-12-20T15:54:23+00:00",
+     "quote": null,
+     "books": 0,
+     "FT Result": {
+      "books": 1,
+      "probabilities": [
+       0.4614797097662453,
+       0.31354893172271014,
+       0.22497135851104458
+      ]
+     },
+     "Goals Over/Under": {
+      "books": 1,
+      "probabilities": [
+       0.645320197044335,
+       0.35467980295566504
+      ]
+     }
+    },
+    "settlement": {
+     "observed_at": "2026-12-21T19:55:49+00:00",
+     "quote": null,
+     "books": 0,
+     "FT Result": {
+      "books": 8,
+      "probabilities": [
+       0.4985911274189924,
+       0.29911281321651567,
+       0.20229605936449185
+      ]
+     },
+     "Goals Over/Under": {
+      "books": 4,
+      "probabilities": [
+       0.6201702685003274,
+       0.3798297314996726
+      ]
+     }
+    }
+   }
+  },
+  {
+   "id": "t_8736197_1x2_home",
+   "published_at": "2026-12-20T15:54:23+00:00",
+   "match_id": 8736197,
+   "season_id": 17940,
+   "competition": "Kenya Premier League",
+   "tier": 3,
+   "home": "TransMara Sugar",
+   "away": "Murang'a SEAL",
+   "kickoff": "2026-12-21T12:00:00+00:00",
+   "kickoff_unix": 1797854400,
+   "market": "1x2",
+   "selection": "home",
+   "line": null,
+   "price": 2.15,
+   "model_prob": 0.4166,
+   "edge": -0.0485,
+   "evidence": "TransMara Sugar to win",
+   "status": "settled",
+   "result": "lost",
+   "settled_at": "2026-12-21T15:28:31+00:00",
+   "profit": -1.0,
+   "note": "FT 0-1",
+   "role": "main",
+   "stat_line": "Murang'a SEAL lost in 4 of their 6 away games.",
+   "line_history": {
+    "field": "odds_ft_1",
+    "publication": {
+     "observed_at": "2026-12-20T15:54:23+00:00",
+     "quote": 2.15,
+     "books": 1,
+     "fair_price": 2.4006440713757784
+    },
+    "model_before_anchor": 0.3809644210775377,
+    "settlement": {
+     "observed_at": "2026-12-21T15:28:33+00:00",
+     "quote": 2.3,
+     "books": 10,
+     "fair_price": 2.6442403465996933
+    },
+    "quote_clv_pct": -6.521739,
+    "fair_price_clv_pct": -9.212335
+   }
+  },
+  {
+   "id": "t_8736197_bet_builder_builder",
+   "published_at": "2026-12-20T15:54:23+00:00",
+   "match_id": 8736197,
+   "season_id": 17940,
+   "competition": "Kenya Premier League",
+   "tier": 3,
+   "home": "TransMara Sugar",
+   "away": "Murang'a SEAL",
+   "kickoff": "2026-12-21T12:00:00+00:00",
+   "kickoff_unix": 1797854400,
+   "market": "bet_builder",
+   "selection": [
+    {
+     "market": "1x2",
+     "selection": "home",
+     "line": null
+    },
+    {
+     "market": "btts",
+     "selection": "no",
+     "line": null
+    },
+    {
+     "market": "team_total",
+     "selection": "home_under",
+     "line": 2.5
+    }
+   ],
+   "line": null,
+   "price": 4.49,
+   "model_prob": 0.2225,
+   "edge": -0.0002,
+   "evidence": "TransMara Sugar to win + Both teams to score: no + TransMara Sugar under 2.5 goals",
+   "status": "settled",
+   "result": "lost",
+   "settled_at": "2026-12-21T15:28:31+00:00",
+   "profit": null,
+   "note": "FT 0-1",
+   "price_source": "model_fair",
+   "role": "builder",
+   "naive_prob": 0.2095,
+   "leg_detail": [
+    {
+     "label": "TransMara Sugar to win",
+     "prob": 0.4166,
+     "adds": 2.58
+    },
+    {
+     "label": "Both teams to score: no",
+     "prob": 0.5719,
+     "adds": 1.18
+    },
+    {
+     "label": "TransMara Sugar under 2.5 goals",
+     "prob": 0.8794,
+     "adds": 0.8
+    }
+   ],
+   "correlation_effect": 6.2,
+   "stat_line": "Murang'a SEAL lost in 4 of their 6 away games.",
+   "line_history": {
+    "field": null,
+    "publication": {
+     "observed_at": "2026-12-20T15:54:23+00:00",
+     "quote": null,
+     "books": 0,
+     "FT Result": {
+      "books": 1,
+      "probabilities": [
+       0.41655487871924,
+       0.3120533063576188,
+       0.27139181492314124
+      ]
+     },
+     "Goals Over/Under": {
+      "books": 1,
+      "probabilities": [
+       0.645320197044335,
+       0.35467980295566504
+      ]
+     }
+    },
+    "settlement": {
+     "observed_at": "2026-12-21T15:28:33+00:00",
+     "quote": null,
+     "books": 0,
+     "FT Result": {
+      "books": 10,
+      "probabilities": [
+       0.3781804484172286,
+       0.32258586344119317,
+       0.29923368814157825
+      ]
+     },
+     "Goals Over/Under": {
+      "books": 3,
+      "probabilities": [
+       0.6296943231441048,
+       0.37030567685589516
+      ]
+     }
+    }
+   }
+  },
+  {
+   "id": "t_8736198_1x2_home",
+   "published_at": "2026-12-20T15:54:23+00:00",
+   "match_id": 8736198,
+   "season_id": 17940,
+   "competition": "Kenya Premier League",
+   "tier": 3,
+   "home": "Migori Youth FC",
+   "away": "Bandari",
+   "kickoff": "2026-12-21T11:00:00+00:00",
+   "kickoff_unix": 1797850800,
+   "market": "1x2",
+   "selection": "home",
+   "line": null,
+   "price": 2.05,
+   "model_prob": 0.4377,
+   "edge": -0.0501,
+   "evidence": "Migori Youth FC to win",
+   "status": "settled",
+   "result": "won",
+   "settled_at": "2026-12-21T15:28:31+00:00",
+   "profit": 1.05,
+   "note": "FT 2-1",
+   "role": "main",
+   "stat_line": "Bandari lost in 4 of their 6 away games.",
+   "line_history": {
+    "field": "odds_ft_1",
+    "publication": {
+     "observed_at": "2026-12-20T15:54:23+00:00",
+     "quote": 2.05,
+     "books": 0
+    },
+    "model_before_anchor": 0.35711364052367234,
+    "settlement": {
+     "observed_at": "2026-12-21T15:28:33+00:00",
+     "quote": 1.97,
+     "books": 10,
+     "fair_price": 2.1787353891778807
+    },
+    "quote_clv_pct": 4.060914
+   }
+  },
+  {
+   "id": "t_8736198_bet_builder_builder",
+   "published_at": "2026-12-20T15:54:23+00:00",
+   "match_id": 8736198,
+   "season_id": 17940,
+   "competition": "Kenya Premier League",
+   "tier": 3,
+   "home": "Migori Youth FC",
+   "away": "Bandari",
+   "kickoff": "2026-12-21T11:00:00+00:00",
+   "kickoff_unix": 1797850800,
+   "market": "bet_builder",
+   "selection": [
+    {
+     "market": "1x2",
+     "selection": "home",
+     "line": null
+    },
+    {
+     "market": "btts",
+     "selection": "no",
+     "line": null
+    },
+    {
+     "market": "team_total",
+     "selection": "home_under",
+     "line": 2.5
+    }
+   ],
+   "line": null,
+   "price": 3.22,
+   "model_prob": 0.3104,
+   "edge": -0.0002,
+   "evidence": "Migori Youth FC to win + Both teams to score: no + Migori Youth FC under 2.5 goals",
+   "status": "settled",
+   "result": "lost",
+   "settled_at": "2026-12-21T15:28:31+00:00",
+   "profit": null,
+   "note": "FT 2-1",
+   "price_source": "model_fair",
+   "role": "builder",
+   "naive_prob": 0.2995,
+   "leg_detail": [
+    {
+     "label": "Migori Youth FC to win",
+     "prob": 0.4377,
+     "adds": 1.79
+    },
+    {
+     "label": "Both teams to score: no",
+     "prob": 0.7367,
+     "adds": 0.5
+    },
+    {
+     "label": "Migori Youth FC under 2.5 goals",
+     "prob": 0.9288,
+     "adds": 0.36
+    }
+   ],
+   "correlation_effect": 3.7,
+   "stat_line": "Bandari lost in 4 of their 6 away games.",
+   "line_history": {
+    "field": null,
+    "publication": {
+     "observed_at": "2026-12-20T15:54:23+00:00",
+     "quote": null,
+     "books": 0
+    },
+    "settlement": {
+     "observed_at": "2026-12-21T15:28:33+00:00",
+     "quote": null,
+     "books": 0,
+     "FT Result": {
+      "books": 10,
+      "probabilities": [
+       0.4589818501903243,
+       0.3250069500247583,
+       0.21601119978491742
+      ]
+     },
+     "Goals Over/Under": {
+      "books": 2,
+      "probabilities": [
+       0.6902761104441777,
+       0.30972388955582236
+      ]
+     }
+    }
+   }
+  },
+  {
+   "id": "t_8736200_1x2_away",
+   "published_at": "2026-12-20T15:54:23+00:00",
+   "match_id": 8736200,
+   "season_id": 17940,
+   "competition": "Kenya Premier League",
+   "tier": 3,
+   "home": "Ulinzi Stars",
+   "away": "APS Bomet",
+   "kickoff": "2026-12-21T10:00:00+00:00",
+   "kickoff_unix": 1797847200,
+   "market": "1x2",
+   "selection": "away",
+   "line": null,
+   "price": 2.2,
+   "model_prob": 0.4078,
+   "edge": -0.0467,
+   "evidence": "APS Bomet to win",
+   "status": "settled",
+   "result": "lost",
+   "settled_at": "2026-12-21T15:28:31+00:00",
+   "profit": -1.0,
+   "note": "FT 3-1",
+   "role": "main",
+   "stat_line": null,
+   "line_history": {
+    "field": "odds_ft_2",
+    "publication": {
+     "observed_at": "2026-12-20T15:54:23+00:00",
+     "quote": 2.2,
+     "books": 1,
+     "fair_price": 2.4523809523809526
+    },
+    "model_before_anchor": 0.4253072488188079,
+    "settlement": {
+     "observed_at": "2026-12-21T15:28:34+00:00",
+     "quote": 2.02,
+     "books": 10,
+     "fair_price": 2.2986087520451783
+    },
+    "quote_clv_pct": 8.910891,
+    "fair_price_clv_pct": 6.689794
+   }
+  },
+  {
+   "id": "t_8736200_bet_builder_builder",
+   "published_at": "2026-12-20T15:54:23+00:00",
+   "match_id": 8736200,
+   "season_id": 17940,
+   "competition": "Kenya Premier League",
+   "tier": 3,
+   "home": "Ulinzi Stars",
+   "away": "APS Bomet",
+   "kickoff": "2026-12-21T10:00:00+00:00",
+   "kickoff_unix": 1797847200,
+   "market": "bet_builder",
+   "selection": [
+    {
+     "market": "1x2",
+     "selection": "away",
+     "line": null
+    },
+    {
+     "market": "btts",
+     "selection": "no",
+     "line": null
+    },
+    {
+     "market": "team_total",
+     "selection": "away_under",
+     "line": 2.5
+    }
+   ],
+   "line": null,
+   "price": 4.45,
+   "model_prob": 0.2247,
+   "edge": -0.0,
+   "evidence": "APS Bomet to win + Both teams to score: no + APS Bomet under 2.5 goals",
+   "status": "settled",
+   "result": "lost",
+   "settled_at": "2026-12-21T15:28:31+00:00",
+   "profit": null,
+   "note": "FT 3-1",
+   "price_source": "model_fair",
+   "role": "builder",
+   "naive_prob": 0.2118,
+   "leg_detail": [
+    {
+     "label": "APS Bomet to win",
+     "prob": 0.4078,
+     "adds": 2.59
+    },
+    {
+     "label": "Both teams to score: no",
+     "prob": 0.5845,
+     "adds": 1.14
+    },
+    {
+     "label": "APS Bomet under 2.5 goals",
+     "prob": 0.8886,
+     "adds": 0.75
+    }
+   ],
+   "correlation_effect": 6.1,
+   "stat_line": "At least one side failed to score in 4 of Ulinzi Stars's 6 home games. At least one side failed to score in 4 of APS Bomet's 6 away games.",
+   "line_history": {
+    "field": null,
+    "publication": {
+     "observed_at": "2026-12-20T15:54:23+00:00",
+     "quote": null,
+     "books": 0,
+     "FT Result": {
+      "books": 1,
+      "probabilities": [
+       0.27184466019417475,
+       0.3203883495145631,
+       0.4077669902912621
+      ]
+     },
+     "Goals Over/Under": {
+      "books": 1,
+      "probabilities": [
+       0.6626506024096386,
+       0.3373493975903614
+      ]
+     }
+    },
+    "settlement": {
+     "observed_at": "2026-12-21T15:28:34+00:00",
+     "quote": null,
+     "books": 0,
+     "FT Result": {
+      "books": 10,
+      "probabilities": [
+       0.2529393533507715,
+       0.31201488294096213,
+       0.4350457637082665
+      ]
+     },
+     "Goals Over/Under": {
+      "books": 4,
+      "probabilities": [
+       0.6641791044776119,
+       0.3358208955223881
+      ]
+     }
+    }
+   }
+  },
+  {
+   "id": "t_8579434_1x2_home",
+   "published_at": "2026-12-20T15:54:27+00:00",
+   "match_id": 8579434,
+   "season_id": 17247,
+   "competition": "Romania Liga I",
+   "tier": 3,
+   "home": "CS U Craiova",
+   "away": "Oţelul Galaţi",
+   "kickoff": "2026-12-21T18:00:00+00:00",
+   "kickoff_unix": 1797876000,
+   "market": "1x2",
+   "selection": "home",
+   "line": null,
+   "price": 1.29,
+   "model_prob": 0.7138,
+   "edge": -0.0614,
+   "evidence": "CS U Craiova to win",
+   "status": "settled",
+   "result": "won",
+   "settled_at": "2026-12-21T23:03:38+00:00",
+   "profit": 0.29,
+   "note": "FT 6-0",
+   "role": "banker",
+   "stat_line": "CS U Craiova won in 8 of their 9 home games. Oţelul Galaţi lost in 6 of their 9 away games.",
+   "line_history": {
+    "field": "odds_ft_1",
+    "publication": {
+     "observed_at": "2026-12-20T15:54:27+00:00",
+     "quote": 1.29,
+     "books": 13,
+     "fair_price": 1.4009626956145034
+    },
+    "model_before_anchor": 0.8160056295613191,
+    "settlement": {
+     "observed_at": "2026-12-21T23:03:40+00:00",
+     "quote": 1.18,
+     "books": 14,
+     "fair_price": 1.3302829920528747
+    },
+    "quote_clv_pct": 9.322034,
+    "fair_price_clv_pct": 5.313133
+   }
+  },
+  {
+   "id": "t_8736119_goals_1p5_over",
+   "published_at": "2026-12-20T20:22:17+00:00",
+   "match_id": 8736119,
+   "season_id": 17940,
+   "competition": "Kenya Premier League",
+   "tier": 3,
+   "home": "Shabana",
+   "away": "KCB",
+   "kickoff": "2026-12-21T11:00:00+00:00",
+   "kickoff_unix": 1797850800,
+   "market": "goals",
+   "selection": "over",
+   "line": 1.5,
+   "price": 1.54,
+   "model_prob": 0.6331,
+   "edge": -0.0163,
+   "evidence": "Over 1.5 goals",
+   "status": "settled",
+   "result": "lost",
+   "settled_at": "2026-12-21T15:28:31+00:00",
+   "profit": -1.0,
+   "note": "FT 0-1",
+   "role": "main",
+   "stat_line": "There were over 1.5 goals in 4 of KCB's 6 away games.",
+   "line_history": {
+    "field": "odds_ft_over15",
+    "publication": {
+     "observed_at": "2026-12-20T20:22:17+00:00",
+     "quote": 1.54,
+     "books": 0
+    },
+    "model_before_anchor": 0.6803098658449751,
+    "settlement": {
+     "observed_at": "2026-12-21T15:28:33+00:00",
+     "quote": 1.57,
+     "books": 2,
+     "fair_price": 1.6844547563805103
+    },
+    "quote_clv_pct": -1.910828
+   }
+  },
+  {
+   "id": "t_8736191_goals_1p5_over",
+   "published_at": "2026-12-20T20:22:17+00:00",
+   "match_id": 8736191,
+   "season_id": 17940,
+   "competition": "Kenya Premier League",
+   "tier": 3,
+   "home": "Police",
+   "away": "Gor Mahia",
+   "kickoff": "2026-12-21T13:00:00+00:00",
+   "kickoff_unix": 1797858000,
+   "market": "goals",
+   "selection": "over",
+   "line": 1.5,
+   "price": 1.57,
+   "model_prob": 0.6176,
+   "edge": -0.0193,
+   "evidence": "Over 1.5 goals",
+   "status": "settled",
+   "result": "won",
+   "settled_at": "2026-12-21T19:55:47+00:00",
+   "profit": 0.57,
+   "note": "FT 2-2",
+   "role": "main",
+   "stat_line": "There were over 1.5 goals in 5 of Police's 6 home games.",
+   "line_history": {
+    "field": "odds_ft_over15",
+    "publication": {
+     "observed_at": "2026-12-20T20:22:17+00:00",
+     "quote": 1.57,
+     "books": 0
+    },
+    "model_before_anchor": 0.67196421530164,
+    "settlement": {
+     "observed_at": "2026-12-21T19:55:49+00:00",
+     "quote": 1.43,
+     "books": 2,
+     "fair_price": 1.5734126984126984
+    },
+    "quote_clv_pct": 9.79021
+   }
+  },
+  {
+   "id": "t_8736195_goals_1p5_over",
+   "published_at": "2026-12-20T20:22:18+00:00",
+   "match_id": 8736195,
+   "season_id": 17940,
+   "competition": "Kenya Premier League",
+   "tier": 3,
+   "home": "Tusker",
+   "away": "3K",
+   "kickoff": "2026-12-21T13:00:00+00:00",
+   "kickoff_unix": 1797858000,
+   "market": "goals",
+   "selection": "over",
+   "line": 1.5,
+   "price": 1.53,
+   "model_prob": 0.6376,
+   "edge": -0.016,
+   "evidence": "Over 1.5 goals",
+   "status": "settled",
+   "result": "lost",
+   "settled_at": "2026-12-21T19:55:47+00:00",
+   "profit": -1.0,
+   "note": "FT 0-0",
+   "role": "main",
+   "stat_line": "There were over 1.5 goals in 3 of Tusker's 3 home games. There were over 1.5 goals in 5 of 3K's 6 away games.",
+   "line_history": {
+    "field": "odds_ft_over15",
+    "publication": {
+     "observed_at": "2026-12-20T20:22:18+00:00",
+     "quote": 1.53,
+     "books": 0
+    },
+    "model_before_anchor": 0.6823264236934486,
+    "settlement": {
+     "observed_at": "2026-12-21T19:55:49+00:00",
+     "quote": 1.48,
+     "books": 3,
+     "fair_price": 1.624460431654676
+    },
+    "quote_clv_pct": 3.378378
+   }
+  },
+  {
+   "id": "t_8736197_goals_1p5_over",
+   "published_at": "2026-12-20T20:22:18+00:00",
+   "match_id": 8736197,
+   "season_id": 17940,
+   "competition": "Kenya Premier League",
+   "tier": 3,
+   "home": "TransMara Sugar",
+   "away": "Murang'a SEAL",
+   "kickoff": "2026-12-21T12:00:00+00:00",
+   "kickoff_unix": 1797854400,
+   "market": "goals",
+   "selection": "over",
+   "line": 1.5,
+   "price": 1.54,
+   "model_prob": 0.6334,
+   "edge": -0.016,
+   "evidence": "Over 1.5 goals",
+   "status": "settled",
+   "result": "lost",
+   "settled_at": "2026-12-21T15:28:31+00:00",
+   "profit": -1.0,
+   "note": "FT 0-1",
+   "role": "main",
+   "stat_line": "There were over 1.5 goals in 5 of Murang'a SEAL's 6 away games.",
+   "line_history": {
+    "field": "odds_ft_over15",
+    "publication": {
+     "observed_at": "2026-12-20T20:22:18+00:00",
+     "quote": 1.54,
+     "books": 0
+    },
+    "model_before_anchor": 0.8075718996271738,
+    "settlement": {
+     "observed_at": "2026-12-21T15:28:33+00:00",
+     "quote": 1.55,
+     "books": 2,
+     "fair_price": 1.6613636363636364
+    },
+    "quote_clv_pct": -0.645161
+   }
+  },
+  {
+   "id": "t_8736198_goals_1p5_over",
+   "published_at": "2026-12-20T20:22:18+00:00",
+   "match_id": 8736198,
+   "season_id": 17940,
+   "competition": "Kenya Premier League",
+   "tier": 3,
+   "home": "Migori Youth FC",
+   "away": "Bandari",
+   "kickoff": "2026-12-21T11:00:00+00:00",
+   "kickoff_unix": 1797850800,
+   "market": "goals",
+   "selection": "over",
+   "line": 1.5,
+   "price": 1.68,
+   "model_prob": 0.5763,
+   "edge": -0.0189,
+   "evidence": "Over 1.5 goals",
+   "status": "settled",
+   "result": "won",
+   "settled_at": "2026-12-21T15:28:31+00:00",
+   "profit": 0.68,
+   "note": "FT 2-1",
+   "role": "main",
+   "stat_line": "There were over 1.5 goals in 4 of Migori Youth FC's 6 home games.",
+   "line_history": {
+    "field": "odds_ft_over15",
+    "publication": {
+     "observed_at": "2026-12-20T20:22:18+00:00",
+     "quote": 1.68,
+     "books": 0
+    },
+    "model_before_anchor": 0.47244722183429533,
+    "settlement": {
+     "observed_at": "2026-12-21T15:28:33+00:00",
+     "quote": 1.65,
+     "books": 1,
+     "fair_price": 1.8611111111111116
+    },
+    "quote_clv_pct": 1.818182
+   }
+  },
+  {
+   "id": "t_8736200_goals_1p5_over",
+   "published_at": "2026-12-20T20:22:18+00:00",
+   "match_id": 8736200,
+   "season_id": 17940,
+   "competition": "Kenya Premier League",
+   "tier": 3,
+   "home": "Ulinzi Stars",
+   "away": "APS Bomet",
+   "kickoff": "2026-12-21T10:00:00+00:00",
+   "kickoff_unix": 1797847200,
+   "market": "goals",
+   "selection": "over",
+   "line": 1.5,
+   "price": 1.57,
+   "model_prob": 0.6179,
+   "edge": -0.019,
+   "evidence": "Over 1.5 goals",
+   "status": "settled",
+   "result": "won",
+   "settled_at": "2026-12-21T15:28:31+00:00",
+   "profit": 0.57,
+   "note": "FT 3-1",
+   "role": "main",
+   "stat_line": "There were over 1.5 goals in 4 of Ulinzi Stars's 6 home games.",
+   "line_history": {
+    "field": "odds_ft_over15",
+    "publication": {
+     "observed_at": "2026-12-20T20:22:18+00:00",
+     "quote": 1.57,
+     "books": 0
+    },
+    "model_before_anchor": 0.5912610084217231,
+    "settlement": {
+     "observed_at": "2026-12-21T15:28:34+00:00",
+     "quote": 1.58,
+     "books": 3,
+     "fair_price": 1.7436305732484079
+    },
+    "quote_clv_pct": -0.632911
+   }
+  },
+  {
+   "id": "t_8663160_1x2_home",
+   "published_at": "2026-12-20T20:22:21+00:00",
+   "match_id": 8663160,
+   "season_id": 17661,
+   "competition": "Nigeria Premier League",
+   "tier": 3,
+   "home": "Ranchers Bees",
+   "away": "Kun Khalifat",
+   "kickoff": "2026-12-21T15:00:00+00:00",
+   "kickoff_unix": 1797865200,
+   "market": "1x2",
+   "selection": "home",
+   "line": null,
+   "price": 1.54,
+   "model_prob": 0.5857,
+   "edge": -0.0637,
+   "evidence": "Ranchers Bees to win",
+   "status": "settled",
+   "result": "won",
+   "settled_at": "2026-12-21T19:55:47+00:00",
+   "profit": 0.54,
+   "note": "FT 4-1",
+   "role": "main",
+   "stat_line": "Ranchers Bees won in 5 of their 8 home games. Kun Khalifat lost in 5 of their 8 away games.",
+   "line_history": {
+    "field": "odds_ft_1",
+    "publication": {
+     "observed_at": "2026-12-20T20:22:21+00:00",
+     "quote": 1.54,
+     "books": 0
+    },
+    "model_before_anchor": 0.4800226469239388,
+    "settlement": {
+     "observed_at": "2026-12-21T19:55:49+00:00",
+     "quote": 1.41,
+     "books": 7,
+     "fair_price": 1.5883109541266311
+    },
+    "quote_clv_pct": 9.219858
+   }
+  },
+  {
+   "id": "t_8663160_bet_builder_builder",
+   "published_at": "2026-12-20T20:22:21+00:00",
+   "match_id": 8663160,
+   "season_id": 17661,
+   "competition": "Nigeria Premier League",
+   "tier": 3,
+   "home": "Ranchers Bees",
+   "away": "Kun Khalifat",
+   "kickoff": "2026-12-21T15:00:00+00:00",
+   "kickoff_unix": 1797865200,
+   "market": "bet_builder",
+   "selection": [
+    {
+     "market": "1x2",
+     "selection": "home",
+     "line": null
+    },
+    {
+     "market": "btts",
+     "selection": "no",
+     "line": null
+    },
+    {
+     "market": "goals",
+     "selection": "under",
+     "line": 3.5
+    }
+   ],
+   "line": null,
+   "price": 3.68,
+   "model_prob": 0.272,
+   "edge": 0.0003,
+   "evidence": "Ranchers Bees to win + Both teams to score: no + Under 3.5 goals",
+   "status": "settled",
+   "result": "lost",
+   "settled_at": "2026-12-21T19:55:47+00:00",
+   "profit": null,
+   "note": "FT 4-1",
+   "price_source": "model_fair",
+   "role": "builder",
+   "naive_prob": 0.1885,
+   "leg_detail": [
+    {
+     "label": "Ranchers Bees to win",
+     "prob": 0.5857,
+     "adds": 1.3
+    },
+    {
+     "label": "Both teams to score: no",
+     "prob": 0.4709,
+     "adds": 0.98
+    },
+    {
+     "label": "Under 3.5 goals",
+     "prob": 0.6836,
+     "adds": 0.55
+    }
+   ],
+   "correlation_effect": 44.3,
+   "stat_line": "There were under 3.5 goals in 7 of Ranchers Bees's 8 home games. There were under 3.5 goals in 6 of Kun Khalifat's 8 away games.",
+   "line_history": {
+    "field": null,
+    "publication": {
+     "observed_at": "2026-12-20T20:22:21+00:00",
+     "quote": null,
+     "books": 0
+    },
+    "settlement": {
+     "observed_at": "2026-12-21T19:55:49+00:00",
+     "quote": null,
+     "books": 0,
+     "FT Result": {
+      "books": 7,
+      "probabilities": [
+       0.6295996368984766,
+       0.22794665152703844,
+       0.14245371157448494
+      ]
+     },
+     "Goals Over/Under": {
+      "books": 1,
+      "probabilities": [
+       0.46052631578947373,
+       0.5394736842105263
+      ]
+     }
+    }
+   }
+  },
+  {
+   "id": "t_8557789_btts_yes",
+   "published_at": "2026-12-21T01:39:08+00:00",
+   "match_id": 8557789,
+   "season_id": 17146,
+   "competition": "England Premier League",
+   "tier": 1,
+   "home": "Chelsea",
+   "away": "Aston Villa",
+   "kickoff": "2026-12-21T20:00:00+00:00",
+   "kickoff_unix": 1797883200,
+   "market": "btts",
+   "selection": "yes",
+   "line": null,
+   "price": 1.45,
+   "model_prob": 0.6376,
+   "edge": -0.0521,
+   "evidence": "Both teams to score",
+   "status": "settled",
+   "result": "lost",
+   "settled_at": "2026-12-21T23:03:38+00:00",
+   "profit": -1.0,
+   "note": "FT 0-2",
+   "role": "banker",
+   "stat_line": "Both teams scored in 5 of Chelsea's 8 home games.",
+   "line_history": {
+    "field": "odds_btts_yes",
+    "publication": {
+     "observed_at": "2026-12-21T01:39:08+00:00",
+     "quote": 1.45,
+     "books": 5,
+     "fair_price": 1.555470543228768
+    },
+    "model_before_anchor": 0.7237880588292989,
+    "settlement": {
+     "observed_at": "2026-12-21T23:03:39+00:00",
+     "quote": 1.44,
+     "books": 5,
+     "fair_price": 1.5773762765121757
+    },
+    "quote_clv_pct": 0.694444,
+    "fair_price_clv_pct": -1.388745
+   }
+  },
+  {
+   "id": "t_8736874_goals_2p5_over",
+   "published_at": "2026-12-21T01:39:19+00:00",
+   "match_id": 8736874,
+   "season_id": 18011,
+   "competition": "Cameroon Elite One",
+   "tier": 3,
+   "home": "Aigle Royal de Moungo",
+   "away": "Dynamo de Douala",
+   "kickoff": "2026-12-21T14:30:00+00:00",
+   "kickoff_unix": 1797863400,
+   "market": "goals",
+   "selection": "over",
+   "line": 2.5,
+   "price": 1.7,
+   "model_prob": 0.5526,
+   "edge": -0.0356,
+   "evidence": "Over 2.5 goals",
+   "status": "settled",
+   "result": "won",
+   "settled_at": "2026-12-21T19:55:47+00:00",
+   "profit": 0.7,
+   "note": "FT 0-5",
+   "role": "main",
+   "stat_line": null,
+   "line_history": {
+    "field": "odds_ft_over25",
+    "publication": {
+     "observed_at": "2026-12-21T01:39:19+00:00",
+     "quote": 1.7,
+     "books": 1,
+     "fair_price": 1.8095238095238093
+    },
+    "model_before_anchor": 0.5345092307600972,
+    "settlement": {
+     "observed_at": "2026-12-21T19:55:49+00:00",
+     "quote": 1.61,
+     "books": 1,
+     "fair_price": 1.7155555555555557
+    },
+    "quote_clv_pct": 5.590062,
+    "fair_price_clv_pct": 5.477424
+   }
+  },
+  {
+   "id": "t_8718279_btts_no",
+   "published_at": "2026-12-21T01:39:21+00:00",
+   "match_id": 8718279,
+   "season_id": 17951,
+   "competition": "Ethiopia Premier League",
+   "tier": 3,
+   "home": "Negele Arsi Ketema",
+   "away": "Welwalo Adigrat Uni",
+   "kickoff": "2026-12-21T13:00:00+00:00",
+   "kickoff_unix": 1797858000,
+   "market": "btts",
+   "selection": "no",
+   "line": null,
+   "price": 1.53,
+   "model_prob": 0.6154,
+   "edge": -0.0382,
+   "evidence": "Both teams to score: no",
+   "status": "settled",
+   "result": "won",
+   "settled_at": "2026-12-21T19:55:47+00:00",
+   "profit": 0.53,
+   "note": "FT 2-0",
+   "role": "main",
+   "stat_line": "At least one side failed to score in 3 of Negele Arsi Ketema's 5 home games.",
+   "line_history": {
+    "field": "odds_btts_no",
+    "publication": {
+     "observed_at": "2026-12-21T01:39:21+00:00",
+     "quote": 1.53,
+     "books": 3,
+     "fair_price": 1.6187845303867403
+    },
+    "model_before_anchor": 0.6372883006665178,
+    "settlement": {
+     "observed_at": "2026-12-21T19:55:49+00:00",
+     "quote": 1.4,
+     "books": 3,
+     "fair_price": 1.566233766233766
+    },
+    "quote_clv_pct": 9.285714,
+    "fair_price_clv_pct": 3.355231
+   }
+  },
+  {
+   "id": "t_8574345_goals_4p5_under",
+   "published_at": "2026-12-21T12:25:17+00:00",
+   "match_id": 8574345,
+   "season_id": 17217,
+   "competition": "Portugal Liga NOS",
+   "tier": 1,
+   "home": "Rio Ave FC",
+   "away": "Benfica",
+   "kickoff": "2026-12-21T18:45:00+00:00",
+   "kickoff_unix": 1797878700,
+   "market": "goals",
+   "selection": "under",
+   "line": 4.5,
+   "price": 1.55,
+   "model_prob": 0.6586,
+   "edge": 0.0134,
+   "evidence": "Under 4.5 goals",
+   "status": "settled",
+   "result": "lost",
+   "settled_at": "2026-12-21T23:03:38+00:00",
+   "profit": -1.0,
+   "note": "FT 2-5",
+   "role": "main",
+   "stat_line": null,
+   "line_history": {
+    "field": "odds_ft_under45",
+    "publication": {
+     "observed_at": "2026-12-21T12:25:17+00:00",
+     "quote": 1.55,
+     "books": 2,
+     "fair_price": 1.5646387832699622
+    },
+    "model_before_anchor": 0.6977989816112115,
+    "settlement": {
+     "observed_at": "2026-12-21T23:03:39+00:00",
+     "quote": 1.55,
+     "books": 3,
+     "fair_price": 1.686246418338109
+    },
+    "quote_clv_pct": 0.0,
+    "fair_price_clv_pct": -7.211736
+   }
+  },
+  {
+   "id": "t_8570412_goals_3p5_under",
+   "published_at": "2026-12-21T12:25:20+00:00",
+   "match_id": 8570412,
+   "season_id": 17199,
+   "competition": "Spain La Liga",
+   "tier": 1,
+   "home": "Athletic Club Bilbao",
+   "away": "Real Betis",
+   "kickoff": "2026-12-21T20:00:00+00:00",
+   "kickoff_unix": 1797883200,
+   "market": "goals",
+   "selection": "under",
+   "line": 3.5,
+   "price": 1.56,
+   "model_prob": 0.6586,
+   "edge": 0.0176,
+   "evidence": "Under 3.5 goals",
+   "status": "settled",
+   "result": "won",
+   "settled_at": "2026-12-21T23:03:38+00:00",
+   "profit": 0.56,
+   "note": "FT 2-1",
+   "role": "main",
+   "stat_line": "There were under 3.5 goals in 6 of Athletic Club Bilbao's 8 home games. There were under 3.5 goals in 6 of Real Betis's 8 away games.",
+   "line_history": {
+    "field": "odds_ft_under35",
+    "publication": {
+     "observed_at": "2026-12-21T12:25:20+00:00",
+     "quote": 1.56,
+     "books": 3,
+     "fair_price": 1.5527638190954771
+    },
+    "model_before_anchor": 0.6966172001854269,
+    "settlement": {
+     "observed_at": "2026-12-21T23:03:39+00:00",
+     "quote": 1.67,
+     "books": 1,
+     "fair_price": 1.5830115830115827
+    },
+    "quote_clv_pct": -6.586826,
+    "fair_price_clv_pct": -1.910773
+   }
+  },
+  {
+   "id": "t_8620543_goals_3p5_over",
+   "published_at": "2026-12-21T12:25:22+00:00",
+   "match_id": 8620543,
+   "season_id": 17426,
+   "competition": "Saudi Arabia Professional League",
+   "tier": 2,
+   "home": "Al Riyadh",
+   "away": "Al Hilal",
+   "kickoff": "2026-12-21T14:45:00+00:00",
+   "kickoff_unix": 1797864300,
+   "market": "goals",
+   "selection": "over",
+   "line": 3.5,
+   "price": 1.87,
+   "model_prob": 0.5117,
+   "edge": -0.0231,
+   "evidence": "Over 3.5 goals",
+   "status": "settled",
+   "result": "won",
+   "settled_at": "2026-12-21T19:55:47+00:00",
+   "profit": 0.87,
+   "note": "FT 0-4",
+   "role": "main",
+   "stat_line": "There were over 3.5 goals in 5 of Al Hilal's 7 away games.",
+   "line_history": {
+    "field": "odds_ft_over35",
+    "publication": {
+     "observed_at": "2026-12-21T12:25:22+00:00",
+     "quote": 1.87,
+     "books": 3,
+     "fair_price": 1.9251700680272112
+    },
+    "model_before_anchor": 0.4388270702429691,
+    "settlement": {
+     "observed_at": "2026-12-21T19:55:49+00:00",
+     "quote": 2.03,
+     "books": 4,
+     "fair_price": 2.0933147632311977
+    },
+    "quote_clv_pct": -7.881773,
+    "fair_price_clv_pct": -8.032461
+   }
+  },
+  {
+   "id": "t_8620643_goals_2p5_over",
+   "published_at": "2026-12-21T12:25:23+00:00",
+   "match_id": 8620643,
+   "season_id": 17426,
+   "competition": "Saudi Arabia Professional League",
+   "tier": 2,
+   "home": "Al Ittihad",
+   "away": "Al Shabab",
+   "kickoff": "2026-12-21T17:00:00+00:00",
+   "kickoff_unix": 1797872400,
+   "market": "goals",
+   "selection": "over",
+   "line": 2.5,
+   "price": 1.53,
+   "model_prob": 0.6441,
+   "edge": -0.0095,
+   "evidence": "Over 2.5 goals",
+   "status": "settled",
+   "result": "won",
+   "settled_at": "2026-12-21T19:55:47+00:00",
+   "profit": 0.53,
+   "note": "FT 4-4",
+   "role": "main",
+   "stat_line": null,
+   "line_history": {
+    "field": "odds_ft_over25",
+    "publication": {
+     "observed_at": "2026-12-21T12:25:23+00:00",
+     "quote": 1.53,
+     "books": 5,
+     "fair_price": 1.5525321239606955
+    },
+    "model_before_anchor": 0.48074075390080706,
+    "settlement": {
+     "observed_at": "2026-12-21T19:55:49+00:00",
+     "quote": 1.46,
+     "books": 4,
+     "fair_price": 1.524289642529789
+    },
+    "quote_clv_pct": 4.794521,
+    "fair_price_clv_pct": 1.852829
+   }
+  },
+  {
+   "id": "t_8718243_btts_no",
+   "published_at": "2026-12-21T12:25:29+00:00",
+   "match_id": 8718243,
+   "season_id": 17951,
+   "competition": "Ethiopia Premier League",
+   "tier": 3,
+   "home": "Ethiopia Nigd Bank",
+   "away": "Hadiya Hosaena",
+   "kickoff": "2026-12-21T12:30:00+00:00",
+   "kickoff_unix": 1797856200,
+   "market": "btts",
+   "selection": "no",
+   "line": null,
+   "price": 1.5,
+   "model_prob": 0.6176,
+   "edge": -0.0491,
+   "evidence": "Both teams to score: no",
+   "status": "settled",
+   "result": "won",
+   "settled_at": "2026-12-21T15:28:31+00:00",
+   "profit": 0.5,
+   "note": "FT 0-0",
+   "role": "main",
+   "stat_line": "At least one side failed to score in 3 of Hadiya Hosaena's 5 away games.",
+   "line_history": {
+    "field": "odds_btts_no",
+    "publication": {
+     "observed_at": "2026-12-21T12:25:29+00:00",
+     "quote": 1.5,
+     "books": 3,
+     "fair_price": 1.6304044630404464
+    },
+    "model_before_anchor": 0.6575523002287474,
+    "settlement": {
+     "observed_at": "2026-12-21T15:28:32+00:00",
+     "quote": 1.5,
+     "books": 3,
+     "fair_price": 1.5893333333333335
+    },
+    "quote_clv_pct": 0.0,
+    "fair_price_clv_pct": 2.584173
+   }
+  },
+  {
+   "id": "t_8663160_goals_2p5_over",
+   "published_at": "2026-12-21T12:25:35+00:00",
+   "match_id": 8663160,
+   "season_id": 17661,
+   "competition": "Nigeria Premier League",
+   "tier": 3,
+   "home": "Ranchers Bees",
+   "away": "Kun Khalifat",
+   "kickoff": "2026-12-21T15:00:00+00:00",
+   "kickoff_unix": 1797865200,
+   "market": "goals",
+   "selection": "over",
+   "line": 2.5,
+   "price": 1.75,
+   "model_prob": 0.5395,
+   "edge": -0.0319,
+   "evidence": "Over 2.5 goals",
+   "status": "settled",
+   "result": "won",
+   "settled_at": "2026-12-21T19:55:47+00:00",
+   "profit": 0.75,
+   "note": "FT 4-1",
+   "role": "main",
+   "stat_line": null,
+   "line_history": {
+    "field": "odds_ft_over25",
+    "publication": {
+     "observed_at": "2026-12-21T12:25:35+00:00",
+     "quote": 1.75,
+     "books": 1,
+     "fair_price": 1.8536585365853657
+    },
+    "model_before_anchor": 0.5104981443948338,
+    "settlement": {
+     "observed_at": "2026-12-21T19:55:49+00:00",
+     "quote": 1.75,
+     "books": 1,
+     "fair_price": 1.8536585365853657
+    },
+    "quote_clv_pct": 0.0,
+    "fair_price_clv_pct": 0.0
+   }
+  },
+  {
+   "id": "t_8574291_1x2_away",
+   "published_at": "2026-12-21T20:14:57+00:00",
+   "match_id": 8574291,
+   "season_id": 17217,
+   "competition": "Portugal Liga NOS",
+   "tier": 1,
+   "home": "Famalicão",
+   "away": "Porto",
+   "kickoff": "2026-12-21T20:45:00+00:00",
+   "kickoff_unix": 1797885900,
+   "market": "1x2",
+   "selection": "away",
+   "line": null,
+   "price": 1.37,
+   "model_prob": 0.6877,
+   "edge": -0.0422,
+   "evidence": "Porto to win",
+   "status": "settled",
+   "result": "won",
+   "settled_at": "2026-12-22T03:56:51+00:00",
+   "profit": 0.37,
+   "note": "FT 3-4",
+   "role": "banker",
+   "stat_line": "Porto won in 6 of their 7 away games.",
+   "line_history": {
+    "field": "odds_ft_2",
+    "publication": {
+     "observed_at": "2026-12-21T20:14:57+00:00",
+     "quote": 1.37,
+     "books": 14,
+     "fair_price": 1.4541588732564292
+    },
+    "model_before_anchor": 0.5971817096863646,
+    "settlement": {
+     "observed_at": "2026-12-22T03:56:52+00:00",
+     "quote": 1.37,
+     "books": 14,
+     "fair_price": 1.4530358723446928
+    },
+    "quote_clv_pct": 0.0,
+    "fair_price_clv_pct": 0.077287
    }
   }
  ]

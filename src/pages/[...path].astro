@@ -1,4 +1,5 @@
 ---
+import { oldTip } from "@/lib/footballRoutes.mjs";
 import { footballCategory } from "@/lib/footballTree";
 import BaseLayout from "@/layouts/BaseLayout.astro";
 import CategoryListPage from "@/components/CategoryListPage.astro";
@@ -62,7 +63,7 @@ export async function getStaticPaths() {
   // Reserve local routes and the retired WP page so a static file cannot
   // shadow its redirect or enter the sitemap while it is still published.
   // Newsletter pages are local too (src/pages), so their WP copies are skipped.
-  const seen = new Set<string>(["football", "football-1x2-tips", "football-best-bets-today",
+  const seen = new Set<string>(["football", "football-1x2-tips", "football-btts-tips", "football-over-2-5-goals-tips", "football-over-1-5-goals-tips", "football-correct-score-tips", "football-acca-tips", "football-best-bets-today",
     "thanks-signing-football-tips-newsletter", "betfred-offer", "email-preferences-saved"]);
   const paths: Array<{ params: { path: string }; props: RouteProps }> = [];
 
@@ -168,6 +169,9 @@ const football = await footballCategory(category?.uri);
 const emptyLeague = football?.league && !football.rows.length;
 const unresolved = !page && !post && !category;
 const isCategoryPage = route?.kind === "categoryPage";
+// Old paul365 football tip posts are thin. Paired ones 301 to the engine's
+// match page; the rest stay readable but noindex (Paul, 21 December 2026).
+const oldFootballTip = Boolean(post?.uri && oldTip.test(post.uri));
 
 // In static output an unresolved generated route becomes a real HTML file and
 // Cloudflare serves it as HTTP 200, which is a soft 404. If WP is configured,
@@ -194,7 +198,7 @@ if (unresolved && WPGRAPHQL_ENDPOINT) {
   title={football?.title || (unresolved ? "Page not found | Oddstips" : page?.title || post?.title || `${category?.name || "Category"} Betting Tips`)}
   description={unresolved ? "The page you requested isn't here. Browse our latest betting tips by sport instead." : page?.seo?.metaDesc || post?.excerpt || category?.description || ""}
   seo={football ? { ...category?.seo, title:football.title, canonical:undefined } : page?.seo || post?.seo || category?.seo}
-  noindex={unresolved || emptyLeague}
+  noindex={unresolved || emptyLeague || oldFootballTip}
 >
   {page ? (
     <GenericPage page={page} />

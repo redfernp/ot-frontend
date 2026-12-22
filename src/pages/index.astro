@@ -8,6 +8,7 @@ import { cmsLinkToPath } from "@/lib/cmsContent";
 import { homeLatestSections } from "@/lib/siteNav";
 import { placeholderRelatedTips } from "@/lib/relatedTips";
 import { loadSnapshot, postsForCategory } from "@/lib/snapshot";
+import { featuredDay, longDate, raceAnchor, sortRaces } from "@/lib/racing";
 
 import { WPGRAPHQL_ENDPOINT } from "astro:env/server";
 const hasWpGraphQL = Boolean(WPGRAPHQL_ENDPOINT);
@@ -43,18 +44,39 @@ const sections = latestBySport.map((section) => ({
 // sport hub (e.g. /football/, /tennis/). Anything else in the nav (free bets,
 // about, external affiliate link) is skipped so the band shows sports only.
 // Snooker is currently absent from main-nav; if you want it on the homepage,
-// add it to the WP menu.
-const sportPathPattern = /^\/(football|tennis|cricket|snooker|darts|basketball)\/$/;
+// add it to the WP menu. Horse racing lives at /horse-racing-tips/ and always
+// sits right after Football, wherever it is in the WP menu.
+const RACING_PATH = "/horse-racing-tips/";
+const sportPathPattern = /^\/(football|tennis|cricket|snooker|darts|basketball|horse-racing-tips)\/$/;
 const mainNav = await getMenu("main-navigation");
-const homeSportTiles = (mainNav?.menuItems ?? [])
+const menuSportTiles = (mainNav?.menuItems ?? [])
   .map((item) => ({
     label: toTitleCase(item.label),
     path: cmsLinkToPath(item.url) ?? "",
   }))
   .filter((tile) => sportPathPattern.test(tile.path))
   // Legacy best bets menu entries now resolve to the football hub too.
-  .filter((tile, index, tiles) => tile.path !== "/football/" ||
-    index === tiles.findIndex(other => other.path === tile.path));
+  .filter((tile, index, tiles) => index === tiles.findIndex(other => other.path === tile.path));
+const racingTile = menuSportTiles.find((tile) => tile.path === RACING_PATH) ?? { label: "Horse Racing", path: RACING_PATH };
+const homeSportTiles = menuSportTiles.filter((tile) => tile.path !== RACING_PATH);
+homeSportTiles.splice(homeSportTiles.findIndex((tile) => tile.path === "/football/") + 1, 0, racingTile);
+
+// Horse racing section: today's meetings from the Tissue Hub cards (time and
+// course only, never race names or picks). If today's cards are not up yet,
+// show the latest day published, as the racecards page does.
+const racingDay = await featuredDay();
+const racesByCourse = new Map<string, typeof racingDay.races>();
+for (const race of sortRaces(racingDay.races)) {
+  racesByCourse.set(race.course_id, [...(racesByCourse.get(race.course_id) ?? []), race]);
+}
+const racingMeetings = [...racesByCourse.values()]
+  .map((races) => ({
+    course: races[0].course,
+    races: races.length,
+    firstTime: races[0].time,
+    anchor: raceAnchor(races[0]),
+  }));
+const racingDayLabel = longDate(racingDay.date).replace(/,/g, "").replace(/\s\d{4}$/, "");
 
 // Leagues band: shared with the sub-category sidebar — single source in WP.
 const popularLeaguesMenu = await getMenu("popular-leagues");
@@ -137,7 +159,7 @@ function toTitleCase(value: string) {
         <p class="eyebrow">Browse by sport</p>
         <h2 id="sports-heading">Most Popular Sports Tips</h2>
       </header>
-      <div class="sport-tiles">
+      <div class="sport-tiles" style={`--sport-cols: ${Math.min(homeSportTiles.length, 7)}`}>
         {homeSportTiles.map((sport) => (
           <a class="sport-tile" href={sport.path}>
             <span class="sport-label">{sport.label}</span>
@@ -163,6 +185,7 @@ function toTitleCase(value: string) {
   )}
 
   {sections.map((section) => (
+    <Fragment>
     <section class="section latest-section" aria-labelledby={`latest-${section.slug}`}>
       <header class="section-head latest-head">
         <h2 id={`latest-${section.slug}`}>{section.label}</h2>
@@ -179,6 +202,37 @@ function toTitleCase(value: string) {
         Click Here To See All Our {section.label.replace(/^Latest\s/, "").replace(/\sBetting Tips$/, "")} Betting Tips &rarr;
       </a>
     </section>
+    {section.slug === "football" && (
+      <section class="section latest-section racing-section" aria-labelledby="latest-horse-racing">
+        <header class="section-head latest-head">
+          <h2 id="latest-horse-racing">Horse Racing Tips for {racingDayLabel}</h2>
+          <a class="see-all" href={RACING_PATH}>View all &rarr;</a>
+        </header>
+        {!racingDay.isToday && racingMeetings.length > 0 && (
+          <p class="racing-note">Today's racecards are not up yet. They go up each morning. These are the latest cards we published.</p>
+        )}
+        {racingMeetings.length > 0 ? (
+          <ul class="racing-meetings">
+            {racingMeetings.map((meeting) => (
+              <li>
+                <a href={`${RACING_PATH}#${meeting.anchor}`}>
+                  <span class="meeting-course">{meeting.course}</span>
+                  <span class="meeting-meta">
+                    {meeting.races} {meeting.races === 1 ? "race" : "races"} &middot; first race {meeting.firstTime}
+                  </span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        ) : (
+          <p class="latest-empty">Today's racecards are not up yet. They go up each morning, once the runners are declared.</p>
+        )}
+        <a class="racing-cta" href={RACING_PATH}>
+          {racingDay.isToday ? "See today's racecards" : "See the latest racecards"} &rarr;
+        </a>
+      </section>
+    )}
+    </Fragment>
   ))}
 
 </BaseLayout>
@@ -353,7 +407,7 @@ function toTitleCase(value: string) {
   .sport-tiles {
     display: grid;
     gap: 0.6rem;
-    grid-template-columns: repeat(6, minmax(0, 1fr));
+    grid-template-columns: repeat(var(--sport-cols, 6), minmax(0, 1fr));
   }
   .sport-tile {
     align-items: center;
@@ -375,8 +429,17 @@ function toTitleCase(value: string) {
     transform: translateY(-2px);
   }
   .sport-arrow { color: var(--ot-brand-orange); }
-  @media (max-width: 880px) { .sport-tiles { grid-template-columns: repeat(3, 1fr); } }
-  @media (max-width: 480px) { .sport-tiles { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 1100px) { .sport-tile { padding: 0.9rem 0.8rem; font-size: 0.92rem; } }
+  @media (max-width: 880px) {
+    .sport-tiles { grid-template-columns: repeat(3, 1fr); }
+    /* A lone tile on the last row fills it. */
+    .sport-tile:last-child:nth-child(3n + 1) { grid-column: 1 / -1; }
+  }
+  @media (max-width: 480px) {
+    .sport-tiles { grid-template-columns: repeat(2, 1fr); }
+    .sport-tile:last-child:nth-child(3n + 1) { grid-column: auto; }
+    .sport-tile:last-child:nth-child(odd) { grid-column: 1 / -1; }
+  }
 
   /* LEAGUE TILES */
   .league-tiles {
@@ -459,5 +522,62 @@ function toTitleCase(value: string) {
     background: var(--ot-brand-blue);
     color: #fff;
   }
+
+  /* HORSE RACING */
+  .racing-note {
+    background: #fff7ed;
+    border-bottom: 1px solid var(--ot-border);
+    color: var(--ot-text);
+    font-size: 0.88rem;
+    margin: 0;
+    padding: 0.75rem 1.25rem;
+  }
+  .racing-meetings {
+    display: grid;
+    gap: 0.5rem;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    list-style: none;
+    margin: 0;
+    padding: 1rem 1.25rem;
+  }
+  .racing-meetings a {
+    border: 1px solid var(--ot-border);
+    border-left: 3px solid var(--ot-brand-blue-soft);
+    border-radius: var(--ot-radius-sm);
+    display: flex;
+    flex-direction: column;
+    gap: 0.15rem;
+    padding: 0.7rem 0.95rem;
+    text-decoration: none;
+    transition: border-left-color 120ms ease, background 120ms ease;
+  }
+  .racing-meetings a:hover {
+    background: #f3f8fd;
+    border-left-color: var(--ot-brand-orange);
+  }
+  .meeting-course {
+    color: var(--ot-brand-blue-dark);
+    font-weight: 900;
+  }
+  .meeting-meta {
+    color: var(--ot-muted);
+    font-size: 0.85rem;
+  }
+  .racing-cta {
+    background: var(--ot-brand-orange);
+    color: #fff;
+    display: block;
+    font-size: 0.98rem;
+    font-weight: 900;
+    margin: 0 1.25rem 1.25rem;
+    padding: 0.9rem 1.25rem;
+    border-radius: 999px;
+    text-align: center;
+    text-decoration: none;
+    transition: background 120ms ease;
+  }
+  .racing-cta:hover { background: #d95800; }
+  @media (max-width: 880px) { .racing-meetings { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 480px) { .racing-meetings { grid-template-columns: 1fr; } }
 
 </style>

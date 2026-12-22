@@ -19,11 +19,11 @@
    "model_prob": 0.6081,
    "edge": -0.0455,
    "evidence": "Both teams to score",
-   "status": "pending",
-   "result": null,
-   "settled_at": null,
-   "profit": null,
-   "note": null,
+   "status": "settled",
+   "result": "won",
+   "settled_at": "2026-12-19T23:54:00+00:00",
+   "profit": 0.53,
+   "note": "FT 1-1",
    "role": "main",
    "stat_line": "Both teams scored in 8 of Tamworth's 10 home games. Both teams scored in 7 of Hartlepool United's 11 away games.",
    "line_history": {
@@ -34,7 +34,15 @@
      "books": 4,
      "fair_price": 1.6545454545454545
     },
-    "model_before_anchor": 0.5527576714781902
+    "model_before_anchor": 0.5527576714781902,
+    "settlement": {
+     "observed_at": "2026-12-19T23:54:09+00:00",
+     "quote": 1.53,
+     "books": 4,
+     "fair_price": 1.6545454545454545
+    },
+    "quote_clv_pct": 0.0,
+    "fair_price_clv_pct": 0.0
    }
   },
   {
@@ -71,11 +79,11 @@
    "model_prob": 0.2659,
    "edge": -0.0001,
    "evidence": "Hartlepool United to win + Over 1.5 goals + Tamworth under 1.5 goals",
-   "status": "pending",
-   "result": null,
-   "settled_at": null,
+   "status": "settled",
+   "result": "lost",
+   "settled_at": "2026-12-19T23:54:00+00:00",
    "profit": null,
-   "note": null,
+   "note": "FT 1-1",
    "price_source": "model_fair",
    "role": "builder",
    "naive_prob": 0.1847,
@@ -119,6 +127,26 @@
        0.5688976377952757
       ]
      }
+    },
+    "settlement": {
+     "observed_at": "2026-12-19T23:54:09+00:00",
+     "quote": null,
+     "books": 0,
+     "FT Result": {
+      "books": 14,
+      "probabilities": [
+       0.34073356631103824,
+       0.2670498431742822,
+       0.3922165905146796
+      ]
+     },
+     "Goals Over/Under": {
+      "books": 4,
+      "probabilities": [
+       0.43110236220472437,
+       0.5688976377952757
+      ]
+     }
     }
    }
   },
@@ -140,11 +168,11 @@
    "model_prob": 0.5949,
    "edge": -0.0718,
    "evidence": "Both teams to score",
-   "status": "pending",
-   "result": null,
-   "settled_at": null,
-   "profit": null,
-   "note": null,
+   "status": "settled",
+   "result": "lost",
+   "settled_at": "2026-12-19T23:54:00+00:00",
+   "profit": -1.0,
+   "note": "FT 0-3",
    "role": "main",
    "stat_line": null,
    "line_history": {
@@ -155,7 +183,15 @@
      "books": 5,
      "fair_price": 1.6658053402239448
     },
-    "model_before_anchor": 0.5308890610464955
+    "model_before_anchor": 0.5308890610464955,
+    "settlement": {
+     "observed_at": "2026-12-19T23:54:01+00:00",
+     "quote": 1.5,
+     "books": 5,
+     "fair_price": 1.6658053402239448
+    },
+    "quote_clv_pct": 0.0,
+    "fair_price_clv_pct": 0.0
    }
   },
   {
@@ -192,11 +228,11 @@
    "model_prob": 0.3196,
    "edge": 0.0001,
    "evidence": "Roma to win + Over 1.5 goals + Juventus under 1.5 goals",
-   "status": "pending",
-   "result": null,
-   "settled_at": null,
+   "status": "settled",
+   "result": "lost",
+   "settled_at": "2026-12-19T23:54:00+00:00",
    "profit": null,
-   "note": null,
+   "note": "FT 0-3",
    "price_source": "model_fair",
    "role": "builder",
    "naive_prob": 0.2359,
@@ -240,6 +276,26 @@
        0.5590653396797922
       ]
      }
+    },
+    "settlement": {
+     "observed_at": "2026-12-19T23:54:01+00:00",
+     "quote": null,
+     "books": 0,
+     "FT Result": {
+      "books": 14,
+      "probabilities": [
+       0.4560663927891023,
+       0.2711014673731006,
+       0.2728321398377971
+      ]
+     },
+     "Goals Over/Under": {
+      "books": 6,
+      "probabilities": [
+       0.44093466032020767,
+       0.5590653396797922
+      ]
+     }
     }
    }
   },
@@ -261,11 +317,11 @@
    "model_prob": 0.5847,
    "edge": -0.0288,
    "evidence": "Over 2.5 goals",
-   "status": "pending",
-   "result": null,
-   "settled_at": null,
-   "profit": null,
-   "note": null,
+   "status": "settled",
+   "result": "lost",
+   "settled_at": "2026-12-19T23:54:00+00:00",
+   "profit": -1.0,
+   "note": "FT 0-0",
    "role": "main",
    "stat_line": "There were over 2.5 goals in 6 of Utrecht's 8 home games. There were over 2.5 goals in 6 of Heerenveen's 7 away games.",
    "line_history": {
@@ -276,7 +332,15 @@
      "books": 4,
      "fair_price": 1.7102085620197585
     },
-    "model_before_anchor": 0.6944202577108858
+    "model_before_anchor": 0.6944202577108858,
+    "settlement": {
+     "observed_at": "2026-12-19T23:54:02+00:00",
+     "quote": 1.63,
+     "books": 4,
+     "fair_price": 1.7102085620197585
+    },
+    "quote_clv_pct": 0.0,
+    "fair_price_clv_pct": 0.0
    }
   },
   {
@@ -313,11 +377,11 @@
    "model_prob": 0.274,
    "edge": 0.0,
    "evidence": "Heerenveen to win + Over 1.5 goals + Utrecht under 1.5 goals",
-   "status": "pending",
-   "result": null,
-   "settled_at": null,
+   "status": "settled",
+   "result": "lost",
+   "settled_at": "2026-12-19T23:54:00+00:00",
    "profit": null,
-   "note": null,
+   "note": "FT 0-0",
    "price_source": "model_fair",
    "role": "builder",
    "naive_prob": 0.1909,
@@ -361,6 +425,26 @@
        0.5847240051347882
       ]
      }
+    },
+    "settlement": {
+     "observed_at": "2026-12-19T23:54:02+00:00",
+     "quote": null,
+     "books": 0,
+     "FT Result": {
+      "books": 14,
+      "probabilities": [
+       0.3365167985314086,
+       0.2585433939936431,
+       0.4049398074749482
+      ]
+     },
+     "Goals Over/Under": {
+      "books": 4,
+      "probabilities": [
+       0.41527599486521183,
+       0.5847240051347882
+      ]
+     }
     }
    }
   },
@@ -382,11 +466,11 @@
    "model_prob": 0.6173,
    "edge": -0.063,
    "evidence": "Both teams to score",
-   "status": "pending",
-   "result": null,
-   "settled_at": null,
-   "profit": null,
-   "note": null,
+   "status": "settled",
+   "result": "lost",
+   "settled_at": "2026-12-19T23:54:00+00:00",
+   "profit": -1.0,
+   "note": "FT 0-0",
    "role": "banker",
    "stat_line": "Both teams scored in 7 of Utrecht's 8 home games. Both teams scored in 5 of Heerenveen's 7 away games.",
    "line_history": {
@@ -397,7 +481,15 @@
      "books": 4,
      "fair_price": 1.5973763874873868
     },
-    "model_before_anchor": 0.6344560410099395
+    "model_before_anchor": 0.6344560410099395,
+    "settlement": {
+     "observed_at": "2026-12-19T23:54:02+00:00",
+     "quote": 1.47,
+     "books": 4,
+     "fair_price": 1.5973763874873868
+    },
+    "quote_clv_pct": 0.0,
+    "fair_price_clv_pct": 0.0
    }
   },
   {
@@ -418,11 +510,11 @@
    "model_prob": 0.5405,
    "edge": -0.0512,
    "evidence": "Under 2.5 goals",
-   "status": "pending",
-   "result": null,
-   "settled_at": null,
-   "profit": null,
-   "note": null,
+   "status": "settled",
+   "result": "won",
+   "settled_at": "2026-12-19T23:54:00+00:00",
+   "profit": 0.69,
+   "note": "FT 1-1",
    "role": "main",
    "stat_line": "There were under 2.5 goals in 5 of Casa Pia's 7 away games.",
    "line_history": {
@@ -433,7 +525,15 @@
      "books": 5,
      "fair_price": 1.8500967117988394
     },
-    "model_before_anchor": 0.6912275312783789
+    "model_before_anchor": 0.6912275312783789,
+    "settlement": {
+     "observed_at": "2026-12-19T23:54:07+00:00",
+     "quote": 1.79,
+     "books": 5,
+     "fair_price": 1.8500967117988394
+    },
+    "quote_clv_pct": -5.586592,
+    "fair_price_clv_pct": 0.0
    }
   },
   {
@@ -470,11 +570,11 @@
    "model_prob": 0.3073,
    "edge": -0.0004,
    "evidence": "FC Arouca to win + Over 1.5 goals + Casa Pia under 1.5 goals",
-   "status": "pending",
-   "result": null,
-   "settled_at": null,
+   "status": "settled",
+   "result": "lost",
+   "settled_at": "2026-12-19T23:54:00+00:00",
    "profit": null,
-   "note": null,
+   "note": "FT 1-1",
    "price_source": "model_fair",
    "role": "builder",
    "naive_prob": 0.2363,
@@ -518,6 +618,26 @@
        0.45948771562990076
       ]
      }
+    },
+    "settlement": {
+     "observed_at": "2026-12-19T23:54:07+00:00",
+     "quote": null,
+     "books": 0,
+     "FT Result": {
+      "books": 14,
+      "probabilities": [
+       0.45381769877769274,
+       0.2851919234591203,
+       0.26099037776318695
+      ]
+     },
+     "Goals Over/Under": {
+      "books": 5,
+      "probabilities": [
+       0.5405122843700993,
+       0.45948771562990076
+      ]
+     }
     }
    }
   },
@@ -539,11 +659,11 @@
    "model_prob": 0.5998,
    "edge": -0.0538,
    "evidence": "Both teams to score",
-   "status": "pending",
-   "result": null,
-   "settled_at": null,
-   "profit": null,
-   "note": null,
+   "status": "settled",
+   "result": "lost",
+   "settled_at": "2026-12-20T05:06:04+00:00",
+   "profit": -1.0,
+   "note": "FT 3-0",
    "role": "main",
    "stat_line": "Both teams scored in 7 of FC Barcelona's 9 home games. Both teams scored in 7 of Real Sociedad's 8 away games.",
    "line_history": {
@@ -554,7 +674,15 @@
      "books": 5,
      "fair_price": 1.6578498293515356
     },
-    "model_before_anchor": 0.656144868284902
+    "model_before_anchor": 0.656144868284902,
+    "settlement": {
+     "observed_at": "2026-12-20T05:06:05+00:00",
+     "quote": 1.53,
+     "books": 5,
+     "fair_price": 1.651476793248945
+    },
+    "quote_clv_pct": 0.0,
+    "fair_price_clv_pct": 0.385899
    }
   },
   {
@@ -591,11 +719,11 @@
    "model_prob": 0.3908,
    "edge": 0.0002,
    "evidence": "FC Barcelona to win + Both teams to score + Over 3.5 goals",
-   "status": "pending",
-   "result": null,
-   "settled_at": null,
+   "status": "settled",
+   "result": "lost",
+   "settled_at": "2026-12-20T05:06:04+00:00",
    "profit": null,
-   "note": null,
+   "note": "FT 3-0",
    "price_source": "model_fair",
    "role": "builder",
    "naive_prob": 0.3163,
@@ -639,6 +767,26 @@
        0.812039312039312
       ]
      }
+    },
+    "settlement": {
+     "observed_at": "2026-12-20T05:06:05+00:00",
+     "quote": null,
+     "books": 0,
+     "FT Result": {
+      "books": 14,
+      "probabilities": [
+       0.8292346666750796,
+       0.10170582352440113,
+       0.0690595098005193
+      ]
+     },
+     "Goals Over/Under": {
+      "books": 4,
+      "probabilities": [
+       0.18816326530612243,
+       0.8118367346938776
+      ]
+     }
     }
    }
   },
@@ -660,11 +808,11 @@
    "model_prob": 0.5679,
    "edge": -0.0532,
    "evidence": "Both teams to score",
-   "status": "pending",
-   "result": null,
-   "settled_at": null,
-   "profit": null,
-   "note": null,
+   "status": "settled",
+   "result": "won",
+   "settled_at": "2026-12-19T23:54:00+00:00",
+   "profit": 0.61,
+   "note": "FT 3-3",
    "role": "main",
    "stat_line": null,
    "line_history": {
@@ -675,7 +823,15 @@
      "books": 4,
      "fair_price": 1.7497116493656286
     },
-    "model_before_anchor": 0.45750341223406066
+    "model_before_anchor": 0.45750341223406066,
+    "settlement": {
+     "observed_at": "2026-12-19T23:54:05+00:00",
+     "quote": 1.61,
+     "books": 4,
+     "fair_price": 1.7497116493656286
+    },
+    "quote_clv_pct": 0.0,
+    "fair_price_clv_pct": 0.0
    }
   },
   {
@@ -712,11 +868,11 @@
    "model_prob": 0.2398,
    "edge": -0.0,
    "evidence": "RAAL La Louvière to win + Over 1.5 goals + Lommel United under 1.5 goals",
-   "status": "pending",
-   "result": null,
-   "settled_at": null,
+   "status": "settled",
+   "result": "lost",
+   "settled_at": "2026-12-19T23:54:00+00:00",
    "profit": null,
-   "note": null,
+   "note": "FT 3-3",
    "price_source": "model_fair",
    "role": "builder",
    "naive_prob": 0.1675,
@@ -760,6 +916,26 @@
        0.5174456879526004
       ]
      }
+    },
+    "settlement": {
+     "observed_at": "2026-12-19T23:54:05+00:00",
+     "quote": null,
+     "books": 0,
+     "FT Result": {
+      "books": 14,
+      "probabilities": [
+       0.36164117500090454,
+       0.27661702641026636,
+       0.36174179858882916
+      ]
+     },
+     "Goals Over/Under": {
+      "books": 4,
+      "probabilities": [
+       0.48255431204739957,
+       0.5174456879526004
+      ]
+     }
     }
    }
   },
@@ -781,11 +957,11 @@
    "model_prob": 0.6037,
    "edge": -0.0499,
    "evidence": "Both teams to score",
-   "status": "pending",
-   "result": null,
-   "settled_at": null,
-   "profit": null,
-   "note": null,
+   "status": "settled",
+   "result": "won",
+   "settled_at": "2026-12-19T23:54:00+00:00",
+   "profit": 0.53,
+   "note": "FT 2-3",
    "role": "main",
    "stat_line": "Both teams scored in 5 of Sporting Charleroi's 7 home games.",
    "line_history": {
@@ -796,7 +972,15 @@
      "books": 4,
      "fair_price": 1.656350053361793
     },
-    "model_before_anchor": 0.5305315466339546
+    "model_before_anchor": 0.5305315466339546,
+    "settlement": {
+     "observed_at": "2026-12-19T23:54:05+00:00",
+     "quote": 1.53,
+     "books": 4,
+     "fair_price": 1.656350053361793
+    },
+    "quote_clv_pct": 0.0,
+    "fair_price_clv_pct": 0.0
    }
   },
   {
@@ -833,11 +1017,11 @@
    "model_prob": 0.2758,
    "edge": 0.0003,
    "evidence": "Sporting Charleroi to win + Over 1.5 goals + KRC Genk under 1.5 goals",
-   "status": "pending",
-   "result": null,
-   "settled_at": null,
+   "status": "settled",
+   "result": "lost",
+   "settled_at": "2026-12-19T23:54:00+00:00",
    "profit": null,
-   "note": null,
+   "note": "FT 2-3",
    "price_source": "model_fair",
    "role": "builder",
    "naive_prob": 0.1945,
@@ -881,6 +1065,26 @@
        0.5671018276762403
       ]
      }
+    },
+    "settlement": {
+     "observed_at": "2026-12-19T23:54:05+00:00",
+     "quote": null,
+     "books": 0,
+     "FT Result": {
+      "books": 14,
+      "probabilities": [
+       0.40686174350673565,
+       0.26289400895692183,
+       0.3302442475363425
+      ]
+     },
+     "Goals Over/Under": {
+      "books": 5,
+      "probabilities": [
+       0.43289817232375977,
+       0.5671018276762403
+      ]
+     }
     }
    }
   },
@@ -902,11 +1106,11 @@
    "model_prob": 0.6081,
    "edge": -0.0455,
    "evidence": "Both teams to score",
-   "status": "pending",
-   "result": null,
-   "settled_at": null,
-   "profit": null,
-   "note": null,
+   "status": "settled",
+   "result": "won",
+   "settled_at": "2026-12-19T23:54:00+00:00",
+   "profit": 0.53,
+   "note": "FT 2-3",
    "role": "main",
    "stat_line": "Both teams scored in 4 of Magdeburg's 7 away games.",
    "line_history": {
@@ -917,7 +1121,15 @@
      "books": 5,
      "fair_price": 1.6314475873544094
     },
-    "model_before_anchor": 0.5542998568703037
+    "model_before_anchor": 0.5542998568703037,
+    "settlement": {
+     "observed_at": "2026-12-19T23:54:07+00:00",
+     "quote": 1.53,
+     "books": 5,
+     "fair_price": 1.6314475873544094
+    },
+    "quote_clv_pct": 0.0,
+    "fair_price_clv_pct": 0.0
    }
   },
   {
@@ -954,11 +1166,11 @@
    "model_prob": 0.2683,
    "edge": 0.0002,
    "evidence": "Bochum to win + Over 1.5 goals + Magdeburg under 1.5 goals",
-   "status": "pending",
-   "result": null,
-   "settled_at": null,
+   "status": "settled",
+   "result": "lost",
+   "settled_at": "2026-12-19T23:54:00+00:00",
    "profit": null,
-   "note": null,
+   "note": "FT 2-3",
    "price_source": "model_fair",
    "role": "builder",
    "naive_prob": 0.1869,
@@ -1002,6 +1214,26 @@
        0.5708687132593077
       ]
      }
+    },
+    "settlement": {
+     "observed_at": "2026-12-19T23:54:07+00:00",
+     "quote": null,
+     "books": 0,
+     "FT Result": {
+      "books": 14,
+      "probabilities": [
+       0.3965479708957266,
+       0.26388053645995174,
+       0.33957149264432174
+      ]
+     },
+     "Goals Over/Under": {
+      "books": 4,
+      "probabilities": [
+       0.4291312867406924,
+       0.5708687132593077
+      ]
+     }
     }
    }
   },
@@ -1023,11 +1255,11 @@
    "model_prob": 0.557,
    "edge": -0.0491,
    "evidence": "Both teams to score",
-   "status": "pending",
-   "result": null,
-   "settled_at": null,
-   "profit": null,
-   "note": null,
+   "status": "settled",
+   "result": "won",
+   "settled_at": "2026-12-19T23:54:00+00:00",
+   "profit": 0.65,
+   "note": "FT 1-3",
    "role": "main",
    "stat_line": "Both teams scored in 5 of Almería's 9 home games. Both teams scored in 6 of Real Valladolid's 9 away games.",
    "line_history": {
@@ -1038,7 +1270,15 @@
      "books": 4,
      "fair_price": 1.786476868327402
     },
-    "model_before_anchor": 0.5678819081215701
+    "model_before_anchor": 0.5678819081215701,
+    "settlement": {
+     "observed_at": "2026-12-19T23:54:08+00:00",
+     "quote": 1.65,
+     "books": 4,
+     "fair_price": 1.786476868327402
+    },
+    "quote_clv_pct": 0.0,
+    "fair_price_clv_pct": 0.0
    }
   },
   {
@@ -1075,11 +1315,11 @@
    "model_prob": 0.3758,
    "edge": -0.0001,
    "evidence": "Almería to win + Over 1.5 goals + Real Valladolid under 1.5 goals",
-   "status": "pending",
-   "result": null,
-   "settled_at": null,
+   "status": "settled",
+   "result": "lost",
+   "settled_at": "2026-12-19T23:54:00+00:00",
    "profit": null,
-   "note": null,
+   "note": "FT 1-3",
    "price_source": "model_fair",
    "role": "builder",
    "naive_prob": 0.2949,
@@ -1123,6 +1363,26 @@
        0.544502617801047
       ]
      }
+    },
+    "settlement": {
+     "observed_at": "2026-12-19T23:54:08+00:00",
+     "quote": null,
+     "books": 0,
+     "FT Result": {
+      "books": 14,
+      "probabilities": [
+       0.5299180497684014,
+       0.24976571388735383,
+       0.22031623634424477
+      ]
+     },
+     "Goals Over/Under": {
+      "books": 4,
+      "probabilities": [
+       0.4554973821989528,
+       0.544502617801047
+      ]
+     }
     }
    }
   },
@@ -1144,11 +1404,11 @@
    "model_prob": 0.5299,
    "edge": -0.0583,
    "evidence": "Almería to win",
-   "status": "pending",
-   "result": null,
-   "settled_at": null,
-   "profit": null,
-   "note": null,
+   "status": "settled",
+   "result": "lost",
+   "settled_at": "2026-12-19T23:54:00+00:00",
+   "profit": -1.0,
+   "note": "FT 1-3",
    "role": "banker",
    "stat_line": "Almería won in 7 of their 9 home games.",
    "line_history": {
@@ -1159,7 +1419,15 @@
      "books": 14,
      "fair_price": 1.8870842396046823
     },
-    "model_before_anchor": 0.5990603407163638
+    "model_before_anchor": 0.5990603407163638,
+    "settlement": {
+     "observed_at": "2026-12-19T23:54:08+00:00",
+     "quote": 1.7,
+     "books": 14,
+     "fair_price": 1.8870842396046823
+    },
+    "quote_clv_pct": 0.0,
+    "fair_price_clv_pct": 0.0
    }
   },
   {

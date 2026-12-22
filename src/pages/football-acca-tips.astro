@@ -1,0 +1,330 @@
+---
+// /football-acca-tips/: today's accas as cards (Acca of the Day first, then the
+// UK acca, European competitions and the other countries), the accas we left
+// out today, and the last 7 days in expanders. The accas come from the
+// WordPress page the paul365 plugin writes; this route replaces the plain
+// WordPress render of that page.
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import HubHero from "@/components/HubHero.astro";
+import OfferBanner from "@/components/OfferBanner.astro";
+import JsonLd from "@/components/JsonLd.astro";
+import { loadSnapshot } from "@/lib/snapshot";
+import type { SeoFields } from "@/lib/graphql";
+import { publicSiteOrigin, rewriteCmsHtml } from "@/lib/cmsContent";
+import { breadcrumbNode } from "@/lib/schema";
+import { STRONG_TIP_PAGES } from "@/lib/strongTips";
+import { featuredBookmaker } from "@/lib/bookmakers";
+import { loadAccaPage, orderAccas, legKickoff, type Acca, type AccaLeg } from "@/lib/accaTips";
+import { tipResult, dayFromLabel, tipDay, type TipResult } from "@/lib/tipResults";
+
+const uri = "/football-acca-tips/";
+const crumb = "Acca Tips";
+const lede =
+  "Today's football accas, built from our strongest selections. Start with the Acca of the Day, then the UK acca and the European competitions. Every leg is backed by expected goals (xG) and form data, and we only publish an acca when there are enough strong legs.";
+
+const snapshot = await loadSnapshot();
+const data = snapshot ? loadAccaPage(snapshot, uri) : null;
+// Every leg has to win: one lost leg loses the acca, and it is only won once all legs are won.
+const settle = (acca: Acca, day: string | null) => {
+  const legs = acca.legs.map(leg => {
+    const d = tipDay(leg.kickoff, day);
+    return { ...leg, result: d ? tipResult(d, leg.fixture, leg.pick) : null };
+  });
+  const outcome = legs.some(l => l.result?.outcome === "lost") ? "lost"
+    : legs.every(l => l.result?.outcome === "won") ? "won" : null;
+  return { ...acca, legs, outcome };
+};
+const today = orderAccas(data?.today ?? []).map(a => settle(a, data ? dayFromLabel(data.dateLine) : null));
+const history = (data?.history ?? []).map(day => {
+  const accas = orderAccas(day.accas).map(a => settle(a, dayFromLabel(day.label)));
+  return { ...day, accas, won: accas.filter(a => a.outcome === "won").length, settled: accas.filter(a => a.outcome).length };
+});
+const resultText = (r: TipResult) => `${r.outcome === "won" ? "Won" : "Lost"} ${r.score}`;
+const now = Date.now();
+const started = (leg: AccaLeg) => Boolean(leg.kickoff) && new Date(leg.kickoff).getTime() <= now;
+
+const dayLabel = data?.dateLine.match(/Accas for ([^.]+?)(?: \d{4})?\./)?.[1] ?? "today";
+const updated = data?.dateLine.match(/Updated ([^.]+)\./)?.[1];
+
+const crumbs = [
+  { label: "Home", href: "/" },
+  { label: "Football", href: "/football/" },
+  { label: crumb },
+];
+const others = STRONG_TIP_PAGES.filter(p => p.market !== "acca");
+const bookie = featuredBookmaker;
+const powerClass = (p: number) => (p >= 75 ? "is-high" : p >= 55 ? "is-mid" : "is-low");
+const legsText = (n: number) => `${n} ${n === 1 ? "leg" : "legs"}`;
+---
+
+<BaseLayout
+  title={data?.title || "Football Acca Tips"}
+  description={data?.seo?.metaDesc || lede}
+  seo={data?.seo as SeoFields | undefined}
+  canonical={`${publicSiteOrigin()}${uri}`}
+>
+  <JsonLd nodes={[breadcrumbNode(crumbs, uri)]} />
+
+  <nav class="breadcrumbs" aria-label="Breadcrumb">
+    <a href="/">Home</a><span class="sep">/</span>
+    <a href="/football/">Football</a><span class="sep">/</span>
+    <span aria-current="page">{crumb}</span>
+  </nav>
+
+  <HubHero eyebrow="Accumulators" heading={data?.title || "Football Acca Tips"} ledeHtml={`<p>${lede}</p>`} />
+
+  <div class="ac-main">
+    <OfferBanner location="acca_offer_banner" />
+
+    <section aria-labelledby="ac-today-h">
+      <header class="ac-head">
+        <h2 id="ac-today-h">Today's accas for {dayLabel}</h2>
+        {updated && <p class="ac-updated">Updated {updated}</p>}
+      </header>
+
+      {today.length > 0 ? (
+        <div class="ac-grid">
+          {today.map((acca, i) => (
+            <article class:list={["ac-card", i === 0 && "is-featured"]} aria-labelledby={`ac-${i}`}>
+              <header class="ac-card-head">
+                <div>
+                  <h3 id={`ac-${i}`}>{acca.name}</h3>
+                  <p class="ac-meta">
+                    {legsText(acca.legs.length)}{acca.power != null && <> · Power {acca.power}/100</>}
+                    {acca.outcome && <span class:list={["ac-outcome", `is-${acca.outcome}`]}>{acca.outcome === "won" ? "Acca won" : "Acca lost"}</span>}
+                  </p>
+                </div>
+                {acca.odds && (
+                  <p class="ac-total"><span>Combined odds</span><strong>{acca.odds.toFixed(2)}</strong></p>
+                )}
+              </header>
+              <ol class="ac-legs">
+                {acca.legs.map(leg => (
+                  <li class:list={["ac-leg", started(leg) && "is-started"]} data-ko={leg.kickoff}>
+                    <span class="ac-when">
+                      <span class="ac-ko">{legKickoff(leg)}</span>
+                      {leg.result
+                        ? <span class:list={["ac-result", `is-${leg.result.outcome}`]}>{resultText(leg.result)}</span>
+                        : <span class="ac-started">Started</span>}
+                    </span>
+                    <span class="ac-match">
+                      <a class="ac-fixture" href={leg.href}>{leg.fixture}</a>
+                      <span class="ac-league">{leg.competition}</span>
+                    </span>
+                    <span class="ac-pick">{leg.pick}</span>
+                    <span class="ac-nums">
+                      {leg.odds && <span class="ac-odds">{leg.odds.toFixed(2)}</span>}
+                      <span class:list={["ac-power", powerClass(leg.power)]} title={`Power ${leg.power} out of 100`}>
+                        <span class="ac-track"><span class="ac-fill" style={`width:${leg.power}%`}></span></span>
+                        <span class="ac-num">{leg.power}</span>
+                      </span>
+                    </span>
+                  </li>
+                ))}
+              </ol>
+              <a class="ac-cta" href={`/go/${bookie.slug}/`} rel="nofollow sponsored"
+                data-affiliate-location="acca_card">Build this acca with {bookie.brand}</a>
+            </article>
+          ))}
+        </div>
+      ) : data?.missing.length ? (
+        <p class="ac-empty">
+          <strong>No accas today.</strong> Today's fixtures did not give us enough strong selections for
+          any of our accas, so we have left them out rather than pad them with weaker picks.
+          {history.length > 0 && " The most recent accas are below."}
+        </p>
+      ) : (
+        <p class="ac-empty">Today's accas are not up yet. They go up each morning, so check back shortly.</p>
+      )}
+
+      {today.length > 0 && data && data.missing.length > 0 && (
+        <p class="ac-missing">
+          <strong>No acca today for:</strong> {data.missing.join(", ")}. We only publish an acca when
+          there are enough strong selections, rather than pad it with weaker picks.
+        </p>
+      )}
+
+      <p class="ac-legend">
+        <strong>Power</strong> is our rating out of 100 for each leg. It weighs up how likely the leg is
+        to win, the price and how much data sits behind it. Every leg has to win for an acca to pay out.
+        Odds were correct when we published and can move, so check the price before you bet.
+        18+ BeGambleAware.org
+      </p>
+    </section>
+
+    {history.length > 0 && (
+      <section class="ac-history" aria-labelledby="ac-history-h">
+        <h2 id="ac-history-h">Previous accas</h2>
+        {history.map((day, i) => (
+          <details class="ac-day" open={i === 0}>
+            <summary>
+              <span>{day.label}</span>
+              <span class="ac-day-count">
+                {day.settled > 0 ? `${day.won} of ${day.settled} won` : `${day.accas.length} ${day.accas.length === 1 ? "acca" : "accas"}`}
+              </span>
+            </summary>
+            <div class="ac-past">
+              {day.accas.map(acca => (
+                <div class="ac-past-acca">
+                  <p class="ac-past-head">
+                    <strong>{acca.name}</strong>
+                    <span>
+                      {legsText(acca.legs.length)}{acca.odds && <> · odds {acca.odds.toFixed(2)}</>}
+                      {acca.outcome && <span class:list={["ac-outcome", `is-${acca.outcome}`]}>{acca.outcome === "won" ? "Won" : "Lost"}</span>}
+                    </span>
+                  </p>
+                  <ul>
+                    {acca.legs.map(leg => (
+                      <li>
+                        <a class="ac-fixture" href={leg.href}>{leg.fixture}</a>
+                        <span class="ac-past-pick">
+                          {leg.pick}{leg.odds && <> @ {leg.odds.toFixed(2)}</>}
+                          {leg.result && <span class:list={["ac-result", `is-${leg.result.outcome}`]}>{resultText(leg.result)}</span>}
+                        </span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              ))}
+            </div>
+          </details>
+        ))}
+      </section>
+    )}
+
+    {data?.afterHtml && <section class="ac-copy" set:html={rewriteCmsHtml(data.afterHtml)} />}
+
+    <nav class="ac-others" aria-labelledby="ac-others-h">
+      <h2 id="ac-others-h">More football tips</h2>
+      <ul>
+        {others.map(p => <li><a href={p.href}>{p.label}</a></li>)}
+      </ul>
+    </nav>
+  </div>
+</BaseLayout>
+
+<script>
+  // Between builds, mark legs that have kicked off.
+  function markStarted() {
+    const now = Date.now();
+    for (const li of document.querySelectorAll<HTMLLIElement>(".ac-leg[data-ko]")) {
+      const ko = Date.parse(li.dataset.ko || "");
+      if (Number.isFinite(ko) && ko <= now) li.classList.add("is-started");
+    }
+  }
+  markStarted();
+  setInterval(markStarted, 60_000);
+</script>
+
+<style>
+  .breadcrumbs { font-size: .85rem; color: var(--ot-muted); margin: 0 0 .75rem; }
+  .breadcrumbs a { color: var(--ot-muted); }
+  .breadcrumbs .sep { margin: 0 .4rem; }
+  .ac-main { display: grid; gap: 1.75rem; margin-top: 1.5rem; }
+
+  .ac-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .25rem 1rem; margin-bottom: .75rem; }
+  .ac-head h2, .ac-history h2, .ac-others h2 { margin: 0; font-size: clamp(1.25rem, 1rem + 1vw, 1.6rem); color: var(--ot-ink); }
+  .ac-updated { margin: 0; font-size: .85rem; color: var(--ot-muted); }
+
+  .ac-grid { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 30rem), 1fr)); }
+  .ac-card {
+    background: var(--ot-surface); border: 1px solid var(--ot-border); border-radius: 10px;
+    padding: 1rem 1.1rem; display: grid; gap: .75rem; align-content: start; min-width: 0;
+    container-type: inline-size;
+  }
+  .ac-card.is-featured { grid-column: 1 / -1; border: 2px solid var(--ot-gold); }
+  .ac-card-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem; }
+  .ac-card-head h3 { margin: 0; font-size: 1.15rem; color: var(--ot-ink); }
+  .is-featured .ac-card-head h3 { font-size: 1.35rem; }
+  .ac-meta { margin: .2rem 0 0; font-size: .85rem; color: var(--ot-muted); }
+  .ac-total { margin: 0; display: grid; justify-items: end; gap: .1rem; }
+  .ac-total span { font-size: .72rem; text-transform: uppercase; letter-spacing: .04em; color: var(--ot-muted); font-weight: 700; }
+  .ac-total strong { background: var(--ot-ink); color: #fff; border-radius: 6px; padding: .3rem .6rem; font-size: 1.15rem; }
+
+  .ac-legs { list-style: none; margin: 0; padding: 0; display: grid; }
+  .ac-leg {
+    display: grid; grid-template-columns: 5.2rem minmax(0, 1.5fr) minmax(0, 1fr) auto;
+    gap: .35rem .9rem; align-items: center; padding: .6rem 0; border-top: 1px solid var(--ot-border);
+  }
+  .ac-leg:first-child { border-top: 0; }
+  .ac-when { display: grid; gap: .1rem; }
+  .ac-ko { font-weight: 600; font-size: .9rem; white-space: nowrap; color: var(--ot-text); }
+  .ac-started { display: none; font-size: .7rem; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; color: var(--ot-danger); }
+  .ac-leg.is-started { opacity: .62; }
+  .ac-leg.is-started .ac-started { display: block; }
+  .ac-match { display: grid; min-width: 0; }
+  .ac-result { font-size: .72rem; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; white-space: nowrap; margin-left: .4rem; }
+  .ac-when .ac-result { margin-left: 0; }
+  .ac-outcome { display: inline-block; margin-left: .5rem; padding: .05rem .45rem; border-radius: 999px; font-size: .75rem; font-weight: 700; color: #fff; }
+  .ac-outcome.is-won { background: var(--ot-green); }
+  .ac-outcome.is-lost { background: var(--ot-danger); }
+  .ac-result.is-won { color: var(--ot-green); }
+  .ac-result.is-lost { color: var(--ot-danger); }
+  .ac-fixture { font-weight: 700; color: var(--ot-ink-2); text-decoration: none; overflow-wrap: anywhere; }
+  .ac-fixture:hover { text-decoration: underline; }
+  .ac-league { font-size: .8rem; color: var(--ot-muted); }
+  .ac-pick { font-weight: 600; color: var(--ot-text); font-size: .92rem; }
+  .ac-nums { display: flex; align-items: center; gap: .75rem; justify-self: end; }
+  .ac-odds { font-weight: 700; color: var(--ot-ink); border: 1px solid var(--ot-border); border-radius: 6px; padding: .2rem .45rem; font-size: .9rem; }
+  .ac-power { display: inline-flex; align-items: center; gap: .4rem; }
+  .ac-track { width: 3.5rem; height: .45rem; background: var(--ot-border); border-radius: 99px; overflow: hidden; }
+  .ac-fill { display: block; height: 100%; background: var(--ot-gold); }
+  .ac-power.is-high .ac-fill { background: var(--ot-green); }
+  .ac-power.is-low .ac-fill { background: var(--ot-muted); }
+  .ac-num { font-weight: 700; color: var(--ot-ink); min-width: 1.5rem; font-size: .9rem; }
+
+  .ac-cta {
+    justify-self: start; background: var(--ot-gold); color: var(--ot-ink); font-weight: 700; text-decoration: none;
+    border-radius: 999px; padding: .6rem 1.1rem; min-height: 44px; display: inline-flex; align-items: center; font-size: .92rem;
+  }
+  .ac-cta:hover { filter: brightness(.95); }
+
+  .ac-empty, .ac-missing { background: var(--ot-surface); border: 1px solid var(--ot-border); border-radius: 8px; padding: .9rem 1rem; margin: 1rem 0 0; font-size: .92rem; }
+  .ac-legend { margin: .9rem 0 0; font-size: .85rem; color: var(--ot-muted); line-height: 1.55; }
+
+  .ac-history { display: grid; gap: .6rem; }
+  .ac-history h2 { margin-bottom: .25rem; }
+  .ac-day { background: var(--ot-surface); border: 1px solid var(--ot-border); border-radius: 8px; }
+  .ac-day summary {
+    cursor: pointer; display: flex; justify-content: space-between; gap: 1rem; align-items: center;
+    padding: .85rem 1rem; font-weight: 700; color: var(--ot-ink); min-height: 44px;
+  }
+  .ac-day-count { font-weight: 500; color: var(--ot-muted); font-size: .9rem; }
+  .ac-past { display: grid; gap: .9rem; padding: 0 1rem 1rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr)); }
+  .ac-past-acca { border-top: 1px solid var(--ot-border); padding-top: .7rem; }
+  .ac-past-head { margin: 0 0 .4rem; display: flex; justify-content: space-between; gap: .75rem; flex-wrap: wrap; }
+  .ac-past-head span { color: var(--ot-muted); font-size: .88rem; }
+  .ac-past ul { list-style: none; margin: 0; padding: 0; display: grid; gap: .35rem; }
+  .ac-past li { display: flex; justify-content: space-between; gap: .75rem; font-size: .9rem; }
+  .ac-past-pick { color: var(--ot-text); text-align: right; white-space: nowrap; }
+
+  .ac-copy { background: var(--ot-surface); border: 1px solid var(--ot-border); border-radius: 8px; padding: 1.25rem 1.5rem; line-height: 1.65; }
+  .ac-copy :global(h2) { font-size: 1.25rem; color: var(--ot-ink); margin: 1.25rem 0 .5rem; }
+  .ac-copy :global(h2:first-child) { margin-top: 0; }
+
+  .ac-others ul { list-style: none; padding: 0; margin: .75rem 0 0; display: flex; flex-wrap: wrap; gap: .5rem; }
+  .ac-others a {
+    display: inline-flex; align-items: center; min-height: 44px; padding: 0 1rem; border-radius: 999px;
+    border: 1px solid var(--ot-border); background: var(--ot-surface); color: var(--ot-ink-2); font-weight: 600; text-decoration: none;
+  }
+  .ac-others a:hover { border-color: var(--ot-ink-2); }
+
+  /* Narrow cards (two side by side, or a phone): stack each leg. */
+  @container (max-width: 600px) {
+    .ac-leg {
+      grid-template-columns: minmax(0, 1fr) auto;
+      grid-template-areas: "when nums" "match match" "pick pick";
+      gap: .2rem .75rem;
+    }
+    .ac-when { grid-area: when; display: flex; gap: .6rem; align-items: baseline; }
+    .ac-match { grid-area: match; }
+    .ac-pick { grid-area: pick; }
+    .ac-nums { grid-area: nums; }
+  }
+  @media (max-width: 700px) {
+    .ac-cta { justify-self: stretch; justify-content: center; }
+    .ac-past li { flex-direction: column; gap: 0; }
+    .ac-past-pick { text-align: left; white-space: normal; }
+    .ac-copy { padding: 1rem; }
+  }
+</style>

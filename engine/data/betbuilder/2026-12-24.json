@@ -1,0 +1,188 @@
+{
+ "date": "2026-12-24",
+ "builders": [
+  {
+   "id": "t_8695453_bet_builder_builder",
+   "published_at": "2026-12-22T07:38:57+00:00",
+   "match_id": 8695453,
+   "season_id": 17818,
+   "competition": "Zambia Super League",
+   "tier": 3,
+   "home": "Power Dynamos",
+   "away": "Man Utd Zambia Academy",
+   "kickoff": "2026-12-24T00:00:00+00:00",
+   "kickoff_unix": 1798070400,
+   "market": "bet_builder",
+   "selection": [
+    {
+     "market": "1x2",
+     "selection": "home",
+     "line": null
+    },
+    {
+     "market": "btts",
+     "selection": "no",
+     "line": null
+    },
+    {
+     "market": "team_total",
+     "selection": "home_under",
+     "line": 2.5
+    }
+   ],
+   "line": null,
+   "price": 2.8,
+   "model_prob": 0.3573,
+   "evidence": "Power Dynamos to win + Both teams to score: no + Power Dynamos under 2.5 goals",
+   "status": "pending",
+   "result": null,
+   "settled_at": null,
+   "profit": null,
+   "note": null,
+   "price_source": "model_fair",
+   "role": "builder",
+   "naive_prob": 0.3492,
+   "leg_detail": [
+    {
+     "label": "Power Dynamos to win",
+     "prob": 0.5237,
+     "adds": 1.33
+    },
+    {
+     "label": "Both teams to score: no",
+     "prob": 0.7447,
+     "adds": 0.42
+    },
+    {
+     "label": "Power Dynamos under 2.5 goals",
+     "prob": 0.8954,
+     "adds": 0.42
+    }
+   ],
+   "correlation_effect": 2.3,
+   "stat_line": "Power Dynamos won in 4 of their 6 home games."
+  },
+  {
+   "id": "t_8695425_bet_builder_builder",
+   "published_at": "2026-12-22T07:38:57+00:00",
+   "match_id": 8695425,
+   "season_id": 17818,
+   "competition": "Zambia Super League",
+   "tier": 3,
+   "home": "Green Buffaloes",
+   "away": "Kabwe Warriors",
+   "kickoff": "2026-12-24T00:00:00+00:00",
+   "kickoff_unix": 1798070400,
+   "market": "bet_builder",
+   "selection": [
+    {
+     "market": "1x2",
+     "selection": "home",
+     "line": null
+    },
+    {
+     "market": "goals",
+     "selection": "over",
+     "line": 1.5
+    },
+    {
+     "market": "team_total",
+     "selection": "away_under",
+     "line": 1.5
+    }
+   ],
+   "line": null,
+   "price": 3.87,
+   "model_prob": 0.2582,
+   "evidence": "Green Buffaloes to win + Over 1.5 goals + Kabwe Warriors under 1.5 goals",
+   "status": "pending",
+   "result": null,
+   "settled_at": null,
+   "profit": null,
+   "note": null,
+   "price_source": "model_fair",
+   "role": "builder",
+   "naive_prob": 0.1928,
+   "leg_detail": [
+    {
+     "label": "Green Buffaloes to win",
+     "prob": 0.3883,
+     "adds": 1.43
+    },
+    {
+     "label": "Over 1.5 goals",
+     "prob": 0.7051,
+     "adds": 1.08
+    },
+    {
+     "label": "Kabwe Warriors under 1.5 goals",
+     "prob": 0.7044,
+     "adds": 0.41
+    }
+   ],
+   "correlation_effect": 33.9,
+   "stat_line": null
+  },
+  {
+   "id": "t_8695306_bet_builder_builder",
+   "published_at": "2026-12-22T07:38:56+00:00",
+   "match_id": 8695306,
+   "season_id": 17818,
+   "competition": "Zambia Super League",
+   "tier": 3,
+   "home": "Mutondo Stars",
+   "away": "ZESCO United",
+   "kickoff": "2026-12-24T00:00:00+00:00",
+   "kickoff_unix": 1798070400,
+   "market": "bet_builder",
+   "selection": [
+    {
+     "market": "1x2",
+     "selection": "away",
+     "line": null
+    },
+    {
+     "market": "btts",
+     "selection": "yes",
+     "line": null
+    },
+    {
+     "market": "team_total",
+     "selection": "home_under",
+     "line": 1.5
+    }
+   ],
+   "line": null,
+   "price": 4.27,
+   "model_prob": 0.2344,
+   "evidence": "ZESCO United to win + Both teams to score + Mutondo Stars under 1.5 goals",
+   "status": "pending",
+   "result": null,
+   "settled_at": null,
+   "profit": null,
+   "note": null,
+   "price_source": "model_fair",
+   "role": "builder",
+   "naive_prob": 0.254,
+   "leg_detail": [
+    {
+     "label": "ZESCO United to win",
+     "prob": 0.5849,
+     "adds": 1.43
+    },
+    {
+     "label": "Both teams to score",
+     "prob": 0.6278,
+     "adds": 2.24
+    },
+    {
+     "label": "Mutondo Stars under 1.5 goals",
+     "prob": 0.6916,
+     "adds": 1.19
+    }
+   ],
+   "correlation_effect": -7.7,
+   "stat_line": "Both teams scored in 7 of Mutondo Stars's 7 home games. Both teams scored in 4 of ZESCO United's 7 away games."
+  }
+ ]
+}

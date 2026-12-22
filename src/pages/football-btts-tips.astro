@@ -1,0 +1,15 @@
+---
+// /football-btts-tips/: our best 10 BTTS tips each day, tier 1 leagues first.
+// The tips come from the WordPress page the paul365 plugin writes; this route
+// replaces the plain WordPress render of that page.
+import BestTipsPage from "@/components/BestTipsPage.astro";
+---
+
+<BestTipsPage
+  market="btts"
+  uri="/football-btts-tips/"
+  eyebrow="Both teams to score"
+  crumb="BTTS Tips"
+  unit="BTTS tips"
+  lede="Our 10 strongest both teams to score (BTTS) tips for today. Every pick is backed by expected goals (xG) and each team's record for scoring and conceding, and we start with the Premier League and the other leagues UK and Irish punters follow most."
+/>
