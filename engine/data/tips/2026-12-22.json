@@ -2169,11 +2169,11 @@
    "model_prob": 0.5889,
    "edge": -0.0284,
    "evidence": "Under 3.5 goals",
-   "status": "pending",
-   "result": null,
-   "settled_at": null,
-   "profit": null,
-   "note": null,
+   "status": "settled",
+   "result": "won",
+   "settled_at": "2026-12-22T11:40:29+00:00",
+   "profit": 0.62,
+   "note": "FT 1-1",
    "role": "main",
    "stat_line": "There were under 3.5 goals in 6 of Dewa United's 7 home games. There were under 3.5 goals in 5 of Bali United's 7 away games.",
    "line_history": {
@@ -2184,7 +2184,15 @@
      "books": 3,
      "fair_price": 1.761609907120743
     },
-    "model_before_anchor": 0.5822642413632892
+    "model_before_anchor": 0.5822642413632892,
+    "settlement": {
+     "observed_at": "2026-12-22T11:40:30+00:00",
+     "quote": 1.66,
+     "books": 3,
+     "fair_price": 1.761609907120743
+    },
+    "quote_clv_pct": -2.409639,
+    "fair_price_clv_pct": 0.0
    }
   },
   {
@@ -2221,11 +2229,11 @@
    "model_prob": 0.389,
    "edge": -0.0001,
    "evidence": "Dewa United to win + Over 1.5 goals + Bali United under 1.5 goals",
-   "status": "pending",
-   "result": null,
-   "settled_at": null,
+   "status": "settled",
+   "result": "lost",
+   "settled_at": "2026-12-22T11:40:29+00:00",
    "profit": null,
-   "note": null,
+   "note": "FT 1-1",
    "price_source": "model_fair",
    "role": "builder",
    "naive_prob": 0.2989,
@@ -2269,6 +2277,26 @@
        0.6327295440349782
       ]
      }
+    },
+    "settlement": {
+     "observed_at": "2026-12-22T11:40:30+00:00",
+     "quote": null,
+     "books": 0,
+     "FT Result": {
+      "books": 16,
+      "probabilities": [
+       0.5438896101645665,
+       0.23627551605275293,
+       0.21983487378268068
+      ]
+     },
+     "Goals Over/Under": {
+      "books": 4,
+      "probabilities": [
+       0.36727045596502184,
+       0.6327295440349782
+      ]
+     }
     }
    }
   },
@@ -2290,11 +2318,11 @@
    "model_prob": 0.6274,
    "edge": -0.0437,
    "evidence": "Both teams to score",
-   "status": "pending",
-   "result": null,
-   "settled_at": null,
-   "profit": null,
-   "note": null,
+   "status": "settled",
+   "result": "won",
+   "settled_at": "2026-12-22T11:40:29+00:00",
+   "profit": 0.49,
+   "note": "FT 1-1",
    "role": "banker",
    "stat_line": "Both teams scored in 5 of Dewa United's 7 home games. Both teams scored in 4 of Bali United's 7 away games.",
    "line_history": {
@@ -2305,7 +2333,15 @@
      "books": 4,
      "fair_price": 1.6168898043254378
     },
-    "model_before_anchor": 0.5927253970835539
+    "model_before_anchor": 0.5927253970835539,
+    "settlement": {
+     "observed_at": "2026-12-22T11:40:30+00:00",
+     "quote": 1.44,
+     "books": 4,
+     "fair_price": 1.6168898043254378
+    },
+    "quote_clv_pct": 3.472222,
+    "fair_price_clv_pct": 0.0
    }
   },
   {
@@ -2326,11 +2362,11 @@
    "model_prob": 0.5313,
    "edge": -0.0305,
    "evidence": "Under 3.5 goals",
-   "status": "pending",
-   "result": null,
-   "settled_at": null,
-   "profit": null,
-   "note": null,
+   "status": "settled",
+   "result": "lost",
+   "settled_at": "2026-12-22T11:40:29+00:00",
+   "profit": -1.0,
+   "note": "FT 3-3",
    "role": "main",
    "stat_line": "There were under 3.5 goals in 6 of Malut United's 7 home games.",
    "line_history": {
@@ -2341,7 +2377,15 @@
      "books": 3,
      "fair_price": 1.9359861591695502
     },
-    "model_before_anchor": 0.5754166876572829
+    "model_before_anchor": 0.5754166876572829,
+    "settlement": {
+     "observed_at": "2026-12-22T11:40:30+00:00",
+     "quote": 1.72,
+     "books": 3,
+     "fair_price": 1.9359861591695502
+    },
+    "quote_clv_pct": 3.488372,
+    "fair_price_clv_pct": 0.0
    }
   },
   {
@@ -2378,11 +2422,11 @@
    "model_prob": 0.2629,
    "edge": -0.0003,
    "evidence": "Malut United to win + Both teams to score + Over 3.5 goals",
-   "status": "pending",
-   "result": null,
-   "settled_at": null,
+   "status": "settled",
+   "result": "lost",
+   "settled_at": "2026-12-22T11:40:29+00:00",
    "profit": null,
-   "note": null,
+   "note": "FT 3-3",
    "price_source": "model_fair",
    "role": "builder",
    "naive_prob": 0.1877,
@@ -2409,6 +2453,26 @@
     "field": null,
     "publication": {
      "observed_at": "2026-12-22T07:38:38+00:00",
+     "quote": null,
+     "books": 0,
+     "FT Result": {
+      "books": 15,
+      "probabilities": [
+       0.6416681350912241,
+       0.1938276483908136,
+       0.16450421651796227
+      ]
+     },
+     "Goals Over/Under": {
+      "books": 4,
+      "probabilities": [
+       0.31624927198602215,
+       0.6837507280139778
+      ]
+     }
+    },
+    "settlement": {
+     "observed_at": "2026-12-22T11:40:30+00:00",
      "quote": null,
      "books": 0,
      "FT Result": {
@@ -2604,11 +2668,11 @@
    "model_prob": 0.5661,
    "edge": -0.0474,
    "evidence": "Both teams to score",
-   "status": "pending",
-   "result": null,
-   "settled_at": null,
-   "profit": null,
-   "note": null,
+   "status": "settled",
+   "result": "won",
+   "settled_at": "2026-12-22T11:40:29+00:00",
+   "profit": 0.63,
+   "note": "FT 3-1",
    "role": "main",
    "stat_line": "Both teams scored in 6 of PSIM Yogyakarta's 8 home games. Both teams scored in 6 of Garudayaksa FC's 8 away games.",
    "line_history": {
@@ -2619,7 +2683,15 @@
      "books": 4,
      "fair_price": 1.7810650887573964
     },
-    "model_before_anchor": 0.5122392944395593
+    "model_before_anchor": 0.5122392944395593,
+    "settlement": {
+     "observed_at": "2026-12-22T11:40:30+00:00",
+     "quote": 1.65,
+     "books": 4,
+     "fair_price": 1.7810650887573964
+    },
+    "quote_clv_pct": -1.212121,
+    "fair_price_clv_pct": 0.0
    }
   },
   {
@@ -2656,11 +2728,11 @@
    "model_prob": 0.344,
    "edge": 0.0004,
    "evidence": "PSIM Yogyakarta to win + Over 1.5 goals + Garudayaksa FC under 1.5 goals",
-   "status": "pending",
-   "result": null,
-   "settled_at": null,
+   "status": "settled",
+   "result": "won",
+   "settled_at": "2026-12-22T11:40:29+00:00",
    "profit": null,
-   "note": null,
+   "note": "FT 3-1",
    "price_source": "model_fair",
    "role": "builder",
    "naive_prob": 0.2632,
@@ -2704,6 +2776,26 @@
        0.5379858657243816
       ]
      }
+    },
+    "settlement": {
+     "observed_at": "2026-12-22T11:40:30+00:00",
+     "quote": null,
+     "books": 0,
+     "FT Result": {
+      "books": 15,
+      "probabilities": [
+       0.49050855153244566,
+       0.26262247739636,
+       0.24686897107119432
+      ]
+     },
+     "Goals Over/Under": {
+      "books": 3,
+      "probabilities": [
+       0.4620141342756184,
+       0.5379858657243816
+      ]
+     }
     }
    }
   },
@@ -2725,11 +2817,11 @@
    "model_prob": 0.7531,
    "edge": -0.0469,
    "evidence": "PSIM Yogyakarta or draw",
-   "status": "pending",
-   "result": null,
-   "settled_at": null,
-   "profit": null,
-   "note": null,
+   "status": "settled",
+   "result": "won",
+   "settled_at": "2026-12-22T11:40:29+00:00",
+   "profit": 0.25,
+   "note": "FT 3-1",
    "role": "banker",
    "stat_line": null,
    "line_history": {
@@ -2739,7 +2831,13 @@
      "quote": 1.25,
      "books": 0
     },
-    "model_before_anchor": 0.7909198268813642
+    "model_before_anchor": 0.7909198268813642,
+    "settlement": {
+     "observed_at": "2026-12-22T11:40:30+00:00",
+     "quote": 1.2,
+     "books": 0
+    },
+    "quote_clv_pct": 4.166667
    }
   },
   {
