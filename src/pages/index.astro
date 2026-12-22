@@ -97,53 +97,69 @@ function toTitleCase(value: string) {
   description="Free 1x2 football betting tips, predictions and bookmaker odds from the Oddstips team. Coverage across football, tennis, cricket, snooker, darts and basketball."
 >
   <section class="home-hero" aria-labelledby="hero-heading">
-    <p class="hero-eyebrow">Free betting tips email &middot; 08:00 daily</p>
-    <h1 id="hero-heading">Our best tips aren&rsquo;t on the site. They&rsquo;re in the email.</h1>
-    <p class="hero-lede">
-      Everything on OddsTips is free. Our strongest football and racing picks of the day go to subscribers first, every morning at 8, with yesterday&rsquo;s results so you can see how we did.
-    </p>
-    <form id="newsletter" class="hero-signup" action="/api/subscribe" method="post" data-signup="newsletter_hero">
-      <label class="sr-only" for="home-signup-email">Email address for the free tips newsletter</label>
-      <input
-        id="home-signup-email"
-        type="email"
-        name="email"
-        required
-        autocomplete="email"
-        inputmode="email"
-        placeholder="Your email address"
-      />
-      <div class="hero-signup-trap" aria-hidden="true">
-        <label for="home-signup-website">Leave this empty</label>
-        <input id="home-signup-website" type="text" name="website" tabindex="-1" autocomplete="off" />
+    <div class="hero-grid">
+      <div class="hero-news">
+        <p class="hero-eyebrow">Free betting tips email &middot; 08:00 daily</p>
+        <h1 id="hero-heading">Our best bets, in your inbox by 8am</h1>
+        <p class="hero-lede">
+          We publish dozens of free tips every day. Subscribers get the shortlist first: the football and racing bets we&rsquo;d back, plus how yesterday&rsquo;s picks did.
+        </p>
+        <form id="newsletter" class="hero-signup" action="/api/subscribe" method="post" data-signup="newsletter_hero">
+          <label class="sr-only" for="home-signup-email">Email address for the free tips newsletter</label>
+          <input
+            id="home-signup-email"
+            type="email"
+            name="email"
+            required
+            autocomplete="email"
+            inputmode="email"
+            placeholder="Your email address"
+          />
+          <div class="hero-signup-trap" aria-hidden="true">
+            <label for="home-signup-website">Leave this empty</label>
+            <input id="home-signup-website" type="text" name="website" tabindex="-1" autocomplete="off" />
+          </div>
+          <button type="submit">Send me the tips</button>
+        </form>
+        <p class="hero-signup-note" data-signup-status role="status" aria-live="polite">
+          Free. Tips plus the occasional bookmaker offer. 18+ only. Unsubscribe any time.
+        </p>
+        <ul class="hero-email" aria-label="What's in the email">
+          <li><strong>Best football bets</strong><span>The banker, the acca and a bet builder</span></li>
+          <li><strong>Best racing bet</strong><span>Our top-rated runner of the day</span></li>
+          <li><strong>Yesterday&rsquo;s results</strong><span>How every pick did, winners and losers</span></li>
+        </ul>
+        <p class="hero-proof">We publish our losers too. <a href="/our-record/">See every result</a></p>
       </div>
-      <button type="submit">Send me the tips</button>
-    </form>
-    <p class="hero-signup-note" data-signup-status role="status" aria-live="polite">
-      Free. Tips plus the occasional bookmaker offer. 18+ only. Unsubscribe any time.
-    </p>
-    <ul class="hero-email" aria-label="What's in the email">
-      <li><strong>Best football bets</strong><span>The banker, the acca and a bet builder</span></li>
-      <li><strong>Best racing bet</strong><span>Our NAP of the day, with the reasons</span></li>
-      <li><strong>Yesterday&rsquo;s results</strong><span>How every pick did, winners and losers</span></li>
-    </ul>
-    <p class="hero-proof">We publish our losers too. <a href="/our-record/">See every result</a></p>
-    <form class="hero-search" role="search" action="/search/" method="get">
-      <label class="sr-only" for="home-search">Search OddsTips</label>
-      <input
-        id="home-search"
-        type="search"
-        name="s"
-        placeholder="Search a team or league"
-        autocomplete="off"
-      />
-      <button type="submit" aria-label="Search">
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <circle cx="11" cy="11" r="7" />
-          <path d="m21 21-4.3-4.3" />
-        </svg>
-      </button>
-    </form>
+
+      <div class="hero-tile hero-tile--football">
+        <p class="hero-tile-kicker">Free football tips</p>
+        <h2><a href="/football/">Our pick for every match, with the stats behind it</a></h2>
+        <p class="hero-tile-text">Form, head to head and our best bet for every game, from the Premier League down.</p>
+        <form class="hero-search" role="search" action="/search/" method="get">
+          <label class="sr-only" for="home-search">Search OddsTips</label>
+          <input id="home-search" type="search" name="s" placeholder="Search a team or league" autocomplete="off" />
+          <button type="submit" aria-label="Search">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="11" cy="11" r="7" />
+              <path d="m21 21-4.3-4.3" />
+            </svg>
+          </button>
+        </form>
+        <a class="hero-tile-cta" href="/football/">Football tips <span aria-hidden="true">&rarr;</span></a>
+      </div>
+
+      <div class="hero-tile hero-tile--racing">
+        <p class="hero-tile-kicker">Free horse racing tips</p>
+        <h2><a href={RACING_PATH}>Our top-rated runner in every race</a></h2>
+        <p class="hero-tile-text">
+          {racingMeetings.length > 0
+            ? <>{racingDayLabel}: {racingMeetings.map((m) => m.course).join(", ")}.</>
+            : <>Ratings for every runner on the day&rsquo;s UK cards.</>}
+        </p>
+        <a class="hero-tile-cta" href={RACING_PATH}>Racing tips <span aria-hidden="true">&rarr;</span></a>
+      </div>
+    </div>
     <p class="hero-be">18+ &middot; Please gamble responsibly &middot; BeGambleAware.org</p>
   </section>
 
@@ -270,21 +286,63 @@ function toTitleCase(value: string) {
   }
 
   /* HERO */
-  .home-hero {
+  .home-hero { position: relative; }
+  .hero-grid {
+    display: grid;
+    gap: 0.9rem;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-rows: 1fr 1fr;
+    margin-bottom: 0.7rem;
+  }
+  .hero-news {
     background: linear-gradient(135deg, var(--ot-brand-blue) 0%, var(--ot-brand-blue-dark) 100%);
     border-radius: var(--ot-radius);
     color: #fff;
-    padding: 2.5rem 2rem 2.25rem;
-    position: relative;
+    grid-row: 1 / span 2;
+    padding: 2.1rem 1.9rem 1.8rem;
     text-align: center;
   }
-  .home-hero h1 {
+  .hero-news h1 {
     color: #fff;
-    font-size: clamp(1.85rem, 4vw, 2.6rem);
+    font-size: clamp(1.75rem, 3.4vw, 2.4rem);
     line-height: 1.15;
-    margin: 0 auto 0.85rem;
-    max-width: 24ch;
+    margin: 0 auto 0.8rem;
+    max-width: 20ch;
   }
+  .hero-tile {
+    border-radius: var(--ot-radius);
+    color: #fff;
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+    padding: 1.4rem 1.5rem;
+  }
+  .hero-tile--football { background: linear-gradient(135deg, #0b1f3f 0%, #133a6e 100%); }
+  .hero-tile--racing { background: linear-gradient(135deg, #0e3b2c 0%, #17614a 100%); }
+  .hero-tile-kicker {
+    color: #f2c94c;
+    font-size: 0.75rem;
+    font-weight: 800;
+    letter-spacing: 0.07em;
+    margin: 0;
+    text-transform: uppercase;
+  }
+  .hero-tile h2 { font-size: 1.3rem; line-height: 1.2; margin: 0; }
+  .hero-tile h2 a { color: #fff; text-decoration: none; }
+  .hero-tile h2 a:hover { text-decoration: underline; text-underline-offset: 3px; }
+  .hero-tile-text { color: #d5e7f7; font-size: 0.9rem; line-height: 1.45; margin: 0; }
+  .hero-tile-cta {
+    align-self: flex-start;
+    background: #fff;
+    border-radius: 999px;
+    color: #0f2747;
+    font-size: 0.9rem;
+    font-weight: 900;
+    margin-top: auto;
+    padding: 0.55rem 1.1rem;
+    text-decoration: none;
+  }
+  .hero-tile-cta:hover { background: #f2c94c; }
   .hero-lede {
     color: #d5e7f7;
     font-size: 1rem;
@@ -306,30 +364,31 @@ function toTitleCase(value: string) {
   }
   .hero-email {
     display: grid;
-    gap: 0.6rem;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.45rem;
+    grid-template-columns: 1fr;
     list-style: none;
     margin: 0.4rem auto 1rem;
-    max-width: 620px;
+    max-width: 460px;
     padding: 0;
     text-align: left;
   }
   .hero-email li {
+    align-items: baseline;
     background: rgba(255, 255, 255, 0.08);
     border: 1px solid rgba(255, 255, 255, 0.18);
     border-radius: 12px;
-    padding: 0.7rem 0.85rem;
+    display: flex;
+    gap: 0.55rem;
+    padding: 0.55rem 0.85rem;
   }
   .hero-email strong {
     color: #f2c94c;
-    display: block;
-    font-size: 0.92rem;
+    flex: none;
+    font-size: 0.9rem;
     font-weight: 900;
-    margin-bottom: 0.15rem;
   }
   .hero-email span {
     color: #d5e7f7;
-    display: block;
     font-size: 0.82rem;
     line-height: 1.35;
   }
@@ -337,7 +396,7 @@ function toTitleCase(value: string) {
     color: #fff;
     font-size: 0.9rem;
     font-weight: 700;
-    margin: 0 auto 1.4rem;
+    margin: 0 auto;
   }
   .hero-proof a {
     color: #f2c94c;
@@ -348,7 +407,7 @@ function toTitleCase(value: string) {
     border: 1px solid rgba(255, 255, 255, 0.25);
     border-radius: 999px;
     display: flex;
-    margin: 0 auto 0.9rem;
+    margin: 0.2rem 0 0.4rem;
     max-width: 260px;
     overflow: hidden;
   }
@@ -431,17 +490,20 @@ function toTitleCase(value: string) {
   .hero-signup-note[data-state="done"] { color: #fff; font-weight: 700; }
   .hero-signup-note[data-state="error"] { color: #ffd3c2; font-weight: 700; }
   @media (max-width: 480px) {
-    .home-hero { padding: 1.75rem 1.1rem 1.6rem; }
-    .hero-email { grid-template-columns: 1fr; gap: 0.45rem; }
-    .hero-email li { align-items: baseline; display: flex; gap: 0.5rem; padding: 0.55rem 0.8rem; }
-    .hero-email strong { flex: none; margin: 0; }
+    .hero-news { padding: 1.75rem 1.1rem 1.6rem; }
+    .hero-email li { flex-direction: column; gap: 0.1rem; }
     .hero-signup { background: #fff; border-radius: 16px; flex-direction: column; gap: 0.4rem; padding: 0.4rem; }
     .hero-signup input[type="email"] { border-radius: 12px; padding: 0.85rem 0.9rem; text-align: center; }
     .hero-signup button { border-radius: 12px; padding: 0.95rem 1rem; }
     .hero-signup:focus-within { border-radius: 16px; }
   }
+  @media (max-width: 860px) {
+    .hero-grid { grid-template-columns: 1fr; grid-template-rows: none; }
+    .hero-news { grid-row: auto; }
+  }
   .hero-be {
-    color: #c8d8ec;
+    color: var(--ot-muted, #5a6478);
+    text-align: center;
     font-size: 0.76rem;
     letter-spacing: 0.04em;
     margin: 0;
