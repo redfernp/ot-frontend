@@ -3,7 +3,7 @@
  "builders": [
   {
    "id": "t_8695453_bet_builder_builder",
-   "published_at": "2026-12-22T07:38:57+00:00",
+   "published_at": "2026-12-22T12:13:20+00:00",
    "match_id": 8695453,
    "season_id": 17818,
    "competition": "Zambia Super League",
@@ -32,7 +32,7 @@
    ],
    "line": null,
    "price": 2.8,
-   "model_prob": 0.3573,
+   "model_prob": 0.3572,
    "evidence": "Power Dynamos to win + Both teams to score: no + Power Dynamos under 2.5 goals",
    "status": "pending",
    "result": null,
@@ -41,7 +41,7 @@
    "note": null,
    "price_source": "model_fair",
    "role": "builder",
-   "naive_prob": 0.3492,
+   "naive_prob": 0.3491,
    "leg_detail": [
     {
      "label": "Power Dynamos to win",
@@ -63,8 +63,130 @@
    "stat_line": "Power Dynamos won in 4 of their 6 home games."
   },
   {
+   "id": "t_8749700_bet_builder_builder",
+   "published_at": "2026-12-22T12:13:10+00:00",
+   "match_id": 8749700,
+   "season_id": 17478,
+   "competition": "Iran Persian Gulf Pro League",
+   "tier": 3,
+   "home": "Fajr Sepasi",
+   "away": "Shams Azar Qazvin",
+   "kickoff": "2026-12-24T11:30:00+00:00",
+   "kickoff_unix": 1798111800,
+   "market": "bet_builder",
+   "selection": [
+    {
+     "market": "1x2",
+     "selection": "home",
+     "line": null
+    },
+    {
+     "market": "btts",
+     "selection": "no",
+     "line": null
+    },
+    {
+     "market": "team_total",
+     "selection": "home_under",
+     "line": 2.5
+    }
+   ],
+   "line": null,
+   "price": 2.96,
+   "model_prob": 0.3384,
+   "evidence": "Fajr Sepasi to win + Both teams to score: no + Fajr Sepasi under 2.5 goals",
+   "status": "pending",
+   "result": null,
+   "settled_at": null,
+   "profit": null,
+   "note": null,
+   "price_source": "model_fair",
+   "role": "builder",
+   "naive_prob": 0.332,
+   "leg_detail": [
+    {
+     "label": "Fajr Sepasi to win",
+     "prob": 0.6484,
+     "adds": 1.07
+    },
+    {
+     "label": "Both teams to score: no",
+     "prob": 0.6659,
+     "adds": 0.57
+    },
+    {
+     "label": "Fajr Sepasi under 2.5 goals",
+     "prob": 0.7688,
+     "adds": 0.85
+    }
+   ],
+   "correlation_effect": 1.9,
+   "stat_line": "At least one side failed to score in 5 of Shams Azar Qazvin's 8 away games."
+  },
+  {
+   "id": "t_8641625_bet_builder_builder",
+   "published_at": "2026-12-22T12:13:09+00:00",
+   "match_id": 8641625,
+   "season_id": 17539,
+   "competition": "Indonesia Liga 1",
+   "tier": 3,
+   "home": "Borneo",
+   "away": "Arema",
+   "kickoff": "2026-12-24T08:30:00+00:00",
+   "kickoff_unix": 1798101000,
+   "market": "bet_builder",
+   "selection": [
+    {
+     "market": "1x2",
+     "selection": "home",
+     "line": null
+    },
+    {
+     "market": "btts",
+     "selection": "no",
+     "line": null
+    },
+    {
+     "market": "goals",
+     "selection": "under",
+     "line": 3.5
+    }
+   ],
+   "line": null,
+   "price": 3.73,
+   "model_prob": 0.2678,
+   "evidence": "Borneo to win + Both teams to score: no + Under 3.5 goals",
+   "status": "pending",
+   "result": null,
+   "settled_at": null,
+   "profit": null,
+   "note": null,
+   "price_source": "model_fair",
+   "role": "builder",
+   "naive_prob": 0.1808,
+   "leg_detail": [
+    {
+     "label": "Borneo to win",
+     "prob": 0.6219,
+     "adds": 1.19
+    },
+    {
+     "label": "Both teams to score: no",
+     "prob": 0.4537,
+     "adds": 1.01
+    },
+    {
+     "label": "Under 3.5 goals",
+     "prob": 0.6407,
+     "adds": 0.68
+    }
+   ],
+   "correlation_effect": 48.2,
+   "stat_line": "Arema lost in 4 of their 7 away games."
+  },
+  {
    "id": "t_8695425_bet_builder_builder",
-   "published_at": "2026-12-22T07:38:57+00:00",
+   "published_at": "2026-12-22T12:13:20+00:00",
    "match_id": 8695425,
    "season_id": 17818,
    "competition": "Zambia Super League",
@@ -125,7 +247,7 @@
   },
   {
    "id": "t_8695306_bet_builder_builder",
-   "published_at": "2026-12-22T07:38:56+00:00",
+   "published_at": "2026-12-22T12:13:20+00:00",
    "match_id": 8695306,
    "season_id": 17818,
    "competition": "Zambia Super League",
@@ -172,17 +294,78 @@
     },
     {
      "label": "Both teams to score",
-     "prob": 0.6278,
+     "prob": 0.6277,
      "adds": 2.24
     },
     {
      "label": "Mutondo Stars under 1.5 goals",
-     "prob": 0.6916,
+     "prob": 0.6917,
      "adds": 1.19
     }
    ],
    "correlation_effect": -7.7,
    "stat_line": "Both teams scored in 7 of Mutondo Stars's 7 home games. Both teams scored in 4 of ZESCO United's 7 away games."
+  },
+  {
+   "id": "t_8749707_bet_builder_builder",
+   "published_at": "2026-12-22T12:13:10+00:00",
+   "match_id": 8749707,
+   "season_id": 17478,
+   "competition": "Iran Persian Gulf Pro League",
+   "tier": 3,
+   "home": "Zob Ahan",
+   "away": "Kheybar Khorramabad",
+   "kickoff": "2026-12-24T11:30:00+00:00",
+   "kickoff_unix": 1798111800,
+   "market": "bet_builder",
+   "selection": [
+    {
+     "market": "1x2",
+     "selection": "home",
+     "line": null
+    },
+    {
+     "market": "btts",
+     "selection": "no",
+     "line": null
+    },
+    {
+     "market": "team_total",
+     "selection": "home_under",
+     "line": 2.5
+    }
+   ],
+   "line": null,
+   "price": 4.43,
+   "model_prob": 0.2258,
+   "evidence": "Zob Ahan to win + Both teams to score: no + Zob Ahan under 2.5 goals",
+   "status": "pending",
+   "result": null,
+   "settled_at": null,
+   "profit": null,
+   "note": null,
+   "price_source": "model_fair",
+   "role": "builder",
+   "naive_prob": 0.2119,
+   "leg_detail": [
+    {
+     "label": "Zob Ahan to win",
+     "prob": 0.4291,
+     "adds": 2.49
+    },
+    {
+     "label": "Both teams to score: no",
+     "prob": 0.5665,
+     "adds": 1.17
+    },
+    {
+     "label": "Zob Ahan under 2.5 goals",
+     "prob": 0.8714,
+     "adds": 0.81
+    }
+   ],
+   "correlation_effect": 6.6,
+   "stat_line": "At least one side failed to score in 5 of Kheybar Khorramabad's 8 away games."
   }
  ]
 }
