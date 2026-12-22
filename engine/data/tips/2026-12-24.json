@@ -342,6 +342,433 @@
      }
     }
    }
+  },
+  {
+   "id": "t_8641625_goals_2p5_over",
+   "published_at": "2026-12-22T12:13:09+00:00",
+   "match_id": 8641625,
+   "season_id": 17539,
+   "competition": "Indonesia Liga 1",
+   "tier": 3,
+   "home": "Borneo",
+   "away": "Arema",
+   "kickoff": "2026-12-24T08:30:00+00:00",
+   "kickoff_unix": 1798101000,
+   "market": "goals",
+   "selection": "over",
+   "line": 2.5,
+   "price": 1.6,
+   "model_prob": 0.5833,
+   "edge": -0.0417,
+   "evidence": "Over 2.5 goals",
+   "status": "pending",
+   "result": null,
+   "settled_at": null,
+   "profit": null,
+   "note": null,
+   "role": "main",
+   "stat_line": "There were over 2.5 goals in 6 of Arema's 7 away games.",
+   "line_history": {
+    "field": "odds_ft_over25",
+    "publication": {
+     "observed_at": "2026-12-22T12:13:09+00:00",
+     "quote": 1.6,
+     "books": 0
+    },
+    "model_before_anchor": 0.6345908501914936
+   }
+  },
+  {
+   "id": "t_8641625_bet_builder_builder",
+   "published_at": "2026-12-22T12:13:09+00:00",
+   "match_id": 8641625,
+   "season_id": 17539,
+   "competition": "Indonesia Liga 1",
+   "tier": 3,
+   "home": "Borneo",
+   "away": "Arema",
+   "kickoff": "2026-12-24T08:30:00+00:00",
+   "kickoff_unix": 1798101000,
+   "market": "bet_builder",
+   "selection": [
+    {
+     "market": "1x2",
+     "selection": "home",
+     "line": null
+    },
+    {
+     "market": "btts",
+     "selection": "no",
+     "line": null
+    },
+    {
+     "market": "goals",
+     "selection": "under",
+     "line": 3.5
+    }
+   ],
+   "line": null,
+   "price": 3.73,
+   "model_prob": 0.2678,
+   "edge": -0.0003,
+   "evidence": "Borneo to win + Both teams to score: no + Under 3.5 goals",
+   "status": "pending",
+   "result": null,
+   "settled_at": null,
+   "profit": null,
+   "note": null,
+   "price_source": "model_fair",
+   "role": "builder",
+   "naive_prob": 0.1808,
+   "leg_detail": [
+    {
+     "label": "Borneo to win",
+     "prob": 0.6219,
+     "adds": 1.19
+    },
+    {
+     "label": "Both teams to score: no",
+     "prob": 0.4537,
+     "adds": 1.01
+    },
+    {
+     "label": "Under 3.5 goals",
+     "prob": 0.6407,
+     "adds": 0.68
+    }
+   ],
+   "correlation_effect": 48.2,
+   "stat_line": "Arema lost in 4 of their 7 away games.",
+   "line_history": {
+    "field": null,
+    "publication": {
+     "observed_at": "2026-12-22T12:13:09+00:00",
+     "quote": null,
+     "books": 0,
+     "FT Result": {
+      "books": 8,
+      "probabilities": [
+       0.6218904441946911,
+       0.2171562056790613,
+       0.16095335012624756
+      ]
+     }
+    }
+   }
+  },
+  {
+   "id": "t_8641625_1x2_home",
+   "published_at": "2026-12-22T12:13:09+00:00",
+   "match_id": 8641625,
+   "season_id": 17539,
+   "competition": "Indonesia Liga 1",
+   "tier": 3,
+   "home": "Borneo",
+   "away": "Arema",
+   "kickoff": "2026-12-24T08:30:00+00:00",
+   "kickoff_unix": 1798101000,
+   "market": "1x2",
+   "selection": "home",
+   "line": null,
+   "price": 1.45,
+   "model_prob": 0.6219,
+   "edge": -0.0678,
+   "evidence": "Borneo to win",
+   "status": "pending",
+   "result": null,
+   "settled_at": null,
+   "profit": null,
+   "note": null,
+   "role": "banker",
+   "stat_line": "Arema lost in 4 of their 7 away games.",
+   "line_history": {
+    "field": "odds_ft_1",
+    "publication": {
+     "observed_at": "2026-12-22T12:13:09+00:00",
+     "quote": 1.45,
+     "books": 8,
+     "fair_price": 1.6080002665018225
+    },
+    "model_before_anchor": 0.5947094230543005
+   }
+  },
+  {
+   "id": "t_8749700_bet_builder_builder",
+   "published_at": "2026-12-22T12:13:10+00:00",
+   "match_id": 8749700,
+   "season_id": 17478,
+   "competition": "Iran Persian Gulf Pro League",
+   "tier": 3,
+   "home": "Fajr Sepasi",
+   "away": "Shams Azar Qazvin",
+   "kickoff": "2026-12-24T11:30:00+00:00",
+   "kickoff_unix": 1798111800,
+   "market": "bet_builder",
+   "selection": [
+    {
+     "market": "1x2",
+     "selection": "home",
+     "line": null
+    },
+    {
+     "market": "btts",
+     "selection": "no",
+     "line": null
+    },
+    {
+     "market": "team_total",
+     "selection": "home_under",
+     "line": 2.5
+    }
+   ],
+   "line": null,
+   "price": 2.96,
+   "model_prob": 0.3384,
+   "edge": 0.0006,
+   "evidence": "Fajr Sepasi to win + Both teams to score: no + Fajr Sepasi under 2.5 goals",
+   "status": "pending",
+   "result": null,
+   "settled_at": null,
+   "profit": null,
+   "note": null,
+   "price_source": "model_fair",
+   "role": "builder",
+   "naive_prob": 0.332,
+   "leg_detail": [
+    {
+     "label": "Fajr Sepasi to win",
+     "prob": 0.6484,
+     "adds": 1.07
+    },
+    {
+     "label": "Both teams to score: no",
+     "prob": 0.6659,
+     "adds": 0.57
+    },
+    {
+     "label": "Fajr Sepasi under 2.5 goals",
+     "prob": 0.7688,
+     "adds": 0.85
+    }
+   ],
+   "correlation_effect": 1.9,
+   "stat_line": "At least one side failed to score in 5 of Shams Azar Qazvin's 8 away games.",
+   "line_history": {
+    "field": null,
+    "publication": {
+     "observed_at": "2026-12-22T12:13:10+00:00",
+     "quote": null,
+     "books": 0,
+     "FT Result": {
+      "books": 2,
+      "probabilities": [
+       0.6484201658863047,
+       0.24099038250854635,
+       0.1105894516051489
+      ]
+     },
+     "Goals Over/Under": {
+      "books": 1,
+      "probabilities": [
+       0.6275510204081634,
+       0.37244897959183676
+      ]
+     }
+    }
+   }
+  },
+  {
+   "id": "t_8749700_btts_no",
+   "published_at": "2026-12-22T12:13:10+00:00",
+   "match_id": 8749700,
+   "season_id": 17478,
+   "competition": "Iran Persian Gulf Pro League",
+   "tier": 3,
+   "home": "Fajr Sepasi",
+   "away": "Shams Azar Qazvin",
+   "kickoff": "2026-12-24T11:30:00+00:00",
+   "kickoff_unix": 1798111800,
+   "market": "btts",
+   "selection": "no",
+   "line": null,
+   "price": 1.38,
+   "model_prob": 0.6659,
+   "edge": -0.0587,
+   "evidence": "Both teams to score: no",
+   "status": "pending",
+   "result": null,
+   "settled_at": null,
+   "profit": null,
+   "note": null,
+   "role": "banker",
+   "stat_line": "At least one side failed to score in 5 of Shams Azar Qazvin's 8 away games.",
+   "line_history": {
+    "field": "odds_btts_no",
+    "publication": {
+     "observed_at": "2026-12-22T12:13:10+00:00",
+     "quote": 1.38,
+     "books": 1,
+     "fair_price": 1.5111111111111108
+    },
+    "model_before_anchor": 0.5713581956314296
+   }
+  },
+  {
+   "id": "t_8749707_btts_no",
+   "published_at": "2026-12-22T12:13:10+00:00",
+   "match_id": 8749707,
+   "season_id": 17478,
+   "competition": "Iran Persian Gulf Pro League",
+   "tier": 3,
+   "home": "Zob Ahan",
+   "away": "Kheybar Khorramabad",
+   "kickoff": "2026-12-24T11:30:00+00:00",
+   "kickoff_unix": 1798111800,
+   "market": "btts",
+   "selection": "no",
+   "line": null,
+   "price": 1.62,
+   "model_prob": 0.5665,
+   "edge": -0.0508,
+   "evidence": "Both teams to score: no",
+   "status": "pending",
+   "result": null,
+   "settled_at": null,
+   "profit": null,
+   "note": null,
+   "role": "main",
+   "stat_line": "At least one side failed to score in 5 of Kheybar Khorramabad's 8 away games.",
+   "line_history": {
+    "field": "odds_btts_no",
+    "publication": {
+     "observed_at": "2026-12-22T12:13:10+00:00",
+     "quote": 1.62,
+     "books": 1,
+     "fair_price": 1.7714285714285714
+    },
+    "model_before_anchor": 0.5443867656348252
+   }
+  },
+  {
+   "id": "t_8749707_bet_builder_builder",
+   "published_at": "2026-12-22T12:13:10+00:00",
+   "match_id": 8749707,
+   "season_id": 17478,
+   "competition": "Iran Persian Gulf Pro League",
+   "tier": 3,
+   "home": "Zob Ahan",
+   "away": "Kheybar Khorramabad",
+   "kickoff": "2026-12-24T11:30:00+00:00",
+   "kickoff_unix": 1798111800,
+   "market": "bet_builder",
+   "selection": [
+    {
+     "market": "1x2",
+     "selection": "home",
+     "line": null
+    },
+    {
+     "market": "btts",
+     "selection": "no",
+     "line": null
+    },
+    {
+     "market": "team_total",
+     "selection": "home_under",
+     "line": 2.5
+    }
+   ],
+   "line": null,
+   "price": 4.43,
+   "model_prob": 0.2258,
+   "edge": 0.0001,
+   "evidence": "Zob Ahan to win + Both teams to score: no + Zob Ahan under 2.5 goals",
+   "status": "pending",
+   "result": null,
+   "settled_at": null,
+   "profit": null,
+   "note": null,
+   "price_source": "model_fair",
+   "role": "builder",
+   "naive_prob": 0.2119,
+   "leg_detail": [
+    {
+     "label": "Zob Ahan to win",
+     "prob": 0.4291,
+     "adds": 2.49
+    },
+    {
+     "label": "Both teams to score: no",
+     "prob": 0.5665,
+     "adds": 1.17
+    },
+    {
+     "label": "Zob Ahan under 2.5 goals",
+     "prob": 0.8714,
+     "adds": 0.81
+    }
+   ],
+   "correlation_effect": 6.6,
+   "stat_line": "At least one side failed to score in 5 of Kheybar Khorramabad's 8 away games.",
+   "line_history": {
+    "field": null,
+    "publication": {
+     "observed_at": "2026-12-22T12:13:10+00:00",
+     "quote": null,
+     "books": 0,
+     "FT Result": {
+      "books": 2,
+      "probabilities": [
+       0.4291490139572894,
+       0.2935547001010775,
+       0.27729628594163314
+      ]
+     },
+     "Goals Over/Under": {
+      "books": 1,
+      "probabilities": [
+       0.6301020408163265,
+       0.3698979591836734
+      ]
+     }
+    }
+   }
+  },
+  {
+   "id": "t_8749707_goals_1p5_over",
+   "published_at": "2026-12-22T12:13:10+00:00",
+   "match_id": 8749707,
+   "season_id": 17478,
+   "competition": "Iran Persian Gulf Pro League",
+   "tier": 3,
+   "home": "Zob Ahan",
+   "away": "Kheybar Khorramabad",
+   "kickoff": "2026-12-24T11:30:00+00:00",
+   "kickoff_unix": 1798111800,
+   "market": "goals",
+   "selection": "over",
+   "line": 1.5,
+   "price": 1.43,
+   "model_prob": 0.6409,
+   "edge": -0.0584,
+   "evidence": "Over 1.5 goals",
+   "status": "pending",
+   "result": null,
+   "settled_at": null,
+   "profit": null,
+   "note": null,
+   "role": "banker",
+   "stat_line": "There were over 1.5 goals in 5 of Zob Ahan's 8 home games.",
+   "line_history": {
+    "field": "odds_ft_over15",
+    "publication": {
+     "observed_at": "2026-12-22T12:13:10+00:00",
+     "quote": 1.43,
+     "books": 1,
+     "fair_price": 1.5607843137254904
+    },
+    "model_before_anchor": 0.6606210507960004
+   }
   }
  ]
 }
