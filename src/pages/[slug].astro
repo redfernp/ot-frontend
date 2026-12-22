@@ -7,7 +7,8 @@
 // guess costs, and what is on the page instead. Nothing on it narrates how
 // the site was built or second-guesses its own numbers in front of the
 // reader; caveats that matter are stated once, plainly, and left alone.
-import { fullName, matchTrail } from "@/lib/footballTree";
+import { fullName, matchTrail, matchLinks } from "@/lib/footballTree";
+import MatchLinks from "@/components/MatchLinks.astro";
 import StatsBrief from "@/components/StatsBrief.astro";
 import MarketChance from "@/components/MarketChance.astro";
 import CheckPrice from "@/components/CheckPrice.astro";
@@ -119,6 +120,7 @@ const playerRows = fx.player_props?.rows ?? [];
 const playerMarkets = [...new Set(playerRows.map((row) => row.group))];
 
 const crumbs = await matchTrail(fx);
+const links = await matchLinks(fx);
 ---
 
 <BaseLayout title={title} description={description} canonical={canonical}>
@@ -590,6 +592,8 @@ const crumbs = await matchTrail(fx);
     id: "offers",
   })} />
 
+  <MatchLinks {...links} />
+
   <section class="ot-list">
     {(!fx.international || headline) && <p class="ot-note">
       Every tip on this page is settled automatically and counted in
@@ -606,6 +610,7 @@ const crumbs = await matchTrail(fx);
   </div>
   <aside class="ot-match-side" aria-label="Betting partners">
     <Fragment set:html={renderOfferSidebar({ location: "match_sidebar", rel: "nofollow" })} />
+    <MatchLinks variant="side" {...links} />
   </aside>
   </div>
 </BaseLayout>

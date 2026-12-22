@@ -181,3 +181,55 @@ export async function footballCategory(uri?:string) {
   return { crumbs, league, name, heading, rows, children, posts:visible.map(row => row.post),
     title:heading+(league ? "" : " & Predictions")+" | OddsTips" };
 }
+
+// Internal links for a match page: up the tree (league, country, football),
+// the country's other leagues we cover, and the league's next matches.
+export type HubLink = {label:string; href:string};
+export type MatchLink = {href:string; fixture:string; kickoff:string};
+export async function matchLinks(fx: Fixture): Promise<{
+  up: HubLink[]; siblings: HubLink[]; more: MatchLink[]; league: string; country?: string; leagueHref?: string;
+}> {
+  const snapshot = await loadSnapshot();
+  const categories = snapshot?.categories ?? [];
+  const league = categories.find(c => c.databaseId === leagueId(fx, snapshot));
+  const ids = fixtureCategories(fx, snapshot);
+  const country = league
+    ? categories.find(c => c.databaseId === league.parentId)
+    : categories.find(c => c.databaseId === categories.find(x => ids.includes(x.databaseId))?.parentId)
+      ?? (fx.international ? categories.find(c => c.uri === "/football/international/") : undefined);
+  const name = fullName(fx);
+  const up: HubLink[] = [];
+  if (league) up.push({label: name+" tips", href: league.uri});
+  if (country?.uri.startsWith("/football/")) up.push({label: country.name+" football tips", href: country.uri});
+  up.push({label: "All football tips", href: "/football/"});
+
+  // Siblings: leagues in the same country that we cover (in the registry).
+  const covered = new Map<string, number>();
+  for (const l of registry.leagues) {
+    for (const id of categoryIds(l, categories)) {
+      const c = categories.find(x => x.databaseId === id);
+      if (c) covered.set(c.uri, Math.min(covered.get(c.uri) ?? 9, l.tier ?? 9));
+    }
+  }
+  const siblings = country ? categories
+    .filter(c => c.parentId === country.databaseId && c.databaseId !== league?.databaseId
+      && /^\/football\/[^/]+\/[^/]+\/$/.test(c.uri) && covered.has(c.uri))
+    .map(c => ({c, tier: covered.get(c.uri)!, label: leagueName(c, country)}))
+    .sort((a, b) => a.tier - b.tier || a.label.localeCompare(b.label))
+    .slice(0, 8)
+    .map(({c, label}) => ({label: label+" tips", href: c.uri})) : [];
+
+  // The league's other matches: upcoming first, else the latest played.
+  const now = Date.now()/1000 - 2*3600;
+  const same = statPackFixtures().filter(f => f.competition === fx.competition && f.match_id !== fx.match_id);
+  const next = same.filter(f => f.kickoff_unix >= now).sort((a, b) => a.kickoff_unix - b.kickoff_unix);
+  const pick = (next.length >= 4 ? next : [...next, ...same.filter(f => f.kickoff_unix < now)
+    .sort((a, b) => b.kickoff_unix - a.kickoff_unix)]).slice(0, 8);
+  const more = pick.map(f => ({
+    href: "/"+matchSlug(f)+"/",
+    fixture: f.home+" v "+f.away,
+    kickoff: new Date(f.kickoff).toLocaleString("en-GB", {weekday:"short", day:"numeric", month:"short",
+      hour:"2-digit", minute:"2-digit", timeZone:"Europe/London"}),
+  }));
+  return {up, siblings, more, league: name, country: country?.name, leagueHref: league?.uri};
+}

@@ -1,0 +1,74 @@
+---
+// Internal links at the foot of a match page: the league's other matches,
+// then the hubs above it and the country's other leagues. The same hub list
+// also renders in the sidebar (variant="side").
+import type { HubLink, MatchLink } from "@/lib/footballTree";
+type Props = { variant?: "foot" | "side"; up: HubLink[]; siblings: HubLink[]; more: MatchLink[];
+  league: string; country?: string; leagueHref?: string };
+const { variant = "foot", up, siblings, more, league, country, leagueHref } = Astro.props;
+---
+{variant === "side" ? (
+  <nav class="ml-side" aria-label="Football hubs">
+    <p class="ml-side__title">Football hubs</p>
+    {up.map((l) => <a href={l.href}>{l.label}</a>)}
+    {siblings.length > 0 && <>
+      <p class="ml-side__title ml-side__title--sub">More {country} leagues</p>
+      {siblings.map((l) => <a href={l.href}>{l.label}</a>)}
+    </>}
+  </nav>
+) : (
+  <section class="ml" aria-labelledby="ml-heading">
+    {more.length > 0 && <>
+      <div class="ml__head">
+        <h2 id="ml-heading">More {league} predictions</h2>
+        {leagueHref && <a href={leagueHref}>{league} hub</a>}
+      </div>
+      <div class="ml__grid">
+        {more.map((m) => (
+          <a class="ml__card" href={m.href}>
+            <span class="ml__time">{m.kickoff}</span>
+            <span class="ml__fixture">{m.fixture}</span>
+            <small>View football tip &rarr;</small>
+          </a>
+        ))}
+      </div>
+    </>}
+    <div class="ml__hubs">
+      <p class="ml__label">{more.length ? "Football hubs" : <span id="ml-heading">Football hubs</span>}</p>
+      <ul>{up.map((l) => <li><a href={l.href}>{l.label}</a></li>)}</ul>
+      {siblings.length > 0 && <>
+        <p class="ml__label">More {country} leagues</p>
+        <ul>{siblings.map((l) => <li><a href={l.href}>{l.label}</a></li>)}</ul>
+      </>}
+    </div>
+  </section>
+)}
+
+<style>
+  .ml { background: var(--ot-surface); border: 1px solid var(--ot-border); border-radius: var(--ot-radius);
+    box-shadow: var(--ot-shadow-sm); margin-top: 1.25rem; padding: 1.25rem; }
+  .ml__head { align-items: baseline; border-bottom: 1px solid var(--ot-border); display: flex; flex-wrap: wrap;
+    gap: .4rem 1rem; justify-content: space-between; margin-bottom: 1rem; padding-bottom: .75rem; }
+  .ml__head h2 { font-size: 1.2rem; margin: 0; }
+  .ml__head a { font-weight: 800; }
+  .ml__grid { display: grid; gap: .75rem; grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr)); }
+  .ml__card { background: var(--ot-bg, #f6f8fb); border: 1px solid var(--ot-border); border-left: 3px solid var(--ot-brand-blue, #1f6fc5);
+    border-radius: 8px; color: inherit; display: flex; flex-direction: column; gap: .25rem; padding: .8rem .9rem; text-decoration: none; }
+  .ml__card:hover { border-color: var(--ot-brand-blue, #1f6fc5); }
+  .ml__time { color: var(--ot-muted); font-size: .78rem; font-weight: 700; }
+  .ml__fixture { font-weight: 800; line-height: 1.25; }
+  .ml__card small { color: var(--ot-brand-orange, #f26a00); font-weight: 800; }
+  .ml__hubs { margin-top: 1.1rem; }
+  .ml__label { font-size: .78rem; font-weight: 800; letter-spacing: .05em; margin: .8rem 0 .4rem; text-transform: uppercase; color: var(--ot-muted); }
+  .ml__hubs ul { display: flex; flex-wrap: wrap; gap: .45rem; list-style: none; margin: 0; padding: 0; }
+  .ml__hubs a { border: 1px solid var(--ot-border); border-radius: 999px; display: inline-block; font-size: .88rem;
+    font-weight: 700; padding: .35rem .8rem; text-decoration: none; }
+  .ml__hubs a:hover { border-color: var(--ot-brand-blue, #1f6fc5); }
+  .ml-side { background: var(--ot-surface); border: 1px solid var(--ot-border); border-radius: var(--ot-radius);
+    display: flex; flex-direction: column; margin-top: 1.25rem; padding: 1rem 1.1rem; }
+  .ml-side__title { font-weight: 800; margin: 0 0 .35rem; }
+  .ml-side__title--sub { border-top: 1px solid var(--ot-border); margin-top: .6rem; padding-top: .8rem; }
+  .ml-side a { border-bottom: 1px solid var(--ot-border); color: var(--ot-ink); font-weight: 700; padding: .55rem 0; text-decoration: none; }
+  .ml-side a:last-child { border-bottom: 0; }
+  .ml-side a:hover { color: var(--ot-brand-blue, #1f6fc5); }
+</style>
