@@ -22,9 +22,9 @@
 //   ">> door|Button text" a button         "Key terms: ..." small grey line
 // `promo: true` marks an email that promotes a bookmaker (adds #Ad to the footer).
 
-const SITE = "https://www.oddstips.co.uk";
+export const SITE = "https://www.oddstips.co.uk";
 
-const WELCOME_TERMS =
+export const WELCOME_TERMS =
   "Key terms: New customers only, 18+. Deposit with a debit card and place a first bet of £10+ " +
   "at evens (2.0)+ on sports, settled within 7 days, to get £30 in Sports Free Bets and £20 in " +
   "Bet Builder Free Bets. Free bets expire after 7 days. T&Cs apply.";
@@ -239,7 +239,7 @@ function block(text) {
 
 // Email header: gold "OT" badge and white text on navy, in HTML and CSS rather
 // than an image so it shows with images off. No link: mail apps colour link text.
-const HEADER = `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background:#0b1f3f;border-radius:10px 10px 0 0;">
+export const HEADER = `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background:#0b1f3f;border-radius:10px 10px 0 0;">
 <tr><td style="padding:16px 22px;">
 <table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr>
 <td style="background:#d8ad55;border-radius:8px;width:40px;height:40px;text-align:center;vertical-align:middle;font:800 17px/40px Arial,Helvetica,sans-serif;color:#0b1f3f;letter-spacing:0.5px;">OT</td>
@@ -250,15 +250,25 @@ const HEADER = `<table role="presentation" width="100%" cellpadding="0" cellspac
 </table>`;
 
 export function emailHtml(email) {
-  const footer = email.promo
+  return emailShell(email.body.map(block).join("\n"), { promo: email.promo });
+}
+
+/** The page around an email body: header, white card, footer. `preheader` is
+ *  hidden text some mail apps show as the preview when none is set. */
+export function emailShell(bodyHtml, { promo = false, preheader = "", title = "" } = {}) {
+  const footer = promo
     ? "#Ad. 18+ only. Please gamble responsibly: BeGambleAware.org."
     : "18+ only. Please gamble responsibly: BeGambleAware.org.";
-  return `<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"></head>
+  const head = title ? `<title>${esc(title)}</title><meta name="robots" content="noindex,nofollow">` : "";
+  const pre = preheader
+    ? `<div style="display:none;max-height:0;overflow:hidden;opacity:0;">${esc(preheader)}</div>`
+    : "";
+  return `<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">${head}</head>
 <body style="margin:0;padding:0;background:#f3f5f9;">
-<div style="max-width:600px;margin:0 auto;padding:24px 16px;font-family:Arial,Helvetica,sans-serif;font-size:16px;line-height:1.55;color:#10203d;">
+${pre}<div style="max-width:600px;margin:0 auto;padding:24px 16px;font-family:Arial,Helvetica,sans-serif;font-size:16px;line-height:1.55;color:#10203d;">
 ${HEADER}
 <div style="background:#fff;border-radius:0 0 10px 10px;border-top:3px solid #d8ad55;padding:24px 22px;">
-${email.body.map(block).join("\n")}
+${bodyHtml}
 </div>
 <p style="margin:16px 4px 0;font-size:12px;line-height:1.5;color:#5a6478;">${footer} If gambling stops being fun, our <a href="${SITE}/safer-gambling/" style="color:#5a6478;">safer gambling page</a> has free support. You're getting this because you signed up for free tips and bookmaker offers at oddstips.co.uk.</p>
 </div>

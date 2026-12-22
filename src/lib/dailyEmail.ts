@@ -1,0 +1,335 @@
+// The daily 08:00 email: our shortlist for the day, built from the same engine
+// files as the site, so the email and the pages always agree.
+//
+// What goes in (council, 11 and 12 Dec 2026; Paul, 22 Dec 2026):
+// - Tip first, offer after it. The reader opens for tips; the offer rides on one.
+// - The banker, the acca and the bet builder, from Tier 1 leagues only (UK and
+//   Irish football plus the big European leagues). A Tier 3 pick never goes in.
+// - Our top-rated runner of the day from the racing cards.
+// - Yesterday's email picks with their results, losers included.
+// - One unbranded offer line with its key terms, UK edition only.
+// - An open loop: one game we will have tomorrow.
+//
+// CAP and safer gambling rules, applied to every line written here:
+// - No claim of certainty. "Banker" is always explained as our most confident
+//   pick, and the email says no bet is a sure thing.
+// - No urgency ("bet now", "last chance"), no "win big", nothing that links
+//   betting to money worries, success, or being one of the lads.
+// - Past results are stated exactly, wins and losses alike.
+// - The offer states its significant conditions in the email (key terms), never
+//   names the bookmaker next to the figures, and links to our bridge page.
+// - Prices are "this morning's" and the email says they change.
+//
+// Picks for a day are a pure function of that day's tips file, so tomorrow's
+// email can rebuild today's picks and report how they did.
+import fs from "node:fs";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+import { coreBet } from "./coreBets";
+import { matchSlug, statPackFixtures, type EngineTip } from "./engineTips";
+import { betfredPick } from "./betfredPick";
+import { LADDER, fracValue, racesOn, isVoid, topRated, courseName, raceAnchor, type Race, type Runner } from "./racing";
+import { emailShell, SITE, WELCOME_TERMS } from "../../newsletter/sequences.mjs";
+
+const TIPS = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..", "..", "engine", "data", "tips");
+const EPL = "England Premier League";
+const BANKER_MIN_PRICE = 1.4;
+
+type Tip = EngineTip & {
+  tier?: number;
+  kickoff_unix: number;
+  note?: string | null;
+  leg_detail?: { label: string }[];
+};
+
+export type FootballPicks = { banker: Tip | null; acca: Tip[]; builder: Tip | null };
+export type RacingPick = { race: Race; runner: Runner } | null;
+
+// ---------------------------------------------------------------- picking
+
+function tipsOn(day: string): Tip[] {
+  try {
+    const doc = JSON.parse(fs.readFileSync(path.join(TIPS, `${day}.json`), "utf8"));
+    return (doc.tips ?? doc) as Tip[];
+  } catch {
+    return [];
+  }
+}
+
+const byConfidence = (a: Tip, b: Tip) => b.model_prob - a.model_prob || a.kickoff_unix - b.kickoff_unix;
+
+/** The football shortlist for one day. Tier 1 only. */
+export function footballPicks(day: string): FootballPicks {
+  const tips = tipsOn(day).filter((t) => t.tier === 1);
+
+  // One single per match, the one we rate most likely to win.
+  const best = new Map<number, Tip>();
+  for (const t of tips) {
+    if (!["main", "banker"].includes(t.role ?? "") || !coreBet(t) || !(t.price >= 1.2)) continue;
+    const have = best.get(t.match_id);
+    if (!have || t.model_prob > have.model_prob) best.set(t.match_id, t);
+  }
+  const singles = [...best.values()].sort(byConfidence);
+  // A banker shorter than about 2/5 is not worth a reader's time.
+  const banker = singles.find((t) => t.price >= BANKER_MIN_PRICE) ?? null;
+
+  // Acca: the strongest singles from different matches, 3 or 4 legs, each one
+  // we give a better than even chance. Fewer than 3 such games, no acca.
+  const strong = singles.filter((t) => t.model_prob >= 0.55).slice(0, 4);
+  const acca = strong.length >= 3 ? strong.sort((a, b) => a.kickoff_unix - b.kickoff_unix) : [];
+
+  // Bet builder: Premier League first, then the one we rate most likely.
+  const builders = tips.filter((t) => t.role === "builder");
+  const builder = builders.sort((a, b) =>
+    Number(b.competition === EPL) - Number(a.competition === EPL) || byConfidence(a, b))[0] ?? null;
+
+  return { banker, acca, builder };
+}
+
+/** Our top-rated runner of the day: the rank 1 horse we give the best chance. */
+export async function racingPick(day: string): Promise<RacingPick> {
+  let best: RacingPick = null;
+  for (const race of await racesOn(day)) {
+    if (isVoid(race) || !race.cards.length) continue;
+    const runner = topRated(race);
+    if (runner?.chance == null) continue;
+    if (!best || runner.chance > (best.runner.chance ?? 0)) best = { race, runner };
+  }
+  return best;
+}
+
+// ---------------------------------------------------------------- wording
+
+const ukTime = (unix: number) =>
+  new Date(unix * 1000).toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit", timeZone: "Europe/London" });
+
+/** Decimal odds to the nearest UK fraction, e.g. 1.52 -> "1/2". */
+export function frac(decimal: number): string {
+  const v = decimal - 1;
+  let best = LADDER[0];
+  for (const f of LADDER) if (Math.abs(fracValue(f) - v) < Math.abs(fracValue(best) - v)) best = f;
+  return best === "Evens" ? "evens" : best;
+}
+
+/** The bet in plain words, e.g. "Mansfield Town to beat Leyton Orient". */
+export function betLine(t: Tip): string {
+  const { home, away } = t;
+  const sel = String(t.selection);
+  switch (t.market) {
+    case "1x2":
+      return sel === "home" ? `${home} to beat ${away}` : sel === "away" ? `${away} to beat ${home}` : `${home} v ${away} to be a draw`;
+    case "double_chance":
+      return sel === "1X" ? `${home} to win or draw against ${away}`
+        : sel === "X2" ? `${away} to win or draw at ${home}`
+        : `${home} v ${away} not to end in a draw`;
+    case "goals":
+      return `${sel === "over" ? "Over" : "Under"} ${t.line} goals in ${home} v ${away}`;
+    case "btts":
+      return sel === "yes" ? `Both teams to score in ${home} v ${away}` : `At least one side to fail to score in ${home} v ${away}`;
+    default:
+      return `${t.evidence} (${home} v ${away})`;
+  }
+}
+
+const esc = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+
+/** Tracked link: tags the reader with the door, then opens `page` on our site. */
+function door(name: string, page?: string): string {
+  const p = page ? `&amp;p=${page}` : "";
+  return `${SITE}/e/${name}/?r={{contact.fields.ref}}${p}`;
+}
+
+function matchPage(t: Tip): string | undefined {
+  try {
+    return `/${matchSlug(t)}/`;
+  } catch {
+    return undefined; // no page for this match (old or unpublished)
+  }
+}
+
+const LINK = "color:#092c74;font-weight:700;";
+const P = (html: string, extra = "") => `<p style="margin:0 0 14px;${extra}">${html}</p>`;
+const SMALL = "font-size:13px;color:#4a5568;";
+
+function card(label: string, inner: string): string {
+  return `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin:0 0 18px;border:1px solid #dfe5ef;border-radius:10px;">
+<tr><td style="padding:14px 16px;">
+<p style="margin:0 0 6px;font-size:12px;font-weight:800;letter-spacing:0.6px;text-transform:uppercase;color:#a77b1f;">${label}</p>
+${inner}
+</td></tr></table>`;
+}
+
+const meta = (t: Tip) => `${esc(t.competition.replace(/^England /, ""))} &middot; ${ukTime(t.kickoff_unix)}`;
+
+function bankerBlock(t: Tip): string {
+  const page = matchPage(t);
+  return card("Today's banker", [
+    `<p style="margin:0 0 4px;font-size:19px;font-weight:800;line-height:1.3;">${esc(betLine(t))}</p>`,
+    P(`${meta(t)} &middot; around ${frac(t.price)} this morning`, SMALL),
+    t.stat_line ? P(esc(t.stat_line)) : "",
+    P(`Our most confident pick today, though no bet is a certainty. <a href="${door("banker", page)}" style="${LINK}">See the stats behind it</a>`, "margin:0;"),
+  ].join("\n"));
+}
+
+function accaBlock(legs: Tip[]): string {
+  const price = legs.reduce((x, t) => x * t.price, 1);
+  const rows = legs.map((t) => {
+    const page = matchPage(t);
+    const name = esc(betLine(t));
+    return `<li style="margin:0 0 6px;">${page ? `<a href="${door("acca", page)}" style="${LINK}">${name}</a>` : name} <span style="${SMALL}">${ukTime(t.kickoff_unix)}</span></li>`;
+  }).join("");
+  return card(`Our ${legs.length}-fold acca`, [
+    `<ul style="margin:0 0 10px;padding-left:20px;">${rows}</ul>`,
+    P(`£10 returns about £${Math.round(price * 10)} at this morning&rsquo;s prices (around ${frac(price)}). Prices change, and every leg has to win.`, "margin:0;" + SMALL),
+  ].join("\n"));
+}
+
+function builderBlock(t: Tip): string {
+  const page = matchPage(t);
+  const legs = (t.leg_detail ?? []).map((l) => `<li style="margin:0 0 4px;">${esc(l.label)}</li>`).join("")
+    || `<li>${esc(t.evidence)}</li>`;
+  return card("Bet builder of the day", [
+    `<p style="margin:0 0 4px;font-size:17px;font-weight:800;">${esc(t.home)} v ${esc(t.away)}</p>`,
+    P(meta(t), SMALL),
+    `<ul style="margin:0 0 10px;padding-left:20px;">${legs}</ul>`,
+    P(`We price it around ${frac(t.price)}; check your bookmaker&rsquo;s price before you bet. <a href="${door("builder", page)}" style="${LINK}">Why these legs go together</a>`, "margin:0;"),
+  ].join("\n"));
+}
+
+function racingBlock(pick: NonNullable<RacingPick>): string {
+  const { race, runner } = pick;
+  const page = `/horse-racing-tips/`;
+  const href = `${door("racing", page)}#${raceAnchor(race)}`;
+  return card("Our top-rated runner today", [
+    `<p style="margin:0 0 4px;font-size:19px;font-weight:800;">${esc(runner.horse)}</p>`,
+    P(`${esc(race.time)} ${esc(courseName(race.course))}${race.going ? ` &middot; ${esc(race.going)}` : ""}`, SMALL),
+    P(`The highest-rated runner on today&rsquo;s cards: we give it a ${Math.round(runner.chance ?? 0)}% chance on form, connections and conditions. <a href="${href}" style="${LINK}">See the race</a>`, "margin:0;"),
+  ].join("\n"));
+}
+
+function offerBlock(): string {
+  const pick = betfredPick();
+  if (!pick) return "";
+  return [
+    P(`<strong>Offer bet:</strong> our pick for ${esc(pick.match)} (${esc(pick.kickoff)}) is priced at evens or bigger, so a £10 bet on it qualifies for £50 in free bets for new customers. <a href="${door("offer")}" style="${LINK}">See the bet and the offer</a>`),
+    P(esc(WELCOME_TERMS), SMALL),
+  ].join("\n");
+}
+
+type Result = { line: string; won: boolean | null; score: string | null };
+
+function results(day: string, racing: RacingPick): Result[] {
+  const { banker, acca, builder } = footballPicks(day);
+  const out: Result[] = [];
+  const seen = new Set<string>();
+  const add = (t: Tip | null, label: string) => {
+    if (!t || seen.has(t.id)) return;
+    seen.add(t.id);
+    const settled = t.status === "settled" && (t.result === "won" || t.result === "lost");
+    out.push({ line: `${label}: ${betLine(t)}`, won: settled ? t.result === "won" : null, score: t.note?.replace(/^FT\s*/, "") ?? null });
+  };
+  add(banker, "Banker");
+  for (const t of acca) add(t, "Acca leg");
+  add(builder, "Bet builder");
+  if (builder) out[out.length - 1].line = `Bet builder: ${builder.home} v ${builder.away}`;
+  if (racing) {
+    const f = racing.runner.finish;
+    out.push({
+      line: `Racing: ${racing.runner.horse}, ${racing.race.time} ${courseName(racing.race.course)}`,
+      won: f == null || f === "Void" ? null : f === "1",
+      score: f && f !== "1" && f !== "Void" ? `finished ${f}` : null,
+    });
+  }
+  return out;
+}
+
+function resultsBlock(rows: Result[]): string {
+  const list = rows.map((r) => {
+    const tag = r.won == null
+      ? `<span style="color:#5a6478;font-weight:700;">Not settled</span>`
+      : r.won
+        ? `<span style="color:#1d7a46;font-weight:800;">Won</span>`
+        : `<span style="color:#b3261e;font-weight:800;">Lost</span>`;
+    return `<li style="margin:0 0 6px;">${tag} &nbsp;${esc(r.line)}${r.score ? ` <span style="${SMALL}">(${esc(r.score)})</span>` : ""}</li>`;
+  }).join("");
+  return [
+    `<p style="margin:22px 0 8px;font-size:12px;font-weight:800;letter-spacing:0.6px;text-transform:uppercase;color:#a77b1f;">Yesterday&rsquo;s picks</p>`,
+    `<ul style="margin:0 0 10px;padding-left:20px;list-style:none;">${list}</ul>`,
+    P(`Every tip we publish, win or lose, is on <a href="${door("record")}" style="${LINK}">Our Record</a>.`, SMALL),
+  ].join("\n");
+}
+
+/** One game we will have tomorrow, Premier League first. */
+function tomorrowTeaser(day: string): string {
+  const next = statPackFixtures()
+    .filter((f) => f.tier === 1 && new Date(f.kickoff_unix * 1000).toLocaleDateString("en-CA", { timeZone: "Europe/London" }) === day)
+    .sort((a, b) => Number(b.competition === EPL) - Number(a.competition === EPL) || a.kickoff_unix - b.kickoff_unix)[0];
+  return next ? P(`<strong>Tomorrow:</strong> ${esc(next.home)} v ${esc(next.away)} is on our list. We&rsquo;ll have the pick in your inbox at 8.`) : "";
+}
+
+// ---------------------------------------------------------------- the email
+
+export type DailyEmail = {
+  day: string;
+  edition: "uk" | "intl";
+  subject: string;
+  preview: string;
+  html: string;
+  /** False when there is nothing worth sending (no Tier 1 football, no racing). */
+  sendable: boolean;
+};
+
+const addDays = (day: string, n: number) => {
+  const d = new Date(`${day}T12:00:00Z`);
+  d.setUTCDate(d.getUTCDate() + n);
+  return d.toISOString().slice(0, 10);
+};
+
+export async function dailyEmail(day: string, edition: "uk" | "intl"): Promise<DailyEmail> {
+  const yesterday = addDays(day, -1);
+  const { banker, acca, builder } = footballPicks(day);
+  const racing = await racingPick(day);
+  const past = results(yesterday, await racingPick(yesterday));
+  const settled = past.filter((r) => r.won != null);
+  const won = settled.filter((r) => r.won).length;
+
+  const subject = banker
+    ? `Today's banker: ${betLine(banker)}`
+    : racing ? `Our top-rated runner today goes at ${racing.race.time} ${courseName(racing.race.course)}` : "Today's picks from OddsTips";
+  const extras = [acca.length ? "the acca" : "", builder ? "a bet builder" : "", racing && banker ? "our racing pick" : ""].filter(Boolean);
+  const plus = extras.length ? `Plus ${extras.join(", ").replace(/, ([^,]*)$/, " and $1")}.` : "";
+  const preview = settled.length
+    ? `Yesterday: ${won} of ${settled.length} won. ${plus}`.trim()
+    : plus || "Today's shortlist from OddsTips.";
+
+  const intro = settled.length
+    ? `Morning. Yesterday our picks went ${won} from ${settled.length}; they&rsquo;re all at the bottom, the losers too. Here&rsquo;s what we&rsquo;d back today.`
+    : "Morning. Here&rsquo;s what we&rsquo;d back today.";
+  const noFootball = !banker && !builder
+    ? P("No big football today, so no football picks: we only send bets from leagues we&rsquo;d bet on ourselves.")
+    : "";
+
+  const body = [
+    P(intro),
+    banker ? bankerBlock(banker) : "",
+    acca.length ? accaBlock(acca) : "",
+    builder ? builderBlock(builder) : "",
+    noFootball,
+    racing ? racingBlock(racing) : "",
+    edition === "uk" ? offerBlock() : "",
+    past.length ? resultsBlock(past) : "",
+    tomorrowTeaser(addDays(day, 1)),
+    P("No bet is a sure thing, so set a budget before you start and stick to it. Enjoy the sport.", "margin:18px 0 4px;"),
+    P("<strong>OddsTips</strong>", "margin:0;"),
+  ].filter(Boolean).join("\n");
+
+  const promo = edition === "uk" && body.includes("<strong>Offer bet:</strong>");
+  return {
+    day,
+    edition,
+    subject,
+    preview,
+    html: emailShell(body, { promo, preheader: preview, title: subject }),
+    sendable: Boolean(banker || builder || racing),
+  };
+}

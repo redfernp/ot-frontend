@@ -20,6 +20,7 @@ export const DOORS = {
   "football":         { tag: null, to: "/football/" },
   "epl":              { tag: "goals", to: "/football/england/england-premier-league/" },
   "record":           { tag: "record", to: "/our-record/" },
+  "racing":           { tag: "racing", to: "/horse-racing-tips/" },
 };
 
 // Doors whose tag starts the Betfred sequence. The offer is UK only, so the

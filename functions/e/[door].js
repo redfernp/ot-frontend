@@ -1,4 +1,9 @@
-// Email click tracker: /e/<door>/?r=<ref>
+// Email click tracker: /e/<door>/?r=<ref>[&p=/a-page-on-this-site/]
+//
+// p (optional) sends the reader to a page on this site other than the door's
+// own, e.g. the match page of a pick in the daily email. Only same-site paths
+// made of lowercase letters, digits, hyphens and slashes are accepted, so the
+// tracker can never send anyone off the site.
 //
 // Adds the door's tag to the subscriber in SendFox, then sends them on to the
 // door's page. The reader always reaches the page, even if tagging fails.
@@ -33,7 +38,9 @@ export async function onRequestGet({ request, params, env, waitUntil }) {
 
   // Pages that act on the click (bridge page, preferences) keep the ref so
   // their own buttons stay tracked. It is a signed id, never an address.
-  const to = new URL(door.to, origin);
+  const page = new URL(request.url).searchParams.get("p");
+  const sameSite = page && /^\/[a-z0-9-]+(\/[a-z0-9-]+)*\/$/.test(page);
+  const to = new URL(sameSite ? page : door.to, origin);
   if (ref && (door.to === "/betfred-offer/")) to.searchParams.set("r", ref);
   return new Response(null, {
     status: 302,
