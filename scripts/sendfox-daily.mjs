@@ -53,7 +53,7 @@ for (const { edition, list } of EDITIONS) {
   }
 
   const body = {
-    title: `Daily ${day} (${edition.toUpperCase()})`,
+    title: `Daily Shortlist ${day} (${edition.toUpperCase()})`,
     subject,
     preview_text: preview,
     html,

@@ -32,7 +32,7 @@ import { LADDER, fracValue, racesOn, isVoid, courseName, raceAnchor, type Race, 
 import { emailShell, masthead, SITE, WELCOME_TERMS } from "../../newsletter/sequences.mjs";
 
 /** The daily email's own name, shown under "OddsTips" in the masthead. */
-export const DAILY_NAME = "The Daily Double";
+export const DAILY_NAME = "Daily Shortlist";
 
 const TIPS = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..", "..", "engine", "data", "tips");
 const EPL = "England Premier League";
