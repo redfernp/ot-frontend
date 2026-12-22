@@ -28,8 +28,11 @@ import { fileURLToPath } from "node:url";
 import { coreBet } from "./coreBets";
 import { matchSlug, statPackFixtures, type EngineTip } from "./engineTips";
 import { betfredPick } from "./betfredPick";
-import { LADDER, fracValue, racesOn, isVoid, topRated, courseName, raceAnchor, type Race, type Runner } from "./racing";
-import { emailShell, SITE, WELCOME_TERMS } from "../../newsletter/sequences.mjs";
+import { LADDER, fracValue, racesOn, isVoid, courseName, raceAnchor, type Race, type Runner } from "./racing";
+import { emailShell, masthead, SITE, WELCOME_TERMS } from "../../newsletter/sequences.mjs";
+
+/** The daily email's own name, shown under "OddsTips" in the masthead. */
+export const DAILY_NAME = "The Daily Double";
 
 const TIPS = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..", "..", "engine", "data", "tips");
 const EPL = "England Premier League";
@@ -58,10 +61,8 @@ function tipsOn(day: string): Tip[] {
 
 const byConfidence = (a: Tip, b: Tip) => b.model_prob - a.model_prob || a.kickoff_unix - b.kickoff_unix;
 
-/** The football shortlist for one day. Tier 1 only. */
-export function footballPicks(day: string): FootballPicks {
-  const tips = tipsOn(day).filter((t) => t.tier === 1);
-
+/** One block of the shortlist from one tier's tips. */
+function picksFrom(tips: Tip[]): FootballPicks {
   // One single per match, the one we rate most likely to win.
   const best = new Map<number, Tip>();
   for (const t of tips) {
@@ -86,14 +87,30 @@ export function footballPicks(day: string): FootballPicks {
   return { banker, acca, builder };
 }
 
-/** Our top-rated runner of the day: the rank 1 horse we give the best chance. */
+/** The football shortlist for one day: each block from Tier 1, or from Tier 2
+ *  when Tier 1 has nothing for that block (Paul, 22 Dec 2026). Tier 3 never. */
+export function footballPicks(day: string): FootballPicks {
+  const all = tipsOn(day);
+  const one = picksFrom(all.filter((t) => t.tier === 1));
+  const two = picksFrom(all.filter((t) => t.tier === 2));
+  return {
+    banker: one.banker ?? two.banker,
+    acca: one.acca.length ? one.acca : two.acca,
+    builder: one.builder ?? two.builder,
+  };
+}
+
+/** Top Rated NAP of the day: the horse with our shortest tissue price across
+ *  the day's races, i.e. the highest win chance we give any runner. */
 export async function racingPick(day: string): Promise<RacingPick> {
   let best: RacingPick = null;
+  const chanceOf = (r: Runner) => (r.tissue ? 100 / r.tissue : r.chance ?? 0);
   for (const race of await racesOn(day)) {
-    if (isVoid(race) || !race.cards.length) continue;
-    const runner = topRated(race);
-    if (runner?.chance == null) continue;
-    if (!best || runner.chance > (best.runner.chance ?? 0)) best = { race, runner };
+    if (isVoid(race)) continue;
+    for (const runner of race.cards) {
+      if (runner.finish === "NR" || (!runner.tissue && runner.chance == null)) continue;
+      if (!best || chanceOf(runner) > chanceOf(best.runner)) best = { race, runner };
+    }
   }
   return best;
 }
@@ -198,12 +215,13 @@ function builderBlock(t: Tip): string {
 
 function racingBlock(pick: NonNullable<RacingPick>): string {
   const { race, runner } = pick;
-  const page = `/horse-racing-tips/`;
-  const href = `${door("racing", page)}#${raceAnchor(race)}`;
-  return card("Our top-rated runner today", [
+  const href = `${door("racing", "/horse-racing-tips/")}#${raceAnchor(race)}`;
+  const price = runner.tissueFrac ? `our price ${esc(runner.tissueFrac)}` : "";
+  const chance = runner.chance != null ? `a ${Math.round(runner.chance)}% chance` : "";
+  return card("Top Rated NAP of the day", [
     `<p style="margin:0 0 4px;font-size:19px;font-weight:800;">${esc(runner.horse)}</p>`,
-    P(`${esc(race.time)} ${esc(courseName(race.course))}${race.going ? ` &middot; ${esc(race.going)}` : ""}`, SMALL),
-    P(`The highest-rated runner on today&rsquo;s cards: we give it a ${Math.round(runner.chance ?? 0)}% chance on form, connections and conditions. <a href="${href}" style="${LINK}">See the race</a>`, "margin:0;"),
+    P(`${esc(race.time)} ${esc(courseName(race.course))}${race.going ? ` &middot; ${esc(race.going)}` : ""}${price ? ` &middot; ${price}` : ""}`, SMALL),
+    P(`Our highest-rated runner on today&rsquo;s cards${chance ? `: we give it ${chance} on form, connections and conditions` : ""}. <a href="${href}" style="${LINK}">See the race</a>`, "margin:0;"),
   ].join("\n"));
 }
 
@@ -235,7 +253,7 @@ function results(day: string, racing: RacingPick): Result[] {
   if (racing) {
     const f = racing.runner.finish;
     out.push({
-      line: `Racing: ${racing.runner.horse}, ${racing.race.time} ${courseName(racing.race.course)}`,
+      line: `NAP: ${racing.runner.horse}, ${racing.race.time} ${courseName(racing.race.course)}`,
       won: f == null || f === "Void" ? null : f === "1",
       score: f && f !== "1" && f !== "Void" ? `finished ${f}` : null,
     });
@@ -295,8 +313,8 @@ export async function dailyEmail(day: string, edition: "uk" | "intl"): Promise<D
 
   const subject = banker
     ? `Today's banker: ${betLine(banker)}`
-    : racing ? `Our top-rated runner today goes at ${racing.race.time} ${courseName(racing.race.course)}` : "Today's picks from OddsTips";
-  const extras = [acca.length ? "the acca" : "", builder ? "a bet builder" : "", racing && banker ? "our racing pick" : ""].filter(Boolean);
+    : racing ? `Today's Top Rated NAP runs at ${racing.race.time} ${courseName(racing.race.course)}` : "Today's picks from OddsTips";
+  const extras = [acca.length ? "the acca" : "", builder ? "a bet builder" : "", racing && banker ? "our Top Rated NAP" : ""].filter(Boolean);
   const plus = extras.length ? `Plus ${extras.join(", ").replace(/, ([^,]*)$/, " and $1")}.` : "";
   const preview = settled.length
     ? `Yesterday: ${won} of ${settled.length} won. ${plus}`.trim()
@@ -306,7 +324,7 @@ export async function dailyEmail(day: string, edition: "uk" | "intl"): Promise<D
     ? `Morning. Yesterday our picks went ${won} from ${settled.length}; they&rsquo;re all at the bottom, the losers too. Here&rsquo;s what we&rsquo;d back today.`
     : "Morning. Here&rsquo;s what we&rsquo;d back today.";
   const noFootball = !banker && !builder
-    ? P("No big football today, so no football picks: we only send bets from leagues we&rsquo;d bet on ourselves.")
+    ? P("No football we&rsquo;d back today: we only send picks from the leagues we cover properly.")
     : "";
 
   const body = [
@@ -329,7 +347,16 @@ export async function dailyEmail(day: string, edition: "uk" | "intl"): Promise<D
     edition,
     subject,
     preview,
-    html: emailShell(body, { promo, preheader: preview, title: subject }),
+    html: emailShell(body, {
+      promo,
+      preheader: preview,
+      title: subject,
+      header: masthead({
+        name: DAILY_NAME,
+        right: new Date(`${day}T12:00:00Z`).toLocaleDateString("en-GB", { weekday: "short", day: "numeric", month: "short", timeZone: "Europe/London" }),
+        rightSub: "Football & racing",
+      }),
+    }),
     sendable: Boolean(banker || builder || racing),
   };
 }

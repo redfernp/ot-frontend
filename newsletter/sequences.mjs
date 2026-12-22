@@ -255,7 +255,26 @@ export function emailHtml(email) {
 
 /** The page around an email body: header, white card, footer. `preheader` is
  *  hidden text some mail apps show as the preview when none is set. */
-export function emailShell(bodyHtml, { promo = false, preheader = "", title = "" } = {}) {
+/** Masthead for an email with its own name, e.g. the daily email: the OT badge,
+ *  "OddsTips" with the email's name under it in gold, and the date on the right. */
+export function masthead({ name, right = "", rightSub = "" }) {
+  return `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background:#0b1f3f;border-radius:10px 10px 0 0;">
+<tr><td style="padding:18px 22px;">
+<table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr>
+<td style="background:#d8ad55;border-radius:9px;width:46px;height:46px;text-align:center;vertical-align:middle;font:800 19px/46px Arial,Helvetica,sans-serif;color:#0b1f3f;letter-spacing:0.5px;">OT</td>
+<td style="padding-left:13px;vertical-align:middle;">
+<div style="font:800 23px/1.05 Arial,Helvetica,sans-serif;color:#ffffff;letter-spacing:-0.2px;">OddsTips</div>
+<div style="font:800 12px/1.2 Arial,Helvetica,sans-serif;color:#f2c94c;text-transform:uppercase;letter-spacing:1.6px;padding-top:5px;">${esc(name)}</div>
+</td></tr></table>
+</td>
+<td align="right" style="padding:18px 22px;vertical-align:middle;">
+<div style="font:700 14px/1.2 Arial,Helvetica,sans-serif;color:#ffffff;">${esc(right)}</div>
+${rightSub ? `<div style="font:400 12px/1.3 Arial,Helvetica,sans-serif;color:#a9c1e0;padding-top:3px;">${esc(rightSub)}</div>` : ""}
+</td></tr>
+</table>`;
+}
+
+export function emailShell(bodyHtml, { promo = false, preheader = "", title = "", header = HEADER } = {}) {
   const footer = promo
     ? "#Ad. 18+ only. Please gamble responsibly: BeGambleAware.org."
     : "18+ only. Please gamble responsibly: BeGambleAware.org.";
@@ -266,7 +285,7 @@ export function emailShell(bodyHtml, { promo = false, preheader = "", title = ""
   return `<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">${head}</head>
 <body style="margin:0;padding:0;background:#f3f5f9;">
 ${pre}<div style="max-width:600px;margin:0 auto;padding:24px 16px;font-family:Arial,Helvetica,sans-serif;font-size:16px;line-height:1.55;color:#10203d;">
-${HEADER}
+${header}
 <div style="background:#fff;border-radius:0 0 10px 10px;border-top:3px solid #d8ad55;padding:24px 22px;">
 ${bodyHtml}
 </div>
