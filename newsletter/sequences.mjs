@@ -237,6 +237,18 @@ function block(text) {
   return `<p style="margin:0 0 16px;${small ? "font-size:13px;color:#4a5568;" : ""}">${inline(text)}</p>`;
 }
 
+// Email header: the site logo (gold "OT" badge, white wordmark on navy) in
+// HTML and CSS rather than an image, so it shows even when images are blocked.
+const HEADER = `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background:#0b1f3f;border-radius:10px 10px 0 0;">
+<tr><td style="padding:16px 22px;">
+<a href="${SITE}/" style="text-decoration:none;"><table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr>
+<td style="background:#d8ad55;border-radius:8px;width:40px;height:40px;text-align:center;vertical-align:middle;font:800 17px/40px Arial,Helvetica,sans-serif;color:#0b1f3f;letter-spacing:0.5px;">OT</td>
+<td style="padding-left:12px;font:800 22px/1 Arial,Helvetica,sans-serif;color:#ffffff;letter-spacing:-0.2px;">OddsTips</td>
+</tr></table></a>
+</td>
+<td align="right" style="padding:16px 22px;font:700 12px/1.3 Arial,Helvetica,sans-serif;color:#d8ad55;text-transform:uppercase;letter-spacing:0.8px;">Free football tips</td></tr>
+</table>`;
+
 export function emailHtml(email) {
   const footer = email.promo
     ? "#Ad. 18+ only. Please gamble responsibly: BeGambleAware.org."
@@ -244,7 +256,8 @@ export function emailHtml(email) {
   return `<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"></head>
 <body style="margin:0;padding:0;background:#f3f5f9;">
 <div style="max-width:600px;margin:0 auto;padding:24px 16px;font-family:Arial,Helvetica,sans-serif;font-size:16px;line-height:1.55;color:#10203d;">
-<div style="background:#fff;border-radius:10px;padding:24px 22px;">
+${HEADER}
+<div style="background:#fff;border-radius:0 0 10px 10px;border-top:3px solid #d8ad55;padding:24px 22px;">
 ${email.body.map(block).join("\n")}
 </div>
 <p style="margin:16px 4px 0;font-size:12px;line-height:1.5;color:#5a6478;">${footer} If gambling stops being fun, our <a href="${SITE}/safer-gambling/" style="color:#5a6478;">safer gambling page</a> has free support. You're getting this because you signed up for free tips and bookmaker offers at oddstips.co.uk.</p>

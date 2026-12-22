@@ -36,7 +36,7 @@ if (previewAt >= 0) {
     seq.emails.forEach((email, i) => {
       const name = `${seq.title.split(" ")[0].toLowerCase()}-${i + 1}.html`;
       const html = emailHtml(email).replace("<body", `<body data-subject="${email.subject}"`)
-        .replace('<div style="background:#fff', `<p style="font:13px Arial;color:#5a6478;margin:0 4px 10px;">Subject: <b>${email.subject}</b><br>Preview: ${email.preview}<br>Sends ${i === 0 ? `${email.delayHours}h after the trigger` : "24h after the previous email"}</p><div style="background:#fff`);
+        .replace('<table role="presentation" width="100%"', `<p style="font:13px Arial;color:#5a6478;margin:0 4px 10px;">Subject: <b>${email.subject}</b><br>Preview: ${email.preview}<br>Sends ${i === 0 ? `${email.delayHours}h after the trigger` : "24h after the previous email"}</p><table role="presentation" width="100%"`);
       fs.writeFileSync(path.join(dir, name), html);
     });
   }
@@ -46,7 +46,7 @@ if (previewAt >= 0) {
 
 const TOKEN = process.env.SENDFOX_API_TOKEN;
 const LIST_ID = Number(process.env.SENDFOX_LIST_ID || 689915);
-const FROM_EMAIL = process.env.SENDFOX_FROM_EMAIL || null;
+const FROM_EMAIL = process.env.SENDFOX_FROM_EMAIL || "info@oddstips.co.uk";
 if (!TOKEN) {
   console.error("SENDFOX_API_TOKEN is not set. Run with node --env-file=<path to .sendfox.env>.");
   process.exit(1);
