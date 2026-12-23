@@ -13,8 +13,26 @@
 import { DOORS, UK_ONLY_TAGS } from "../../newsletter/doors.js";
 import { readRef } from "../../newsletter/ref.js";
 import TAG_IDS from "../../newsletter/sendfox-tags.js";
+import { countryCode, isHome } from "../../newsletter/region.js";
 
-async function tag(contactId, tagId, token) {
+// True when the subscriber signed up from outside the UK and Ireland (they
+// carry the `non-uk` tag). A UK-only tag is never added to them, even when they
+// click from a UK or Irish connection, e.g. while travelling.
+async function isNonUk(contactId, token) {
+  const nonUk = TAG_IDS["non-uk"];
+  if (!nonUk) return false;
+  const res = await fetch(`https://api.sendfox.com/contacts/${contactId}/tags`, {
+    headers: { Authorization: "Bearer " + token, Accept: "application/json" },
+    signal: AbortSignal.timeout(8000),
+  });
+  if (!res.ok) return true; // can't tell: leave the UK-only tag off
+  const body = await res.json().catch(() => ({}));
+  const tags = Array.isArray(body) ? body : body.data ?? [];
+  return tags.some((t) => Number(t.id ?? t.contact_tag_id) === Number(nonUk));
+}
+
+async function tag(contactId, tagId, token, ukOnlyTag) {
+  if (ukOnlyTag && (await isNonUk(contactId, token))) return;
   const res = await fetch(`https://api.sendfox.com/contacts/${contactId}/tags/${tagId}`, {
     method: "POST",
     headers: { Authorization: "Bearer " + token, Accept: "application/json" },
@@ -29,11 +47,13 @@ export async function onRequestGet({ request, params, env, waitUntil }) {
   if (!door) return Response.redirect(origin + "/", 302);
 
   const ref = new URL(request.url).searchParams.get("r");
-  const ukOnly = UK_ONLY_TAGS.has(door.tag) && request.cf?.country !== "GB";
+  // UK-only tags (Betfred) need a UK or Irish click (newsletter/region.js).
+  const ukOnlyTag = UK_ONLY_TAGS.has(door.tag);
+  const ukOnly = ukOnlyTag && !isHome(countryCode(request.cf?.country));
   const tagId = door.tag && !ukOnly ? TAG_IDS[door.tag] : null;
   if (ref && tagId && env.SENDFOX_API_TOKEN) {
     const contactId = await readRef(ref, env.NEWSLETTER_LINK_SECRET);
-    if (contactId) waitUntil(tag(contactId, tagId, env.SENDFOX_API_TOKEN).catch((err) => console.error("[e]", err)));
+    if (contactId) waitUntil(tag(contactId, tagId, env.SENDFOX_API_TOKEN, ukOnlyTag).catch((err) => console.error("[e]", err)));
   }
 
   // Pages that act on the click (bridge page, preferences) keep the ref so
