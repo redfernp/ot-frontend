@@ -8,31 +8,61 @@
 // TrackedLinks.astro adds the subscriber ref to every [data-door] link.
 import { bookmakers } from "@/lib/bookmakers";
 import { betfredPick } from "@/lib/betfredPick";
+import { racingBetfredPicks } from "@/lib/racingBetfredPick";
+import { longDate } from "@/lib/racing";
+import { frac } from "@/lib/dailyEmail";
 
 const offer = bookmakers.betfred.bonus;
 const pick = betfredPick();
+// Today's and tomorrow's racing picks; the script below shows the next one.
+const races = await racingBetfredPicks();
+const any = Boolean(pick || races.length);
+const footballPrice = pick ? `${frac(Number(pick.price))} (${pick.price})` : "";
 ---
 
 <section class="bf-box" aria-labelledby="bf-box-title">
-  <p class="bf-eyebrow">Today's Betfred bet</p>
-  {pick ? (
-    <>
-      <h2 id="bf-box-title" class="bf-match">{pick.match}</h2>
+  <p class="bf-eyebrow">Our bets for the Betfred offer</p>
+  <h2 id="bf-box-title" class="bf-title">{any ? "Football and racing, both at evens or bigger" : "Betfred welcome offer"}</h2>
+
+  {pick && (
+    <div class="bf-bet">
+      <p class="bf-kind">Football</p>
+      <h3 class="bf-match">{pick.match}</h3>
       <p class="bf-meta">{pick.competition}, {pick.kickoff}</p>
       {pick.kind === "builder" ? (
         <>
-          <p class="bf-pick">Our bet builder at <strong>{pick.price}</strong>:</p>
+          <p class="bf-pick">Our bet builder at <strong>{footballPrice}</strong>:</p>
           <ul class="bf-legs">{pick.legs.map((leg) => <li>{leg}</li>)}</ul>
         </>
       ) : (
-        <p class="bf-pick">Our pick: <strong>{pick.selection}</strong> at <strong>{pick.price}</strong></p>
+        <p class="bf-pick">Our pick: <strong>{pick.selection}</strong> at <strong>{footballPrice}</strong></p>
       )}
       {pick.reason && <p class="bf-reason">{pick.reason}</p>}
       <p class="bf-preview"><a href={pick.href}>See the full match preview</a></p>
-    </>
-  ) : (
-    <h2 id="bf-box-title" class="bf-match">Betfred welcome offer</h2>
+    </div>
   )}
+
+  {races.map((r, i) => (
+    <div class="bf-bet bf-race" data-race-date={r.date} data-race-off={r.firstOff} hidden={i > 0}>
+      <p class="bf-kind">{r.kind === "single" ? "Racing: Top Rated NAP" : "Racing: NAP double"}{r.tomorrow ? `, ${longDate(r.date)}` : ""}</p>
+      {r.kind === "single" ? (
+        <>
+          <h3 class="bf-match">{r.legs[0].horse}</h3>
+          <p class="bf-meta">{r.legs[0].time} {r.legs[0].course}</p>
+          <p class="bf-pick">Our price: <strong>{r.price}</strong>. Our highest-rated horse of the day.</p>
+        </>
+      ) : (
+        <>
+          <ul class="bf-legs bf-double">
+            {r.legs.map((l) => <li><a href={l.href}>{l.horse}</a> <span class="bf-leg-meta">{l.time} {l.course}{l.nap ? ", our NAP" : ""}, our price {l.price}</span></li>)}
+          </ul>
+          <p class="bf-pick">As a win double, our combined price is about <strong>{r.price}</strong>, comfortably above the evens the offer needs.</p>
+        </>
+      )}
+      <p class="bf-reason">Prices are ours. Check the bookmaker's price is evens or bigger before you bet.</p>
+      <p class="bf-preview"><a href={r.legs[0].href}>See the full racecard</a></p>
+    </div>
+  ))}
 
   <div class="bf-offer">
     <p class="bf-headline">New to Betfred? {offer.headline}</p>
@@ -42,11 +72,31 @@ const pick = betfredPick();
   </div>
 </section>
 
+<script is:inline>
+  // Show the next racing pick: drop any whose first race is already off (UK time).
+  (function () {
+    var parts = new Intl.DateTimeFormat("en-GB", { timeZone: "Europe/London", year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", hour12: false }).formatToParts(new Date());
+    var get = function (t) { return (parts.find(function (p) { return p.type === t; }) || {}).value; };
+    var now = get("year") + "-" + get("month") + "-" + get("day") + " " + get("hour") + ":" + get("minute");
+    var shown = false;
+    document.querySelectorAll(".bf-race").forEach(function (el) {
+      var off = el.getAttribute("data-race-date") + " " + el.getAttribute("data-race-off");
+      if (off <= now || shown) { el.hidden = true; if (off <= now) el.remove(); return; }
+      el.hidden = false; shown = true;
+    });
+  })();
+</script>
+
 <style>
   .bf-box { background: #092c74; color: #fff; border-radius: 10px; padding: 1.5rem 1.25rem; margin: 1.5rem 0; }
   .bf-eyebrow { margin: 0 0 .35rem; font-size: .78rem; font-weight: 700; letter-spacing: .06em;
     text-transform: uppercase; color: #f2c94c; }
-  .bf-match { margin: 0; font-size: clamp(1.3rem, 3vw, 1.7rem); color: #fff; }
+  .bf-title { margin: 0 0 1rem; font-size: clamp(1.3rem, 3vw, 1.7rem); color: #fff; }
+  .bf-bet { border-top: 1px solid rgba(255,255,255,.18); padding-top: .9rem; margin-bottom: .4rem; }
+  .bf-kind { margin: 0 0 .2rem; font-size: .75rem; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; color: #f2c94c; }
+  .bf-match { margin: 0; font-size: clamp(1.15rem, 2.6vw, 1.4rem); color: #fff; }
+  .bf-double li { font-weight: 700; }
+  .bf-leg-meta { font-weight: 400; opacity: .85; font-size: .9rem; }
   .bf-meta { margin: .2rem 0 .8rem; font-size: .85rem; opacity: .85; }
   .bf-pick { margin: 0 0 .4rem; font-size: 1.1rem; }
   .bf-legs { margin: 0 0 .6rem; padding-left: 1.2rem; font-weight: 700; }
