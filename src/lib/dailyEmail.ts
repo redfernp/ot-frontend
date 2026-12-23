@@ -2,12 +2,12 @@
 // files as the site, so the email and the pages always agree.
 //
 // What goes in (council, 11 and 12 Dec 2026; Paul, 22 Dec 2026):
-// - Tip first, offer after it. The reader opens for tips; the offer rides on one.
+// - Tips only: no bookmaker offers (Paul, 23 Dec 2026), so it reads as information,
+//   not a betting product. The offer line below is switched off (DAILY_OFFERS).
 // - The banker, the acca and the bet builder, from Tier 1 leagues only (UK and
 //   Irish football plus the big European leagues). A Tier 3 pick never goes in.
 // - Our top-rated runner of the day from the racing cards.
 // - Yesterday's email picks with their results, losers included.
-// - One unbranded offer line with its key terms, UK edition only.
 // - An open loop: one game we will have tomorrow.
 //
 // CAP and safer gambling rules, applied to every line written here:
@@ -33,6 +33,9 @@ import { emailShell, masthead, SITE, WELCOME_TERMS } from "../../newsletter/sequ
 
 /** The daily email's own name, shown under "OddsTips" in the masthead. */
 export const DAILY_NAME = "Daily Shortlist";
+
+/** Bookmaker offers in the daily email. Off: tips only (Paul, 23 Dec 2026). */
+const DAILY_OFFERS = false;
 
 // Find engine/data/tips by walking up from this file: in the production build
 // this module sits at a different depth than in src/, so a fixed "../.." finds
@@ -214,7 +217,7 @@ function builderBlock(t: Tip): string {
     `<p style="margin:0 0 4px;font-size:17px;font-weight:800;">${esc(t.home)} v ${esc(t.away)}</p>`,
     P(meta(t), SMALL),
     `<ul style="margin:0 0 10px;padding-left:20px;">${legs}</ul>`,
-    P(`We price it around ${frac(t.price)}; check your bookmaker&rsquo;s price before you bet. <a href="${door("builder", page)}" style="${LINK}">Why these legs go together</a>`, "margin:0;"),
+    P(`We price it around ${frac(t.price)}; check the price before you bet. <a href="${door("builder", page)}" style="${LINK}">Why these legs go together</a>`, "margin:0;"),
   ].join("\n"));
 }
 
@@ -339,7 +342,10 @@ export async function dailyEmail(day: string, edition: "uk" | "intl"): Promise<D
     builder ? builderBlock(builder) : "",
     noFootball,
     racing ? racingBlock(racing) : "",
-    edition === "uk" ? offerBlock() : "",
+    // Tips only: no bookmaker offers in the daily email, so readers see it as
+    // information, not a sales email (Paul, 23 Dec 2026). offerBlock() is kept for
+    // later tests; turn it on here only with Paul's say-so.
+    DAILY_OFFERS && edition === "uk" ? offerBlock() : "",
     past.length ? resultsBlock(past) : "",
     tomorrowTeaser(addDays(day, 1)),
     P("No bet is a sure thing, so set a budget before you start and stick to it. Enjoy the sport.", "margin:18px 0 4px;"),
@@ -355,6 +361,7 @@ export async function dailyEmail(day: string, edition: "uk" | "intl"): Promise<D
     html: emailShell(body, {
       promo,
       unsubscribe: true,
+      tipsOnly: !promo,
       preheader: preview,
       title: subject,
       header: masthead({

@@ -274,7 +274,7 @@ ${rightSub ? `<div style="font:400 12px/1.3 Arial,Helvetica,sans-serif;color:#a9
 </table>`;
 }
 
-export function emailShell(bodyHtml, { promo = false, preheader = "", title = "", header = HEADER, unsubscribe = false } = {}) {
+export function emailShell(bodyHtml, { promo = false, preheader = "", title = "", header = HEADER, unsubscribe = false, tipsOnly = false } = {}) {
   const footer = promo
     ? "#Ad. 18+ only. Please gamble responsibly: BeGambleAware.org."
     : "18+ only. Please gamble responsibly: BeGambleAware.org.";
@@ -289,7 +289,7 @@ ${header}
 <div style="background:#fff;border-radius:0 0 10px 10px;border-top:3px solid #d8ad55;padding:24px 22px;">
 ${bodyHtml}
 </div>
-<p style="margin:16px 4px 0;font-size:12px;line-height:1.5;color:#5a6478;">${footer} If gambling stops being fun, our <a href="${SITE}/safer-gambling/" style="color:#5a6478;">safer gambling page</a> has free support. You're getting this because you signed up for free tips and bookmaker offers at oddstips.co.uk.${unsubscribe ? ' <a href="{{unsubscribe_url}}" style="color:#5a6478;">Unsubscribe</a>.' : ""}</p>
+<p style="margin:16px 4px 0;font-size:12px;line-height:1.5;color:#5a6478;">${footer} If gambling stops being fun, our <a href="${SITE}/safer-gambling/" style="color:#5a6478;">safer gambling page</a> has free support. You're getting this because you signed up for ${tipsOnly ? "free tips" : "free tips and bookmaker offers"} at oddstips.co.uk.${unsubscribe ? ' <a href="{{unsubscribe_url}}" style="color:#5a6478;">Unsubscribe</a>.' : ""}</p>
 </div>
 </body></html>`;
 }
