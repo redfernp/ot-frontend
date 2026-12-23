@@ -207,7 +207,30 @@ export const betfred = {
   ],
 };
 
-export const SEQUENCES = [welcome, betfred];
+// One email to subscribers who have stopped opening (scripts/sendfox-clean.mjs
+// adds the `reengage` tag). Opening it or clicking the button keeps them on;
+// no reply in 7 days and the cleaning job removes them.
+export const reengage = {
+  title: "Re-engagement",
+  trigger: "tag:reengage",
+  emails: [
+    {
+      delayHours: 0,
+      subject: "Still want your daily tips?",
+      preview: "One click keeps you on the list",
+      body: [
+        "Hi,",
+        "You haven't opened the Daily Shortlist for a while, so we wanted to check before we stop sending it.",
+        "We only send it to people who read it. If you'd still like our best football and racing bets each morning, click the button and you'll stay on the list.",
+        ">> keep|Yes, keep me on",
+        "If we don't hear from you in the next 7 days, we'll take you off the list. You can sign up again any time at oddstips.co.uk.",
+        "OddsTips Team",
+      ],
+    },
+  ],
+};
+
+export const SEQUENCES = [welcome, betfred, reengage];
 
 // ---- HTML ---------------------------------------------------------------
 

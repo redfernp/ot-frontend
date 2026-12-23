@@ -21,11 +21,15 @@ export const DOORS = {
   "epl":              { tag: "goals", to: "/football/england/england-premier-league/" },
   "record":           { tag: "record", to: "/our-record/" },
   "racing":           { tag: "racing", to: "/horse-racing-tips/" },
+  // "Yes, keep me on" in the re-engagement email. The click itself is what
+  // keeps them (scripts/sendfox-clean.mjs), so no tag.
+  "keep":             { tag: null, to: "/still-on-the-list/" },
 };
 
 // Doors whose tag starts the Betfred sequence. The offer is UK only, so the
 // tracker skips these tags for clicks from outside the UK.
 export const UK_ONLY_TAGS = new Set(["betfred"]);
 
-// "non-uk" is set at signup, not by a door.
-export const TAG_NAMES = [...new Set([...Object.values(DOORS).map((d) => d.tag).filter(Boolean), "non-uk"])];
+// "non-uk" is set at signup and "reengage" by the list cleaning job
+// (scripts/sendfox-clean.mjs), not by a door.
+export const TAG_NAMES = [...new Set([...Object.values(DOORS).map((d) => d.tag).filter(Boolean), "non-uk", "reengage"])];

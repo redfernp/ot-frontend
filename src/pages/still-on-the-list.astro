@@ -1,0 +1,15 @@
+---
+// Where "Yes, keep me on" in the re-engagement email lands (door "keep").
+import BaseLayout from "@/layouts/BaseLayout.astro";
+---
+<BaseLayout title="You're staying on the list | OddsTips" description="You'll keep getting the OddsTips Daily Shortlist each morning." noindex={true}>
+  <main class="still">
+    <h1>You're staying on the list</h1>
+    <p>Thanks. The Daily Shortlist will keep arriving each morning, with our best football and racing bets for the day.</p>
+    <p>Today's picks are already up: <a href="/banker-bet-of-the-day/">Banker Bet of the Day</a>, <a href="/football/">football tips</a> and <a href="/horse-racing-tips/">horse racing tips</a>.</p>
+  </main>
+</BaseLayout>
+<style>
+  .still { max-width: 640px; margin: 2.5rem auto; padding: 0 1rem; }
+  .still h1 { margin: 0 0 1rem; }
+</style>
