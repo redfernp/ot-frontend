@@ -1,5 +1,6 @@
 ---
 import { oldTip } from "@/lib/footballRoutes.mjs";
+import { leagueSeoText } from "@/lib/leagueSeo";
 import { footballCategory } from "@/lib/footballTree";
 import BaseLayout from "@/layouts/BaseLayout.astro";
 import CategoryListPage from "@/components/CategoryListPage.astro";
@@ -166,7 +167,14 @@ if (route?.kind === "categoryPage") {
 }
 
 const football = await footballCategory(category?.uri);
-const emptyLeague = football?.league && !football.rows.length;
+// League SEO text from the repo (src/league-seo/). Only this counts as SEO text
+// for indexing: most league categories carry a templated ACF placeholder.
+const leagueText = football?.league ? await leagueSeoText(football.slug, football.id) : null;
+const hasSeoText = Boolean(leagueText?.top || leagueText?.bottom);
+// A league page is noindex only when it has no fixtures AND no SEO text
+// (Paul, 22 December 2026). A page with repo text is indexable even if Yoast
+// still marks the category noindex. The sitemap follows the built robots tag.
+const emptyLeague = football?.league && !football.rows.length && !hasSeoText;
 const unresolved = !page && !post && !category;
 const isCategoryPage = route?.kind === "categoryPage";
 // Old paul365 football tip posts are thin. Paired ones 301 to the engine's
@@ -197,7 +205,7 @@ if (unresolved && WPGRAPHQL_ENDPOINT) {
 <BaseLayout
   title={football?.title || (unresolved ? "Page not found | Oddstips" : page?.title || post?.title || `${category?.name || "Category"} Betting Tips`)}
   description={unresolved ? "The page you requested isn't here. Browse our latest betting tips by sport instead." : page?.seo?.metaDesc || post?.excerpt || category?.description || ""}
-  seo={football ? { ...category?.seo, title:football.title, canonical:undefined } : page?.seo || post?.seo || category?.seo}
+  seo={football ? { ...category?.seo, title:football.title, canonical:undefined, ...(hasSeoText ? { noindex:false } : {}) } : page?.seo || post?.seo || category?.seo}
   noindex={unresolved || emptyLeague || oldFootballTip}
 >
   {page ? (
@@ -207,7 +215,7 @@ if (unresolved && WPGRAPHQL_ENDPOINT) {
   ) : category && simpleSportHubSlugs.has(categorySlug) ? (
     <TennisHubPage category={category} />
   ) : category ? (
-    <CategoryTipsPage category={category} football={football} />
+    <CategoryTipsPage category={category} football={football} leagueText={leagueText} />
   ) : (
     <div style="max-width:680px;margin:6rem auto;padding:2rem;text-align:center;">
       <h1 style="font-size:2rem;margin-bottom:1rem;">Page not available</h1>

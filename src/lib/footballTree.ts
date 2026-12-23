@@ -178,7 +178,7 @@ export async function footballCategory(uri?:string) {
     .flatMap(c => groups.get(c.databaseId) ?? [])
     .sort((a,b) => a.tier-b.tier || a.order-b.order || a.name.localeCompare(b.name));
   const visible = league ? rows : children.flatMap(group => group.rows.slice(0,2));
-  return { crumbs, league, name, heading, rows, children, posts:visible.map(row => row.post),
+  return { id:category.databaseId, slug:category.slug, crumbs, league, name, heading, rows, children, posts:visible.map(row => row.post),
     title:heading+(league ? "" : " & Predictions")+" | OddsTips" };
 }
 

@@ -4,10 +4,15 @@ import DateJumpRail from "./DateJumpRail.astro";
 import { addDays, formatDayHeading, londonTodayIso } from "@/lib/footballHub";
 import type { footballCategory } from "@/lib/footballTree";
 import { markets } from "@/lib/leagueMarkets";
+import { leagueCalendar, nextFixtureDate } from "@/lib/leagueSeo";
 
 type Props = { data: NonNullable<Awaited<ReturnType<typeof footballCategory>>> };
 const {data} = Astro.props;
 const hasEngine = data.rows.some(row => row.fx);
+// Empty state: say when tips will appear and, if the engine knows it, when
+// the next fixture is (engine/data/league-calendar.json).
+const calendar = data.league ? leagueCalendar(data.id) : null;
+const nextDate = nextFixtureDate(calendar);
 const today = londonTodayIso();
 const days = Array.from({length:7},(_,offset) => {
   const date = addDays(today,offset);
@@ -32,7 +37,10 @@ const days = Array.from({length:7},(_,offset) => {
             : <p>No {data.name} matches priced yet. Prices appear one to two days before kick-off.</p>}
         </section>
       ))}
-    </> : <p>No {data.name} matches priced yet. Prices appear one to two days before kick-off.</p>}
+    </> : <div class="league-empty">
+      <p>No {data.name} matches are priced yet. Tips appear here as soon as bookmakers price the next {data.name} games, usually one to two days before kick-off.</p>
+      {nextDate && <p>The next {data.name} fixture is {calendar?.next_match ? <strong>{calendar.next_match}</strong> : "scheduled"} on <time datetime={calendar?.next_kickoff ?? undefined}>{nextDate}</time>.</p>}
+    </div>}
   </section>
 ) : (
   <section data-engine-coupons>

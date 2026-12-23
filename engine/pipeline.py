@@ -32,6 +32,7 @@ import footystats
 import head_to_head
 import insight
 import international
+import league_calendar
 import model
 import market_anchor
 import betbuilder
@@ -233,6 +234,7 @@ def run(hours=48, only_season=None, dry_run=False, verbose=True):
     published = []
     ledger = {}
     skipped = []
+    calendar = {}
 
     for lg in leagues:
         sid = lg["current_season_id"]
@@ -241,6 +243,9 @@ def run(hours=48, only_season=None, dry_run=False, verbose=True):
         except SystemExit:
             skipped.append((lg["name"], "feed error"))
             continue
+        # Next fixture date and season figures for the league page text,
+        # taken from rows already fetched (no extra calls).
+        calendar[lg["name"]] = league_calendar.summarise(rows, now)
 
         upcoming = [m for m in rows
                     if m.get("status") == "incomplete" and priced(m)
@@ -468,6 +473,8 @@ def run(hours=48, only_season=None, dry_run=False, verbose=True):
     if dry_run:
         return published + national
 
+    if calendar:  # no leagues ran (e.g. a test run): leave the file alone
+        league_calendar.save(calendar, now)
     byday = {}
     for fx in published:
         day = fx["kickoff"][:10]

@@ -88,7 +88,7 @@ class InternationalTest(unittest.TestCase):
                          awayGoalCount=0) for i in range(1, 6)]
         data = {1: [fixture()], 2: games[:3], 3: games[3:]}
         with tempfile.TemporaryDirectory() as tmp, patch.object(pipeline, "load_leagues", return_value=[]), \
-                patch.object(pipeline, "FIXTURES_DIR", tmp), patch.object(store, "TIPS_DIR", tmp+"/tips"), \
+                patch.object(pipeline, "FIXTURES_DIR", tmp), patch.object(pipeline.league_calendar, "PATH", tmp+"/league-calendar.json"), patch.object(store, "TIPS_DIR", tmp+"/tips"), \
                 patch.object(intl.footystats, "get", return_value={"data": chosen}), \
                 patch.object(pipeline, "season_matches", side_effect=data.__getitem__), \
                 patch.object(intl.footystats, "match") as detail, \

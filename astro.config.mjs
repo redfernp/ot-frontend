@@ -6,6 +6,7 @@ import { defineConfig, envField } from "astro/config";
 import sitemap from "@astrojs/sitemap";
 import fs from "node:fs";
 import path from "node:path";
+import { fileURLToPath } from "node:url";
 
 // astro.config.mjs runs before Astro's astro:env module reads the .env file,
 // so process.env.WPGRAPHQL_ENDPOINT is not set yet when our build:start hook
@@ -40,6 +41,35 @@ const sitemapData = {
   noindexUris: new Set(),
   // URI path -> ISO date string. Used as the <lastmod> for that URL.
   lastmodByUri: new Map(),
+  // Build output folder, set at astro:build:done just before the sitemap runs.
+  distDir: null,
+};
+
+// Football league pages decide their own indexing at render time: an empty
+// league page with no repo SEO text is noindex, and a page with repo text is
+// indexable even when Yoast marks its category noindex (Paul, 22 December
+// 2026). Rather than copy that rule here, the sitemap reads what the page was
+// built with. Returns "noindex", "league-text" (indexable, repo text) or null.
+function builtFootballIndexing(pathname) {
+  if (!sitemapData.distDir || !pathname.startsWith("/football/")) return null;
+  const file = path.join(sitemapData.distDir, decodeURIComponent(pathname), "index.html");
+  try {
+    const html = fs.readFileSync(file, "utf8");
+    if (/<meta name="robots" content="noindex/.test(html.slice(0, 20000))) return "noindex";
+    if (html.includes('data-league-seo="repo"')) return "league-text";
+    return null;
+  } catch {
+    return null;
+  }
+}
+
+const builtPagesForSitemap = {
+  name: "built-pages-for-sitemap",
+  hooks: {
+    "astro:build:done": ({ dir }) => {
+      sitemapData.distDir = fileURLToPath(dir);
+    },
+  },
 };
 
 const emptyTombstonesJson = JSON.stringify({
@@ -455,6 +485,7 @@ export default defineConfig({
     snapshotPrefetchForSitemap,
     tombstonePrefetchForFunctions,
     publicCopyCheck,
+    builtPagesForSitemap,
     sitemap({
       filter: (page) => {
         try {
@@ -468,6 +499,9 @@ export default defineConfig({
           // Date-rail fragments and noindex pagination (hub and categories).
           if (url.pathname.startsWith("/data/")) return false;
           if (/\/page\/\d+\/?$/.test(url.pathname)) return false;
+          const built = builtFootballIndexing(url.pathname);
+          if (built === "noindex") return false;
+          if (built === "league-text") return true;
           if (sitemapData.noindexUris.has(normalizeUri(url.pathname))) return false;
           return true;
         } catch {

@@ -1,0 +1,109 @@
+// League page SEO text, kept in the repo (src/league-seo/<category-slug>.md)
+// so it is versioned, reviewed in a PR and previewed locally before it goes live.
+//
+// One file per league page. Everything before the first "## " heading is the top
+// text (under the H1, keep it short so the tips stay above the fold); the rest is
+// the bottom guide (under the tips). Figures are written as tokens, e.g.
+// {{btts_pct}}, and filled at build time from engine/data/league-calendar.json,
+// which the engine refreshes four times a day. If a token has no value the file
+// is skipped for that build (with a warning) rather than printing a gap.
+import calendarFile from "../../engine/data/league-calendar.json";
+import registry from "../../engine/data/leagues.json";
+
+type MdModule = { compiledContent: () => string | Promise<string>; frontmatter: Record<string, unknown> };
+const files = import.meta.glob<MdModule>("../league-seo/*.md", { eager: true });
+
+export type LeagueCalendar = {
+  clubs: number;
+  matches_total: number;
+  matches_played: number;
+  season_start: string | null;
+  season_end: string | null;
+  next_kickoff: string | null;
+  next_match: string | null;
+  goals_per_game: number | null;
+  btts_pct: number | null;
+  over15_pct: number | null;
+  over25_pct: number | null;
+  home_win_pct: number | null;
+  draw_pct: number | null;
+  away_win_pct: number | null;
+};
+
+const calendars = (calendarFile as { updated: string | null; leagues: Record<string, LeagueCalendar> }).leagues;
+
+function leagueFor(categoryId: number) {
+  return registry.leagues.find(l => (l.category_ids as number[] | undefined)?.includes(categoryId));
+}
+
+export function leagueCalendar(categoryId: number): LeagueCalendar | null {
+  const league = leagueFor(categoryId);
+  return (league && calendars[league.name]) || null;
+}
+
+const longDate = new Intl.DateTimeFormat("en-GB", {
+  timeZone: "Europe/London", weekday: "long", day: "numeric", month: "long", year: "numeric",
+});
+const shortDate = new Intl.DateTimeFormat("en-GB", {
+  timeZone: "Europe/London", day: "numeric", month: "long", year: "numeric",
+});
+
+/** "Saturday 26 December 2026" for a future kickoff, else null. */
+export function nextFixtureDate(cal: LeagueCalendar | null, now = new Date()) {
+  if (!cal?.next_kickoff) return null;
+  const when = new Date(cal.next_kickoff);
+  // en-GB puts a comma after the weekday; house style has none.
+  return when > now ? longDate.format(when).replace(",", "") : null;
+}
+
+function pct(v: number | null) {
+  return v == null ? null : `${Math.round(v)}%`;
+}
+
+function tokens(categoryId: number) {
+  const league = leagueFor(categoryId);
+  const cal = league ? calendars[league.name] : null;
+  if (!league || !cal) return null;
+  const year = String(league.current_season_year ?? "");
+  const season = year.length === 8 ? `${year.slice(0, 4)}/${year.slice(6)}` : year;
+  return {
+    season,
+    clubs: String(cal.clubs),
+    matches_total: String(cal.matches_total),
+    matches_played: String(cal.matches_played),
+    matches_left: String(Math.max(0, cal.matches_total - cal.matches_played)),
+    goals_per_game: cal.goals_per_game == null ? null : cal.goals_per_game.toFixed(2),
+    btts_pct: pct(cal.btts_pct),
+    over15_pct: pct(cal.over15_pct),
+    over25_pct: pct(cal.over25_pct),
+    home_win_pct: pct(cal.home_win_pct),
+    draw_pct: pct(cal.draw_pct),
+    away_win_pct: pct(cal.away_win_pct),
+    season_start: cal.season_start ? shortDate.format(new Date(cal.season_start)) : null,
+    season_end: cal.season_end ? shortDate.format(new Date(cal.season_end)) : null,
+    as_of: (calendarFile as { updated: string | null }).updated
+      ? shortDate.format(new Date((calendarFile as { updated: string }).updated)) : null,
+  } as Record<string, string | null>;
+}
+
+export type LeagueSeoText = { top: string; bottom: string };
+
+export async function leagueSeoText(slug: string | undefined, categoryId: number): Promise<LeagueSeoText | null> {
+  if (!slug) return null;
+  const file = files[`../league-seo/${slug}.md`];
+  if (!file) return null;
+  const values = tokens(categoryId);
+  let html = await file.compiledContent();
+  const missing: string[] = [];
+  html = html.replace(/\{\{\s*(\w+)\s*\}\}/g, (_, key: string) => {
+    const value = values?.[key];
+    if (value == null) { missing.push(key); return ""; }
+    return value;
+  });
+  if (missing.length) {
+    console.warn(`[league-seo] ${slug}: no value for ${[...new Set(missing)].join(", ")}; text skipped this build.`);
+    return null;
+  }
+  const split = html.search(/<h2[\s>]/);
+  return split < 0 ? { top: html.trim(), bottom: "" } : { top: html.slice(0, split).trim(), bottom: html.slice(split).trim() };
+}
