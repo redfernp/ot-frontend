@@ -13,6 +13,12 @@ const hasEngine = data.rows.some(row => row.fx);
 // the next fixture is (engine/data/league-calendar.json).
 const calendar = data.league ? leagueCalendar(data.id) : null;
 const nextDate = nextFixtureDate(calendar);
+// Date and time as the tip rows show them. A midnight kickoff in the feed
+// means the time is not set yet.
+const kickoff = nextDate && calendar?.next_kickoff ? new Date(calendar.next_kickoff) : null;
+const nextDay = kickoff?.toLocaleDateString("en-GB",{weekday:"short",day:"numeric",month:"short",timeZone:"Europe/London"});
+const nextTime = kickoff && !calendar?.next_kickoff?.includes("T00:00") ?
+  kickoff.toLocaleTimeString("en-GB",{hour:"2-digit",minute:"2-digit",timeZone:"Europe/London"}) : null;
 const today = londonTodayIso();
 const days = Array.from({length:7},(_,offset) => {
   const date = addDays(today,offset);
@@ -38,8 +44,15 @@ const days = Array.from({length:7},(_,offset) => {
         </section>
       ))}
     </> : <div class="league-empty">
-      <p>No {data.name} matches are priced yet. Tips appear here as soon as bookmakers price the next {data.name} games, usually one to two days before kick-off.</p>
-      {nextDate && <p>The next {data.name} fixture is {calendar?.next_match ? <strong>{calendar.next_match}</strong> : "scheduled"} on <time datetime={calendar?.next_kickoff ?? undefined}>{nextDate}</time>.</p>}
+      <p class="league-empty-title">{data.name} tips will appear here</p>
+      {nextDate && calendar?.next_match && (
+        <div class="league-empty-row">
+          <time datetime={calendar.next_kickoff ?? undefined}><span>{nextDay}</span>{nextTime && <strong>{nextTime}</strong>}</time>
+          <strong>{calendar.next_match}</strong>
+          <span class="soon">Tip coming soon</span>
+        </div>
+      )}
+      <p>{nextDate && calendar?.next_match ? "This is the next "+data.name+" fixture. " : ""}Our picks show in this box as soon as bookmakers price the games, usually one to two days before kick-off.</p>
     </div>}
   </section>
 ) : (
@@ -91,5 +104,12 @@ const days = Array.from({length:7},(_,offset) => {
   h3 { margin:1.4rem 0 .6rem; }
   section[id] { scroll-margin-top:5rem; }
   small { font-weight:400; color:var(--ot-muted); }
+  .league-empty { background:var(--ot-surface); border:2px dashed var(--ot-brand-blue); border-radius:var(--ot-radius); margin-top:1rem; overflow:hidden; }
+  .league-empty p { margin:0; padding:.9rem 1rem; }
+  .league-empty .league-empty-title { background:var(--ot-brand-blue-dark); color:white; font-size:1.05rem; font-weight:800; padding:.65rem 1rem; }
+  .league-empty-row { align-items:center; border-bottom:1px solid var(--ot-border); display:flex; flex-wrap:wrap; gap:.5rem 1rem; padding:.8rem 1rem; }
+  .league-empty-row time { background:var(--ot-brand-blue); border-radius:6px; color:white; display:grid; font-size:.82rem; min-width:86px; padding:.38rem .45rem; text-align:center; }
+  .league-empty-row > strong { flex:1 1 10rem; }
+  .soon { border:1px dashed var(--ot-brand-blue); border-radius:999px; color:var(--ot-brand-blue); font-size:.85rem; font-weight:700; padding:.2rem .7rem; }
   .competition > a { display:inline-block; margin:.6rem 0; font-weight:700; color:var(--ot-brand-blue); }
 </style>
