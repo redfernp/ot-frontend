@@ -354,6 +354,7 @@ export async function dailyEmail(day: string, edition: "uk" | "intl"): Promise<D
     preview,
     html: emailShell(body, {
       promo,
+      unsubscribe: true,
       preheader: preview,
       title: subject,
       header: masthead({

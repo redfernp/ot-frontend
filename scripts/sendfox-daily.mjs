@@ -3,6 +3,7 @@
 //
 //   node --env-file=../.sendfox.env scripts/sendfox-daily.mjs                 drafts for today (UK date)
 //   node --env-file=../.sendfox.env scripts/sendfox-daily.mjs --day 2026-12-23
+//   node --env-file=../.sendfox.env scripts/sendfox-daily.mjs --edition intl      one edition only
 //   node --env-file=../.sendfox.env scripts/sendfox-daily.mjs --schedule 08:00 schedule instead of draft
 //
 // Drafts are safe: nothing goes out until someone sends or schedules them.
@@ -39,13 +40,20 @@ const EDITIONS = [
   { edition: "intl", list: LISTS.international },
 ];
 
-for (const { edition, list } of EDITIONS) {
+const only = arg("edition"); // "uk" or "intl" to make just one
+for (const { edition, list } of EDITIONS.filter((e) => !only || e.edition === only)) {
   if (!list) throw new Error(`No SendFox list id for the ${edition} edition in newsletter/sendfox-lists.js`);
   const url = `${SITE}/email/daily/${day}-${edition}.html`;
   const res = await fetch(url, { headers: { "Cache-Control": "no-cache" } });
   if (!res.ok) throw new Error(`${url}: ${res.status}. Has the site built today's email yet?`);
   // Cloudflare can add its own <script> tags to pages; an email has no use for them.
-  const html = (await res.text()).replace(/<script\b[\s\S]*?<\/script>/gi, "");
+  let html = (await res.text()).replace(/<script\b[\s\S]*?<\/script>/gi, "");
+  // SendFox refuses a broadcast without an unsubscribe link. The page has one
+  // (dailyEmail.ts); this covers a build from before it was added.
+  if (!html.includes("{{unsubscribe_url}}")) {
+    html = html.replace(/at oddstips\.co\.uk\.<\/p>/, 'at oddstips.co.uk. <a href="{{unsubscribe_url}}" style="color:#5a6478;">Unsubscribe</a>.</p>');
+    if (!html.includes("{{unsubscribe_url}}")) html = html.replace("</body>", '<p style="text-align:center;font-size:12px;"><a href="{{unsubscribe_url}}">Unsubscribe</a></p></body>');
+  }
   const subject = pick(html, /<title>([^<]*)<\/title>/);
   const preview = pick(html, /<meta name="ot-preview" content="([^"]*)"/);
   if (pick(html, /<meta name="ot-sendable" content="([^"]*)"/) !== "true") {
