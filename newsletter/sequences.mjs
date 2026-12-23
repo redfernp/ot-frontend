@@ -54,7 +54,7 @@ export const welcome = {
       body: [
         "Hi,",
         "Thanks for joining OddsTips.",
-        "Here's the deal. Every morning at 08:00 you'll get our best bets for the day: the banker, the acca, a bet builder, and the picks for both teams to score and goals. Short, no padding, straight to the bets.",
+        "Here's the deal. Every morning you'll get our best bets for the day: the banker, the acca, a bet builder, and the picks for both teams to score and goals. Short, no padding, straight to the bets.",
         "Today's strongest picks are on our [[banker|Banker Bet of the Day]] page.",
         "One thing you'll notice about us: we publish every tip we've ever given, including the ones that lost. Most tipping sites don't. Tomorrow we'll tell you why we decided to.",
         "OddsTips",
@@ -116,7 +116,7 @@ export const welcome = {
         "Our [[review|full Betfred review]] has the scores, the pros and the cons.",
         "We also pick one bet every day that qualifies for a bookmaker offer, with the offer and its full terms on one page.",
         ">> offer|See today's offer bet",
-        "From tomorrow it's just the 08:00 email. See you then.",
+        "From tomorrow it's just the morning email. See you then.",
         "OddsTips",
       ],
     },

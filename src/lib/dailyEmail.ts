@@ -1,4 +1,4 @@
-// The daily 08:00 email: our shortlist for the day, built from the same engine
+// The daily morning email (the Daily Shortlist): our shortlist for the day, built from the same engine
 // files as the site, so the email and the pages always agree.
 //
 // What goes in (council, 11 and 12 Dec 2026; Paul, 22 Dec 2026):
@@ -272,7 +272,7 @@ function tomorrowTeaser(day: string): string {
   const next = statPackFixtures()
     .filter((f) => f.tier === 1 && new Date(f.kickoff_unix * 1000).toLocaleDateString("en-CA", { timeZone: "Europe/London" }) === day)
     .sort((a, b) => Number(b.competition === EPL) - Number(a.competition === EPL) || a.kickoff_unix - b.kickoff_unix)[0];
-  return next ? P(`<strong>Tomorrow:</strong> ${esc(next.home)} v ${esc(next.away)} is on our list. We&rsquo;ll have the pick in your inbox at 8.`) : "";
+  return next ? P(`<strong>Tomorrow:</strong> ${esc(next.home)} v ${esc(next.away)} is on our list. We&rsquo;ll have the pick in your inbox tomorrow morning.`) : "";
 }
 
 // ---------------------------------------------------------------- the email
