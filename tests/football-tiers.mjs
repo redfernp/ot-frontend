@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { leagueTier, matchDays, matchTier, topPick } from "../src/lib/footballTiers.ts";
+import { leagueTier, matchDays, matchRegion, matchTier, topPick } from "../src/lib/footballTiers.ts";
 import { hubPicks } from "../src/lib/hubPicks.ts";
 
 const dateKey = d => d.toISOString().slice(0, 10);
@@ -50,13 +50,22 @@ test("longer current table, previous dates, and lowest priority acca leg", () =>
   assert.equal(picks().acca, undefined);
 });
 
-test("tier before day, Premier League first, preserve every upcoming match", () => {
+test("one group per day, next kickoff first, league priority on ties, no match lost", () => {
   const fx = (competition, day, kickoff_unix) => ({ competition, kickoff: "2026-12-" + day, kickoff_unix });
-  const rows = [fx("Unknown", 19, 1), fx("Italy Serie B", 19, 2), fx("Italy Serie A", 19, 3),
+  const rows = [fx("Unknown", 19, 1), fx("Italy Serie B", 19, 3), fx("Italy Serie A", 19, 3),
     fx("England Premier League", 20, 5), fx("England Premier League", 19, 4), fx("Italy Serie A", 18, 0)];
   const { days, todaysMatches } = matchDays(rows, date, dateKey);
-  assert.deepEqual([...days.values()].flatMap(g => [...g.competitions.values()].flat()), [4, 2, 3, 1, 0].map(i => rows[i]));
-  assert.equal(todaysMatches.length, 4);
+  assert.deepEqual([...days.keys()], ["2026-12-19", "2026-12-20"]);
+  assert.deepEqual([...days.values()].flat(), [0, 2, 1, 4, 3].map(i => rows[i]));
+  assert.deepEqual(todaysMatches, [4, 2, 1, 0].map(i => rows[i]));
+});
+
+test("every competition has one region", () => {
+  for (const [competition, region] of [["England Premier League", "uk"], ["Republic of Ireland Premier Division", "uk"],
+    ["Northern Ireland NIFL Premiership", "uk"], ["Greece Super League", "europe"], ["Europe UEFA Champions League", "europe"],
+    ["Egypt Premier League", "international"], ["World Cup", "international"], ["Unknown", "international"]]) {
+    assert.equal(matchRegion({ competition }), region, competition);
+  }
 });
 
 test("Our best bet never upgrades a specialist, banker or builder", async () => {

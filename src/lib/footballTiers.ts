@@ -55,19 +55,34 @@ function order(name: string) {
   return rule ? registry.tierRules.indexOf(rule) : Infinity;
 }
 
+// The three filters on the football hub. UEFA competitions between clubs are
+// Europe; national teams and the rest of the world are International.
+export const REGIONS = [
+  { id: "uk", label: "UK & Ireland" },
+  { id: "europe", label: "Europe" },
+  { id: "international", label: "International" },
+] as const;
+export type Region = typeof REGIONS[number]["id"];
+const home = new Set(["England", "Scotland", "Wales", "Northern Ireland", "Republic of Ireland", "Ireland"]);
+const countries = new Map(registry.leagues.map(l => [l.name, l.country]));
+
+export function matchRegion(match: Pick<Fixture, "competition" | "country">): Region {
+  const country = countries.get(match.competition) ?? countries.get("International " + match.competition)
+    ?? match.country ?? "";
+  if (home.has(country)) return "uk";
+  return country === "Europe" || european.has(country.toLowerCase()) ? "europe" : "international";
+}
+
+// One group per day, next kickoff first. Games at the same time follow the
+// league priority. todaysMatches keeps the priority order for the top picks.
 export function matchDays(fixtures: Fixture[], today: string, dateKey: (date: Date) => string) {
-  const days = new Map<string, { day: string; competitions: Map<string, Fixture[]> }>();
   const rows = fixtures.map(fx => ({ fx, tier: matchTier(fx), day: dateKey(new Date(fx.kickoff)) }))
     .filter(row => row.day >= today)
-    .sort((a, b) => a.tier - b.tier || a.day.localeCompare(b.day)
-      || order(a.fx.competition) - order(b.fx.competition) || a.fx.kickoff_unix - b.fx.kickoff_unix);
-  for (const { fx, tier, day } of rows) {
-    const key = tier + "/" + day;
-    const group = days.get(key) ?? { day, competitions: new Map<string, Fixture[]>() };
-    const list = group.competitions.get(fx.competition) ?? [];
-    list.push(fx);
-    group.competitions.set(fx.competition, list);
-    days.set(key, group);
+    .sort((a, b) => a.tier - b.tier || order(a.fx.competition) - order(b.fx.competition)
+      || a.fx.kickoff_unix - b.fx.kickoff_unix);
+  const days = new Map<string, Fixture[]>();
+  for (const { fx, day } of [...rows].sort((a, b) => a.day.localeCompare(b.day) || a.fx.kickoff_unix - b.fx.kickoff_unix)) {
+    days.set(day, [...(days.get(day) ?? []), fx]);
   }
   return { days, todaysMatches: rows.filter(row => row.day === today).map(row => row.fx) };
 }

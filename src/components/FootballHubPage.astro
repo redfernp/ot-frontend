@@ -5,7 +5,8 @@ import HubHero from "@/components/HubHero.astro";
 import JsonLd from "@/components/JsonLd.astro";
 import StrongTipsBand from "@/components/StrongTipsBand.astro";
 import { matchSlug, statPackFixtures } from "@/lib/engineTips";
-import { matchDays } from "@/lib/footballTiers";
+import { matchDays, matchRegion, REGIONS } from "@/lib/footballTiers";
+import { fullName } from "@/lib/footballTree";
 import { formatDayHeading, londonDateKey, londonTodayIso } from "@/lib/footballHub";
 import { breadcrumbNode, collectionPageNode } from "@/lib/schema";
 import { STRONG_TIP_PAGES } from "@/lib/strongTips";
@@ -34,20 +35,22 @@ const schema = [
   <section aria-labelledby="matches">
     <h2 id="matches">Today's and upcoming matches</h2>
     {!days.size && <p>There are no upcoming match previews yet.</p>}
-    {Array.from(days.values(), ({ day, competitions }) => (
-      <section class="day">
-        <h3>{day === today && "Today, "}{formatDayHeading(day)}</h3>
-        {Array.from(competitions, ([name, fixtures]) => (
-          <>
-            <h4>{name}</h4>
-            {fixtures.map(fx => (
-              <a class="fixture" href={`/${matchSlug(fx)}/`}>
-                <time datetime={fx.kickoff}>{time.format(new Date(fx.kickoff))}</time>
-                {fx.home} v {fx.away}
-                <span aria-hidden="true">&rarr;</span>
-              </a>
-            ))}
-          </>
+    {days.size > 0 && (
+      <div class="filters" role="group" aria-label="Filter matches by region" data-region-filter hidden>
+        <button type="button" data-region="" aria-pressed="true">All</button>
+        {REGIONS.map(r => <button type="button" data-region={r.id} aria-pressed="false">{r.label} <small data-count></small></button>)}
+      </div>
+    )}
+    <p class="none" data-no-matches aria-live="polite" hidden></p>
+    {Array.from(days, ([day, fixtures]) => (
+      <section class="day" data-day={day}>
+        <h3><span data-day-name>{day === today && "Today, "}</span>{formatDayHeading(day)}</h3>
+        {fixtures.map(fx => (
+          <a class="fixture" href={`/${matchSlug(fx)}/`} data-region={matchRegion(fx)} data-kickoff={fx.kickoff_unix}>
+            <time datetime={fx.kickoff}>{time.format(new Date(fx.kickoff))}</time>
+            <span class="teams">{fx.home} v {fx.away}<small>{fullName(fx)}</small></span>
+            <span aria-hidden="true">&rarr;</span>
+          </a>
         ))}
       </section>
     ))}
@@ -56,17 +59,67 @@ const schema = [
   <FootballDirectory />
 </div>
 
+<script>
+  const filter = document.querySelector<HTMLElement>("[data-region-filter]");
+  if (filter) {
+    const buttons = [...filter.querySelectorAll<HTMLButtonElement>("button")];
+    const all = buttons.find(b => !b.dataset.region)!;
+    const regions = buttons.filter(b => b.dataset.region);
+    const rows = [...document.querySelectorAll<HTMLElement>(".fixture[data-region]")];
+    const none = document.querySelector<HTMLElement>("[data-no-matches]")!;
+    const london = (ms: number) => new Date(ms).toLocaleDateString("en-CA", { timeZone: "Europe/London" });
+
+    function show() {
+      const now = Date.now();
+      const picked = regions.filter(b => b.getAttribute("aria-pressed") === "true");
+      all.setAttribute("aria-pressed", String(!picked.length));
+      // Games that have kicked off drop out, so the next kickoff is always first.
+      const upcoming = rows.filter(row => Number(row.dataset.kickoff) * 1000 > now);
+      for (const row of rows) {
+        row.hidden = !upcoming.includes(row)
+          || (picked.length > 0 && !picked.some(b => b.dataset.region === row.dataset.region));
+      }
+      for (const b of regions) {
+        b.querySelector("[data-count]")!.textContent =
+          "(" + upcoming.filter(row => row.dataset.region === b.dataset.region).length + ")";
+      }
+      for (const day of document.querySelectorAll<HTMLElement>("[data-day]")) {
+        day.hidden = !day.querySelector(".fixture:not([hidden])");
+        day.querySelector("[data-day-name]")!.textContent = day.dataset.day === london(now) ? "Today, " : "";
+      }
+      none.hidden = rows.some(row => !row.hidden);
+      none.textContent = none.hidden ? "" : picked.length
+        ? "No upcoming " + picked.map(b => b.firstChild!.textContent!.trim()).join(" or ") + " matches are priced yet."
+        : "No upcoming matches are priced yet.";
+    }
+    for (const b of buttons) b.addEventListener("click", () => {
+      if (b === all) regions.forEach(r => r.setAttribute("aria-pressed", "false"));
+      else b.setAttribute("aria-pressed", String(b.getAttribute("aria-pressed") !== "true"));
+      show();
+    });
+    filter.hidden = false;
+    show();
+    // Back button restores the page as it was left, so bring it up to date.
+    window.addEventListener("pageshow", event => { if (event.persisted) show(); });
+  }
+</script>
+
 <style>
   .breadcrumbs { color: var(--ot-muted); font-size: .85rem; margin-bottom: 1rem; }
   .hub-main { display: grid; gap: 1.75rem; grid-template-columns: minmax(0, 1fr); }
   .day { background: var(--ot-surface); border: 1px solid var(--ot-border); border-radius: var(--ot-radius); overflow: hidden; margin-top: 1rem; }
-  h3, h4 { padding: .65rem 1rem; margin: 0; }
-  h3 { background: var(--ot-brand-blue-dark); color: white; font-size: 1.05rem; }
-  h4 { background: var(--ot-brand-blue-soft); color: var(--ot-ink); }
+  .day[hidden], .fixture[hidden], .filters[hidden] { display: none; }
+  .filters { display: flex; flex-wrap: wrap; gap: .5rem; margin: 1rem 0; }
+  .filters button { background: white; border: 1px solid var(--ot-brand-blue); border-radius: 2rem; color: var(--ot-brand-blue); cursor: pointer; font: inherit; font-size: .9rem; font-weight: 700; min-height: 44px; padding: .5rem 1rem; }
+  .filters button[aria-pressed="true"] { background: var(--ot-brand-blue); color: white; }
+  .filters button:focus-visible { outline: 3px solid var(--ot-brand-orange); outline-offset: 3px; }
+  .filters small { font-weight: 400; }
+  h3 { padding: .65rem 1rem; margin: 0; background: var(--ot-brand-blue-dark); color: white; font-size: 1.05rem; }
   .fixture { display: flex; align-items: center; gap: 1rem; padding: .85rem 1rem; border-top: 1px solid var(--ot-border); color: var(--ot-brand-blue); text-decoration: none; font-weight: 700; }
-  .fixture:hover { text-decoration: underline; }
+  .fixture:hover .teams { text-decoration: underline; }
+  .teams small { color: var(--ot-muted); display: block; font-size: .8rem; font-weight: 400; margin-top: .1rem; }
   time { color: var(--ot-muted); font-variant-numeric: tabular-nums; }
-  .fixture span { margin-left: auto; }
+  .fixture [aria-hidden] { margin-left: auto; }
   .market-buttons {
     display: grid;
     gap: 0.6rem;
