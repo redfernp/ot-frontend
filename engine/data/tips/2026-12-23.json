@@ -5380,6 +5380,283 @@
      }
     }
    }
+  },
+  {
+   "id": "t_8736779_goals_2p5_over",
+   "published_at": "2026-12-23T11:53:50+00:00",
+   "match_id": 8736779,
+   "season_id": 18011,
+   "competition": "Cameroon Elite One",
+   "tier": 3,
+   "home": "Union Abong-Mbang",
+   "away": "Gazelle",
+   "kickoff": "2026-12-23T13:30:00+00:00",
+   "kickoff_unix": 1798032600,
+   "market": "goals",
+   "selection": "over",
+   "line": 2.5,
+   "price": 1.66,
+   "model_prob": 0.5643,
+   "edge": -0.0381,
+   "evidence": "Over 2.5 goals",
+   "status": "pending",
+   "result": null,
+   "settled_at": null,
+   "profit": null,
+   "note": null,
+   "role": "main",
+   "stat_line": "There were over 2.5 goals in 3 of Union Abong-Mbang's 5 home games. There were over 2.5 goals in 4 of Gazelle's 4 away games.",
+   "line_history": {
+    "field": "odds_ft_over25",
+    "publication": {
+     "observed_at": "2026-12-23T11:53:50+00:00",
+     "quote": 1.66,
+     "books": 1,
+     "fair_price": 1.7720930232558139
+    },
+    "model_before_anchor": 0.5449199251116406
+   }
+  },
+  {
+   "id": "t_8736779_bet_builder_builder",
+   "published_at": "2026-12-23T11:53:50+00:00",
+   "match_id": 8736779,
+   "season_id": 18011,
+   "competition": "Cameroon Elite One",
+   "tier": 3,
+   "home": "Union Abong-Mbang",
+   "away": "Gazelle",
+   "kickoff": "2026-12-23T13:30:00+00:00",
+   "kickoff_unix": 1798032600,
+   "market": "bet_builder",
+   "selection": [
+    {
+     "market": "1x2",
+     "selection": "away",
+     "line": null
+    },
+    {
+     "market": "btts",
+     "selection": "no",
+     "line": null
+    },
+    {
+     "market": "goals",
+     "selection": "under",
+     "line": 3.5
+    }
+   ],
+   "line": null,
+   "price": 4.08,
+   "model_prob": 0.2448,
+   "edge": -0.0003,
+   "evidence": "Gazelle to win + Both teams to score: no + Under 3.5 goals",
+   "status": "pending",
+   "result": null,
+   "settled_at": null,
+   "profit": null,
+   "note": null,
+   "price_source": "model_fair",
+   "role": "builder",
+   "naive_prob": 0.1621,
+   "leg_detail": [
+    {
+     "label": "Gazelle to win",
+     "prob": 0.5597,
+     "adds": 1.54
+    },
+    {
+     "label": "Both teams to score: no",
+     "prob": 0.4392,
+     "adds": 1.18
+    },
+    {
+     "label": "Under 3.5 goals",
+     "prob": 0.6596,
+     "adds": 0.6
+    }
+   ],
+   "correlation_effect": 51.0,
+   "stat_line": "Union Abong-Mbang lost in 3 of their 5 home games.",
+   "line_history": {
+    "field": null,
+    "publication": {
+     "observed_at": "2026-12-23T11:53:50+00:00",
+     "quote": null,
+     "books": 0,
+     "FT Result": {
+      "books": 3,
+      "probabilities": [
+       0.2039486884920628,
+       0.23635844496007274,
+       0.5596928665478645
+      ]
+     },
+     "Goals Over/Under": {
+      "books": 1,
+      "probabilities": [
+       0.43569553805774275,
+       0.5643044619422573
+      ]
+     }
+    }
+   }
+  },
+  {
+   "id": "t_8698479_btts_no",
+   "published_at": "2026-12-23T11:54:06+00:00",
+   "match_id": 8698479,
+   "season_id": 17837,
+   "competition": "Rwanda Premier League",
+   "tier": 3,
+   "home": "Al Hilal Omdurman",
+   "away": "Gicumbi",
+   "kickoff": "2026-12-23T13:00:00+00:00",
+   "kickoff_unix": 1798030800,
+   "market": "btts",
+   "selection": "no",
+   "line": null,
+   "price": 1.53,
+   "model_prob": 0.5797,
+   "edge": -0.0739,
+   "evidence": "Both teams to score: no",
+   "status": "pending",
+   "result": null,
+   "settled_at": null,
+   "profit": null,
+   "note": null,
+   "role": "main",
+   "stat_line": "At least one side failed to score in 4 of Gicumbi's 7 away games.",
+   "line_history": {
+    "field": "odds_btts_no",
+    "publication": {
+     "observed_at": "2026-12-23T11:54:06+00:00",
+     "quote": 1.53,
+     "books": 2,
+     "fair_price": 1.7301204819277107
+    },
+    "model_before_anchor": 0.5534769873127815
+   }
+  },
+  {
+   "id": "t_8698479_bet_builder_builder",
+   "published_at": "2026-12-23T11:54:06+00:00",
+   "match_id": 8698479,
+   "season_id": 17837,
+   "competition": "Rwanda Premier League",
+   "tier": 3,
+   "home": "Al Hilal Omdurman",
+   "away": "Gicumbi",
+   "kickoff": "2026-12-23T13:00:00+00:00",
+   "kickoff_unix": 1798030800,
+   "market": "bet_builder",
+   "selection": [
+    {
+     "market": "1x2",
+     "selection": "home",
+     "line": null
+    },
+    {
+     "market": "btts",
+     "selection": "no",
+     "line": null
+    },
+    {
+     "market": "goals",
+     "selection": "under",
+     "line": 3.5
+    }
+   ],
+   "line": null,
+   "price": 2.68,
+   "model_prob": 0.3729,
+   "edge": -0.0002,
+   "evidence": "Al Hilal Omdurman to win + Both teams to score: no + Under 3.5 goals",
+   "status": "pending",
+   "result": null,
+   "settled_at": null,
+   "profit": null,
+   "note": null,
+   "price_source": "model_fair",
+   "role": "builder",
+   "naive_prob": 0.2899,
+   "leg_detail": [
+    {
+     "label": "Al Hilal Omdurman to win",
+     "prob": 0.724,
+     "adds": 0.63
+    },
+    {
+     "label": "Both teams to score: no",
+     "prob": 0.5797,
+     "adds": 0.52
+    },
+    {
+     "label": "Under 3.5 goals",
+     "prob": 0.6907,
+     "adds": 0.53
+    }
+   ],
+   "correlation_effect": 28.6,
+   "stat_line": "There were under 3.5 goals in 2 of Al Hilal Omdurman's 2 home games. There were under 3.5 goals in 7 of Gicumbi's 7 away games.",
+   "line_history": {
+    "field": null,
+    "publication": {
+     "observed_at": "2026-12-23T11:54:06+00:00",
+     "quote": null,
+     "books": 0,
+     "FT Result": {
+      "books": 8,
+      "probabilities": [
+       0.723996238449587,
+       0.18502126093711665,
+       0.09098250061329625
+      ]
+     },
+     "Goals Over/Under": {
+      "books": 2,
+      "probabilities": [
+       0.4681697612732096,
+       0.5318302387267905
+      ]
+     }
+    }
+   }
+  },
+  {
+   "id": "t_8695310_goals_1p5_over",
+   "published_at": "2026-12-23T11:54:12+00:00",
+   "match_id": 8695310,
+   "season_id": 17818,
+   "competition": "Zambia Super League",
+   "tier": 3,
+   "home": "Red Arrows",
+   "away": "Kabwe Warriors",
+   "kickoff": "2026-12-23T13:00:00+00:00",
+   "kickoff_unix": 1798030800,
+   "market": "goals",
+   "selection": "over",
+   "line": 1.5,
+   "price": 1.51,
+   "model_prob": 0.6296,
+   "edge": -0.0327,
+   "evidence": "Over 1.5 goals",
+   "status": "pending",
+   "result": null,
+   "settled_at": null,
+   "profit": null,
+   "note": null,
+   "role": "main",
+   "stat_line": null,
+   "line_history": {
+    "field": "odds_ft_over15",
+    "publication": {
+     "observed_at": "2026-12-23T11:54:12+00:00",
+     "quote": 1.51,
+     "books": 0
+    },
+    "model_before_anchor": 0.6649986865116423
+   }
   }
  ]
 }

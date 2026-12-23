@@ -1,0 +1,66 @@
+{
+ "date": "2026-12-25",
+ "builders": [
+  {
+   "id": "t_8749739_bet_builder_builder",
+   "published_at": "2026-12-23T11:53:59+00:00",
+   "match_id": 8749739,
+   "season_id": 17478,
+   "competition": "Iran Persian Gulf Pro League",
+   "tier": 3,
+   "home": "Nassaji Mazandaran",
+   "away": "Sanat Naft",
+   "kickoff": "2026-12-25T11:30:00+00:00",
+   "kickoff_unix": 1798198200,
+   "market": "bet_builder",
+   "selection": [
+    {
+     "market": "1x2",
+     "selection": "home",
+     "line": null
+    },
+    {
+     "market": "btts",
+     "selection": "no",
+     "line": null
+    },
+    {
+     "market": "team_total",
+     "selection": "home_under",
+     "line": 2.5
+    }
+   ],
+   "line": null,
+   "price": 3.81,
+   "model_prob": 0.2627,
+   "evidence": "Nassaji Mazandaran to win + Both teams to score: no + Nassaji Mazandaran under 2.5 goals",
+   "status": "pending",
+   "result": null,
+   "settled_at": null,
+   "profit": null,
+   "note": null,
+   "price_source": "model_fair",
+   "role": "builder",
+   "naive_prob": 0.2485,
+   "leg_detail": [
+    {
+     "label": "Nassaji Mazandaran to win",
+     "prob": 0.4819,
+     "adds": 1.94
+    },
+    {
+     "label": "Both teams to score: no",
+     "prob": 0.6008,
+     "adds": 0.91
+    },
+    {
+     "label": "Nassaji Mazandaran under 2.5 goals",
+     "prob": 0.8583,
+     "adds": 0.75
+    }
+   ],
+   "correlation_effect": 5.7,
+   "stat_line": "At least one side failed to score in 6 of Nassaji Mazandaran's 8 home games. At least one side failed to score in 6 of Sanat Naft's 7 away games."
+  }
+ ]
+}
