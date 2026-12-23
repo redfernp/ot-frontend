@@ -126,7 +126,7 @@ function toTitleCase(value: string) {
             It sits outside the pill but belongs to the form via form="newsletter". */}
         <label class="hero-consent">
           <input type="checkbox" name="consent" value="yes" required form="newsletter" />
-          <span>I consent to OddsTips sending free tips and bookmaker offers by email. <a href="/privacy/">See privacy policy.</a></span>
+          <span>Email me free tips and bookmaker offers from OddsTips. <a href="/privacy/">See privacy policy.</a></span>
         </label>
         <p class="hero-signup-note" data-signup-status role="status" aria-live="polite">
           18+ only. Unsubscribe any time.
@@ -501,11 +501,11 @@ function toTitleCase(value: string) {
     color: #d5e7f7;
     cursor: pointer;
     display: flex;
-    font-size: 0.85rem;
-    gap: 0.55rem;
+    font-size: 0.8rem;
+    gap: 0.5rem;
     line-height: 1.4;
     margin: 0.4rem auto 0.4rem;
-    max-width: 520px;
+    max-width: 540px;
     text-align: left;
   }
   .hero-consent input {
@@ -516,7 +516,7 @@ function toTitleCase(value: string) {
     width: 1.15rem;
   }
   .hero-consent input:focus-visible { outline: 3px solid #f2c94c; outline-offset: 2px; }
-  .hero-consent a { color: #fff; }
+  .hero-consent a { color: #fff; white-space: nowrap; }
   .hero-signup-note {
     color: #d5e7f7;
     font-size: 0.82rem;

@@ -33,7 +33,7 @@ const id = `nl-${location}`;
     {/* Consent is required by law: the form won't submit without the tick. */}
     <label class="nl-consent">
       <input type="checkbox" name="consent" value="yes" required />
-      <span>I consent to OddsTips sending free tips and bookmaker offers by email. <a href="/privacy/">See privacy policy.</a></span>
+      <span>Email me free tips and bookmaker offers from OddsTips. <a href="/privacy/">See privacy policy.</a></span>
     </label>
   </form>
   <p class="nl-note" data-signup-status role="status" aria-live="polite">
@@ -67,7 +67,7 @@ const id = `nl-${location}`;
     font-size: .85rem; line-height: 1.4; }
   .nl-consent input { flex: 0 0 auto; width: 1.15rem; height: 1.15rem; margin: .1rem 0 0; accent-color: #f2c94c; }
   .nl-consent input:focus-visible { outline: 3px solid #f2c94c; outline-offset: 2px; }
-  .nl-consent a { color: #fff; }
+  .nl-consent a { color: #fff; white-space: nowrap; }
   .nl-note { margin: .6rem 0 0; font-size: .8rem; opacity: .85; }
   .nl-note[data-state="done"] { opacity: 1; font-weight: 700; }
   .nl-note[data-state="error"] { opacity: 1; color: #ffd3c2; font-weight: 700; }
