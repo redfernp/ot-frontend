@@ -65,6 +65,10 @@ export async function onRequestPost({ request, env }) {
   // Honeypot: real people never see or fill this field.
   if (fields.website) return reply(request, 200, { ok: true, status: "subscribed" });
 
+  // Consent tick is required by law; the forms won't submit without it, and a
+  // post that skips the form is refused here too.
+  if (!fields.consent) return reply(request, 422, { ok: false, error: "consent" });
+
   const email = String(fields.email || "").trim().toLowerCase();
   if (!EMAIL.test(email) || email.length > 254) {
     return reply(request, 422, { ok: false, error: "email" });

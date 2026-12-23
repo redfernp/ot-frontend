@@ -30,9 +30,14 @@ const id = `nl-${location}`;
       <input id={`${id}-website`} type="text" name="website" tabindex="-1" autocomplete="off" />
     </div>
     <button type="submit">Get free tips</button>
+    {/* Consent is required by law: the form won't submit without the tick. */}
+    <label class="nl-consent">
+      <input type="checkbox" name="consent" value="yes" required />
+      <span>I consent to OddsTips sending free tips and bookmaker offers by email. <a href="/privacy/">See privacy policy.</a></span>
+    </label>
   </form>
   <p class="nl-note" data-signup-status role="status" aria-live="polite">
-    Free tips and bookmaker offers by email. 18+ only. Unsubscribe any time.
+    18+ only. Unsubscribe any time.
   </p>
 </div>
 
@@ -58,6 +63,11 @@ const id = `nl-${location}`;
   .nl-trap, .nl-sr { position: absolute; width: 1px; height: 1px; overflow: hidden;
     clip: rect(0 0 0 0); white-space: nowrap; }
   .nl-trap { left: -9999px; }
+  .nl-consent { flex: 1 1 100%; display: flex; align-items: flex-start; gap: .55rem; cursor: pointer;
+    font-size: .85rem; line-height: 1.4; }
+  .nl-consent input { flex: 0 0 auto; width: 1.15rem; height: 1.15rem; margin: .1rem 0 0; accent-color: #f2c94c; }
+  .nl-consent input:focus-visible { outline: 3px solid #f2c94c; outline-offset: 2px; }
+  .nl-consent a { color: #fff; }
   .nl-note { margin: .6rem 0 0; font-size: .8rem; opacity: .85; }
   .nl-note[data-state="done"] { opacity: 1; font-weight: 700; }
   .nl-note[data-state="error"] { opacity: 1; color: #ffd3c2; font-weight: 700; }

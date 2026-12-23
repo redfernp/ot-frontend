@@ -5,6 +5,7 @@
 
 const messages: Record<string, string> = {
   email: "That email address does not look right. Please check it and try again.",
+  consent: "Please tick the box to say you're happy to get our emails.",
   busy: "Lots of signups right now. Please try again in a minute.",
   failed: "Something went wrong. Please try again.",
   unavailable: "Signups are paused for a moment. Please try again later.",
