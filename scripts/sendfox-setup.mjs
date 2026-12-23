@@ -105,12 +105,21 @@ let intl = lists.find((l) => l.name === INTL);
 if (intl) console.log(`List "${INTL}" exists (${intl.id})`);
 else intl = await act(`create list "${INTL}"`, () => api("POST", "/lists", { name: INTL }));
 const intlId = intl?.id ?? intl?.data?.id;
-if (APPLY && intlId) {
+
+// 1c. UK and Ireland people moved over from AWeber. They get the daily email
+// (UK edition) but not the welcome sequence, which starts on the UK list.
+const MOVED = "OddsTips from AWeber";
+let moved = lists.find((l) => l.name === MOVED);
+if (moved) console.log(`List "${MOVED}" exists (${moved.id})`);
+else moved = await act(`create list "${MOVED}"`, () => api("POST", "/lists", { name: MOVED }));
+const movedId = moved?.id ?? moved?.data?.id;
+if (APPLY && intlId && movedId) {
+  const ids = { international: intlId, aweber: movedId };
   fs.writeFileSync(path.join(ROOT, "newsletter", "sendfox-lists.js"),
     "// SendFox list ids. Written by scripts/sendfox-setup.mjs; do not edit by hand.\n" +
     "// The UK list (welcome sequence) is the SENDFOX_LIST_ID env var.\n" +
-    `export default ${JSON.stringify({ international: intlId }, null, 2)};\n`);
-  console.log("Wrote newsletter/sendfox-lists.js", { international: intlId });
+    `export default ${JSON.stringify(ids, null, 2)};\n`);
+  console.log("Wrote newsletter/sendfox-lists.js", ids);
 }
 
 // 2. The `ref` field (signed subscriber id used in every email link)

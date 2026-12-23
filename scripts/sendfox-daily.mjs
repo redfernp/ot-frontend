@@ -36,13 +36,14 @@ function ukToIso(date, time) {
 const pick = (html, re) => html.match(re)?.[1]?.replace(/&quot;/g, '"').replace(/&amp;/g, "&") ?? "";
 
 const EDITIONS = [
-  { edition: "uk", list: Number(process.env.SENDFOX_LIST_ID) }, // the UK list, as in sendfox-setup.mjs
-  { edition: "intl", list: LISTS.international },
+  // the UK list, plus UK and Ireland people moved from AWeber (no welcome sequence)
+  { edition: "uk", lists: [Number(process.env.SENDFOX_LIST_ID), LISTS.aweber] },
+  { edition: "intl", lists: [LISTS.international] },
 ];
 
 const only = arg("edition"); // "uk" or "intl" to make just one
-for (const { edition, list } of EDITIONS.filter((e) => !only || e.edition === only)) {
-  if (!list) throw new Error(`No SendFox list id for the ${edition} edition in newsletter/sendfox-lists.js`);
+for (const { edition, lists } of EDITIONS.filter((e) => !only || e.edition === only)) {
+  if (!lists.every(Boolean)) throw new Error(`Missing SendFox list id for the ${edition} edition in newsletter/sendfox-lists.js`);
   const url = `${SITE}/email/daily/${day}-${edition}.html`;
   const res = await fetch(url, { headers: { "Cache-Control": "no-cache" } });
   if (!res.ok) throw new Error(`${url}: ${res.status}. Has the site built today's email yet?`);
@@ -68,7 +69,7 @@ for (const { edition, list } of EDITIONS.filter((e) => !only || e.edition === on
     html,
     from_name: "OddsTips",
     from_email: "info@oddstips.co.uk",
-    lists: [list],
+    lists,
     web_publish: false, // email first: never on a public SendFox page
   };
   if (at) body.scheduled_at = ukToIso(day, at);
