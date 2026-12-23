@@ -90,7 +90,7 @@ const faqNode = {
     <section class="ot-block" aria-labelledby="racecards">
       {!day.isToday && (
         <p class="ot-notice">
-          Today's racecards are not up yet. They go up each morning. Below are the latest cards we published, for {longDate(day.date)}.
+          There are no racecards for today yet, or there is no racing today. Below are the latest cards we published, for {longDate(day.date)}.
         </p>
       )}
       {day.isToday && <RacingNap races={day.races} label="Today's Top Rated NAP" />}
