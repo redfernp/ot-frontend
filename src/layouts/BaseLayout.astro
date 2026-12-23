@@ -273,6 +273,10 @@ const ga4Id = PUBLIC_GA4_ID;
           .slice(0, 60) || "unknown";
       }
     </script>
+    {/* Country cookie for the ConvertBox popups' hidden field (functions/api/cc.js). */}
+    <script is:inline>
+      if (!/(^|; )ot_cc=/.test(document.cookie)) fetch("/api/cc", { credentials: "same-origin" }).catch(function () {});
+    </script>
     {/* ConvertBox embed. is:inline so Astro outputs the loader verbatim
         instead of bundling it as a module (which would break the IIFE). */}
     <script is:inline>

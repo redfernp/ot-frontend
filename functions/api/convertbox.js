@@ -5,14 +5,16 @@
 // ConvertBox has no SendFox integration and its webhook only takes a URL, so
 // everything is decided here. The request comes from ConvertBox's servers, not
 // the visitor, so Cloudflare's country is ConvertBox's, not theirs:
-//   - a country in the payload (country / country_code / geo...) wins;
+//   - the popup's hidden `country` field (the ot_cc cookie) wins: UK and
+//     Ireland join the main list, everyone else the international list;
 //   - otherwise ?region=uk or ?region=intl on the webhook URL;
-//   - otherwise the UK list (the popups run on a UK site).
+//   - otherwise the main list (the popups run on a UK site).
 // Field NAMES (never values) are logged so the payload shape can be checked
 // with ConvertBox's "Send test" button.
 import LISTS from "../../newsletter/sendfox-lists.js";
 import TAG_IDS from "../../newsletter/sendfox-tags.js";
 import { saveRef } from "./subscribe.js";
+import { countryCode, isHome } from "../../newsletter/region.js";
 
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
@@ -57,7 +59,6 @@ function findCountry(flat) {
   return "";
 }
 
-const isUk = (c) => /^(gb|uk|united kingdom|great britain|england|scotland|wales|northern ireland)$/i.test(c);
 
 export async function onRequestPost({ request, env }) {
   let body;
@@ -81,12 +82,14 @@ export async function onRequestPost({ request, env }) {
     return json(503, { ok: false, error: "unavailable" });
   }
 
-  const country = findCountry(flat);
+  // The popups' hidden `country` field holds the ot_cc cookie (functions/api/cc.js).
+  const country = countryCode(findCountry(flat));
   const region = new URL(request.url).searchParams.get("region");
-  const uk = country ? isUk(country) : region !== "intl";
+  const uk = country ? isHome(country) : region !== "intl";
   const intlList = Number(LISTS.international);
   const payload = { email, lists: [uk || !intlList ? listId : intlList] };
   if (!uk && TAG_IDS["non-uk"]) payload.contact_tags = [TAG_IDS["non-uk"]];
+  if (country) payload.contact_fields = [{ name: "country", value: country }];
   console.log("[convertbox] country:", country || "(none)", "region:", region || "(none)", "->", uk ? "uk" : "intl");
 
   let res;

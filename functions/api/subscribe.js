@@ -11,13 +11,13 @@
 // Both routes end on the thank-you page, which carries the subscriber's ref
 // so its Betfred button is tracked (see newsletter/ref.js).
 //
-// UK check: the Betfred welcome offer is UK only, so signups from outside the
-// UK (Cloudflare's country code is not GB) join the international list from
+// UK check: signups from outside the UK and Ireland (newsletter/region.js) join the international list from
 // newsletter/sendfox-lists.js instead, get the `non-uk` tag, and see the
 // thank-you page without the Betfred box.
 import { makeRef } from "../../newsletter/ref.js";
 import LISTS from "../../newsletter/sendfox-lists.js";
 import TAG_IDS from "../../newsletter/sendfox-tags.js";
+import { countryCode, isHome } from "../../newsletter/region.js";
 
 const THANKS = "/thanks-signing-football-tips-newsletter/";
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
@@ -76,12 +76,15 @@ export async function onRequestPost({ request, env }) {
     return reply(request, 503, { ok: false, error: "unavailable" });
   }
 
-  const uk = request.cf?.country === "GB";
+  // UK and Ireland join the main list; see newsletter/region.js.
+  const country = countryCode(request.cf?.country);
+  const uk = isHome(country);
   const intlList = Number(LISTS.international);
   if (!uk && !intlList) console.error("[subscribe] no international list; non-UK signup joins the UK list");
   const ip = request.headers.get("CF-Connecting-IP") || undefined;
   const payload = { email, lists: [uk || !intlList ? listId : intlList] };
   if (!uk && TAG_IDS["non-uk"]) payload.contact_tags = [TAG_IDS["non-uk"]];
+  if (country) payload.contact_fields = [{ name: "country", value: country }];
   if (ip) {
     payload.ip_address = ip;
     // This is the person's own signup, so a previously unsubscribed address
