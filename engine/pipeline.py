@@ -245,7 +245,8 @@ def run(hours=48, only_season=None, dry_run=False, verbose=True):
             continue
         # Next fixture date and season figures for the league page text,
         # taken from rows already fetched (no extra calls).
-        calendar[lg["name"]] = league_calendar.summarise(rows, now)
+        calendar[lg["name"]] = league_calendar.summarise(
+            rows, now, league_calendar.skips_qualifying(lg["name"]))
 
         upcoming = [m for m in rows
                     if m.get("status") == "incomplete" and priced(m)

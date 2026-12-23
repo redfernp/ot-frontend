@@ -25,8 +25,41 @@ def _pct(part, whole):
     return round(100.0 * part / whole, 1) if whole else None
 
 
-def summarise(rows, now):
+def skips_qualifying(name):
+    """UEFA club seasons start with weeks of summer qualifiers. Their pages quote
+    figures from the league phase onwards."""
+    return name.startswith("Europe UEFA ")
+
+
+def main_stage(rows):
+    """Drop everything before the first numbered matchday (the league phase)."""
+    numbered = [m["date_unix"] for m in rows if (m.get("game_week") or 0) >= 1 and m.get("date_unix")]
+    if not numbered:
+        return rows
+    start = min(numbered)
+    return [m for m in rows if (m.get("date_unix") or 0) >= start]
+
+
+def score_at_90(m):
+    """(home, away) after 90 minutes. The feed's goal counts include extra time,
+    but bets settle on 90 minutes, so cup figures drop goals scored after that.
+    Falls back to the full score when the goal times are incomplete."""
+    full = (m["homeGoalCount"], m["awayGoalCount"])
+    if not m.get("extra_time"):
+        return full
+    times = (m.get("homeGoals") or [], m.get("awayGoals") or [])
+    if (len(times[0]), len(times[1])) != full:
+        return full
+    try:
+        return tuple(sum(1 for t in side if int(str(t).split("+")[0].strip(" '")) <= 90) for side in times)
+    except ValueError:
+        return full
+
+
+def summarise(rows, now, skip_qualifying=False):
     """Season figures from FootyStats league-matches rows. now: aware datetime."""
+    if skip_qualifying:
+        rows = main_stage(rows)
     stamp = now.timestamp()
     done = [m for m in rows if m.get("status") == "complete"
             and m.get("homeGoalCount", -1) >= 0 and m.get("awayGoalCount", -1) >= 0]
@@ -36,7 +69,8 @@ def summarise(rows, now):
     teams = {m.get("homeID") for m in rows} | {m.get("awayID") for m in rows}
     teams.discard(None)
     n = len(done)
-    goals = [m["homeGoalCount"] + m["awayGoalCount"] for m in done]
+    scores = [score_at_90(m) for m in done]
+    goals = [h + a for h, a in scores]
 
     def iso(ts):
         return datetime.datetime.fromtimestamp(ts, datetime.UTC).isoformat(timespec="minutes")
@@ -51,12 +85,12 @@ def summarise(rows, now):
         "next_kickoff": iso(nxt["date_unix"]) if nxt else None,
         "next_match": "%s v %s" % (nxt.get("home_name"), nxt.get("away_name")) if nxt else None,
         "goals_per_game": round(sum(goals) / n, 2) if n else None,
-        "btts_pct": _pct(sum(1 for m in done if m["homeGoalCount"] > 0 and m["awayGoalCount"] > 0), n),
+        "btts_pct": _pct(sum(1 for h, a in scores if h > 0 and a > 0), n),
         "over15_pct": _pct(sum(1 for g in goals if g >= 2), n),
         "over25_pct": _pct(sum(1 for g in goals if g >= 3), n),
-        "home_win_pct": _pct(sum(1 for m in done if m["homeGoalCount"] > m["awayGoalCount"]), n),
-        "draw_pct": _pct(sum(1 for m in done if m["homeGoalCount"] == m["awayGoalCount"]), n),
-        "away_win_pct": _pct(sum(1 for m in done if m["homeGoalCount"] < m["awayGoalCount"]), n),
+        "home_win_pct": _pct(sum(1 for h, a in scores if h > a), n),
+        "draw_pct": _pct(sum(1 for h, a in scores if h == a), n),
+        "away_win_pct": _pct(sum(1 for h, a in scores if h < a), n),
     }
 
 
@@ -93,7 +127,8 @@ def main(argv=None):
     entries = {}
     for lg in leagues:
         try:
-            entries[lg["name"]] = summarise(pipeline.season_matches(lg["current_season_id"]), now)
+            entries[lg["name"]] = summarise(
+                pipeline.season_matches(lg["current_season_id"]), now, skips_qualifying(lg["name"]))
         except SystemExit:
             print("skipped %s: feed error" % lg["name"])
     save(entries, now)
