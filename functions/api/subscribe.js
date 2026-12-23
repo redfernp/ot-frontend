@@ -130,7 +130,7 @@ export async function onRequestPost({ request, env }) {
 
 // Stores the subscriber's signed ref in the SendFox field `ref`, which email
 // links read as {{contact.fields.ref}}. A failure here never blocks a signup.
-async function saveRef(id, env) {
+export async function saveRef(id, env) {
   if (!Number.isInteger(id) || !env.NEWSLETTER_LINK_SECRET) return null;
   try {
     const ref = await makeRef(id, env.NEWSLETTER_LINK_SECRET);
