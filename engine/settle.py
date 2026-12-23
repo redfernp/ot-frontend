@@ -17,6 +17,7 @@ import datetime
 import sys
 
 import closing
+import extra_time
 import footystats
 import markets
 import record
@@ -33,6 +34,17 @@ def due(tip, now, grace_min):
         return False
     ko = datetime.datetime.fromtimestamp(tip["kickoff_unix"], datetime.UTC)
     return now >= ko + datetime.timedelta(minutes=grace_min)
+
+
+def score_text(match):
+    """The score the tips settled on, with the final score after it when extra
+    time changed it."""
+    full = "%s-%s" % (match.get("homeGoalCount"), match.get("awayGoalCount"))
+    at_90 = extra_time.score_at_90(match)
+    if at_90 is None:
+        return full + " after extra time"
+    score = "%s-%s" % at_90
+    return score if score == full else "%s, %s after extra time" % (score, full)
 
 
 def run(dry_run=False, grace_min=DEFAULT_GRACE_MIN, verbose=True):
@@ -65,7 +77,7 @@ def run(dry_run=False, grace_min=DEFAULT_GRACE_MIN, verbose=True):
                       % (match_id, data.get("status"), len(tips)))
             continue
 
-        score = "%s-%s" % (data.get("homeGoalCount"), data.get("awayGoalCount"))
+        score = score_text(data)
         for path, tip in tips:
             try:
                 outcome = markets.settle_one(

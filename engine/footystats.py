@@ -10,6 +10,12 @@ import urllib.request
 
 BASE = "https://api.football-data-api.com"
 
+# Clubs the feed still lists under an old name. Every response passes through
+# get(), so this is the only place a name needs correcting. Matches are joined
+# on ids, never on these names.
+RENAMED = {"FC Avan Academy": "Ararat-Armenia"}
+NAME_FIELDS = ("home_name", "away_name", "name", "cleanName", "english_name", "full_name")
+
 
 def api_key():
     key = os.environ.get("FOOTYSTATS_API_KEY")
@@ -27,6 +33,16 @@ def api_key():
     )
 
 
+def rename_clubs(response):
+    data = response.get("data") if isinstance(response, dict) else None
+    for row in data if isinstance(data, list) else [data]:
+        if isinstance(row, dict):
+            for field in NAME_FIELDS:
+                if isinstance(row.get(field), str):
+                    row[field] = RENAMED.get(row[field], row[field])
+    return response
+
+
 def get(endpoint, retries=3, **params):
     params["key"] = api_key()
     qs = "&".join("%s=%s" % (k, v) for k, v in params.items())
@@ -35,7 +51,7 @@ def get(endpoint, retries=3, **params):
     for attempt in range(retries):
         try:
             with urllib.request.urlopen(url, timeout=45) as resp:
-                return json.loads(resp.read().decode("utf-8"))
+                return rename_clubs(json.loads(resp.read().decode("utf-8")))
         except urllib.error.HTTPError as exc:
             # 429 is the hourly request cap. Back off rather than hammer it.
             if exc.code in (429, 500, 502, 503, 504):

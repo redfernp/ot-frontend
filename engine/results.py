@@ -5,6 +5,9 @@ paul365 plugin publishes. Those tips carry no FootyStats match id, so they are
 not in the engine's own ledger and settle.py cannot settle them. Instead this
 job writes the final scores for each recent day, and the site build matches
 each tip to its result by date and team names (src/lib/tipResults.ts).
+Scores are after 90 minutes, which is what the tips cover. When extra time was
+played and the goal times are missing, the score is left empty and the site
+shows no result for that tip.
 
 One API call per day (two on very busy days), so the default eight days costs
 about ten calls an hour. Files only change when a score or status changes.
@@ -18,6 +21,7 @@ import json
 import os
 import zoneinfo
 
+import extra_time
 import footystats
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -37,14 +41,15 @@ def day_matches(day):
 
 
 def compact(m):
+    hg, ag = extra_time.score_at_90(m) or (None, None)
     return {
         "id": m.get("id"),
         "home": m.get("home_name"),
         "away": m.get("away_name"),
         "ko": m.get("date_unix"),
         "status": m.get("status"),
-        "hg": m.get("homeGoalCount"),
-        "ag": m.get("awayGoalCount"),
+        "hg": hg,
+        "ag": ag,
     }
 
 

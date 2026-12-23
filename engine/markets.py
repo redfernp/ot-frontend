@@ -11,8 +11,13 @@ Field names were read off a real completed fixture, not assumed. The ones used:
   team_a_corners, team_b_corners, totalCornerCount
   team_a_yellow_cards, team_a_red_cards (and team_b_*)
   team_a_goal_details, team_b_goal_details  (player_id, time, type)
-  status
+  status, extra_time
+
+Everything settles on 90 minutes plus stoppage time. settle_one hands the rules
+the 90-minute view of an extra-time match (extra_time.py), so no rule here has
+to know about extra time.
 """
+import extra_time
 
 WON = "won"
 LOST = "lost"
@@ -56,6 +61,8 @@ def _cards(match):
 
 def _scorers(match, side=None):
     """Player ids who scored, own goals excluded."""
+    if match.get("scorers_incomplete"):
+        raise Unsettleable("incomplete goalscorer detail")
     out = []
     sides = ("team_a_goal_details", "team_b_goal_details")
     if side == "home":
@@ -310,6 +317,9 @@ def settle_one(market, match, selection, line=None):
     fn = RULES.get(market)
     if fn is None:
         raise Unsettleable("unknown market: %s" % market)
+    match = extra_time.at_90(match)
+    if match is None:
+        raise Unsettleable("extra time played and the 90-minute score is not certain")
     return fn(match, selection, line)
 
 
