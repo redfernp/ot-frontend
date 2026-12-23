@@ -34,7 +34,22 @@ import { emailShell, masthead, SITE, WELCOME_TERMS } from "../../newsletter/sequ
 /** The daily email's own name, shown under "OddsTips" in the masthead. */
 export const DAILY_NAME = "Daily Shortlist";
 
-const TIPS = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..", "..", "engine", "data", "tips");
+// Find engine/data/tips by walking up from this file: in the production build
+// this module sits at a different depth than in src/, so a fixed "../.." finds
+// nothing and the email goes out with no football. The working folder is the
+// last resort.
+function findTips(): string {
+  let dir = path.dirname(fileURLToPath(import.meta.url));
+  for (let i = 0; i < 8; i++) {
+    const p = path.join(dir, "engine", "data", "tips");
+    if (fs.existsSync(p)) return p;
+    const up = path.dirname(dir);
+    if (up === dir) break;
+    dir = up;
+  }
+  return path.resolve(process.cwd(), "engine", "data", "tips");
+}
+const TIPS = findTips();
 const EPL = "England Premier League";
 const BANKER_MIN_PRICE = 1.4;
 

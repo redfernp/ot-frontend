@@ -44,7 +44,8 @@ for (const { edition, list } of EDITIONS) {
   const url = `${SITE}/email/daily/${day}-${edition}.html`;
   const res = await fetch(url, { headers: { "Cache-Control": "no-cache" } });
   if (!res.ok) throw new Error(`${url}: ${res.status}. Has the site built today's email yet?`);
-  const html = await res.text();
+  // Cloudflare can add its own <script> tags to pages; an email has no use for them.
+  const html = (await res.text()).replace(/<script\b[\s\S]*?<\/script>/gi, "");
   const subject = pick(html, /<title>([^<]*)<\/title>/);
   const preview = pick(html, /<meta name="ot-preview" content="([^"]*)"/);
   if (pick(html, /<meta name="ot-sendable" content="([^"]*)"/) !== "true") {
