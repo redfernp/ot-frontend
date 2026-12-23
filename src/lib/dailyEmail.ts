@@ -349,7 +349,7 @@ export async function dailyEmail(day: string, edition: "uk" | "intl"): Promise<D
     past.length ? resultsBlock(past) : "",
     tomorrowTeaser(addDays(day, 1)),
     P("No bet is a sure thing, so set a budget before you start and stick to it. Enjoy the sport.", "margin:18px 0 4px;"),
-    P("<strong>OddsTips</strong>", "margin:0;"),
+    P("<strong>OddsTips Team</strong>", "margin:18px 0 0;"),
   ].filter(Boolean).join("\n");
 
   const promo = edition === "uk" && body.includes("<strong>Offer bet:</strong>");
