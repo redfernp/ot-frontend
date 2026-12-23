@@ -71,6 +71,9 @@ export async function onRequestPost({ request, env }) {
 
   const email = findEmail(flat);
   if (!email || email.length > 254) return json(422, { ok: false, error: "email" });
+  // ConvertBox's "Send test" button uses a dummy convertbox.com address. Adding it
+  // would start the welcome emails to an address that bounces, so stop here.
+  if (email.endsWith("@convertbox.com")) return json(200, { ok: true, test: true });
 
   const listId = Number(env.SENDFOX_LIST_ID);
   if (!env.SENDFOX_API_TOKEN || !Number.isInteger(listId) || listId <= 0) {
