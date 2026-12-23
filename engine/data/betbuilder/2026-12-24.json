@@ -2,8 +2,69 @@
  "date": "2026-12-24",
  "builders": [
   {
+   "id": "t_8740590_bet_builder_builder",
+   "published_at": "2026-12-23T21:41:33+00:00",
+   "match_id": 8740590,
+   "season_id": 17930,
+   "competition": "Jamaica Jamaica National Premier League",
+   "tier": 3,
+   "home": "Racing United",
+   "away": "Mount Pleasant Academy FC",
+   "kickoff": "2026-12-24T20:00:00+00:00",
+   "kickoff_unix": 1798142400,
+   "market": "bet_builder",
+   "selection": [
+    {
+     "market": "1x2",
+     "selection": "away",
+     "line": null
+    },
+    {
+     "market": "goals",
+     "selection": "over",
+     "line": 1.5
+    },
+    {
+     "market": "team_total",
+     "selection": "home_under",
+     "line": 1.5
+    }
+   ],
+   "line": null,
+   "price": 2.62,
+   "model_prob": 0.3819,
+   "evidence": "Mount Pleasant Academy FC to win + Over 1.5 goals + Racing United under 1.5 goals",
+   "status": "pending",
+   "result": null,
+   "settled_at": null,
+   "profit": null,
+   "note": null,
+   "price_source": "model_fair",
+   "role": "builder",
+   "naive_prob": 0.3047,
+   "leg_detail": [
+    {
+     "label": "Mount Pleasant Academy FC to win",
+     "prob": 0.5413,
+     "adds": 0.62
+    },
+    {
+     "label": "Over 1.5 goals",
+     "prob": 0.7634,
+     "adds": 0.57
+    },
+    {
+     "label": "Racing United under 1.5 goals",
+     "prob": 0.7375,
+     "adds": 0.32
+    }
+   ],
+   "correlation_effect": 25.3,
+   "stat_line": "There were over 1.5 goals in 6 of Mount Pleasant Academy FC's 6 away games."
+  },
+  {
    "id": "t_8670124_bet_builder_builder",
-   "published_at": "2026-12-23T11:53:53+00:00",
+   "published_at": "2026-12-23T21:41:25+00:00",
    "match_id": 8670124,
    "season_id": 17689,
    "competition": "Egypt Premier League",
@@ -32,7 +93,7 @@
    ],
    "line": null,
    "price": 2.65,
-   "model_prob": 0.3777,
+   "model_prob": 0.378,
    "evidence": "Al Ahly to win + Over 1.5 goals + Ceramica Cleopatra under 1.5 goals",
    "status": "pending",
    "result": null,
@@ -41,91 +102,30 @@
    "note": null,
    "price_source": "model_fair",
    "role": "builder",
-   "naive_prob": 0.3035,
+   "naive_prob": 0.3038,
    "leg_detail": [
     {
      "label": "Al Ahly to win",
-     "prob": 0.537,
+     "prob": 0.5375,
      "adds": 0.66
     },
     {
      "label": "Over 1.5 goals",
-     "prob": 0.7399,
+     "prob": 0.7391,
      "adds": 0.62
     },
     {
      "label": "Ceramica Cleopatra under 1.5 goals",
-     "prob": 0.7639,
+     "prob": 0.7648,
      "adds": 0.28
     }
    ],
-   "correlation_effect": 24.5,
+   "correlation_effect": 24.4,
    "stat_line": "There were over 1.5 goals in 5 of Ceramica Cleopatra's 6 home games. There were over 1.5 goals in 4 of Al Ahly's 5 away games."
   },
   {
-   "id": "t_8740590_bet_builder_builder",
-   "published_at": "2026-12-23T11:54:00+00:00",
-   "match_id": 8740590,
-   "season_id": 17930,
-   "competition": "Jamaica Jamaica National Premier League",
-   "tier": 3,
-   "home": "Racing United",
-   "away": "Mount Pleasant Academy FC",
-   "kickoff": "2026-12-24T20:00:00+00:00",
-   "kickoff_unix": 1798142400,
-   "market": "bet_builder",
-   "selection": [
-    {
-     "market": "1x2",
-     "selection": "away",
-     "line": null
-    },
-    {
-     "market": "goals",
-     "selection": "over",
-     "line": 1.5
-    },
-    {
-     "market": "team_total",
-     "selection": "home_under",
-     "line": 1.5
-    }
-   ],
-   "line": null,
-   "price": 2.67,
-   "model_prob": 0.374,
-   "evidence": "Mount Pleasant Academy FC to win + Over 1.5 goals + Racing United under 1.5 goals",
-   "status": "pending",
-   "result": null,
-   "settled_at": null,
-   "profit": null,
-   "note": null,
-   "price_source": "model_fair",
-   "role": "builder",
-   "naive_prob": 0.2967,
-   "leg_detail": [
-    {
-     "label": "Mount Pleasant Academy FC to win",
-     "prob": 0.5318,
-     "adds": 0.65
-    },
-    {
-     "label": "Over 1.5 goals",
-     "prob": 0.7631,
-     "adds": 0.59
-    },
-    {
-     "label": "Racing United under 1.5 goals",
-     "prob": 0.7312,
-     "adds": 0.33
-    }
-   ],
-   "correlation_effect": 26.0,
-   "stat_line": "There were over 1.5 goals in 6 of Mount Pleasant Academy FC's 6 away games."
-  },
-  {
    "id": "t_8740546_bet_builder_builder",
-   "published_at": "2026-12-23T11:54:00+00:00",
+   "published_at": "2026-12-23T21:41:33+00:00",
    "match_id": 8740546,
    "season_id": 17930,
    "competition": "Jamaica Jamaica National Premier League",
@@ -154,7 +154,7 @@
    ],
    "line": null,
    "price": 2.89,
-   "model_prob": 0.3458,
+   "model_prob": 0.3456,
    "evidence": "Montego Bay United to win + Over 1.5 goals + Tru-Juice under 1.5 goals",
    "status": "pending",
    "result": null,
@@ -163,7 +163,7 @@
    "note": null,
    "price_source": "model_fair",
    "role": "builder",
-   "naive_prob": 0.2603,
+   "naive_prob": 0.2604,
    "leg_detail": [
     {
      "label": "Montego Bay United to win",
@@ -172,21 +172,21 @@
     },
     {
      "label": "Over 1.5 goals",
-     "prob": 0.814,
+     "prob": 0.8128,
      "adds": 0.53
     },
     {
      "label": "Tru-Juice under 1.5 goals",
-     "prob": 0.6482,
+     "prob": 0.6494,
      "adds": 0.49
     }
    ],
-   "correlation_effect": 32.8,
+   "correlation_effect": 32.7,
    "stat_line": "There were over 1.5 goals in 4 of Tru-Juice's 5 home games. There were over 1.5 goals in 5 of Montego Bay United's 6 away games."
   },
   {
    "id": "t_8723396_bet_builder_builder",
-   "published_at": "2026-12-23T11:54:10+00:00",
+   "published_at": "2026-12-23T21:41:44+00:00",
    "match_id": 8723396,
    "season_id": 17555,
    "competition": "UAE Arabian Gulf League",
@@ -214,8 +214,8 @@
     }
    ],
    "line": null,
-   "price": 2.92,
-   "model_prob": 0.3425,
+   "price": 2.9,
+   "model_prob": 0.3445,
    "evidence": "Al Ain to win + Over 1.5 goals + Al Sharjah under 1.5 goals",
    "status": "pending",
    "result": null,
@@ -224,30 +224,91 @@
    "note": null,
    "price_source": "model_fair",
    "role": "builder",
-   "naive_prob": 0.2582,
+   "naive_prob": 0.2599,
    "leg_detail": [
     {
      "label": "Al Ain to win",
-     "prob": 0.4889,
-     "adds": 0.75
+     "prob": 0.491,
+     "adds": 0.74
     },
     {
      "label": "Over 1.5 goals",
-     "prob": 0.8069,
-     "adds": 0.55
+     "prob": 0.8087,
+     "adds": 0.54
     },
     {
      "label": "Al Sharjah under 1.5 goals",
      "prob": 0.6546,
-     "adds": 0.48
+     "adds": 0.47
     }
    ],
    "correlation_effect": 32.6,
    "stat_line": "There were over 1.5 goals in 4 of Al Sharjah's 4 home games. There were over 1.5 goals in 4 of Al Ain's 5 away games."
   },
   {
+   "id": "t_8609197_bet_builder_builder",
+   "published_at": "2026-12-23T21:41:39+00:00",
+   "match_id": 8609197,
+   "season_id": 17389,
+   "competition": "Tanzania Premier League",
+   "tier": 3,
+   "home": "Dodoma Jiji",
+   "away": "Young Africans",
+   "kickoff": "2026-12-24T17:30:00+00:00",
+   "kickoff_unix": 1798133400,
+   "market": "bet_builder",
+   "selection": [
+    {
+     "market": "1x2",
+     "selection": "away",
+     "line": null
+    },
+    {
+     "market": "btts",
+     "selection": "no",
+     "line": null
+    },
+    {
+     "market": "goals",
+     "selection": "under",
+     "line": 3.5
+    }
+   ],
+   "line": null,
+   "price": 2.93,
+   "model_prob": 0.3411,
+   "evidence": "Young Africans to win + Both teams to score: no + Under 3.5 goals",
+   "status": "pending",
+   "result": null,
+   "settled_at": null,
+   "profit": null,
+   "note": null,
+   "price_source": "model_fair",
+   "role": "builder",
+   "naive_prob": 0.2569,
+   "leg_detail": [
+    {
+     "label": "Young Africans to win",
+     "prob": 0.6653,
+     "adds": 0.83
+    },
+    {
+     "label": "Both teams to score: no",
+     "prob": 0.5455,
+     "adds": 0.64
+    },
+    {
+     "label": "Under 3.5 goals",
+     "prob": 0.708,
+     "adds": 0.5
+    }
+   ],
+   "correlation_effect": 32.8,
+   "stat_line": "There were under 3.5 goals in 6 of Dodoma Jiji's 6 home games. There were under 3.5 goals in 4 of Young Africans's 6 away games."
+  },
+  {
    "id": "t_8749700_bet_builder_builder",
-   "published_at": "2026-12-23T11:53:58+00:00",
+   "published_at": "2026-12-23T21:41:30+00:00",
    "match_id": 8749700,
    "season_id": 17478,
    "competition": "Iran Persian Gulf Pro League",
@@ -275,8 +336,8 @@
     }
    ],
    "line": null,
-   "price": 2.99,
-   "model_prob": 0.3349,
+   "price": 3.0,
+   "model_prob": 0.3338,
    "evidence": "Fajr Sepasi to win + Both teams to score: no + Fajr Sepasi under 2.5 goals",
    "status": "pending",
    "result": null,
@@ -285,22 +346,22 @@
    "note": null,
    "price_source": "model_fair",
    "role": "builder",
-   "naive_prob": 0.3281,
+   "naive_prob": 0.3269,
    "leg_detail": [
     {
      "label": "Fajr Sepasi to win",
-     "prob": 0.6431,
-     "adds": 1.09
+     "prob": 0.6415,
+     "adds": 1.1
     },
     {
      "label": "Both teams to score: no",
-     "prob": 0.6616,
+     "prob": 0.6603,
      "adds": 0.59
     },
     {
      "label": "Fajr Sepasi under 2.5 goals",
-     "prob": 0.7711,
-     "adds": 0.85
+     "prob": 0.7716,
+     "adds": 0.86
     }
    ],
    "correlation_effect": 2.1,
@@ -308,15 +369,15 @@
   },
   {
    "id": "t_8749722_bet_builder_builder",
-   "published_at": "2026-12-23T11:53:58+00:00",
+   "published_at": "2026-12-23T21:41:30+00:00",
    "match_id": 8749722,
    "season_id": 17478,
    "competition": "Iran Persian Gulf Pro League",
    "tier": 3,
    "home": "Paykan",
    "away": "Sepahan",
-   "kickoff": "2026-12-24T13:00:00+00:00",
-   "kickoff_unix": 1798117200,
+   "kickoff": "2026-12-24T12:45:00+00:00",
+   "kickoff_unix": 1798116300,
    "market": "bet_builder",
    "selection": [
     {
@@ -336,8 +397,8 @@
     }
    ],
    "line": null,
-   "price": 3.06,
-   "model_prob": 0.3266,
+   "price": 3.08,
+   "model_prob": 0.3246,
    "evidence": "Sepahan to win + Both teams to score: no + Under 3.5 goals",
    "status": "pending",
    "result": null,
@@ -346,17 +407,17 @@
    "note": null,
    "price_source": "model_fair",
    "role": "builder",
-   "naive_prob": 0.2468,
+   "naive_prob": 0.245,
    "leg_detail": [
     {
      "label": "Sepahan to win",
-     "prob": 0.5877,
-     "adds": 1.1
+     "prob": 0.5853,
+     "adds": 1.11
     },
     {
      "label": "Both teams to score: no",
-     "prob": 0.5521,
-     "adds": 0.69
+     "prob": 0.5503,
+     "adds": 0.7
     },
     {
      "label": "Under 3.5 goals",
@@ -364,12 +425,12 @@
      "adds": 0.35
     }
    ],
-   "correlation_effect": 32.4,
+   "correlation_effect": 32.5,
    "stat_line": "There were under 3.5 goals in 7 of Paykan's 7 home games. There were under 3.5 goals in 6 of Sepahan's 8 away games."
   },
   {
    "id": "t_8740549_bet_builder_builder",
-   "published_at": "2026-12-23T11:54:00+00:00",
+   "published_at": "2026-12-23T21:41:33+00:00",
    "match_id": 8740549,
    "season_id": 17930,
    "competition": "Jamaica Jamaica National Premier League",
@@ -429,130 +490,8 @@
    "stat_line": "There were over 1.5 goals in 5 of Dunbeholden's 6 home games. There were over 1.5 goals in 6 of Arnett Gardens's 6 away games."
   },
   {
-   "id": "t_8595460_bet_builder_builder",
-   "published_at": "2026-12-23T11:53:48+00:00",
-   "match_id": 8595460,
-   "season_id": 17318,
-   "competition": "Albania Superliga",
-   "tier": 3,
-   "home": "Dinamo Tirana",
-   "away": "Tirana",
-   "kickoff": "2026-12-24T17:30:00+00:00",
-   "kickoff_unix": 1798133400,
-   "market": "bet_builder",
-   "selection": [
-    {
-     "market": "1x2",
-     "selection": "home",
-     "line": null
-    },
-    {
-     "market": "goals",
-     "selection": "over",
-     "line": 1.5
-    },
-    {
-     "market": "team_total",
-     "selection": "away_under",
-     "line": 1.5
-    }
-   ],
-   "line": null,
-   "price": 3.42,
-   "model_prob": 0.2925,
-   "evidence": "Dinamo Tirana to win + Over 1.5 goals + Tirana under 1.5 goals",
-   "status": "pending",
-   "result": null,
-   "settled_at": null,
-   "profit": null,
-   "note": null,
-   "price_source": "model_fair",
-   "role": "builder",
-   "naive_prob": 0.226,
-   "leg_detail": [
-    {
-     "label": "Dinamo Tirana to win",
-     "prob": 0.4423,
-     "adds": 1.09
-    },
-    {
-     "label": "Over 1.5 goals",
-     "prob": 0.6997,
-     "adds": 0.97
-    },
-    {
-     "label": "Tirana under 1.5 goals",
-     "prob": 0.7302,
-     "adds": 0.35
-    }
-   ],
-   "correlation_effect": 29.4,
-   "stat_line": "There were over 1.5 goals in 7 of Dinamo Tirana's 8 home games. There were over 1.5 goals in 6 of Tirana's 8 away games."
-  },
-  {
-   "id": "t_8695425_bet_builder_builder",
-   "published_at": "2026-12-23T11:54:13+00:00",
-   "match_id": 8695425,
-   "season_id": 17818,
-   "competition": "Zambia Super League",
-   "tier": 3,
-   "home": "Green Buffaloes",
-   "away": "Kabwe Warriors",
-   "kickoff": "2026-12-24T00:00:00+00:00",
-   "kickoff_unix": 1798070400,
-   "market": "bet_builder",
-   "selection": [
-    {
-     "market": "1x2",
-     "selection": "home",
-     "line": null
-    },
-    {
-     "market": "goals",
-     "selection": "over",
-     "line": 1.5
-    },
-    {
-     "market": "team_total",
-     "selection": "away_under",
-     "line": 1.5
-    }
-   ],
-   "line": null,
-   "price": 3.87,
-   "model_prob": 0.2582,
-   "evidence": "Green Buffaloes to win + Over 1.5 goals + Kabwe Warriors under 1.5 goals",
-   "status": "pending",
-   "result": null,
-   "settled_at": null,
-   "profit": null,
-   "note": null,
-   "price_source": "model_fair",
-   "role": "builder",
-   "naive_prob": 0.1928,
-   "leg_detail": [
-    {
-     "label": "Green Buffaloes to win",
-     "prob": 0.3883,
-     "adds": 1.43
-    },
-    {
-     "label": "Over 1.5 goals",
-     "prob": 0.7051,
-     "adds": 1.08
-    },
-    {
-     "label": "Kabwe Warriors under 1.5 goals",
-     "prob": 0.7044,
-     "adds": 0.41
-    }
-   ],
-   "correlation_effect": 33.9,
-   "stat_line": null
-  },
-  {
    "id": "t_8641625_bet_builder_builder",
-   "published_at": "2026-12-23T11:53:56+00:00",
+   "published_at": "2026-12-23T21:41:28+00:00",
    "match_id": 8641625,
    "season_id": 17539,
    "competition": "Indonesia Liga 1",
@@ -580,8 +519,8 @@
     }
    ],
    "line": null,
-   "price": 3.9,
-   "model_prob": 0.2567,
+   "price": 3.8,
+   "model_prob": 0.2631,
    "evidence": "Borneo to win + Both teams to score: no + Under 3.5 goals",
    "status": "pending",
    "result": null,
@@ -590,30 +529,30 @@
    "note": null,
    "price_source": "model_fair",
    "role": "builder",
-   "naive_prob": 0.17,
+   "naive_prob": 0.178,
    "leg_detail": [
     {
      "label": "Borneo to win",
-     "prob": 0.6153,
-     "adds": 1.26
+     "prob": 0.5949,
+     "adds": 1.31
     },
     {
      "label": "Both teams to score: no",
-     "prob": 0.4394,
-     "adds": 1.09
+     "prob": 0.4543,
+     "adds": 1.04
     },
     {
      "label": "Under 3.5 goals",
-     "prob": 0.6287,
-     "adds": 0.72
+     "prob": 0.6587,
+     "adds": 0.62
     }
    ],
-   "correlation_effect": 51.0,
+   "correlation_effect": 47.8,
    "stat_line": "Arema lost in 4 of their 7 away games."
   },
   {
    "id": "t_8628590_bet_builder_builder",
-   "published_at": "2026-12-23T11:54:08+00:00",
+   "published_at": "2026-12-23T21:41:41+00:00",
    "match_id": 8628590,
    "season_id": 17480,
    "competition": "Tunisia Ligue 1",
@@ -641,8 +580,8 @@
     }
    ],
    "line": null,
-   "price": 3.92,
-   "model_prob": 0.2553,
+   "price": 4.33,
+   "model_prob": 0.2311,
    "evidence": "CS Sfaxien to win + Both teams to score: no + CS Sfaxien under 2.5 goals",
    "status": "pending",
    "result": null,
@@ -651,30 +590,30 @@
    "note": null,
    "price_source": "model_fair",
    "role": "builder",
-   "naive_prob": 0.2423,
+   "naive_prob": 0.2185,
    "leg_detail": [
     {
      "label": "CS Sfaxien to win",
-     "prob": 0.5049,
-     "adds": 1.92
+     "prob": 0.4597,
+     "adds": 2.31
     },
     {
      "label": "Both teams to score: no",
-     "prob": 0.5769,
-     "adds": 0.99
+     "prob": 0.559,
+     "adds": 1.16
     },
     {
      "label": "CS Sfaxien under 2.5 goals",
-     "prob": 0.8317,
-     "adds": 0.91
+     "prob": 0.8503,
+     "adds": 0.93
     }
    ],
-   "correlation_effect": 5.4,
+   "correlation_effect": 5.8,
    "stat_line": null
   },
   {
    "id": "t_8723408_bet_builder_builder",
-   "published_at": "2026-12-23T11:54:10+00:00",
+   "published_at": "2026-12-23T21:41:44+00:00",
    "match_id": 8723408,
    "season_id": 17555,
    "competition": "UAE Arabian Gulf League",
@@ -692,19 +631,19 @@
     },
     {
      "market": "btts",
-     "selection": "yes",
+     "selection": "no",
      "line": null
     },
     {
-     "market": "team_total",
-     "selection": "away_under",
-     "line": 1.5
+     "market": "goals",
+     "selection": "under",
+     "line": 3.5
     }
    ],
    "line": null,
-   "price": 4.37,
-   "model_prob": 0.2286,
-   "evidence": "Al Nasr to win + Both teams to score + Khor fakkan under 1.5 goals",
+   "price": 4.36,
+   "model_prob": 0.2291,
+   "evidence": "Al Nasr to win + Both teams to score: no + Under 3.5 goals",
    "status": "pending",
    "result": null,
    "settled_at": null,
@@ -712,30 +651,91 @@
    "note": null,
    "price_source": "model_fair",
    "role": "builder",
-   "naive_prob": 0.2471,
+   "naive_prob": 0.1439,
    "leg_detail": [
     {
      "label": "Al Nasr to win",
-     "prob": 0.5955,
-     "adds": 1.33
+     "prob": 0.5965,
+     "adds": 1.48
     },
     {
-     "label": "Both teams to score",
-     "prob": 0.6001,
-     "adds": 2.41
+     "label": "Both teams to score: no",
+     "prob": 0.404,
+     "adds": 1.31
     },
     {
-     "label": "Khor fakkan under 1.5 goals",
-     "prob": 0.6914,
-     "adds": 1.21
+     "label": "Under 3.5 goals",
+     "prob": 0.5973,
+     "adds": 0.83
     }
    ],
-   "correlation_effect": -7.5,
-   "stat_line": "Both teams scored in 3 of Khor fakkan's 4 away games."
+   "correlation_effect": 59.2,
+   "stat_line": "There were under 3.5 goals in 4 of Al Nasr's 6 home games."
+  },
+  {
+   "id": "t_8595460_bet_builder_builder",
+   "published_at": "2026-12-23T21:41:19+00:00",
+   "match_id": 8595460,
+   "season_id": 17318,
+   "competition": "Albania Superliga",
+   "tier": 3,
+   "home": "Dinamo Tirana",
+   "away": "Tirana",
+   "kickoff": "2026-12-24T17:30:00+00:00",
+   "kickoff_unix": 1798133400,
+   "market": "bet_builder",
+   "selection": [
+    {
+     "market": "1x2",
+     "selection": "home",
+     "line": null
+    },
+    {
+     "market": "btts",
+     "selection": "no",
+     "line": null
+    },
+    {
+     "market": "team_total",
+     "selection": "home_under",
+     "line": 2.5
+    }
+   ],
+   "line": null,
+   "price": 4.5,
+   "model_prob": 0.222,
+   "evidence": "Dinamo Tirana to win + Both teams to score: no + Dinamo Tirana under 2.5 goals",
+   "status": "pending",
+   "result": null,
+   "settled_at": null,
+   "profit": null,
+   "note": null,
+   "price_source": "model_fair",
+   "role": "builder",
+   "naive_prob": 0.2086,
+   "leg_detail": [
+    {
+     "label": "Dinamo Tirana to win",
+     "prob": 0.4839,
+     "adds": 2.31
+    },
+    {
+     "label": "Both teams to score: no",
+     "prob": 0.5258,
+     "adds": 1.31
+    },
+    {
+     "label": "Dinamo Tirana under 2.5 goals",
+     "prob": 0.8198,
+     "adds": 1.09
+    }
+   ],
+   "correlation_effect": 6.4,
+   "stat_line": null
   },
   {
    "id": "t_8595413_bet_builder_builder",
-   "published_at": "2026-12-23T11:53:47+00:00",
+   "published_at": "2026-12-23T21:41:19+00:00",
    "match_id": 8595413,
    "season_id": 17318,
    "competition": "Albania Superliga",
@@ -763,8 +763,8 @@
     }
    ],
    "line": null,
-   "price": 4.4,
-   "model_prob": 0.2273,
+   "price": 4.6,
+   "model_prob": 0.2176,
    "evidence": "Teuta Durrës to win + Both teams to score: no + Teuta Durrës under 2.5 goals",
    "status": "pending",
    "result": null,
@@ -773,30 +773,30 @@
    "note": null,
    "price_source": "model_fair",
    "role": "builder",
-   "naive_prob": 0.2134,
+   "naive_prob": 0.2045,
    "leg_detail": [
     {
      "label": "Teuta Durrës to win",
-     "prob": 0.4809,
-     "adds": 2.26
+     "prob": 0.4749,
+     "adds": 2.4
     },
     {
      "label": "Both teams to score: no",
-     "prob": 0.5363,
-     "adds": 1.24
+     "prob": 0.5228,
+     "adds": 1.35
     },
     {
      "label": "Teuta Durrës under 2.5 goals",
-     "prob": 0.8275,
-     "adds": 1.02
+     "prob": 0.8238,
+     "adds": 1.1
     }
    ],
-   "correlation_effect": 6.5,
+   "correlation_effect": 6.4,
    "stat_line": "At least one side failed to score in 7 of Teuta Durrës's 8 home games."
   },
   {
    "id": "t_8749707_bet_builder_builder",
-   "published_at": "2026-12-23T11:53:58+00:00",
+   "published_at": "2026-12-23T21:41:30+00:00",
    "match_id": 8749707,
    "season_id": 17478,
    "competition": "Iran Persian Gulf Pro League",
@@ -824,8 +824,8 @@
     }
    ],
    "line": null,
-   "price": 4.43,
-   "model_prob": 0.2258,
+   "price": 4.63,
+   "model_prob": 0.2159,
    "evidence": "Zob Ahan to win + Both teams to score: no + Zob Ahan under 2.5 goals",
    "status": "pending",
    "result": null,
@@ -834,43 +834,43 @@
    "note": null,
    "price_source": "model_fair",
    "role": "builder",
-   "naive_prob": 0.2119,
+   "naive_prob": 0.2031,
    "leg_detail": [
     {
      "label": "Zob Ahan to win",
-     "prob": 0.4291,
-     "adds": 2.49
+     "prob": 0.4163,
+     "adds": 2.67
     },
     {
      "label": "Both teams to score: no",
-     "prob": 0.5665,
-     "adds": 1.17
+     "prob": 0.5584,
+     "adds": 1.26
     },
     {
      "label": "Zob Ahan under 2.5 goals",
-     "prob": 0.8714,
-     "adds": 0.81
+     "prob": 0.8738,
+     "adds": 0.86
     }
    ],
-   "correlation_effect": 6.6,
+   "correlation_effect": 6.3,
    "stat_line": "At least one side failed to score in 5 of Kheybar Khorramabad's 8 away games."
   },
   {
-   "id": "t_8787176_bet_builder_builder",
-   "published_at": "2026-12-23T11:54:02+00:00",
-   "match_id": 8787176,
-   "season_id": 17890,
-   "competition": "Morocco Botola Pro",
+   "id": "t_8670522_bet_builder_builder",
+   "published_at": "2026-12-23T21:41:26+00:00",
+   "match_id": 8670522,
+   "season_id": 17689,
+   "competition": "Egypt Premier League",
    "tier": 3,
-   "home": "Raja Casablanca",
-   "away": "Wydad Casablanca",
+   "home": "Petrojet",
+   "away": "Coca-Cola",
    "kickoff": "2026-12-24T18:00:00+00:00",
    "kickoff_unix": 1798135200,
    "market": "bet_builder",
    "selection": [
     {
      "market": "1x2",
-     "selection": "away",
+     "selection": "home",
      "line": null
     },
     {
@@ -880,14 +880,14 @@
     },
     {
      "market": "team_total",
-     "selection": "home_under",
+     "selection": "away_under",
      "line": 1.5
     }
    ],
    "line": null,
-   "price": 4.52,
-   "model_prob": 0.2212,
-   "evidence": "Wydad Casablanca to win + Over 1.5 goals + Raja Casablanca under 1.5 goals",
+   "price": 5.09,
+   "model_prob": 0.1965,
+   "evidence": "Petrojet to win + Over 1.5 goals + Coca-Cola under 1.5 goals",
    "status": "pending",
    "result": null,
    "settled_at": null,
@@ -895,30 +895,30 @@
    "note": null,
    "price_source": "model_fair",
    "role": "builder",
-   "naive_prob": 0.1634,
+   "naive_prob": 0.1446,
    "leg_detail": [
     {
-     "label": "Wydad Casablanca to win",
-     "prob": 0.3475,
-     "adds": 1.83
+     "label": "Petrojet to win",
+     "prob": 0.3217,
+     "adds": 2.16
     },
     {
      "label": "Over 1.5 goals",
-     "prob": 0.6801,
-     "adds": 1.42
+     "prob": 0.6657,
+     "adds": 1.75
     },
     {
-     "label": "Raja Casablanca under 1.5 goals",
-     "prob": 0.6914,
-     "adds": 0.46
+     "label": "Coca-Cola under 1.5 goals",
+     "prob": 0.6755,
+     "adds": 0.51
     }
    ],
-   "correlation_effect": 35.3,
-   "stat_line": "Wydad Casablanca won in 3 of their 4 away games."
+   "correlation_effect": 35.8,
+   "stat_line": "There were over 1.5 goals in 5 of Petrojet's 5 home games. There were over 1.5 goals in 5 of Coca-Cola's 6 away games."
   },
   {
    "id": "t_8670126_bet_builder_builder",
-   "published_at": "2026-12-23T11:53:53+00:00",
+   "published_at": "2026-12-23T21:41:26+00:00",
    "match_id": 8670126,
    "season_id": 17689,
    "competition": "Egypt Premier League",
@@ -947,7 +947,7 @@
    ],
    "line": null,
    "price": 5.28,
-   "model_prob": 0.1893,
+   "model_prob": 0.1895,
    "evidence": "Masr to win + Both teams to score: no + Masr under 2.5 goals",
    "status": "pending",
    "result": null,
@@ -956,11 +956,11 @@
    "note": null,
    "price_source": "model_fair",
    "role": "builder",
-   "naive_prob": 0.1797,
+   "naive_prob": 0.1799,
    "leg_detail": [
     {
      "label": "Masr to win",
-     "prob": 0.3702,
+     "prob": 0.3707,
      "adds": 3.3
     },
     {
@@ -970,7 +970,7 @@
     },
     {
      "label": "Masr under 2.5 goals",
-     "prob": 0.8894,
+     "prob": 0.8892,
      "adds": 0.94
     }
    ],
@@ -978,14 +978,75 @@
    "stat_line": null
   },
   {
-   "id": "t_8670522_bet_builder_builder",
-   "published_at": "2026-12-23T11:53:53+00:00",
-   "match_id": 8670522,
-   "season_id": 17689,
-   "competition": "Egypt Premier League",
+   "id": "t_8695425_bet_builder_builder",
+   "published_at": "2026-12-23T21:41:47+00:00",
+   "match_id": 8695425,
+   "season_id": 17818,
+   "competition": "Zambia Super League",
    "tier": 3,
-   "home": "Petrojet",
-   "away": "Coca-Cola",
+   "home": "Green Buffaloes",
+   "away": "Kabwe Warriors",
+   "kickoff": "2026-12-24T00:00:00+00:00",
+   "kickoff_unix": 1798070400,
+   "market": "bet_builder",
+   "selection": [
+    {
+     "market": "1x2",
+     "selection": "home",
+     "line": null
+    },
+    {
+     "market": "btts",
+     "selection": "no",
+     "line": null
+    },
+    {
+     "market": "team_total",
+     "selection": "home_under",
+     "line": 2.5
+    }
+   ],
+   "line": null,
+   "price": 5.4,
+   "model_prob": 0.1852,
+   "evidence": "Green Buffaloes to win + Both teams to score: no + Green Buffaloes under 2.5 goals",
+   "status": "pending",
+   "result": null,
+   "settled_at": null,
+   "profit": null,
+   "note": null,
+   "price_source": "model_fair",
+   "role": "builder",
+   "naive_prob": 0.1753,
+   "leg_detail": [
+    {
+     "label": "Green Buffaloes to win",
+     "prob": 0.3883,
+     "adds": 3.29
+    },
+    {
+     "label": "Both teams to score: no",
+     "prob": 0.519,
+     "adds": 1.66
+    },
+    {
+     "label": "Green Buffaloes under 2.5 goals",
+     "prob": 0.8699,
+     "adds": 1.07
+    }
+   ],
+   "correlation_effect": 5.6,
+   "stat_line": "At least one side failed to score in 4 of Green Buffaloes's 6 home games. At least one side failed to score in 4 of Kabwe Warriors's 6 away games."
+  },
+  {
+   "id": "t_8787176_bet_builder_builder",
+   "published_at": "2026-12-23T21:41:36+00:00",
+   "match_id": 8787176,
+   "season_id": 17890,
+   "competition": "Morocco Botola Pro",
+   "tier": 3,
+   "home": "Raja Casablanca",
+   "away": "Wydad Casablanca",
    "kickoff": "2026-12-24T18:00:00+00:00",
    "kickoff_unix": 1798135200,
    "market": "bet_builder",
@@ -1008,8 +1069,8 @@
    ],
    "line": null,
    "price": 5.6,
-   "model_prob": 0.1784,
-   "evidence": "Coca-Cola to win + Both teams to score: no + Coca-Cola under 2.5 goals",
+   "model_prob": 0.1785,
+   "evidence": "Wydad Casablanca to win + Both teams to score: no + Wydad Casablanca under 2.5 goals",
    "status": "pending",
    "result": null,
    "settled_at": null,
@@ -1017,26 +1078,26 @@
    "note": null,
    "price_source": "model_fair",
    "role": "builder",
-   "naive_prob": 0.1686,
+   "naive_prob": 0.169,
    "leg_detail": [
     {
-     "label": "Coca-Cola to win",
-     "prob": 0.3496,
-     "adds": 3.62
+     "label": "Wydad Casablanca to win",
+     "prob": 0.3525,
+     "adds": 3.6
     },
     {
      "label": "Both teams to score: no",
-     "prob": 0.5385,
-     "adds": 1.66
+     "prob": 0.5364,
+     "adds": 1.67
     },
     {
-     "label": "Coca-Cola under 2.5 goals",
-     "prob": 0.8958,
-     "adds": 0.91
+     "label": "Wydad Casablanca under 2.5 goals",
+     "prob": 0.8937,
+     "adds": 0.94
     }
    ],
-   "correlation_effect": 5.8,
-   "stat_line": null
+   "correlation_effect": 5.6,
+   "stat_line": "Wydad Casablanca won in 3 of their 4 away games."
   }
  ]
 }

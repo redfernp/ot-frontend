@@ -157,6 +157,1308 @@
     },
     "model_before_anchor": 0.656547633701466
    }
+  },
+  {
+   "id": "t_8634895_goals_2p5_under",
+   "published_at": "2026-12-23T21:41:21+00:00",
+   "match_id": 8634895,
+   "season_id": 17519,
+   "competition": "Algeria Ligue 1",
+   "tier": 3,
+   "home": "USM Alger",
+   "away": "MC Alger",
+   "kickoff": "2026-12-25T17:00:00+00:00",
+   "kickoff_unix": 1798218000,
+   "market": "goals",
+   "selection": "under",
+   "line": 2.5,
+   "price": 1.72,
+   "model_prob": 0.5462,
+   "edge": -0.0352,
+   "evidence": "Under 2.5 goals",
+   "status": "pending",
+   "result": null,
+   "settled_at": null,
+   "profit": null,
+   "note": null,
+   "role": "main",
+   "stat_line": "There were under 2.5 goals in 3 of USM Alger's 5 home games. There were under 2.5 goals in 5 of MC Alger's 5 away games.",
+   "line_history": {
+    "field": "odds_ft_under25",
+    "publication": {
+     "observed_at": "2026-12-23T21:41:21+00:00",
+     "quote": 1.72,
+     "books": 1,
+     "fair_price": 1.8309178743961352
+    },
+    "model_before_anchor": 0.6504816279005202
+   }
+  },
+  {
+   "id": "t_8634895_bet_builder_builder",
+   "published_at": "2026-12-23T21:41:21+00:00",
+   "match_id": 8634895,
+   "season_id": 17519,
+   "competition": "Algeria Ligue 1",
+   "tier": 3,
+   "home": "USM Alger",
+   "away": "MC Alger",
+   "kickoff": "2026-12-25T17:00:00+00:00",
+   "kickoff_unix": 1798218000,
+   "market": "bet_builder",
+   "selection": [
+    {
+     "market": "1x2",
+     "selection": "home",
+     "line": null
+    },
+    {
+     "market": "goals",
+     "selection": "over",
+     "line": 1.5
+    },
+    {
+     "market": "team_total",
+     "selection": "away_under",
+     "line": 1.5
+    }
+   ],
+   "line": null,
+   "price": 3.63,
+   "model_prob": 0.2752,
+   "edge": -0.0003,
+   "evidence": "USM Alger to win + Over 1.5 goals + MC Alger under 1.5 goals",
+   "status": "pending",
+   "result": null,
+   "settled_at": null,
+   "profit": null,
+   "note": null,
+   "price_source": "model_fair",
+   "role": "builder",
+   "naive_prob": 0.204,
+   "leg_detail": [
+    {
+     "label": "USM Alger to win",
+     "prob": 0.4012,
+     "adds": 1.29
+    },
+    {
+     "label": "Over 1.5 goals",
+     "prob": 0.7351,
+     "adds": 0.89
+    },
+    {
+     "label": "MC Alger under 1.5 goals",
+     "prob": 0.6916,
+     "adds": 0.43
+    }
+   ],
+   "correlation_effect": 34.9,
+   "stat_line": "There were over 1.5 goals in 4 of USM Alger's 5 home games.",
+   "line_history": {
+    "field": null,
+    "publication": {
+     "observed_at": "2026-12-23T21:41:21+00:00",
+     "quote": null,
+     "books": 0,
+     "FT Result": {
+      "books": 3,
+      "probabilities": [
+       0.40124878898533306,
+       0.3165772977574785,
+       0.2821739132571883
+      ]
+     },
+     "Goals Over/Under": {
+      "books": 1,
+      "probabilities": [
+       0.5461741424802111,
+       0.45382585751978893
+      ]
+     }
+    }
+   }
+  },
+  {
+   "id": "t_8749724_goals_2p5_under",
+   "published_at": "2026-12-23T21:41:30+00:00",
+   "match_id": 8749724,
+   "season_id": 17478,
+   "competition": "Iran Persian Gulf Pro League",
+   "tier": 3,
+   "home": "Persepolis",
+   "away": "Chadormalu SC",
+   "kickoff": "2026-12-25T12:45:00+00:00",
+   "kickoff_unix": 1798202700,
+   "market": "goals",
+   "selection": "under",
+   "line": 2.5,
+   "price": 1.7,
+   "model_prob": 0.538,
+   "edge": -0.0502,
+   "evidence": "Under 2.5 goals",
+   "status": "pending",
+   "result": null,
+   "settled_at": null,
+   "profit": null,
+   "note": null,
+   "role": "main",
+   "stat_line": null,
+   "line_history": {
+    "field": "odds_ft_under25",
+    "publication": {
+     "observed_at": "2026-12-23T21:41:30+00:00",
+     "quote": 1.7,
+     "books": 0
+    },
+    "model_before_anchor": 0.42303867276388263
+   }
+  },
+  {
+   "id": "t_8749724_bet_builder_builder",
+   "published_at": "2026-12-23T21:41:30+00:00",
+   "match_id": 8749724,
+   "season_id": 17478,
+   "competition": "Iran Persian Gulf Pro League",
+   "tier": 3,
+   "home": "Persepolis",
+   "away": "Chadormalu SC",
+   "kickoff": "2026-12-25T12:45:00+00:00",
+   "kickoff_unix": 1798202700,
+   "market": "bet_builder",
+   "selection": [
+    {
+     "market": "1x2",
+     "selection": "home",
+     "line": null
+    },
+    {
+     "market": "btts",
+     "selection": "no",
+     "line": null
+    },
+    {
+     "market": "team_total",
+     "selection": "home_under",
+     "line": 2.5
+    }
+   ],
+   "line": null,
+   "price": 3.03,
+   "model_prob": 0.33,
+   "edge": -0.0,
+   "evidence": "Persepolis to win + Both teams to score: no + Persepolis under 2.5 goals",
+   "status": "pending",
+   "result": null,
+   "settled_at": null,
+   "profit": null,
+   "note": null,
+   "price_source": "model_fair",
+   "role": "builder",
+   "naive_prob": 0.3299,
+   "leg_detail": [
+    {
+     "label": "Persepolis to win",
+     "prob": 0.7438,
+     "adds": 0.85
+    },
+    {
+     "label": "Both teams to score: no",
+     "prob": 0.6683,
+     "adds": 0.59
+    },
+    {
+     "label": "Persepolis under 2.5 goals",
+     "prob": 0.6636,
+     "adds": 1.18
+    }
+   ],
+   "correlation_effect": 0.0,
+   "stat_line": "Persepolis won in 6 of their 8 home games.",
+   "line_history": {
+    "field": null,
+    "publication": {
+     "observed_at": "2026-12-23T21:41:30+00:00",
+     "quote": null,
+     "books": 0,
+     "FT Result": {
+      "books": 2,
+      "probabilities": [
+       0.7437755073593315,
+       0.18479843201330412,
+       0.07142606062736437
+      ]
+     }
+    }
+   }
+  },
+  {
+   "id": "t_8749724_btts_no",
+   "published_at": "2026-12-23T21:41:30+00:00",
+   "match_id": 8749724,
+   "season_id": 17478,
+   "competition": "Iran Persian Gulf Pro League",
+   "tier": 3,
+   "home": "Persepolis",
+   "away": "Chadormalu SC",
+   "kickoff": "2026-12-25T12:45:00+00:00",
+   "kickoff_unix": 1798202700,
+   "market": "btts",
+   "selection": "no",
+   "line": null,
+   "price": 1.39,
+   "model_prob": 0.6683,
+   "edge": -0.0511,
+   "evidence": "Both teams to score: no",
+   "status": "pending",
+   "result": null,
+   "settled_at": null,
+   "profit": null,
+   "note": null,
+   "role": "banker",
+   "stat_line": null,
+   "line_history": {
+    "field": "odds_btts_no",
+    "publication": {
+     "observed_at": "2026-12-23T21:41:30+00:00",
+     "quote": 1.39,
+     "books": 1,
+     "fair_price": 1.516728624535316
+    },
+    "model_before_anchor": 0.4980177640106976
+   }
+  },
+  {
+   "id": "t_8749731_goals_1p5_over",
+   "published_at": "2026-12-23T21:41:31+00:00",
+   "match_id": 8749731,
+   "season_id": 17478,
+   "competition": "Iran Persian Gulf Pro League",
+   "tier": 3,
+   "home": "Foolad",
+   "away": "Gol Gohar",
+   "kickoff": "2026-12-25T13:30:00+00:00",
+   "kickoff_unix": 1798205400,
+   "market": "goals",
+   "selection": "over",
+   "line": 1.5,
+   "price": 1.55,
+   "model_prob": 0.5912,
+   "edge": -0.054,
+   "evidence": "Over 1.5 goals",
+   "status": "pending",
+   "result": null,
+   "settled_at": null,
+   "profit": null,
+   "note": null,
+   "role": "main",
+   "stat_line": "There were over 1.5 goals in 5 of Gol Gohar's 8 away games.",
+   "line_history": {
+    "field": "odds_ft_over15",
+    "publication": {
+     "observed_at": "2026-12-23T21:41:31+00:00",
+     "quote": 1.55,
+     "books": 1,
+     "fair_price": 1.6950672645739913
+    },
+    "model_before_anchor": 0.554168690522697
+   }
+  },
+  {
+   "id": "t_8749731_bet_builder_builder",
+   "published_at": "2026-12-23T21:41:31+00:00",
+   "match_id": 8749731,
+   "season_id": 17478,
+   "competition": "Iran Persian Gulf Pro League",
+   "tier": 3,
+   "home": "Foolad",
+   "away": "Gol Gohar",
+   "kickoff": "2026-12-25T13:30:00+00:00",
+   "kickoff_unix": 1798205400,
+   "market": "bet_builder",
+   "selection": [
+    {
+     "market": "1x2",
+     "selection": "home",
+     "line": null
+    },
+    {
+     "market": "btts",
+     "selection": "no",
+     "line": null
+    },
+    {
+     "market": "team_total",
+     "selection": "home_under",
+     "line": 2.5
+    }
+   ],
+   "line": null,
+   "price": 3.84,
+   "model_prob": 0.2601,
+   "edge": -0.0003,
+   "evidence": "Foolad to win + Both teams to score: no + Foolad under 2.5 goals",
+   "status": "pending",
+   "result": null,
+   "settled_at": null,
+   "profit": null,
+   "note": null,
+   "price_source": "model_fair",
+   "role": "builder",
+   "naive_prob": 0.2461,
+   "leg_detail": [
+    {
+     "label": "Foolad to win",
+     "prob": 0.4521,
+     "adds": 2.07
+    },
+    {
+     "label": "Both teams to score: no",
+     "prob": 0.6176,
+     "adds": 0.88
+    },
+    {
+     "label": "Foolad under 2.5 goals",
+     "prob": 0.8812,
+     "adds": 0.66
+    }
+   ],
+   "correlation_effect": 5.7,
+   "stat_line": "At least one side failed to score in 5 of Foolad's 8 home games.",
+   "line_history": {
+    "field": null,
+    "publication": {
+     "observed_at": "2026-12-23T21:41:31+00:00",
+     "quote": null,
+     "books": 0,
+     "FT Result": {
+      "books": 2,
+      "probabilities": [
+       0.45211697298906167,
+       0.30602475382592953,
+       0.24185827318500883
+      ]
+     },
+     "Goals Over/Under": {
+      "books": 1,
+      "probabilities": [
+       0.681710213776722,
+       0.3182897862232779
+      ]
+     }
+    }
+   }
+  },
+  {
+   "id": "t_8787171_goals_1p5_over",
+   "published_at": "2026-12-23T21:41:36+00:00",
+   "match_id": 8787171,
+   "season_id": 17890,
+   "competition": "Morocco Botola Pro",
+   "tier": 3,
+   "home": "Kawkab Marrakech",
+   "away": "FUS Rabat",
+   "kickoff": "2026-12-25T20:00:00+00:00",
+   "kickoff_unix": 1798228800,
+   "market": "goals",
+   "selection": "over",
+   "line": 1.5,
+   "price": 1.56,
+   "model_prob": 0.6126,
+   "edge": -0.0284,
+   "evidence": "Over 1.5 goals",
+   "status": "pending",
+   "result": null,
+   "settled_at": null,
+   "profit": null,
+   "note": null,
+   "role": "main",
+   "stat_line": "There were over 1.5 goals in 4 of Kawkab Marrakech's 5 home games.",
+   "line_history": {
+    "field": "odds_ft_over15",
+    "publication": {
+     "observed_at": "2026-12-23T21:41:36+00:00",
+     "quote": 1.56,
+     "books": 1,
+     "fair_price": 1.7027027027027026
+    },
+    "model_before_anchor": 0.5143580893216242
+   }
+  },
+  {
+   "id": "t_8787171_bet_builder_builder",
+   "published_at": "2026-12-23T21:41:36+00:00",
+   "match_id": 8787171,
+   "season_id": 17890,
+   "competition": "Morocco Botola Pro",
+   "tier": 3,
+   "home": "Kawkab Marrakech",
+   "away": "FUS Rabat",
+   "kickoff": "2026-12-25T20:00:00+00:00",
+   "kickoff_unix": 1798228800,
+   "market": "bet_builder",
+   "selection": [
+    {
+     "market": "1x2",
+     "selection": "home",
+     "line": null
+    },
+    {
+     "market": "btts",
+     "selection": "no",
+     "line": null
+    },
+    {
+     "market": "team_total",
+     "selection": "home_under",
+     "line": 2.5
+    }
+   ],
+   "line": null,
+   "price": 5.14,
+   "model_prob": 0.1946,
+   "edge": 0.0,
+   "evidence": "Kawkab Marrakech to win + Both teams to score: no + Kawkab Marrakech under 2.5 goals",
+   "status": "pending",
+   "result": null,
+   "settled_at": null,
+   "profit": null,
+   "note": null,
+   "price_source": "model_fair",
+   "role": "builder",
+   "naive_prob": 0.1839,
+   "leg_detail": [
+    {
+     "label": "Kawkab Marrakech to win",
+     "prob": 0.3454,
+     "adds": 3.32
+    },
+    {
+     "label": "Both teams to score: no",
+     "prob": 0.5829,
+     "adds": 1.36
+    },
+    {
+     "label": "Kawkab Marrakech under 2.5 goals",
+     "prob": 0.9136,
+     "adds": 0.73
+    }
+   ],
+   "correlation_effect": 5.8,
+   "stat_line": "Kawkab Marrakech won in 3 of their 5 home games.",
+   "line_history": {
+    "field": null,
+    "publication": {
+     "observed_at": "2026-12-23T21:41:36+00:00",
+     "quote": null,
+     "books": 0,
+     "FT Result": {
+      "books": 6,
+      "probabilities": [
+       0.34539431364152123,
+       0.3315015968180689,
+       0.3231040895404097
+      ]
+     },
+     "Goals Over/Under": {
+      "books": 3,
+      "probabilities": [
+       0.6706539074960127,
+       0.3293460925039873
+      ]
+     }
+    }
+   }
+  },
+  {
+   "id": "t_8609192_1x2_home",
+   "published_at": "2026-12-23T21:41:39+00:00",
+   "match_id": 8609192,
+   "season_id": 17389,
+   "competition": "Tanzania Premier League",
+   "tier": 3,
+   "home": "Singida Black Stars",
+   "away": "Kitayosce",
+   "kickoff": "2026-12-25T13:00:00+00:00",
+   "kickoff_unix": 1798203600,
+   "market": "1x2",
+   "selection": "home",
+   "line": null,
+   "price": 1.74,
+   "model_prob": 0.5103,
+   "edge": -0.0644,
+   "evidence": "Singida Black Stars to win",
+   "status": "pending",
+   "result": null,
+   "settled_at": null,
+   "profit": null,
+   "note": null,
+   "role": "main",
+   "stat_line": "Singida Black Stars won in 3 of their 5 home games.",
+   "line_history": {
+    "field": "odds_ft_1",
+    "publication": {
+     "observed_at": "2026-12-23T21:41:39+00:00",
+     "quote": 1.74,
+     "books": 1,
+     "fair_price": 1.9597748592870543
+    },
+    "model_before_anchor": 0.40239545900744045
+   }
+  },
+  {
+   "id": "t_8609192_bet_builder_builder",
+   "published_at": "2026-12-23T21:41:39+00:00",
+   "match_id": 8609192,
+   "season_id": 17389,
+   "competition": "Tanzania Premier League",
+   "tier": 3,
+   "home": "Singida Black Stars",
+   "away": "Kitayosce",
+   "kickoff": "2026-12-25T13:00:00+00:00",
+   "kickoff_unix": 1798203600,
+   "market": "bet_builder",
+   "selection": [
+    {
+     "market": "1x2",
+     "selection": "home",
+     "line": null
+    },
+    {
+     "market": "goals",
+     "selection": "over",
+     "line": 1.5
+    },
+    {
+     "market": "team_total",
+     "selection": "away_under",
+     "line": 1.5
+    }
+   ],
+   "line": null,
+   "price": 2.82,
+   "model_prob": 0.355,
+   "edge": 0.0004,
+   "evidence": "Singida Black Stars to win + Over 1.5 goals + Kitayosce under 1.5 goals",
+   "status": "pending",
+   "result": null,
+   "settled_at": null,
+   "profit": null,
+   "note": null,
+   "price_source": "model_fair",
+   "role": "builder",
+   "naive_prob": 0.2814,
+   "leg_detail": [
+    {
+     "label": "Singida Black Stars to win",
+     "prob": 0.5103,
+     "adds": 0.76
+    },
+    {
+     "label": "Over 1.5 goals",
+     "prob": 0.7357,
+     "adds": 0.68
+    },
+    {
+     "label": "Kitayosce under 1.5 goals",
+     "prob": 0.7496,
+     "adds": 0.3
+    }
+   ],
+   "correlation_effect": 26.2,
+   "stat_line": "There were over 1.5 goals in 5 of Singida Black Stars's 5 home games. There were over 1.5 goals in 5 of Kitayosce's 7 away games.",
+   "line_history": {
+    "field": null,
+    "publication": {
+     "observed_at": "2026-12-23T21:41:39+00:00",
+     "quote": null,
+     "books": 0,
+     "FT Result": {
+      "books": 1,
+      "probabilities": [
+       0.5102626943402007,
+       0.2731867963544459,
+       0.21655050930535347
+      ]
+     }
+    }
+   }
+  },
+  {
+   "id": "t_8628556_goals_2p5_under",
+   "published_at": "2026-12-23T21:41:41+00:00",
+   "match_id": 8628556,
+   "season_id": 17480,
+   "competition": "Tunisia Ligue 1",
+   "tier": 3,
+   "home": "Stade Tunisien",
+   "away": "Jeunesse Sportive Omrane",
+   "kickoff": "2026-12-25T13:00:00+00:00",
+   "kickoff_unix": 1798203600,
+   "market": "goals",
+   "selection": "under",
+   "line": 2.5,
+   "price": 1.53,
+   "model_prob": 0.6077,
+   "edge": -0.0459,
+   "evidence": "Under 2.5 goals",
+   "status": "pending",
+   "result": null,
+   "settled_at": null,
+   "profit": null,
+   "note": null,
+   "role": "main",
+   "stat_line": "There were under 2.5 goals in 4 of Stade Tunisien's 5 home games. There were under 2.5 goals in 4 of Jeunesse Sportive Omrane's 5 away games.",
+   "line_history": {
+    "field": "odds_ft_under25",
+    "publication": {
+     "observed_at": "2026-12-23T21:41:41+00:00",
+     "quote": 1.53,
+     "books": 1,
+     "fair_price": 1.6455696202531647
+    },
+    "model_before_anchor": 0.6058893915027707
+   }
+  },
+  {
+   "id": "t_8628556_bet_builder_builder",
+   "published_at": "2026-12-23T21:41:41+00:00",
+   "match_id": 8628556,
+   "season_id": 17480,
+   "competition": "Tunisia Ligue 1",
+   "tier": 3,
+   "home": "Stade Tunisien",
+   "away": "Jeunesse Sportive Omrane",
+   "kickoff": "2026-12-25T13:00:00+00:00",
+   "kickoff_unix": 1798203600,
+   "market": "bet_builder",
+   "selection": [
+    {
+     "market": "1x2",
+     "selection": "home",
+     "line": null
+    },
+    {
+     "market": "btts",
+     "selection": "no",
+     "line": null
+    },
+    {
+     "market": "team_total",
+     "selection": "home_under",
+     "line": 2.5
+    }
+   ],
+   "line": null,
+   "price": 3.1,
+   "model_prob": 0.3225,
+   "edge": -0.0001,
+   "evidence": "Stade Tunisien to win + Both teams to score: no + Stade Tunisien under 2.5 goals",
+   "status": "pending",
+   "result": null,
+   "settled_at": null,
+   "profit": null,
+   "note": null,
+   "price_source": "model_fair",
+   "role": "builder",
+   "naive_prob": 0.3151,
+   "leg_detail": [
+    {
+     "label": "Stade Tunisien to win",
+     "prob": 0.6452,
+     "adds": 1.13
+    },
+    {
+     "label": "Both teams to score: no",
+     "prob": 0.6438,
+     "adds": 0.64
+    },
+    {
+     "label": "Stade Tunisien under 2.5 goals",
+     "prob": 0.7586,
+     "adds": 0.93
+    }
+   ],
+   "correlation_effect": 2.3,
+   "stat_line": "Stade Tunisien won in 3 of their 5 home games. Jeunesse Sportive Omrane lost in 3 of their 5 away games.",
+   "line_history": {
+    "field": null,
+    "publication": {
+     "observed_at": "2026-12-23T21:41:41+00:00",
+     "quote": null,
+     "books": 0,
+     "FT Result": {
+      "books": 5,
+      "probabilities": [
+       0.6452208958554135,
+       0.24178438946839959,
+       0.11299471467618676
+      ]
+     },
+     "Goals Over/Under": {
+      "books": 1,
+      "probabilities": [
+       0.6076923076923076,
+       0.39230769230769225
+      ]
+     }
+    }
+   }
+  },
+  {
+   "id": "t_8628658_1x2_home",
+   "published_at": "2026-12-23T21:41:42+00:00",
+   "match_id": 8628658,
+   "season_id": 17480,
+   "competition": "Tunisia Ligue 1",
+   "tier": 3,
+   "home": "CA Bizertin",
+   "away": "Progrès Sakiet Eddaïer",
+   "kickoff": "2026-12-25T13:00:00+00:00",
+   "kickoff_unix": 1798203600,
+   "market": "1x2",
+   "selection": "home",
+   "line": null,
+   "price": 2.07,
+   "model_prob": 0.4504,
+   "edge": -0.0327,
+   "evidence": "CA Bizertin to win",
+   "status": "pending",
+   "result": null,
+   "settled_at": null,
+   "profit": null,
+   "note": null,
+   "role": "main",
+   "stat_line": "CA Bizertin won in 3 of their 5 home games.",
+   "line_history": {
+    "field": "odds_ft_1",
+    "publication": {
+     "observed_at": "2026-12-23T21:41:42+00:00",
+     "quote": 2.07,
+     "books": 4,
+     "fair_price": 2.220383803119446
+    },
+    "model_before_anchor": 0.38105649872003017
+   }
+  },
+  {
+   "id": "t_8628658_bet_builder_builder",
+   "published_at": "2026-12-23T21:41:42+00:00",
+   "match_id": 8628658,
+   "season_id": 17480,
+   "competition": "Tunisia Ligue 1",
+   "tier": 3,
+   "home": "CA Bizertin",
+   "away": "Progrès Sakiet Eddaïer",
+   "kickoff": "2026-12-25T13:00:00+00:00",
+   "kickoff_unix": 1798203600,
+   "market": "bet_builder",
+   "selection": [
+    {
+     "market": "1x2",
+     "selection": "home",
+     "line": null
+    },
+    {
+     "market": "btts",
+     "selection": "no",
+     "line": null
+    },
+    {
+     "market": "team_total",
+     "selection": "home_under",
+     "line": 2.5
+    }
+   ],
+   "line": null,
+   "price": 3.87,
+   "model_prob": 0.2585,
+   "edge": 0.0001,
+   "evidence": "CA Bizertin to win + Both teams to score: no + CA Bizertin under 2.5 goals",
+   "status": "pending",
+   "result": null,
+   "settled_at": null,
+   "profit": null,
+   "note": null,
+   "price_source": "model_fair",
+   "role": "builder",
+   "naive_prob": 0.2449,
+   "leg_detail": [
+    {
+     "label": "CA Bizertin to win",
+     "prob": 0.4504,
+     "adds": 2.09
+    },
+    {
+     "label": "Both teams to score: no",
+     "prob": 0.6172,
+     "adds": 0.89
+    },
+    {
+     "label": "CA Bizertin under 2.5 goals",
+     "prob": 0.8811,
+     "adds": 0.68
+    }
+   ],
+   "correlation_effect": 5.5,
+   "stat_line": "CA Bizertin won in 3 of their 5 home games.",
+   "line_history": {
+    "field": null,
+    "publication": {
+     "observed_at": "2026-12-23T21:41:42+00:00",
+     "quote": null,
+     "books": 0,
+     "FT Result": {
+      "books": 4,
+      "probabilities": [
+       0.4503725881062035,
+       0.32302306813003284,
+       0.22660434376376362
+      ]
+     },
+     "Goals Over/Under": {
+      "books": 1,
+      "probabilities": [
+       0.6880733944954128,
+       0.3119266055045871
+      ]
+     }
+    }
+   }
+  },
+  {
+   "id": "t_8628658_goals_2p5_under",
+   "published_at": "2026-12-23T21:41:42+00:00",
+   "match_id": 8628658,
+   "season_id": 17480,
+   "competition": "Tunisia Ligue 1",
+   "tier": 3,
+   "home": "CA Bizertin",
+   "away": "Progrès Sakiet Eddaïer",
+   "kickoff": "2026-12-25T13:00:00+00:00",
+   "kickoff_unix": 1798203600,
+   "market": "goals",
+   "selection": "under",
+   "line": 2.5,
+   "price": 1.36,
+   "model_prob": 0.6881,
+   "edge": -0.0472,
+   "evidence": "Under 2.5 goals",
+   "status": "pending",
+   "result": null,
+   "settled_at": null,
+   "profit": null,
+   "note": null,
+   "role": "banker",
+   "stat_line": "There were under 2.5 goals in 3 of CA Bizertin's 5 home games. There were under 2.5 goals in 5 of Progrès Sakiet Eddaïer's 5 away games.",
+   "line_history": {
+    "field": "odds_ft_under25",
+    "publication": {
+     "observed_at": "2026-12-23T21:41:42+00:00",
+     "quote": 1.36,
+     "books": 1,
+     "fair_price": 1.4533333333333334
+    },
+    "model_before_anchor": 0.7454312975870193
+   }
+  },
+  {
+   "id": "t_8723372_btts_yes",
+   "published_at": "2026-12-23T21:41:43+00:00",
+   "match_id": 8723372,
+   "season_id": 17555,
+   "competition": "UAE Arabian Gulf League",
+   "tier": 3,
+   "home": "Shabab Al Ahli Dubai",
+   "away": "Al Wahda",
+   "kickoff": "2026-12-25T15:35:00+00:00",
+   "kickoff_unix": 1798212900,
+   "market": "btts",
+   "selection": "yes",
+   "line": null,
+   "price": 1.57,
+   "model_prob": 0.5886,
+   "edge": -0.0483,
+   "evidence": "Both teams to score",
+   "status": "pending",
+   "result": null,
+   "settled_at": null,
+   "profit": null,
+   "note": null,
+   "role": "main",
+   "stat_line": null,
+   "line_history": {
+    "field": "odds_btts_yes",
+    "publication": {
+     "observed_at": "2026-12-23T21:41:43+00:00",
+     "quote": 1.57,
+     "books": 3,
+     "fair_price": 1.7022222222222223
+    },
+    "model_before_anchor": 0.3561666956926446
+   }
+  },
+  {
+   "id": "t_8723372_bet_builder_builder",
+   "published_at": "2026-12-23T21:41:44+00:00",
+   "match_id": 8723372,
+   "season_id": 17555,
+   "competition": "UAE Arabian Gulf League",
+   "tier": 3,
+   "home": "Shabab Al Ahli Dubai",
+   "away": "Al Wahda",
+   "kickoff": "2026-12-25T15:35:00+00:00",
+   "kickoff_unix": 1798212900,
+   "market": "bet_builder",
+   "selection": [
+    {
+     "market": "1x2",
+     "selection": "home",
+     "line": null
+    },
+    {
+     "market": "goals",
+     "selection": "over",
+     "line": 1.5
+    },
+    {
+     "market": "team_total",
+     "selection": "away_under",
+     "line": 1.5
+    }
+   ],
+   "line": null,
+   "price": 3.25,
+   "model_prob": 0.3081,
+   "edge": 0.0004,
+   "evidence": "Shabab Al Ahli Dubai to win + Over 1.5 goals + Al Wahda under 1.5 goals",
+   "status": "pending",
+   "result": null,
+   "settled_at": null,
+   "profit": null,
+   "note": null,
+   "price_source": "model_fair",
+   "role": "builder",
+   "naive_prob": 0.2267,
+   "leg_detail": [
+    {
+     "label": "Shabab Al Ahli Dubai to win",
+     "prob": 0.4496,
+     "adds": 0.91
+    },
+    {
+     "label": "Over 1.5 goals",
+     "prob": 0.7952,
+     "adds": 0.68
+    },
+    {
+     "label": "Al Wahda under 1.5 goals",
+     "prob": 0.6339,
+     "adds": 0.53
+    }
+   ],
+   "correlation_effect": 35.9,
+   "stat_line": "There were over 1.5 goals in 4 of Shabab Al Ahli Dubai's 4 home games.",
+   "line_history": {
+    "field": null,
+    "publication": {
+     "observed_at": "2026-12-23T21:41:43+00:00",
+     "quote": null,
+     "books": 0,
+     "FT Result": {
+      "books": 8,
+      "probabilities": [
+       0.4496346559780588,
+       0.2578098960362174,
+       0.29255544798572386
+      ]
+     },
+     "Goals Over/Under": {
+      "books": 4,
+      "probabilities": [
+       0.442677269715043,
+       0.5573227302849569
+      ]
+     }
+    }
+   }
+  },
+  {
+   "id": "t_8723372_double_chance_12",
+   "published_at": "2026-12-23T21:41:44+00:00",
+   "match_id": 8723372,
+   "season_id": 17555,
+   "competition": "UAE Arabian Gulf League",
+   "tier": 3,
+   "home": "Shabab Al Ahli Dubai",
+   "away": "Al Wahda",
+   "kickoff": "2026-12-25T15:35:00+00:00",
+   "kickoff_unix": 1798212900,
+   "market": "double_chance",
+   "selection": "12",
+   "line": null,
+   "price": 1.25,
+   "model_prob": 0.7422,
+   "edge": -0.0578,
+   "evidence": "Either team to win",
+   "status": "pending",
+   "result": null,
+   "settled_at": null,
+   "profit": null,
+   "note": null,
+   "role": "banker",
+   "stat_line": null,
+   "line_history": {
+    "field": "odds_doublechance_12",
+    "publication": {
+     "observed_at": "2026-12-23T21:41:43+00:00",
+     "quote": 1.25,
+     "books": 0
+    },
+    "model_before_anchor": 0.7375468759728993
+   }
+  },
+  {
+   "id": "t_8723395_goals_3p5_under",
+   "published_at": "2026-12-23T21:41:44+00:00",
+   "match_id": 8723395,
+   "season_id": 17555,
+   "competition": "UAE Arabian Gulf League",
+   "tier": 3,
+   "home": "Al Jazira",
+   "away": "Al Dhafra",
+   "kickoff": "2026-12-25T12:50:00+00:00",
+   "kickoff_unix": 1798203000,
+   "market": "goals",
+   "selection": "under",
+   "line": 3.5,
+   "price": 1.65,
+   "model_prob": 0.5743,
+   "edge": -0.0318,
+   "evidence": "Under 3.5 goals",
+   "status": "pending",
+   "result": null,
+   "settled_at": null,
+   "profit": null,
+   "note": null,
+   "role": "main",
+   "stat_line": "There were under 3.5 goals in 4 of Al Jazira's 4 home games. There were under 3.5 goals in 4 of Al Dhafra's 5 away games.",
+   "line_history": {
+    "field": "odds_ft_under35",
+    "publication": {
+     "observed_at": "2026-12-23T21:41:44+00:00",
+     "quote": 1.65,
+     "books": 2,
+     "fair_price": 1.772300469483568
+    },
+    "model_before_anchor": 0.6961367154408398
+   }
+  },
+  {
+   "id": "t_8723395_bet_builder_builder",
+   "published_at": "2026-12-23T21:41:44+00:00",
+   "match_id": 8723395,
+   "season_id": 17555,
+   "competition": "UAE Arabian Gulf League",
+   "tier": 3,
+   "home": "Al Jazira",
+   "away": "Al Dhafra",
+   "kickoff": "2026-12-25T12:50:00+00:00",
+   "kickoff_unix": 1798203000,
+   "market": "bet_builder",
+   "selection": [
+    {
+     "market": "1x2",
+     "selection": "home",
+     "line": null
+    },
+    {
+     "market": "btts",
+     "selection": "no",
+     "line": null
+    },
+    {
+     "market": "goals",
+     "selection": "under",
+     "line": 3.5
+    }
+   ],
+   "line": null,
+   "price": 3.21,
+   "model_prob": 0.3115,
+   "edge": -0.0,
+   "evidence": "Al Jazira to win + Both teams to score: no + Under 3.5 goals",
+   "status": "pending",
+   "result": null,
+   "settled_at": null,
+   "profit": null,
+   "note": null,
+   "price_source": "model_fair",
+   "role": "builder",
+   "naive_prob": 0.2225,
+   "leg_detail": [
+    {
+     "label": "Al Jazira to win",
+     "prob": 0.7628,
+     "adds": 0.63
+    },
+    {
+     "label": "Both teams to score: no",
+     "prob": 0.5078,
+     "adds": 0.72
+    },
+    {
+     "label": "Under 3.5 goals",
+     "prob": 0.5743,
+     "adds": 0.89
+    }
+   ],
+   "correlation_effect": 40.0,
+   "stat_line": "There were under 3.5 goals in 4 of Al Jazira's 4 home games. There were under 3.5 goals in 4 of Al Dhafra's 5 away games.",
+   "line_history": {
+    "field": null,
+    "publication": {
+     "observed_at": "2026-12-23T21:41:44+00:00",
+     "quote": null,
+     "books": 0,
+     "FT Result": {
+      "books": 9,
+      "probabilities": [
+       0.7628430697137463,
+       0.14753490648309966,
+       0.08962202380315411
+      ]
+     },
+     "Goals Over/Under": {
+      "books": 4,
+      "probabilities": [
+       0.353960396039604,
+       0.6460396039603961
+      ]
+     }
+    }
+   }
+  },
+  {
+   "id": "t_8700454_goals_2p5_over",
+   "published_at": "2026-12-23T21:41:46+00:00",
+   "match_id": 8700454,
+   "season_id": 17693,
+   "competition": "Vietnam V.League 1",
+   "tier": 3,
+   "home": "Công An Nhân Dân",
+   "away": "Bắc Ninh",
+   "kickoff": "2026-12-25T12:15:00+00:00",
+   "kickoff_unix": 1798200900,
+   "market": "goals",
+   "selection": "over",
+   "line": 2.5,
+   "price": 1.57,
+   "model_prob": 0.5995,
+   "edge": -0.0374,
+   "evidence": "Over 2.5 goals",
+   "status": "pending",
+   "result": null,
+   "settled_at": null,
+   "profit": null,
+   "note": null,
+   "role": "main",
+   "stat_line": "There were over 2.5 goals in 4 of Công An Nhân Dân's 6 home games.",
+   "line_history": {
+    "field": "odds_ft_over25",
+    "publication": {
+     "observed_at": "2026-12-23T21:41:46+00:00",
+     "quote": 1.57,
+     "books": 1,
+     "fair_price": 1.668085106382979
+    },
+    "model_before_anchor": 0.330809961293515
+   }
+  },
+  {
+   "id": "t_8700454_bet_builder_builder",
+   "published_at": "2026-12-23T21:41:46+00:00",
+   "match_id": 8700454,
+   "season_id": 17693,
+   "competition": "Vietnam V.League 1",
+   "tier": 3,
+   "home": "Công An Nhân Dân",
+   "away": "Bắc Ninh",
+   "kickoff": "2026-12-25T12:15:00+00:00",
+   "kickoff_unix": 1798200900,
+   "market": "bet_builder",
+   "selection": [
+    {
+     "market": "1x2",
+     "selection": "home",
+     "line": null
+    },
+    {
+     "market": "btts",
+     "selection": "no",
+     "line": null
+    },
+    {
+     "market": "goals",
+     "selection": "under",
+     "line": 3.5
+    }
+   ],
+   "line": null,
+   "price": 3.09,
+   "model_prob": 0.3232,
+   "edge": -0.0004,
+   "evidence": "Công An Nhân Dân to win + Both teams to score: no + Under 3.5 goals",
+   "status": "pending",
+   "result": null,
+   "settled_at": null,
+   "profit": null,
+   "note": null,
+   "price_source": "model_fair",
+   "role": "builder",
+   "naive_prob": 0.2363,
+   "leg_detail": [
+    {
+     "label": "Công An Nhân Dân to win",
+     "prob": 0.7289,
+     "adds": 0.69
+    },
+    {
+     "label": "Both teams to score: no",
+     "prob": 0.5194,
+     "adds": 0.69
+    },
+    {
+     "label": "Under 3.5 goals",
+     "prob": 0.6242,
+     "adds": 0.74
+    }
+   ],
+   "correlation_effect": 36.8,
+   "stat_line": "Công An Nhân Dân won in 4 of their 6 home games. Bắc Ninh lost in 5 of their 6 away games.",
+   "line_history": {
+    "field": null,
+    "publication": {
+     "observed_at": "2026-12-23T21:41:46+00:00",
+     "quote": null,
+     "books": 0,
+     "FT Result": {
+      "books": 3,
+      "probabilities": [
+       0.7289343946307903,
+       0.17988618281058147,
+       0.09117942255862806
+      ]
+     },
+     "Goals Over/Under": {
+      "books": 1,
+      "probabilities": [
+       0.4005102040816326,
+       0.5994897959183673
+      ]
+     }
+    }
+   }
   }
  ]
 }
