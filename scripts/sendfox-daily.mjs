@@ -1,14 +1,17 @@
-// Create the day's email in SendFox from the built page
-// /email/daily/<day>-uk.html (and -intl.html), see src/lib/dailyEmail.ts.
+// The Daily Shortlist: check it, draft it in SendFox, and send it once approved.
+// The email itself is the built page /email/daily/<day>-uk (and -intl), see
+// src/lib/dailyEmail.ts. The ot-daily-shortlist skill runs this.
 //
-//   node --env-file=../.sendfox.env scripts/sendfox-daily.mjs                 drafts for today (UK date)
-//   node --env-file=../.sendfox.env scripts/sendfox-daily.mjs --day 2026-12-23
-//   node --env-file=../.sendfox.env scripts/sendfox-daily.mjs --edition intl      one edition only
-//   node --env-file=../.sendfox.env scripts/sendfox-daily.mjs --schedule 08:00 schedule instead of draft
+//   node --env-file=../.sendfox.env scripts/sendfox-daily.mjs --check           read only: today's email, list sizes, last send
+//   node --env-file=../.sendfox.env scripts/sendfox-daily.mjs                   make (or refresh) today's drafts
+//   node --env-file=../.sendfox.env scripts/sendfox-daily.mjs --send 123,124    send those drafts now
+//   node --env-file=../.sendfox.env scripts/sendfox-daily.mjs --send 123,124 --at 08:00   or later today, UK time
 //
-// Drafts are safe: nothing goes out until someone sends or schedules them.
-// --schedule sends to real subscribers at that UK time, so only use it once
-// the day's draft has been checked.
+// Options: --day 2026-12-26, --edition uk|intl (one edition only).
+//
+// --send goes to real subscribers: only use it on drafts Paul has approved.
+// It refuses drafts for another day, with the wrong lists, or already sent, and
+// a day that has gone out can't be drafted or sent again.
 //
 // Env: SENDFOX_API_TOKEN, SENDFOX_LIST_ID (the UK list). Optional SITE (default the live site) to read a
 // preview deploy instead.
@@ -23,7 +26,11 @@ const arg = (name) => {
   return i > 0 ? process.argv[i + 1] : undefined;
 };
 const day = arg("day") || new Date().toLocaleDateString("en-CA", { timeZone: "Europe/London" });
-const at = arg("schedule");
+const at = arg("at");
+const CHECK = process.argv.includes("--check");
+const SEND = process.argv.includes("--send");
+if (at && !SEND) throw new Error("--at only works with --send");
+if (at && !/^([01]\d|2[0-3]):[0-5]\d$/.test(at)) throw new Error("--at needs a UK time like 08:00");
 
 /** "2026-12-23" + "08:00" UK time -> ISO in UTC, allowing for BST. */
 function ukToIso(date, time) {
@@ -42,9 +49,29 @@ const EDITIONS = [
 ];
 
 const only = arg("edition"); // "uk" or "intl" to make just one
-for (const { edition, lists } of EDITIONS.filter((e) => !only || e.edition === only)) {
+const editions = EDITIONS.filter((e) => !only || e.edition === only);
+if (!editions.length) throw new Error("--edition must be uk or intl");
+for (const { edition, lists } of EDITIONS) {
   if (!lists.every(Boolean)) throw new Error(`Missing SendFox list id for the ${edition} edition in newsletter/sendfox-lists.js`);
-  const url = `${SITE}/email/daily/${day}-${edition}.html`;
+}
+
+async function api(method, path, body) {
+  const r = await fetch(`https://api.sendfox.com${path}`, {
+    method,
+    headers: { Authorization: `Bearer ${TOKEN}`, Accept: "application/json", "Content-Type": "application/json" },
+    body: body && JSON.stringify(body),
+  });
+  const j = await r.json().catch(() => ({}));
+  if (!r.ok) throw new Error(`SendFox ${method} ${path}: ${r.status} ${JSON.stringify(j).slice(0, 300)}`);
+  return j;
+}
+
+const titleFor = (d, edition) => `Daily Shortlist ${d} (${edition.toUpperCase()})`;
+const gone = (c) => Boolean(c.sent_at || c.scheduled_at);
+
+/** Today's email for one edition, read from the site. */
+async function readEmail(edition) {
+  const url = `${SITE}/email/daily/${day}-${edition}`;
   const res = await fetch(url, { headers: { "Cache-Control": "no-cache" } });
   if (!res.ok) throw new Error(`${url}: ${res.status}. Has the site built today's email yet?`);
   // Cloudflare can add its own <script> tags to pages; an email has no use for them.
@@ -52,35 +79,98 @@ for (const { edition, lists } of EDITIONS.filter((e) => !only || e.edition === o
   // SendFox refuses a broadcast without an unsubscribe link. The page has one
   // (dailyEmail.ts); this covers a build from before it was added.
   if (!html.includes("{{unsubscribe_url}}")) {
-    html = html.replace(/at oddstips\.co\.uk\.<\/p>/, 'at oddstips.co.uk. <a href="{{unsubscribe_url}}" style="color:#5a6478;">Unsubscribe</a>.</p>');
-    if (!html.includes("{{unsubscribe_url}}")) html = html.replace("</body>", '<p style="text-align:center;font-size:12px;"><a href="{{unsubscribe_url}}">Unsubscribe</a></p></body>');
+    html = html.replace("</body>", '<p style="text-align:center;font-size:12px;"><a href="{{unsubscribe_url}}">Unsubscribe</a></p></body>');
   }
-  const subject = pick(html, /<title>([^<]*)<\/title>/);
-  const preview = pick(html, /<meta name="ot-preview" content="([^"]*)"/);
-  if (pick(html, /<meta name="ot-sendable" content="([^"]*)"/) !== "true") {
-    console.log(`${edition}: nothing worth sending on ${day} (no Tier 1 football, no racing). Skipped.`);
-    continue;
-  }
-
-  const body = {
-    title: `Daily Shortlist ${day} (${edition.toUpperCase()})`,
-    subject,
-    preview_text: preview,
+  return {
+    url,
     html,
-    from_name: "OddsTips",
-    from_email: "info@oddstips.co.uk",
-    lists,
-    web_publish: false, // email first: never on a public SendFox page
+    subject: pick(html, /<title>([^<]*)<\/title>/),
+    preview: pick(html, /<meta name="ot-preview" content="([^"]*)"/),
+    sendable: pick(html, /<meta name="ot-sendable" content="([^"]*)"/) === "true",
   };
-  if (at) body.scheduled_at = ukToIso(day, at);
+}
 
-  const r = await fetch("https://api.sendfox.com/campaigns", {
-    method: "POST",
-    headers: { Authorization: `Bearer ${TOKEN}`, Accept: "application/json", "Content-Type": "application/json" },
-    body: JSON.stringify(body),
-  });
-  const j = await r.json().catch(() => ({}));
-  if (!r.ok) throw new Error(`${edition}: SendFox ${r.status} ${JSON.stringify(j).slice(0, 300)}`);
-  console.log(`${edition}: ${at ? `scheduled for ${at} UK` : "draft"} campaign ${j.id}, "${subject}"`);
-  console.log(`  https://sendfox.com/dashboard/emails/${j.id}/edit`);
+const campaigns = (await api("GET", "/campaigns")).data ?? []; // newest 100
+const dayCampaigns = campaigns.filter((c) => c.title?.startsWith(`Daily Shortlist ${day} (`));
+const alreadyOut = dayCampaigns.filter(gone);
+/** The send that already covers this edition today. A title that is neither
+ *  edition (one email to every list, as on 23 Dec 2026) covers both. */
+const outFor = (edition) => alreadyOut.find((c) =>
+  c.title === titleFor(day, edition) || !EDITIONS.some((e) => c.title === titleFor(day, e.edition)));
+
+if (CHECK) {
+  for (const { edition, lists } of editions) {
+    const e = await readEmail(edition);
+    let people = 0;
+    for (const id of lists) people += Number((await api("GET", `/contacts?count_only=true&filter[in_list_ids][]=${id}`)).count ?? 0);
+    console.log(`${edition}: ${e.sendable ? "ready" : "NOTHING TO SEND (no football we cover, no racing)"}, ${people} on the list${lists.length > 1 ? "s" : ""}`);
+    console.log(`  subject: ${e.subject}\n  preview: ${e.preview}\n  ${e.url}`);
+  }
+  for (const c of dayCampaigns) console.log(`${day}: campaign ${c.id} ${c.sent_at ? `sent ${c.sent_at}` : c.scheduled_at ? `scheduled ${c.scheduled_at} UTC` : "draft"}`);
+  const last = campaigns.find((c) => c.title?.startsWith("Daily Shortlist ") && c.sent_at && !dayCampaigns.includes(c));
+  if (last) {
+    const lastDay = last.title.slice(16, 26);
+    for (const c of campaigns.filter((x) => x.sent_at && x.title?.startsWith(`Daily Shortlist ${lastDay} (`))) {
+      console.log(`last send, ${c.title}: ${JSON.stringify(await api("GET", `/campaigns/${c.id}/stats`))}`);
+    }
+  }
+} else if (SEND) {
+  const ids = (arg("send") ?? "").split(",").map(Number);
+  if (!ids.length || !ids.every((n) => Number.isInteger(n) && n > 0)) throw new Error("--send needs the draft ids, e.g. --send 123,124");
+  if (new Set(ids).size !== ids.length) throw new Error("--send has the same id twice");
+  const today = new Date().toLocaleDateString("en-CA", { timeZone: "Europe/London" });
+  if (day !== today) throw new Error(`Only today's email (${today}) can be sent`);
+  const when = at && ukToIso(day, at);
+  if (when && new Date(when) <= new Date()) throw new Error(`${at} UK has already passed`);
+  // Check every draft before sending any of them.
+  const ready = [];
+  for (const id of ids) {
+    const c = await api("GET", `/campaigns/${id}`);
+    const ed = EDITIONS.find((e) => c.title === titleFor(day, e.edition));
+    if (!ed) throw new Error(`Campaign ${id} ("${c.title}") is not a Daily Shortlist draft for ${day}`);
+    if (gone(c)) throw new Error(`Campaign ${id} is already sent or scheduled`);
+    const other = outFor(ed.edition);
+    if (other) throw new Error(`The ${ed.edition} edition for ${day} already went out as campaign ${other.id}`);
+    const have = (c.lists ?? []).map((l) => l.id).sort().join();
+    if (have !== [...ed.lists].sort().join()) throw new Error(`Campaign ${id} is addressed to lists ${have || "none"}, expected ${ed.lists}`);
+    const now = await readEmail(ed.edition);
+    if (!now.sendable) throw new Error(`The site now says there is nothing to send for ${ed.edition}`);
+    if (now.subject !== c.subject) throw new Error(`The picks changed since the draft (now "${now.subject}"). Make a new draft and check it again`);
+    ready.push({ id, edition: ed.edition });
+  }
+  for (const { id, edition } of ready) {
+    if (when) await api("PATCH", `/campaigns/${id}`, { scheduled_at: when });
+    else await api("POST", `/campaigns/${id}/send`);
+    console.log(`${edition}: campaign ${id} ${when ? `scheduled for ${at} UK` : "sending now"}`);
+  }
+} else {
+  for (const { edition, lists } of editions) {
+    const title = titleFor(day, edition);
+    const out = outFor(edition);
+    if (out) {
+      console.log(`${edition}: already sent or scheduled as campaign ${out.id}. Skipped.`);
+      continue;
+    }
+    const { html, subject, preview, sendable } = await readEmail(edition);
+    if (!sendable) {
+      console.log(`${edition}: nothing worth sending on ${day} (no Tier 1 or 2 football, no racing). Skipped.`);
+      continue;
+    }
+    const body = {
+      title,
+      subject,
+      preview_text: preview,
+      html,
+      from_name: "OddsTips",
+      from_email: "info@oddstips.co.uk",
+      lists,
+    };
+    const old = dayCampaigns.find((c) => c.title === title); // refresh, never a second draft
+    const j = old
+      ? await api("PATCH", `/campaigns/${old.id}`, body)
+      : await api("POST", "/campaigns", { ...body, web_publish: false }); // email first: never on a public SendFox page
+    const id = old?.id ?? j.id;
+    console.log(`${edition}: ${old ? "refreshed" : "new"} draft ${id}, "${subject}"`);
+    console.log(`  https://sendfox.com/dashboard/emails/${id}/edit`);
+  }
 }
