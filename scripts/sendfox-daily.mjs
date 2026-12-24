@@ -72,8 +72,13 @@ const gone = (c) => Boolean(c.sent_at || c.scheduled_at);
 /** Today's email for one edition, read from the site. */
 async function readEmail(edition) {
   const url = `${SITE}/email/daily/${day}-${edition}`;
-  const res = await fetch(url, { headers: { "Cache-Control": "no-cache" } });
+  // Cloudflare can keep an old copy of the plain address for days (seen on
+  // 23 Dec 2026: no picks in the copy, picks in the build). A new query string
+  // each time gets the current build.
+  const res = await fetch(`${url}?fresh=${Date.now()}`, { headers: { "Cache-Control": "no-cache" } });
   if (!res.ok) throw new Error(`${url}: ${res.status}. Has the site built today's email yet?`);
+  const age = Number(res.headers.get("age") ?? 0);
+  if (age > 60) throw new Error(`${url}: got a stored copy ${age} seconds old, not the current build`);
   // Cloudflare can add its own <script> tags to pages; an email has no use for them.
   let html = (await res.text()).replace(/<script\b[\s\S]*?<\/script>/gi, "");
   // SendFox refuses a broadcast without an unsubscribe link. The page has one
