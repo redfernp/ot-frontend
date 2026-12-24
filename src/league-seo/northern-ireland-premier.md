@@ -9,7 +9,7 @@ Our NIFL Premiership predictions cover every Irish League top-flight match: matc
 
 ## When do Irish League predictions go up?
 
-Irish League predictions for the NIFL Premiership go up one to two days before kick-off, once bookmakers have priced the games. Most rounds are played on a Saturday, so picks usually appear on Thursday or Friday. The league also plays on some Friday and Tuesday nights.
+Irish League predictions for the NIFL Premiership go up one to two days before kick-off, once bookmakers have priced the games. Most rounds are played on a Saturday, so picks usually appear on Thursday or Friday. The league also plays on some Friday and Tuesday nights. For a Saturday bet that covers several matches, our [acca tips](/football-acca-tips/) join up our strongest picks from different leagues.
 
 Linfield v Glentoran, the Belfast derby known as the Big Two, gets the same treatment as every other fixture: a match result pick, a BTTS pick and an over/under goals pick, each with our percentage chance.
 
@@ -17,11 +17,13 @@ Linfield v Glentoran, the Belfast derby known as the Big Two, gets the same trea
 
 OddsTips starts with the bookmaker odds for each NIFL Premiership game, strips out the bookmaker margin and blends the result with its own model of goals scored and conceded, where recent games count for more. The answer is a percentage chance for each pick.
 
-That percentage is not a promise. A NIFL Premiership pick we rate at 70% still loses about three times in ten. Some matches get no main bet, our headline pick for the game, because nothing passed our price rules. The full process is in our [betting tips methodology](/betting-tips-methodology/).
+That percentage is not a promise. A NIFL Premiership pick we rate at 70% still loses about three times in ten. The same goals model gives a chance for each final score, which is where our [correct score tips](/football-correct-score-tips/) come from.
+
+Some matches get no main bet, our headline pick for the game, because nothing passed our price rules. The full process is in our [betting tips methodology](/betting-tips-methodology/).
 
 ## How the NIFL Premiership split works in {{season}}
 
-The NIFL Premiership is the top division of football in Northern Ireland, also called the Irish League or Irish Premiership. Its {{clubs}} clubs play 33 games each, then the table splits in two for the last five rounds.
+The NIFL Premiership is the top division of football in Northern Ireland, also called the Irish League or Irish Premiership. Its {{clubs}} clubs play 33 games each, then the table splits in two for the last five rounds. Larne won the 2025/26 title with 83 points, three ahead of Coleraine, and Limavady United are in the top flight for the first time since 2008 after replacing Glenavon.
 
 | NIFL Premiership | {{season}} |
 |---|---|
@@ -46,21 +48,13 @@ Yes, there were in 2025/26. The 198 NIFL Premiership matches before the split av
 | Section A (top six) | 15 | 3.80 | 53% |
 | Section B (bottom six) | 15 | 3.13 | 67% |
 
-Two results on 25 April 2026, the final day, pushed the Section A figure up: Larne 8-0 Dungannon Swifts and Coleraine 6-2 Glentoran. Thirty games is a small sample, so treat the jump as a pointer rather than a rule.
+Two results on 25 April 2026, the final day, pushed the Section A figure up: Larne 8-0 Dungannon Swifts and Coleraine 6-2 Glentoran. Thirty games is a small sample, so treat the jump as a pointer rather than a rule. Our [over 2.5 goals tips](/football-over-2-5-goals-tips/) go by what the two teams score and concede, not by the stage of the season.
 
 ## NIFL Premiership goals and BTTS stats this season
 
-NIFL Premiership matches have averaged {{goals_per_game}} goals in {{season}}, and both teams have scored in {{btts_pct}}. Over 1.5 goals has come in for {{over15_pct}} of games and over 2.5 goals for {{over25_pct}}. Home sides have won {{home_win_pct}}, away sides {{away_win_pct}}, and {{draw_pct}} have been drawn (last update {{as_of}}).
+NIFL Premiership matches have averaged {{goals_per_game}} goals in {{season}}, and both teams have scored in {{btts_pct}}. Our [BTTS tips](/football-btts-tips/) list the day's strongest picks for that bet across all leagues. Over 1.5 goals has come in for {{over15_pct}} of NIFL Premiership games and over 2.5 goals for {{over25_pct}}. The lower line wins more often but pays less, so our [over 1.5 goals tips](/football-over-1-5-goals-tips/) usually come at short odds. Home sides have won {{home_win_pct}}, away sides {{away_win_pct}}, and {{draw_pct}} have been drawn (last update {{as_of}}).
 
 A season average is only a starting point: OddsTips works out each match from the two teams' own goals, so a pick can still be under 2.5 goals or BTTS: No.
-
-For the same bets across every league, see our [BTTS tips](/football-btts-tips/), [over 2.5 goals tips](/football-over-2-5-goals-tips/) and [over 1.5 goals tips](/football-over-1-5-goals-tips/). Exact scorelines are on our [correct score tips](/football-correct-score-tips/) page, and multi-match bets are on our [acca tips](/football-acca-tips/) page.
-
-## Who won the NIFL Premiership in 2025/26?
-
-Larne won the 2025/26 NIFL Premiership with 83 points, three ahead of Coleraine and six ahead of Glentoran. Larne had led by four points at the split, and Coleraine climbed from third to second in the last five games.
-
-Glenavon finished bottom and went down after 21 years in the top flight. Limavady United replaced them, and 2026/27 is their first season at this level since 2008.
 
 ## How do the Irish League European play-offs work?
 

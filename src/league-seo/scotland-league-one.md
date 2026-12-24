@@ -9,13 +9,13 @@ Our Scottish League One predictions cover every third-tier match in Scotland: ma
 
 ## Scottish League One predictions and fixtures this weekend
 
-Scottish League One predictions appear one to two days before kick-off, once bookmakers have priced the round. More than nine in ten matches are played on a Saturday, and a full round is only five games, so the whole weekend fits on one short list. Each fixture gets a match result pick, a BTTS pick and an over/under goals pick, each with our percentage chance.
+Scottish League One predictions appear one to two days before kick-off, once bookmakers have priced the round. More than nine in ten matches are played on a Saturday, and a full round is only five games, so the whole weekend fits on one short list. Five games is a small pool for a multi-match bet, so our [acca tips](/football-acca-tips/) join up our strongest picks from different leagues. Each fixture gets a match result pick, a BTTS pick and an over/under goals pick, each with our percentage chance.
 
 ## How we turn Scottish League One odds into predictions
 
 OddsTips takes the bookmaker odds for each Scottish League One game, removes the bookmaker margin, then blends in its own rating of the two teams. That rating uses goals scored and conceded rather than league points, and recent games count for more.
 
-Points can mislead in Scottish League One. Hamilton Academical won 16 of their 36 games in 2025/26 and scored more than they let in, yet finished 9th because of a 21-point deduction.
+Points can mislead in Scottish League One. Hamilton Academical won 16 of their 36 games in 2025/26 and scored more than they let in, yet finished 9th because of a 21-point deduction. Our [over 2.5 goals tips](/football-over-2-5-goals-tips/) also go by what teams score and concede.
 
 Every percentage is a chance, not a promise. A pick we rate at 70% still loses about three times in ten, and some matches get no main bet, our headline pick for the game, because nothing passed our price rules. The full process is in our [betting tips methodology](/betting-tips-methodology/).
 
@@ -41,15 +41,15 @@ Six of the ten places lead to promotion, relegation or a play-off. Three clubs j
 
 Ross County had the two highest-scoring Scottish League One wins of 2026/27 before Christmas, both against Queen of the South: 8-0 on 15 September 2026 and 7-1 away on 17 October 2026.
 
+Scores like those are rare. Our [correct score tips](/football-correct-score-tips/) stick to the likeliest final score in each game.
+
 Scottish League One clubs meet four times a season. The head to head section on each match page shows the earlier scores before the next meeting.
 
 ## Scottish League One goals and BTTS stats
 
-Scottish League One matches have averaged {{goals_per_game}} goals in {{season}}, and both teams have scored in {{btts_pct}}. Over 1.5 goals has come in for {{over15_pct}} of games and over 2.5 goals for {{over25_pct}}. Home sides have won {{home_win_pct}}, away sides {{away_win_pct}}, and {{draw_pct}} have been drawn (last update {{as_of}}).
+Scottish League One matches have averaged {{goals_per_game}} goals in {{season}}, and both teams have scored in {{btts_pct}}. Our [BTTS tips](/football-btts-tips/) list the day's strongest picks for that bet across all leagues. Over 1.5 goals has come in for {{over15_pct}} of Scottish League One games and over 2.5 goals for {{over25_pct}}. The lower line wins more often but pays less, so our [over 1.5 goals tips](/football-over-1-5-goals-tips/) usually come at short odds. Home sides have won {{home_win_pct}}, away sides {{away_win_pct}}, and {{draw_pct}} have been drawn (last update {{as_of}}).
 
 League averages do not decide a single match. Our pick for each Scottish League One game comes from what those two teams score and concede, so it can go against the figures here.
-
-For the same bets across every league, see our [BTTS tips](/football-btts-tips/), [over 2.5 goals tips](/football-over-2-5-goals-tips/) and [over 1.5 goals tips](/football-over-1-5-goals-tips/). Exact scorelines are on our [correct score tips](/football-correct-score-tips/) page, and multi-match bets are on our [acca tips](/football-acca-tips/) page.
 
 ## Scottish League One play-offs: dates and how they work
 
