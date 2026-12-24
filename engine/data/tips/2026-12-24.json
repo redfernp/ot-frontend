@@ -2953,6 +2953,234 @@
     },
     "model_before_anchor": 0.6822745475860457
    }
+  },
+  {
+   "id": "t_8749722_btts_no",
+   "published_at": "2026-12-24T02:58:32+00:00",
+   "match_id": 8749722,
+   "season_id": 17478,
+   "competition": "Iran Persian Gulf Pro League",
+   "tier": 3,
+   "home": "Paykan",
+   "away": "Sepahan",
+   "kickoff": "2026-12-24T12:45:00+00:00",
+   "kickoff_unix": 1798116300,
+   "market": "btts",
+   "selection": "no",
+   "line": null,
+   "price": 1.66,
+   "model_prob": 0.5578,
+   "edge": -0.0446,
+   "evidence": "Both teams to score: no",
+   "status": "pending",
+   "result": null,
+   "settled_at": null,
+   "profit": null,
+   "note": null,
+   "role": "main",
+   "stat_line": "At least one side failed to score in 4 of Paykan's 7 home games.",
+   "line_history": {
+    "field": "odds_btts_no",
+    "publication": {
+     "observed_at": "2026-12-24T02:58:32+00:00",
+     "quote": 1.66,
+     "books": 1,
+     "fair_price": 1.8137254901960784
+    },
+    "model_before_anchor": 0.4371883828122272
+   }
+  },
+  {
+   "id": "t_8740554_goals_3p5_under",
+   "published_at": "2026-12-24T02:58:34+00:00",
+   "match_id": 8740554,
+   "season_id": 17930,
+   "competition": "Jamaica Jamaica National Premier League",
+   "tier": 3,
+   "home": "Molynes United",
+   "away": "Chapelton",
+   "kickoff": "2026-12-24T20:30:00+00:00",
+   "kickoff_unix": 1798144200,
+   "market": "goals",
+   "selection": "under",
+   "line": 3.5,
+   "price": 1.52,
+   "model_prob": 0.6242,
+   "edge": -0.0337,
+   "evidence": "Under 3.5 goals",
+   "status": "pending",
+   "result": null,
+   "settled_at": null,
+   "profit": null,
+   "note": null,
+   "role": "main",
+   "stat_line": "There were under 3.5 goals in 7 of Chapelton's 7 away games.",
+   "line_history": {
+    "field": "odds_ft_under35",
+    "publication": {
+     "observed_at": "2026-12-24T02:58:34+00:00",
+     "quote": 1.52,
+     "books": 0
+    },
+    "model_before_anchor": 0.7486689350799159
+   }
+  },
+  {
+   "id": "t_8740554_bet_builder_builder",
+   "published_at": "2026-12-24T02:58:34+00:00",
+   "match_id": 8740554,
+   "season_id": 17930,
+   "competition": "Jamaica Jamaica National Premier League",
+   "tier": 3,
+   "home": "Molynes United",
+   "away": "Chapelton",
+   "kickoff": "2026-12-24T20:30:00+00:00",
+   "kickoff_unix": 1798144200,
+   "market": "bet_builder",
+   "selection": [
+    {
+     "market": "1x2",
+     "selection": "home",
+     "line": null
+    },
+    {
+     "market": "goals",
+     "selection": "over",
+     "line": 1.5
+    },
+    {
+     "market": "team_total",
+     "selection": "away_under",
+     "line": 1.5
+    }
+   ],
+   "line": null,
+   "price": 3.41,
+   "model_prob": 0.2932,
+   "edge": -0.0001,
+   "evidence": "Molynes United to win + Over 1.5 goals + Chapelton under 1.5 goals",
+   "status": "pending",
+   "result": null,
+   "settled_at": null,
+   "profit": null,
+   "note": null,
+   "price_source": "model_fair",
+   "role": "builder",
+   "naive_prob": 0.206,
+   "leg_detail": [
+    {
+     "label": "Molynes United to win",
+     "prob": 0.4245,
+     "adds": 1.0
+    },
+    {
+     "label": "Over 1.5 goals",
+     "prob": 0.8297,
+     "adds": 0.59
+    },
+    {
+     "label": "Chapelton under 1.5 goals",
+     "prob": 0.5848,
+     "adds": 0.66
+    }
+   ],
+   "correlation_effect": 42.3,
+   "stat_line": "There were over 1.5 goals in 5 of Molynes United's 7 home games. There were over 1.5 goals in 4 of Chapelton's 7 away games.",
+   "line_history": {
+    "field": null,
+    "publication": {
+     "observed_at": "2026-12-24T02:58:34+00:00",
+     "quote": null,
+     "books": 0,
+     "FT Result": {
+      "books": 7,
+      "probabilities": [
+       0.424522937509134,
+       0.26428546965599947,
+       0.31119159283486664
+      ]
+     },
+     "Goals Over/Under": {
+      "books": 1,
+      "probabilities": [
+       0.4005102040816326,
+       0.5994897959183673
+      ]
+     }
+    }
+   }
+  },
+  {
+   "id": "t_8787176_btts_no",
+   "published_at": "2026-12-24T02:58:37+00:00",
+   "match_id": 8787176,
+   "season_id": 17890,
+   "competition": "Morocco Botola Pro",
+   "tier": 3,
+   "home": "Raja Casablanca",
+   "away": "Wydad Casablanca",
+   "kickoff": "2026-12-24T18:00:00+00:00",
+   "kickoff_unix": 1798135200,
+   "market": "btts",
+   "selection": "no",
+   "line": null,
+   "price": 1.71,
+   "model_prob": 0.5385,
+   "edge": -0.0463,
+   "evidence": "Both teams to score: no",
+   "status": "pending",
+   "result": null,
+   "settled_at": null,
+   "profit": null,
+   "note": null,
+   "role": "main",
+   "stat_line": "At least one side failed to score in 2 of Raja Casablanca's 3 home games.",
+   "line_history": {
+    "field": "odds_btts_no",
+    "publication": {
+     "observed_at": "2026-12-24T02:58:37+00:00",
+     "quote": 1.71,
+     "books": 5,
+     "fair_price": 1.8738647830474269
+    },
+    "model_before_anchor": 0.5921089940021738
+   }
+  },
+  {
+   "id": "t_8723408_btts_yes",
+   "published_at": "2026-12-24T02:58:45+00:00",
+   "match_id": 8723408,
+   "season_id": 17555,
+   "competition": "UAE Arabian Gulf League",
+   "tier": 3,
+   "home": "Al Nasr",
+   "away": "Khor fakkan",
+   "kickoff": "2026-12-24T12:50:00+00:00",
+   "kickoff_unix": 1798116600,
+   "market": "btts",
+   "selection": "yes",
+   "line": null,
+   "price": 1.53,
+   "model_prob": 0.6021,
+   "edge": -0.0515,
+   "evidence": "Both teams to score",
+   "status": "pending",
+   "result": null,
+   "settled_at": null,
+   "profit": null,
+   "note": null,
+   "role": "main",
+   "stat_line": "Both teams scored in 3 of Khor fakkan's 4 away games.",
+   "line_history": {
+    "field": "odds_btts_yes",
+    "publication": {
+     "observed_at": "2026-12-24T02:58:45+00:00",
+     "quote": 1.53,
+     "books": 5,
+     "fair_price": 1.6675485008818345
+    },
+    "model_before_anchor": 0.5406198207247142
+   }
   }
  ]
 }
