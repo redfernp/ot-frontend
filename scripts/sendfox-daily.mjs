@@ -71,7 +71,7 @@ const gone = (c) => Boolean(c.sent_at || c.scheduled_at);
 
 /** Today's email for one edition, read from the site. */
 async function readEmail(edition) {
-  const url = `${SITE}/email/daily/${day}-${edition}`;
+  const url = `${SITE}/email/daily/${day}-${edition}.html`;
   // Cloudflare can keep an old copy of the plain address for days (seen on
   // 23 Dec 2026: no picks in the copy, picks in the build). A new query string
   // each time gets the current build.
