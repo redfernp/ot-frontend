@@ -5,7 +5,7 @@ brief: OT/league-seo/briefs/scotland-league-one.md
 status: rewrite after council review and passage audit, 24 December 2026
 ---
 
-Our Scottish League One predictions cover every third-tier match in Scotland: match result, both teams to score and over/under goals. Picks go up one to two days before kick-off. Games are averaging {{goals_per_game}} goals this season. OddsTips settles its published tips on [Our Record](/our-record/), win or lose. Open any fixture for our correct score prediction, a bet builder and the stats behind each pick.
+Our Scottish League One predictions cover every third-tier match in Scotland: match result, both teams to score and over/under goals. Picks go up one to two days before kick-off. Games have averaged {{goals_per_game}} goals in {{stats_season}}. OddsTips settles its published tips on [Our Record](/our-record/), win or lose. Open any fixture for our correct score prediction, a bet builder and the stats behind each pick.
 
 ## Scottish League One predictions and fixtures this weekend
 
@@ -47,7 +47,7 @@ Scottish League One clubs meet four times a season. The head to head section on 
 
 ## Scottish League One goals and BTTS stats
 
-Scottish League One matches have averaged {{goals_per_game}} goals in {{season}}, and both teams have scored in {{btts_pct}}. Our [BTTS tips](/football-btts-tips/) list the day's strongest picks for that bet across all leagues. Over 1.5 goals has come in for {{over15_pct}} of Scottish League One games and over 2.5 goals for {{over25_pct}}. The lower line wins more often but pays less, so our [over 1.5 goals tips](/football-over-1-5-goals-tips/) usually come at short odds. Home sides have won {{home_win_pct}}, away sides {{away_win_pct}}, and {{draw_pct}} have been drawn (last update {{as_of}}).
+Scottish League One matches have averaged {{goals_per_game}} goals in {{stats_season}}, and both teams have scored in {{btts_pct}}. Our [BTTS tips](/football-btts-tips/) list the day's strongest picks for that bet across all leagues. Over 1.5 goals has come in for {{over15_pct}} of Scottish League One games and over 2.5 goals for {{over25_pct}}. The lower line wins more often but pays less, so our [over 1.5 goals tips](/football-over-1-5-goals-tips/) usually come at short odds. Home sides have won {{home_win_pct}}, away sides {{away_win_pct}}, and {{draw_pct}} have been drawn (last update {{as_of}}).
 
 League averages do not decide a single match. Our pick for each Scottish League One game comes from what those two teams score and concede, so it can go against the figures here.
 

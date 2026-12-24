@@ -94,6 +94,42 @@ def summarise(rows, now, skip_qualifying=False):
     }
 
 
+FIGURES = ("matches_played", "goals_per_game", "btts_pct", "over15_pct", "over25_pct",
+           "home_win_pct", "draw_pct", "away_win_pct")
+
+
+def season_label(year):
+    """20262027 -> "2026/27", 2026 -> "2026"."""
+    y = str(year or "")
+    return "%s/%s" % (y[:4], y[6:]) if len(y) == 8 else y
+
+
+def previous_label(year):
+    y = str(year or "")
+    if len(y) == 8:
+        return season_label("%d%d" % (int(y[:4]) - 1, int(y[4:]) - 1))
+    return str(int(y) - 1) if len(y) == 4 else ""
+
+
+def last_season(league, stored, fetch, now):
+    """Last season's figures, for the weeks when a new season has too few results
+    to quote. They never change, so they are fetched once and then reused."""
+    sid = league.get("previous_season_id")
+    label = previous_label(league.get("current_season_year"))
+    if not sid or not label:
+        return None
+    kept = ((stored or {}).get(league["name"]) or {}).get("last_season")
+    if kept and kept.get("id") == sid:
+        return kept
+    try:
+        full = summarise(fetch(sid), now, skips_qualifying(league["name"]))
+    except (SystemExit, KeyError):
+        return None
+    if not full["matches_played"]:
+        return None
+    return {"id": sid, "season": label, **{k: full[k] for k in FIGURES}}
+
+
 def load(path=None):
     path = path or PATH
     if not os.path.exists(path):
@@ -125,10 +161,12 @@ def main(argv=None):
     if args.league:
         leagues = [lg for lg in leagues if lg["name"] in args.league]
     entries = {}
+    stored = load()["leagues"]
     for lg in leagues:
         try:
             entries[lg["name"]] = summarise(
                 pipeline.season_matches(lg["current_season_id"]), now, skips_qualifying(lg["name"]))
+            entries[lg["name"]]["last_season"] = last_season(lg, stored, pipeline.season_matches, now)
         except SystemExit:
             print("skipped %s: feed error" % lg["name"])
     save(entries, now)

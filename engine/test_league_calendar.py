@@ -31,6 +31,28 @@ class MainStage(unittest.TestCase):
         self.assertEqual(lc.summarise(self.rows[:1], NOW, True)["matches_total"], 1)
 
 
+class LastSeason(unittest.TestCase):
+    league = {"name": "Spain La Liga", "current_season_year": 20262027, "previous_season_id": 7}
+
+    def test_labels(self):
+        self.assertEqual([lc.previous_label(y) for y in (20262027, 2026, None)], ["2025/26", "2025", ""])
+
+    def test_fetched_once_then_reused(self):
+        calls = []
+        fetch = lambda sid: calls.append(sid) or [match((9, 1), 1, 1, 2, 2, 1)]
+        first = lc.last_season(self.league, {}, fetch, NOW)
+        self.assertEqual((first["season"], first["goals_per_game"], first["matches_played"]), ("2025/26", 3.0, 1))
+        self.assertIs(lc.last_season(self.league, {"Spain La Liga": {"last_season": first}}, fetch, NOW), first)
+        lc.last_season({**self.league, "previous_season_id": 8}, {"Spain La Liga": {"last_season": first}}, fetch, NOW)
+        self.assertEqual(calls, [7, 8])
+
+    def test_missing_or_failed_feed_gives_nothing(self):
+        def broken(sid):
+            raise SystemExit("feed error")
+        self.assertIsNone(lc.last_season(self.league, {}, broken, NOW))
+        self.assertIsNone(lc.last_season({"name": "x"}, {}, broken, NOW))
+
+
 class ScoreAt90(unittest.TestCase):
     def test_extra_time_goals_do_not_count(self):
         m = dict(match((9, 1), 0, 1, 2, 3, 2), extra_time=1,

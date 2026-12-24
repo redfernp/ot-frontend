@@ -235,6 +235,7 @@ def run(hours=48, only_season=None, dry_run=False, verbose=True):
     ledger = {}
     skipped = []
     calendar = {}
+    stored_calendar = league_calendar.load()["leagues"]
 
     for lg in leagues:
         sid = lg["current_season_id"]
@@ -247,6 +248,8 @@ def run(hours=48, only_season=None, dry_run=False, verbose=True):
         # taken from rows already fetched (no extra calls).
         calendar[lg["name"]] = league_calendar.summarise(
             rows, now, league_calendar.skips_qualifying(lg["name"]))
+        calendar[lg["name"]]["last_season"] = league_calendar.last_season(
+            lg, stored_calendar, season_matches, now)
 
         upcoming = [m for m in rows
                     if m.get("status") == "incomplete" and priced(m)

@@ -13,7 +13,19 @@ import registry from "../../engine/data/leagues.json";
 type MdModule = { compiledContent: () => string | Promise<string>; frontmatter: Record<string, unknown> };
 const files = import.meta.glob<MdModule>("../league-seo/*.md", { eager: true });
 
+type Figures = {
+  matches_played: number;
+  goals_per_game: number | null;
+  btts_pct: number | null;
+  over15_pct: number | null;
+  over25_pct: number | null;
+  home_win_pct: number | null;
+  draw_pct: number | null;
+  away_win_pct: number | null;
+};
+
 export type LeagueCalendar = {
+  last_season?: (Figures & { season: string }) | null;
   clubs: number;
   matches_total: number;
   matches_played: number;
@@ -60,25 +72,32 @@ function pct(v: number | null) {
   return v == null ? null : `${Math.round(v)}%`;
 }
 
-function tokens(categoryId: number) {
+// Below this many results the new season's figures say nothing yet, so a text
+// written with {{stats_season}} quotes last season's figures under their own label.
+const MIN_RESULTS = 20;
+
+function tokens(categoryId: number, namesStatsSeason: boolean) {
   const league = leagueFor(categoryId);
   const cal = league ? calendars[league.name] : null;
   if (!league || !cal) return null;
   const year = String(league.current_season_year ?? "");
   const season = year.length === 8 ? `${year.slice(0, 4)}/${year.slice(6)}` : year;
+  const last = namesStatsSeason && cal.matches_played < MIN_RESULTS ? cal.last_season : null;
+  const fig: Figures = last ?? cal;
   return {
     season,
+    stats_season: last?.season ?? season,
     clubs: String(cal.clubs),
     matches_total: String(cal.matches_total),
     matches_played: String(cal.matches_played),
     matches_left: String(Math.max(0, cal.matches_total - cal.matches_played)),
-    goals_per_game: cal.goals_per_game == null ? null : cal.goals_per_game.toFixed(2),
-    btts_pct: pct(cal.btts_pct),
-    over15_pct: pct(cal.over15_pct),
-    over25_pct: pct(cal.over25_pct),
-    home_win_pct: pct(cal.home_win_pct),
-    draw_pct: pct(cal.draw_pct),
-    away_win_pct: pct(cal.away_win_pct),
+    goals_per_game: fig.goals_per_game == null ? null : fig.goals_per_game.toFixed(2),
+    btts_pct: pct(fig.btts_pct),
+    over15_pct: pct(fig.over15_pct),
+    over25_pct: pct(fig.over25_pct),
+    home_win_pct: pct(fig.home_win_pct),
+    draw_pct: pct(fig.draw_pct),
+    away_win_pct: pct(fig.away_win_pct),
     season_start: cal.season_start ? shortDate.format(new Date(cal.season_start)) : null,
     season_end: cal.season_end ? shortDate.format(new Date(cal.season_end)) : null,
     as_of: (calendarFile as { updated: string | null }).updated
@@ -92,8 +111,8 @@ export async function leagueSeoText(slug: string | undefined, categoryId: number
   if (!slug) return null;
   const file = files[`../league-seo/${slug}.md`];
   if (!file) return null;
-  const values = tokens(categoryId);
   let html = await file.compiledContent();
+  const values = tokens(categoryId, /\{\{\s*stats_season\s*\}\}/.test(html));
   const missing: string[] = [];
   html = html.replace(/\{\{\s*(\w+)\s*\}\}/g, (_, key: string) => {
     const value = values?.[key];

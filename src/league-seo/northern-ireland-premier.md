@@ -5,7 +5,7 @@ brief: OT/league-seo/briefs/northern-ireland-premier.md
 status: rewrite after council review and passage audit, 24 December 2026
 ---
 
-Our NIFL Premiership predictions cover every Irish League top-flight match: match result, both teams to score and over/under goals. Picks go up one to two days before kick-off. Games are averaging {{goals_per_game}} goals this season. OddsTips settles its published tips on [Our Record](/our-record/), win or lose. Open any fixture for our correct score prediction, a bet builder and the stats behind each pick.
+Our NIFL Premiership predictions cover every Irish League top-flight match: match result, both teams to score and over/under goals. Picks go up one to two days before kick-off. Games have averaged {{goals_per_game}} goals in {{stats_season}}. OddsTips settles its published tips on [Our Record](/our-record/), win or lose. Open any fixture for our correct score prediction, a bet builder and the stats behind each pick.
 
 ## When do Irish League predictions go up?
 
@@ -50,9 +50,9 @@ Yes, there were in 2025/26. The 198 NIFL Premiership matches before the split av
 
 Two results on 25 April 2026, the final day, pushed the Section A figure up: Larne 8-0 Dungannon Swifts and Coleraine 6-2 Glentoran. Thirty games is a small sample, so treat the jump as a pointer rather than a rule. Our [over 2.5 goals tips](/football-over-2-5-goals-tips/) go by what the two teams score and concede, not by the stage of the season.
 
-## NIFL Premiership goals and BTTS stats this season
+## NIFL Premiership goals and BTTS stats
 
-NIFL Premiership matches have averaged {{goals_per_game}} goals in {{season}}, and both teams have scored in {{btts_pct}}. Our [BTTS tips](/football-btts-tips/) list the day's strongest picks for that bet across all leagues. Over 1.5 goals has come in for {{over15_pct}} of NIFL Premiership games and over 2.5 goals for {{over25_pct}}. The lower line wins more often but pays less, so our [over 1.5 goals tips](/football-over-1-5-goals-tips/) usually come at short odds. Home sides have won {{home_win_pct}}, away sides {{away_win_pct}}, and {{draw_pct}} have been drawn (last update {{as_of}}).
+NIFL Premiership matches have averaged {{goals_per_game}} goals in {{stats_season}}, and both teams have scored in {{btts_pct}}. Our [BTTS tips](/football-btts-tips/) list the day's strongest picks for that bet across all leagues. Over 1.5 goals has come in for {{over15_pct}} of NIFL Premiership games and over 2.5 goals for {{over25_pct}}. The lower line wins more often but pays less, so our [over 1.5 goals tips](/football-over-1-5-goals-tips/) usually come at short odds. Home sides have won {{home_win_pct}}, away sides {{away_win_pct}}, and {{draw_pct}} have been drawn (last update {{as_of}}).
 
 A season average is only a starting point: OddsTips works out each match from the two teams' own goals, so a pick can still be under 2.5 goals or BTTS: No.
 
