@@ -361,11 +361,11 @@
    "model_prob": 0.5833,
    "edge": -0.0417,
    "evidence": "Over 2.5 goals",
-   "status": "pending",
-   "result": null,
-   "settled_at": null,
-   "profit": null,
-   "note": null,
+   "status": "settled",
+   "result": "won",
+   "settled_at": "2026-12-24T17:47:03+00:00",
+   "profit": 0.6,
+   "note": "FT 4-0",
    "role": "main",
    "stat_line": "There were over 2.5 goals in 6 of Arema's 7 away games.",
    "line_history": {
@@ -375,7 +375,14 @@
      "quote": 1.6,
      "books": 0
     },
-    "model_before_anchor": 0.6345908501914936
+    "model_before_anchor": 0.6345908501914936,
+    "settlement": {
+     "observed_at": "2026-12-24T17:47:05+00:00",
+     "quote": 1.55,
+     "books": 4,
+     "fair_price": 1.7034178610804847
+    },
+    "quote_clv_pct": 3.225806
    }
   },
   {
@@ -412,11 +419,11 @@
    "model_prob": 0.2678,
    "edge": -0.0003,
    "evidence": "Borneo to win + Both teams to score: no + Under 3.5 goals",
-   "status": "pending",
-   "result": null,
-   "settled_at": null,
+   "status": "settled",
+   "result": "lost",
+   "settled_at": "2026-12-24T17:47:03+00:00",
    "profit": null,
-   "note": null,
+   "note": "FT 4-0",
    "price_source": "model_fair",
    "role": "builder",
    "naive_prob": 0.1808,
@@ -453,6 +460,26 @@
        0.16095335012624756
       ]
      }
+    },
+    "settlement": {
+     "observed_at": "2026-12-24T17:47:05+00:00",
+     "quote": null,
+     "books": 0,
+     "FT Result": {
+      "books": 16,
+      "probabilities": [
+       0.5847104976519097,
+       0.2265456533206432,
+       0.188743849027447
+      ]
+     },
+     "Goals Over/Under": {
+      "books": 4,
+      "probabilities": [
+       0.41294498381877026,
+       0.5870550161812299
+      ]
+     }
     }
    }
   },
@@ -474,11 +501,11 @@
    "model_prob": 0.6219,
    "edge": -0.0678,
    "evidence": "Borneo to win",
-   "status": "pending",
-   "result": null,
-   "settled_at": null,
-   "profit": null,
-   "note": null,
+   "status": "settled",
+   "result": "won",
+   "settled_at": "2026-12-24T17:47:03+00:00",
+   "profit": 0.45,
+   "note": "FT 4-0",
    "role": "banker",
    "stat_line": "Arema lost in 4 of their 7 away games.",
    "line_history": {
@@ -489,7 +516,15 @@
      "books": 8,
      "fair_price": 1.6080002665018225
     },
-    "model_before_anchor": 0.5947094230543005
+    "model_before_anchor": 0.5947094230543005,
+    "settlement": {
+     "observed_at": "2026-12-24T17:47:05+00:00",
+     "quote": 1.52,
+     "books": 16,
+     "fair_price": 1.7102480697983307
+    },
+    "quote_clv_pct": -4.605263,
+    "fair_price_clv_pct": -5.978536
    }
   },
   {
@@ -526,11 +561,11 @@
    "model_prob": 0.3384,
    "edge": 0.0006,
    "evidence": "Fajr Sepasi to win + Both teams to score: no + Fajr Sepasi under 2.5 goals",
-   "status": "pending",
-   "result": null,
-   "settled_at": null,
+   "status": "settled",
+   "result": "lost",
+   "settled_at": "2026-12-24T17:47:03+00:00",
    "profit": null,
-   "note": null,
+   "note": "FT 1-1",
    "price_source": "model_fair",
    "role": "builder",
    "naive_prob": 0.332,
@@ -574,6 +609,26 @@
        0.37244897959183676
       ]
      }
+    },
+    "settlement": {
+     "observed_at": "2026-12-24T17:47:06+00:00",
+     "quote": null,
+     "books": 0,
+     "FT Result": {
+      "books": 8,
+      "probabilities": [
+       0.5960360017119015,
+       0.2637270003944857,
+       0.14023699789361282
+      ]
+     },
+     "Goals Over/Under": {
+      "books": 1,
+      "probabilities": [
+       0.6432160804020102,
+       0.35678391959798994
+      ]
+     }
     }
    }
   },
@@ -595,11 +650,11 @@
    "model_prob": 0.6659,
    "edge": -0.0587,
    "evidence": "Both teams to score: no",
-   "status": "pending",
-   "result": null,
-   "settled_at": null,
-   "profit": null,
-   "note": null,
+   "status": "settled",
+   "result": "lost",
+   "settled_at": "2026-12-24T17:47:03+00:00",
+   "profit": -1.0,
+   "note": "FT 1-1",
    "role": "banker",
    "stat_line": "At least one side failed to score in 5 of Shams Azar Qazvin's 8 away games.",
    "line_history": {
@@ -610,7 +665,15 @@
      "books": 1,
      "fair_price": 1.5111111111111108
     },
-    "model_before_anchor": 0.5713581956314296
+    "model_before_anchor": 0.5713581956314296,
+    "settlement": {
+     "observed_at": "2026-12-24T17:47:06+00:00",
+     "quote": 1.38,
+     "books": 1,
+     "fair_price": 1.5607843137254904
+    },
+    "quote_clv_pct": 0.0,
+    "fair_price_clv_pct": -3.18258
    }
   },
   {
@@ -631,11 +694,11 @@
    "model_prob": 0.5665,
    "edge": -0.0508,
    "evidence": "Both teams to score: no",
-   "status": "pending",
-   "result": null,
-   "settled_at": null,
-   "profit": null,
-   "note": null,
+   "status": "settled",
+   "result": "lost",
+   "settled_at": "2026-12-24T17:47:03+00:00",
+   "profit": -1.0,
+   "note": "FT 1-2",
    "role": "main",
    "stat_line": "At least one side failed to score in 5 of Kheybar Khorramabad's 8 away games.",
    "line_history": {
@@ -646,7 +709,15 @@
      "books": 1,
      "fair_price": 1.7714285714285714
     },
-    "model_before_anchor": 0.5443867656348252
+    "model_before_anchor": 0.5443867656348252,
+    "settlement": {
+     "observed_at": "2026-12-24T17:47:06+00:00",
+     "quote": 1.62,
+     "books": 2,
+     "fair_price": 1.8219512195121954
+    },
+    "quote_clv_pct": 0.0,
+    "fair_price_clv_pct": -2.772997
    }
   },
   {
@@ -683,11 +754,11 @@
    "model_prob": 0.2258,
    "edge": 0.0001,
    "evidence": "Zob Ahan to win + Both teams to score: no + Zob Ahan under 2.5 goals",
-   "status": "pending",
-   "result": null,
-   "settled_at": null,
+   "status": "settled",
+   "result": "lost",
+   "settled_at": "2026-12-24T17:47:03+00:00",
    "profit": null,
-   "note": null,
+   "note": "FT 1-2",
    "price_source": "model_fair",
    "role": "builder",
    "naive_prob": 0.2119,
@@ -731,6 +802,19 @@
        0.3698979591836734
       ]
      }
+    },
+    "settlement": {
+     "observed_at": "2026-12-24T17:47:06+00:00",
+     "quote": null,
+     "books": 0,
+     "FT Result": {
+      "books": 10,
+      "probabilities": [
+       0.385030599194193,
+       0.32001476747814545,
+       0.29495463332766153
+      ]
+     }
     }
    }
   },
@@ -752,11 +836,11 @@
    "model_prob": 0.6409,
    "edge": -0.0584,
    "evidence": "Over 1.5 goals",
-   "status": "pending",
-   "result": null,
-   "settled_at": null,
-   "profit": null,
-   "note": null,
+   "status": "settled",
+   "result": "won",
+   "settled_at": "2026-12-24T17:47:03+00:00",
+   "profit": 0.43,
+   "note": "FT 1-2",
    "role": "banker",
    "stat_line": "There were over 1.5 goals in 5 of Zob Ahan's 8 home games.",
    "line_history": {
@@ -767,7 +851,13 @@
      "books": 1,
      "fair_price": 1.5607843137254904
     },
-    "model_before_anchor": 0.6606210507960004
+    "model_before_anchor": 0.6606210507960004,
+    "settlement": {
+     "observed_at": "2026-12-24T17:47:06+00:00",
+     "quote": 1.43,
+     "books": 0
+    },
+    "quote_clv_pct": 0.0
    }
   },
   {
@@ -1393,11 +1483,11 @@
    "model_prob": 0.5877,
    "edge": -0.0659,
    "evidence": "Sepahan to win",
-   "status": "pending",
-   "result": null,
-   "settled_at": null,
-   "profit": null,
-   "note": null,
+   "status": "settled",
+   "result": "lost",
+   "settled_at": "2026-12-24T17:47:03+00:00",
+   "profit": -1.0,
+   "note": "FT 0-0",
    "role": "main",
    "stat_line": null,
    "line_history": {
@@ -1408,7 +1498,15 @@
      "books": 2,
      "fair_price": 1.7016129032258065
     },
-    "model_before_anchor": 0.49239588884386254
+    "model_before_anchor": 0.49239588884386254,
+    "settlement": {
+     "observed_at": "2026-12-24T17:47:06+00:00",
+     "quote": 1.48,
+     "books": 10,
+     "fair_price": 1.702202496095626
+    },
+    "quote_clv_pct": 3.378378,
+    "fair_price_clv_pct": -0.034637
    }
   },
   {
@@ -1445,11 +1543,11 @@
    "model_prob": 0.3266,
    "edge": -0.0002,
    "evidence": "Sepahan to win + Both teams to score: no + Under 3.5 goals",
-   "status": "pending",
-   "result": null,
-   "settled_at": null,
+   "status": "settled",
+   "result": "lost",
+   "settled_at": "2026-12-24T17:47:03+00:00",
    "profit": null,
-   "note": null,
+   "note": "FT 0-0",
    "price_source": "model_fair",
    "role": "builder",
    "naive_prob": 0.2468,
@@ -1484,6 +1582,19 @@
        0.17061611374407581,
        0.24170616113744073,
        0.5876777251184834
+      ]
+     }
+    },
+    "settlement": {
+     "observed_at": "2026-12-24T17:47:06+00:00",
+     "quote": null,
+     "books": 0,
+     "FT Result": {
+      "books": 10,
+      "probabilities": [
+       0.1567412028928656,
+       0.25578462626452375,
+       0.5874741708426107
       ]
      }
     }
@@ -2112,11 +2223,11 @@
    "model_prob": 0.4901,
    "edge": -0.0534,
    "evidence": "CS Sfaxien to win",
-   "status": "pending",
-   "result": null,
-   "settled_at": null,
-   "profit": null,
-   "note": null,
+   "status": "settled",
+   "result": "won",
+   "settled_at": "2026-12-24T17:47:03+00:00",
+   "profit": 0.84,
+   "note": "FT 2-3",
    "role": "main",
    "stat_line": null,
    "line_history": {
@@ -2126,7 +2237,14 @@
      "quote": 1.84,
      "books": 0
     },
-    "model_before_anchor": 0.44070542970491083
+    "model_before_anchor": 0.44070542970491083,
+    "settlement": {
+     "observed_at": "2026-12-24T17:47:05+00:00",
+     "quote": 1.92,
+     "books": 11,
+     "fair_price": 2.051606927596353
+    },
+    "quote_clv_pct": -4.166667
    }
   },
   {
@@ -2163,11 +2281,11 @@
    "model_prob": 0.2529,
    "edge": -0.0003,
    "evidence": "CS Sfaxien to win + Both teams to score: no + CS Sfaxien under 2.5 goals",
-   "status": "pending",
-   "result": null,
-   "settled_at": null,
+   "status": "settled",
+   "result": "lost",
+   "settled_at": "2026-12-24T17:47:03+00:00",
    "profit": null,
-   "note": null,
+   "note": "FT 2-3",
    "price_source": "model_fair",
    "role": "builder",
    "naive_prob": 0.2398,
@@ -2196,6 +2314,26 @@
      "observed_at": "2026-12-22T21:44:27+00:00",
      "quote": null,
      "books": 0
+    },
+    "settlement": {
+     "observed_at": "2026-12-24T17:47:05+00:00",
+     "quote": null,
+     "books": 0,
+     "FT Result": {
+      "books": 11,
+      "probabilities": [
+       0.20844209779446896,
+       0.3041350988659108,
+       0.48742280333962035
+      ]
+     },
+     "Goals Over/Under": {
+      "books": 1,
+      "probabilities": [
+       0.625,
+       0.375
+      ]
+     }
     }
    }
   },
@@ -2373,11 +2511,11 @@
    "model_prob": 0.6286,
    "edge": -0.0381,
    "evidence": "Over 2.5 goals",
-   "status": "pending",
-   "result": null,
-   "settled_at": null,
-   "profit": null,
-   "note": null,
+   "status": "settled",
+   "result": "won",
+   "settled_at": "2026-12-24T17:47:03+00:00",
+   "profit": 0.5,
+   "note": "FT 3-1",
    "role": "main",
    "stat_line": "There were over 2.5 goals in 3 of Khor fakkan's 4 away games.",
    "line_history": {
@@ -2388,7 +2526,15 @@
      "books": 2,
      "fair_price": 1.5907258064516128
     },
-    "model_before_anchor": 0.5311309281158927
+    "model_before_anchor": 0.5311309281158927,
+    "settlement": {
+     "observed_at": "2026-12-24T17:47:06+00:00",
+     "quote": 1.39,
+     "books": 5,
+     "fair_price": 1.5582677165354328
+    },
+    "quote_clv_pct": 7.913669,
+    "fair_price_clv_pct": 2.08296
    }
   },
   {
@@ -2425,11 +2571,11 @@
    "model_prob": 0.2292,
    "edge": -0.0002,
    "evidence": "Al Nasr to win + Both teams to score + Khor fakkan under 1.5 goals",
-   "status": "pending",
-   "result": null,
-   "settled_at": null,
+   "status": "settled",
+   "result": "won",
+   "settled_at": "2026-12-24T17:47:03+00:00",
    "profit": null,
-   "note": null,
+   "note": "FT 3-1",
    "price_source": "model_fair",
    "role": "builder",
    "naive_prob": 0.2483,
@@ -2471,6 +2617,26 @@
       "probabilities": [
        0.3713561470215463,
        0.6286438529784538
+      ]
+     }
+    },
+    "settlement": {
+     "observed_at": "2026-12-24T17:47:06+00:00",
+     "quote": null,
+     "books": 0,
+     "FT Result": {
+      "books": 16,
+      "probabilities": [
+       0.5645076529105204,
+       0.22706502726485828,
+       0.2084273198246214
+      ]
+     },
+     "Goals Over/Under": {
+      "books": 5,
+      "probabilities": [
+       0.3582617483577564,
+       0.6417382516422436
       ]
      }
     }
@@ -2529,11 +2695,11 @@
    "model_prob": 0.6287,
    "edge": -0.0292,
    "evidence": "Under 3.5 goals",
-   "status": "pending",
-   "result": null,
-   "settled_at": null,
-   "profit": null,
-   "note": null,
+   "status": "settled",
+   "result": "lost",
+   "settled_at": "2026-12-24T17:47:03+00:00",
+   "profit": -1.0,
+   "note": "FT 4-0",
    "role": "main",
    "stat_line": "There were under 3.5 goals in 4 of Borneo's 7 home games.",
    "line_history": {
@@ -2544,7 +2710,15 @@
      "books": 3,
      "fair_price": 1.6398305084745763
     },
-    "model_before_anchor": 0.5899338398051887
+    "model_before_anchor": 0.5899338398051887,
+    "settlement": {
+     "observed_at": "2026-12-24T17:47:05+00:00",
+     "quote": 1.53,
+     "books": 3,
+     "fair_price": 1.6511954992967652
+    },
+    "quote_clv_pct": -0.653595,
+    "fair_price_clv_pct": -0.688289
    }
   },
   {
@@ -2565,11 +2739,11 @@
    "model_prob": 0.625,
    "edge": -0.0417,
    "evidence": "Under 2.5 goals",
-   "status": "pending",
-   "result": null,
-   "settled_at": null,
-   "profit": null,
-   "note": null,
+   "status": "settled",
+   "result": "lost",
+   "settled_at": "2026-12-24T17:47:03+00:00",
+   "profit": -1.0,
+   "note": "FT 2-3",
    "role": "main",
    "stat_line": "There were under 2.5 goals in 3 of Olympique Béja's 5 home games. There were under 2.5 goals in 5 of CS Sfaxien's 5 away games.",
    "line_history": {
@@ -2580,7 +2754,15 @@
      "books": 1,
      "fair_price": 1.6
     },
-    "model_before_anchor": 0.6360374772177277
+    "model_before_anchor": 0.6360374772177277,
+    "settlement": {
+     "observed_at": "2026-12-24T17:47:05+00:00",
+     "quote": 1.5,
+     "books": 1,
+     "fair_price": 1.6
+    },
+    "quote_clv_pct": 0.0,
+    "fair_price_clv_pct": 0.0
    }
   },
   {
@@ -2636,11 +2818,11 @@
    "model_prob": 0.6415,
    "edge": -0.0121,
    "evidence": "Fajr Sepasi to win",
-   "status": "pending",
-   "result": null,
-   "settled_at": null,
-   "profit": null,
-   "note": null,
+   "status": "settled",
+   "result": "lost",
+   "settled_at": "2026-12-24T17:47:03+00:00",
+   "profit": -1.0,
+   "note": "FT 1-1",
    "role": "main",
    "stat_line": null,
    "line_history": {
@@ -2651,7 +2833,15 @@
      "books": 3,
      "fair_price": 1.5587734422262551
     },
-    "model_before_anchor": 0.5042867371650188
+    "model_before_anchor": 0.5042867371650188,
+    "settlement": {
+     "observed_at": "2026-12-24T17:47:06+00:00",
+     "quote": 1.5,
+     "books": 8,
+     "fair_price": 1.6777510035096126
+    },
+    "quote_clv_pct": 2.0,
+    "fair_price_clv_pct": -7.091491
    }
   },
   {
@@ -2937,11 +3127,11 @@
    "model_prob": 0.5973,
    "edge": -0.0316,
    "evidence": "Under 3.5 goals",
-   "status": "pending",
-   "result": null,
-   "settled_at": null,
-   "profit": null,
-   "note": null,
+   "status": "settled",
+   "result": "lost",
+   "settled_at": "2026-12-24T17:47:03+00:00",
+   "profit": -1.0,
+   "note": "FT 3-1",
    "role": "main",
    "stat_line": "There were under 3.5 goals in 4 of Al Nasr's 6 home games.",
    "line_history": {
@@ -2951,7 +3141,14 @@
      "quote": 1.59,
      "books": 0
     },
-    "model_before_anchor": 0.6822745475860457
+    "model_before_anchor": 0.6822745475860457,
+    "settlement": {
+     "observed_at": "2026-12-24T17:47:06+00:00",
+     "quote": 1.59,
+     "books": 4,
+     "fair_price": 1.8135802469135804
+    },
+    "quote_clv_pct": 0.0
    }
   },
   {
@@ -2972,11 +3169,11 @@
    "model_prob": 0.5578,
    "edge": -0.0446,
    "evidence": "Both teams to score: no",
-   "status": "pending",
-   "result": null,
-   "settled_at": null,
-   "profit": null,
-   "note": null,
+   "status": "settled",
+   "result": "won",
+   "settled_at": "2026-12-24T17:47:03+00:00",
+   "profit": 0.66,
+   "note": "FT 0-0",
    "role": "main",
    "stat_line": "At least one side failed to score in 4 of Paykan's 7 home games.",
    "line_history": {
@@ -2987,7 +3184,15 @@
      "books": 1,
      "fair_price": 1.8137254901960784
     },
-    "model_before_anchor": 0.4371883828122272
+    "model_before_anchor": 0.4371883828122272,
+    "settlement": {
+     "observed_at": "2026-12-24T17:47:06+00:00",
+     "quote": 1.63,
+     "books": 2,
+     "fair_price": 1.7985611510791366
+    },
+    "quote_clv_pct": 1.840491,
+    "fair_price_clv_pct": 0.843137
    }
   },
   {
@@ -3164,11 +3369,11 @@
    "model_prob": 0.6021,
    "edge": -0.0515,
    "evidence": "Both teams to score",
-   "status": "pending",
-   "result": null,
-   "settled_at": null,
-   "profit": null,
-   "note": null,
+   "status": "settled",
+   "result": "won",
+   "settled_at": "2026-12-24T17:47:03+00:00",
+   "profit": 0.53,
+   "note": "FT 3-1",
    "role": "main",
    "stat_line": "Both teams scored in 3 of Khor fakkan's 4 away games.",
    "line_history": {
@@ -3179,7 +3384,15 @@
      "books": 5,
      "fair_price": 1.6675485008818345
     },
-    "model_before_anchor": 0.5406198207247142
+    "model_before_anchor": 0.5406198207247142,
+    "settlement": {
+     "observed_at": "2026-12-24T17:47:06+00:00",
+     "quote": 1.52,
+     "books": 5,
+     "fair_price": 1.6031353135313533
+    },
+    "quote_clv_pct": 0.657895,
+    "fair_price_clv_pct": 4.017951
    }
   },
   {
