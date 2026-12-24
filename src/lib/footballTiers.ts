@@ -36,10 +36,11 @@ export function leagueTier(post: {
   return best;
 }
 
-// Stable on ties, preserving the publisher's ranking.
+// The best tier wins, so tier 3 is only used when nothing bigger is on. A tier
+// of Infinity never qualifies. Stable on ties, preserving the publisher's ranking.
 export function topPick<T>(rows: T[], getTier: (row: T) => number, score: (row: T) => number) {
   let best: T | undefined;
-  let bestTier = 3;
+  let bestTier = Infinity;
   for (const row of rows) {
     const t = getTier(row);
     if (t < bestTier || (t === bestTier && best && score(row) > score(best))) {

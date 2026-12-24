@@ -15,7 +15,8 @@ test("priority, strongest in tier, fallback and no pick", () => {
   const rows = [{ tier: 3, p: 99 }, { tier: 2, p: 90 }, { tier: 1, p: 60 }, { tier: 1, p: 71 }];
   assert.equal(choose(rows), rows[3]);
   assert.equal(choose(rows.slice(0, 2)), rows[1]);
-  assert.equal(choose(rows.slice(0, 1)), undefined);
+  assert.equal(choose(rows.slice(0, 1)), rows[0]);
+  assert.equal(choose([{ tier: Infinity, p: 99 }]), undefined);
   assert.equal(choose([]), undefined);
 });
 
@@ -47,7 +48,9 @@ test("longer current table, previous dates, and lowest priority acca leg", () =>
   assert.equal(picks().markets.get("cs").tipUrl, "/2/");
   assert.equal(picks().acca, accas.mixed);
   delete accas.mixed;
-  assert.equal(picks().acca, undefined);
+  assert.equal(picks().acca, accas.all, "a tier 3 leg only when no better acca is left");
+  delete accas.all;
+  assert.equal(picks().acca, undefined, "an acca with a leg from another day never qualifies");
 });
 
 test("one group per day, next kickoff first, league priority on ties, no match lost", () => {

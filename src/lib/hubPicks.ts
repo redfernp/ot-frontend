@@ -79,10 +79,10 @@ export function hubPicks(data: StrongTipsFile, snapshot: Snapshot, dateKey: (dat
 
   // An acca only qualifies if every leg qualifies. Its weakest tier counts.
   const acca = topPick(Object.values(data.accas ?? {}), row => {
-    if (!resultAcca(row)) return 3;
+    if (!resultAcca(row)) return Infinity;
     return Math.max(...row.legs.map(leg => {
       const post = byId.get(leg.post_id);
-      return post && today(post) ? leagueTier(post, leg.fixture) : 3;
+      return post && today(post) ? leagueTier(post, leg.fixture) : Infinity;
     }));
   }, row => row.power);
   return { markets, acca };

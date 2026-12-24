@@ -80,12 +80,13 @@ const extra = matches ? markets.map(market => {
     sub: `${selection}${condition} (${Math.round(p * 100)}%)`,
   };
 }) : [];
-const cards = [...regular, ...extra];
+// The football hub leaves out bet types with no pick today.
+const cards = [...regular, ...extra].filter(card => !matches || card.pick);
 
 const band = (power: number) => (power >= 75 ? "high" : power >= 50 ? "mid" : "low");
 ---
 
-<section class:list={["strong-band", { "strong-band--light": tone === "light" }]} aria-labelledby="strong-band-heading">
+<section class:list={["strong-band", { "strong-band--light": tone === "light" }]} aria-labelledby="strong-band-heading" hidden={cards.length === 0}>
   <header class="strong-head">
     <p class="strong-eyebrow">{eyebrow}</p>
     <h2 id="strong-band-heading">{heading}</h2>
@@ -110,7 +111,7 @@ const band = (power: number) => (power >= 75 ? "high" : power >= 50 ? "mid" : "l
             )}
           </>
         ) : (
-          <span class="strong-blurb">{matches ? "No pick today" : card.blurb}</span>
+          <span class="strong-blurb">{card.blurb}</span>
         )}
         {card.href && <a class="strong-cta" href={card.href}>{markets.includes(card.market) ? "See match" : "See all tips"} <span aria-hidden="true">&rarr;</span></a>}
       </div>
@@ -119,6 +120,7 @@ const band = (power: number) => (power >= 75 ? "high" : power >= 50 ? "mid" : "l
 </section>
 
 <style>
+  .strong-band[hidden] { display: none; }
   .strong-band {
     background: linear-gradient(135deg, var(--ot-ink) 0%, var(--ot-ink-2) 100%);
     border-radius: var(--ot-radius);
