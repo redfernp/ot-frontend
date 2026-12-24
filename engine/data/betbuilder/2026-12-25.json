@@ -3,7 +3,7 @@
  "builders": [
   {
    "id": "t_8609192_bet_builder_builder",
-   "published_at": "2026-12-24T02:58:41+00:00",
+   "published_at": "2026-12-24T11:59:37+00:00",
    "match_id": 8609192,
    "season_id": 17389,
    "competition": "Tanzania Premier League",
@@ -64,7 +64,7 @@
   },
   {
    "id": "t_8700454_bet_builder_builder",
-   "published_at": "2026-12-24T02:58:47+00:00",
+   "published_at": "2026-12-24T11:59:43+00:00",
    "match_id": 8700454,
    "season_id": 17693,
    "competition": "Vietnam V.League 1",
@@ -125,7 +125,7 @@
   },
   {
    "id": "t_8749724_bet_builder_builder",
-   "published_at": "2026-12-24T02:58:32+00:00",
+   "published_at": "2026-12-24T11:59:29+00:00",
    "match_id": 8749724,
    "season_id": 17478,
    "competition": "Iran Persian Gulf Pro League",
@@ -186,7 +186,7 @@
   },
   {
    "id": "t_8628556_bet_builder_builder",
-   "published_at": "2026-12-24T02:58:42+00:00",
+   "published_at": "2026-12-24T11:59:39+00:00",
    "match_id": 8628556,
    "season_id": 17480,
    "competition": "Tunisia Ligue 1",
@@ -247,7 +247,7 @@
   },
   {
    "id": "t_8723372_bet_builder_builder",
-   "published_at": "2026-12-24T02:58:44+00:00",
+   "published_at": "2026-12-24T11:59:40+00:00",
    "match_id": 8723372,
    "season_id": 17555,
    "competition": "UAE Arabian Gulf League",
@@ -308,7 +308,7 @@
   },
   {
    "id": "t_8723395_bet_builder_builder",
-   "published_at": "2026-12-24T02:58:45+00:00",
+   "published_at": "2026-12-24T11:59:41+00:00",
    "match_id": 8723395,
    "season_id": 17555,
    "competition": "UAE Arabian Gulf League",
@@ -368,8 +368,69 @@
    "stat_line": "There were under 3.5 goals in 4 of Al Jazira's 4 home games. There were under 3.5 goals in 4 of Al Dhafra's 5 away games."
   },
   {
+   "id": "t_8621292_bet_builder_builder",
+   "published_at": "2026-12-24T11:59:25+00:00",
+   "match_id": 8621292,
+   "season_id": 17427,
+   "competition": "Ghana Premier League",
+   "tier": 3,
+   "home": "Port City",
+   "away": "Gamba All Blacks",
+   "kickoff": "2026-12-25T15:00:00+00:00",
+   "kickoff_unix": 1798210800,
+   "market": "bet_builder",
+   "selection": [
+    {
+     "market": "1x2",
+     "selection": "home",
+     "line": null
+    },
+    {
+     "market": "btts",
+     "selection": "no",
+     "line": null
+    },
+    {
+     "market": "team_total",
+     "selection": "home_under",
+     "line": 2.5
+    }
+   ],
+   "line": null,
+   "price": 3.7,
+   "model_prob": 0.2704,
+   "evidence": "Port City to win + Both teams to score: no + Port City under 2.5 goals",
+   "status": "pending",
+   "result": null,
+   "settled_at": null,
+   "profit": null,
+   "note": null,
+   "price_source": "model_fair",
+   "role": "builder",
+   "naive_prob": 0.2573,
+   "leg_detail": [
+    {
+     "label": "Port City to win",
+     "prob": 0.5305,
+     "adds": 1.72
+    },
+    {
+     "label": "Both teams to score: no",
+     "prob": 0.5901,
+     "adds": 0.9
+    },
+    {
+     "label": "Port City under 2.5 goals",
+     "prob": 0.8219,
+     "adds": 0.88
+    }
+   ],
+   "correlation_effect": 5.1,
+   "stat_line": "At least one side failed to score in 5 of Gamba All Blacks's 7 away games."
+  },
+  {
    "id": "t_8749739_bet_builder_builder",
-   "published_at": "2026-12-24T02:58:33+00:00",
+   "published_at": "2026-12-24T11:59:29+00:00",
    "match_id": 8749739,
    "season_id": 17478,
    "competition": "Iran Persian Gulf Pro League",
@@ -430,7 +491,7 @@
   },
   {
    "id": "t_8749731_bet_builder_builder",
-   "published_at": "2026-12-24T02:58:32+00:00",
+   "published_at": "2026-12-24T11:59:29+00:00",
    "match_id": 8749731,
    "season_id": 17478,
    "competition": "Iran Persian Gulf Pro League",
@@ -491,7 +552,7 @@
   },
   {
    "id": "t_8628658_bet_builder_builder",
-   "published_at": "2026-12-24T02:58:43+00:00",
+   "published_at": "2026-12-24T11:59:39+00:00",
    "match_id": 8628658,
    "season_id": 17480,
    "competition": "Tunisia Ligue 1",
@@ -552,7 +613,7 @@
   },
   {
    "id": "t_8634895_bet_builder_builder",
-   "published_at": "2026-12-24T02:58:23+00:00",
+   "published_at": "2026-12-24T11:59:20+00:00",
    "match_id": 8634895,
    "season_id": 17519,
    "competition": "Algeria Ligue 1",
@@ -613,7 +674,7 @@
   },
   {
    "id": "t_8787171_bet_builder_builder",
-   "published_at": "2026-12-24T02:58:37+00:00",
+   "published_at": "2026-12-24T11:59:33+00:00",
    "match_id": 8787171,
    "season_id": 17890,
    "competition": "Morocco Botola Pro",

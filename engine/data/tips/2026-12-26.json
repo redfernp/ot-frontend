@@ -1,0 +1,319 @@
+{
+ "date": "2026-12-26",
+ "tips": [
+  {
+   "id": "t_8641704_goals_3p5_under",
+   "published_at": "2026-12-24T11:59:27+00:00",
+   "match_id": 8641704,
+   "season_id": 17539,
+   "competition": "Indonesia Liga 1",
+   "tier": 3,
+   "home": "Malut United",
+   "away": "Dewa United",
+   "kickoff": "2026-12-26T08:30:00+00:00",
+   "kickoff_unix": 1798273800,
+   "market": "goals",
+   "selection": "under",
+   "line": 3.5,
+   "price": 1.52,
+   "model_prob": 0.6427,
+   "edge": -0.0152,
+   "evidence": "Under 3.5 goals",
+   "status": "pending",
+   "result": null,
+   "settled_at": null,
+   "profit": null,
+   "note": null,
+   "role": "main",
+   "stat_line": "There were under 3.5 goals in 6 of Malut United's 8 home games.",
+   "line_history": {
+    "field": "odds_ft_under35",
+    "publication": {
+     "observed_at": "2026-12-24T11:59:27+00:00",
+     "quote": 1.52,
+     "books": 1,
+     "fair_price": 1.601659751037344
+    },
+    "model_before_anchor": 0.7100961725167734
+   }
+  },
+  {
+   "id": "t_8641704_bet_builder_builder",
+   "published_at": "2026-12-24T11:59:27+00:00",
+   "match_id": 8641704,
+   "season_id": 17539,
+   "competition": "Indonesia Liga 1",
+   "tier": 3,
+   "home": "Malut United",
+   "away": "Dewa United",
+   "kickoff": "2026-12-26T08:30:00+00:00",
+   "kickoff_unix": 1798273800,
+   "market": "bet_builder",
+   "selection": [
+    {
+     "market": "1x2",
+     "selection": "away",
+     "line": null
+    },
+    {
+     "market": "goals",
+     "selection": "over",
+     "line": 1.5
+    },
+    {
+     "market": "team_total",
+     "selection": "home_under",
+     "line": 1.5
+    }
+   ],
+   "line": null,
+   "price": 3.09,
+   "model_prob": 0.3241,
+   "edge": 0.0005,
+   "evidence": "Dewa United to win + Over 1.5 goals + Malut United under 1.5 goals",
+   "status": "pending",
+   "result": null,
+   "settled_at": null,
+   "profit": null,
+   "note": null,
+   "price_source": "model_fair",
+   "role": "builder",
+   "naive_prob": 0.2382,
+   "leg_detail": [
+    {
+     "label": "Dewa United to win",
+     "prob": 0.4635,
+     "adds": 0.84
+    },
+    {
+     "label": "Over 1.5 goals",
+     "prob": 0.8168,
+     "adds": 0.56
+    },
+    {
+     "label": "Malut United under 1.5 goals",
+     "prob": 0.6292,
+     "adds": 0.54
+    }
+   ],
+   "correlation_effect": 36.1,
+   "stat_line": "There were over 1.5 goals in 6 of Malut United's 8 home games. There were over 1.5 goals in 7 of Dewa United's 8 away games.",
+   "line_history": {
+    "field": null,
+    "publication": {
+     "observed_at": "2026-12-24T11:59:27+00:00",
+     "quote": null,
+     "books": 0,
+     "FT Result": {
+      "books": 8,
+      "probabilities": [
+       0.2746782494448825,
+       0.2618465647992822,
+       0.4634751857558354
+      ]
+     },
+     "Goals Over/Under": {
+      "books": 2,
+      "probabilities": [
+       0.41863517060367456,
+       0.5813648293963254
+      ]
+     }
+    }
+   }
+  },
+  {
+   "id": "t_8641704_btts_yes",
+   "published_at": "2026-12-24T11:59:27+00:00",
+   "match_id": 8641704,
+   "season_id": 17539,
+   "competition": "Indonesia Liga 1",
+   "tier": 3,
+   "home": "Malut United",
+   "away": "Dewa United",
+   "kickoff": "2026-12-26T08:30:00+00:00",
+   "kickoff_unix": 1798273800,
+   "market": "btts",
+   "selection": "yes",
+   "line": null,
+   "price": 1.53,
+   "model_prob": 0.6095,
+   "edge": -0.0441,
+   "evidence": "Both teams to score",
+   "status": "pending",
+   "result": null,
+   "settled_at": null,
+   "profit": null,
+   "note": null,
+   "role": "banker",
+   "stat_line": "Both teams scored in 5 of Malut United's 8 home games.",
+   "line_history": {
+    "field": "odds_btts_yes",
+    "publication": {
+     "observed_at": "2026-12-24T11:59:27+00:00",
+     "quote": 1.53,
+     "books": 3,
+     "fair_price": 1.6753623188405795
+    },
+    "model_before_anchor": 0.5309696164413483
+   }
+  },
+  {
+   "id": "t_8641722_goals_3p5_under",
+   "published_at": "2026-12-24T11:59:27+00:00",
+   "match_id": 8641722,
+   "season_id": 17539,
+   "competition": "Indonesia Liga 1",
+   "tier": 3,
+   "home": "Bali United",
+   "away": "Persebaya Surabaya",
+   "kickoff": "2026-12-26T08:30:00+00:00",
+   "kickoff_unix": 1798273800,
+   "market": "goals",
+   "selection": "under",
+   "line": 3.5,
+   "price": 1.51,
+   "model_prob": 0.6408,
+   "edge": -0.0215,
+   "evidence": "Under 3.5 goals",
+   "status": "pending",
+   "result": null,
+   "settled_at": null,
+   "profit": null,
+   "note": null,
+   "role": "main",
+   "stat_line": "There were under 3.5 goals in 7 of Persebaya Surabaya's 7 away games.",
+   "line_history": {
+    "field": "odds_ft_under35",
+    "publication": {
+     "observed_at": "2026-12-24T11:59:27+00:00",
+     "quote": 1.51,
+     "books": 1,
+     "fair_price": 1.601659751037344
+    },
+    "model_before_anchor": 0.7017035652728418
+   }
+  },
+  {
+   "id": "t_8641722_bet_builder_builder",
+   "published_at": "2026-12-24T11:59:27+00:00",
+   "match_id": 8641722,
+   "season_id": 17539,
+   "competition": "Indonesia Liga 1",
+   "tier": 3,
+   "home": "Bali United",
+   "away": "Persebaya Surabaya",
+   "kickoff": "2026-12-26T08:30:00+00:00",
+   "kickoff_unix": 1798273800,
+   "market": "bet_builder",
+   "selection": [
+    {
+     "market": "1x2",
+     "selection": "home",
+     "line": null
+    },
+    {
+     "market": "btts",
+     "selection": "no",
+     "line": null
+    },
+    {
+     "market": "goals",
+     "selection": "under",
+     "line": 3.5
+    }
+   ],
+   "line": null,
+   "price": 4.28,
+   "model_prob": 0.2339,
+   "edge": 0.0003,
+   "evidence": "Bali United to win + Both teams to score: no + Under 3.5 goals",
+   "status": "pending",
+   "result": null,
+   "settled_at": null,
+   "profit": null,
+   "note": null,
+   "price_source": "model_fair",
+   "role": "builder",
+   "naive_prob": 0.1519,
+   "leg_detail": [
+    {
+     "label": "Bali United to win",
+     "prob": 0.5615,
+     "adds": 1.6
+    },
+    {
+     "label": "Both teams to score: no",
+     "prob": 0.4222,
+     "adds": 1.27
+    },
+    {
+     "label": "Under 3.5 goals",
+     "prob": 0.6408,
+     "adds": 0.68
+    }
+   ],
+   "correlation_effect": 54.0,
+   "stat_line": "There were under 3.5 goals in 7 of Persebaya Surabaya's 7 away games.",
+   "line_history": {
+    "field": null,
+    "publication": {
+     "observed_at": "2026-12-24T11:59:27+00:00",
+     "quote": null,
+     "books": 0,
+     "FT Result": {
+      "books": 8,
+      "probabilities": [
+       0.5614751594221031,
+       0.23791951384000262,
+       0.2006053267378943
+      ]
+     },
+     "Goals Over/Under": {
+      "books": 2,
+      "probabilities": [
+       0.4167758846657929,
+       0.583224115334207
+      ]
+     }
+    }
+   }
+  },
+  {
+   "id": "t_8641722_1x2_home",
+   "published_at": "2026-12-24T11:59:27+00:00",
+   "match_id": 8641722,
+   "season_id": 17539,
+   "competition": "Indonesia Liga 1",
+   "tier": 3,
+   "home": "Bali United",
+   "away": "Persebaya Surabaya",
+   "kickoff": "2026-12-26T08:30:00+00:00",
+   "kickoff_unix": 1798273800,
+   "market": "1x2",
+   "selection": "home",
+   "line": null,
+   "price": 1.5,
+   "model_prob": 0.5615,
+   "edge": -0.1052,
+   "evidence": "Bali United to win",
+   "status": "pending",
+   "result": null,
+   "settled_at": null,
+   "profit": null,
+   "note": null,
+   "role": "banker",
+   "stat_line": "Bali United won in 7 of their 8 home games. Persebaya Surabaya lost in 5 of their 7 away games.",
+   "line_history": {
+    "field": "odds_ft_1",
+    "publication": {
+     "observed_at": "2026-12-24T11:59:27+00:00",
+     "quote": 1.5,
+     "books": 8,
+     "fair_price": 1.7810226921334285
+    },
+    "model_before_anchor": 0.7082041728665085
+   }
+  }
+ ]
+}

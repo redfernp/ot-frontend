@@ -1494,6 +1494,111 @@
     },
     "model_before_anchor": 0.8497297458566422
    }
+  },
+  {
+   "id": "t_8621292_goals_2p5_under",
+   "published_at": "2026-12-24T11:59:25+00:00",
+   "match_id": 8621292,
+   "season_id": 17427,
+   "competition": "Ghana Premier League",
+   "tier": 3,
+   "home": "Port City",
+   "away": "Gamba All Blacks",
+   "kickoff": "2026-12-25T15:00:00+00:00",
+   "kickoff_unix": 1798210800,
+   "market": "goals",
+   "selection": "under",
+   "line": 2.5,
+   "price": 1.5,
+   "model_prob": 0.625,
+   "edge": -0.0417,
+   "evidence": "Under 2.5 goals",
+   "status": "pending",
+   "result": null,
+   "settled_at": null,
+   "profit": null,
+   "note": null,
+   "role": "main",
+   "stat_line": "There were under 2.5 goals in 5 of Port City's 7 home games. There were under 2.5 goals in 5 of Gamba All Blacks's 7 away games.",
+   "line_history": {
+    "field": "odds_ft_under25",
+    "publication": {
+     "observed_at": "2026-12-24T11:59:25+00:00",
+     "quote": 1.5,
+     "books": 0
+    },
+    "model_before_anchor": 0.7259204483540277
+   }
+  },
+  {
+   "id": "t_8621292_bet_builder_builder",
+   "published_at": "2026-12-24T11:59:25+00:00",
+   "match_id": 8621292,
+   "season_id": 17427,
+   "competition": "Ghana Premier League",
+   "tier": 3,
+   "home": "Port City",
+   "away": "Gamba All Blacks",
+   "kickoff": "2026-12-25T15:00:00+00:00",
+   "kickoff_unix": 1798210800,
+   "market": "bet_builder",
+   "selection": [
+    {
+     "market": "1x2",
+     "selection": "home",
+     "line": null
+    },
+    {
+     "market": "btts",
+     "selection": "no",
+     "line": null
+    },
+    {
+     "market": "team_total",
+     "selection": "home_under",
+     "line": 2.5
+    }
+   ],
+   "line": null,
+   "price": 3.7,
+   "model_prob": 0.2704,
+   "edge": 0.0001,
+   "evidence": "Port City to win + Both teams to score: no + Port City under 2.5 goals",
+   "status": "pending",
+   "result": null,
+   "settled_at": null,
+   "profit": null,
+   "note": null,
+   "price_source": "model_fair",
+   "role": "builder",
+   "naive_prob": 0.2573,
+   "leg_detail": [
+    {
+     "label": "Port City to win",
+     "prob": 0.5305,
+     "adds": 1.72
+    },
+    {
+     "label": "Both teams to score: no",
+     "prob": 0.5901,
+     "adds": 0.9
+    },
+    {
+     "label": "Port City under 2.5 goals",
+     "prob": 0.8219,
+     "adds": 0.88
+    }
+   ],
+   "correlation_effect": 5.1,
+   "stat_line": "At least one side failed to score in 5 of Gamba All Blacks's 7 away games.",
+   "line_history": {
+    "field": null,
+    "publication": {
+     "observed_at": "2026-12-24T11:59:25+00:00",
+     "quote": null,
+     "books": 0
+    }
+   }
   }
  ]
 }
