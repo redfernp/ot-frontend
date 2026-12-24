@@ -1,4 +1,7 @@
 ---
+import Battery from "@/components/Battery.astro";
+import { BATTERY_LINE } from "@/lib/battery";
+import { rateMatch } from "@/lib/tipBattery";
 import BaseLayout from "@/layouts/BaseLayout.astro";
 import JsonLd from "@/components/JsonLd.astro";
 import { publicSiteOrigin } from "@/lib/cmsContent";
@@ -14,6 +17,7 @@ const description =
   "Today's football bet builders, with the chance of each combination winning, our price and the results of previous picks.";
 
 const today = latestBuilders();
+const strength = (b: { match_id: number; evidence: string }) => rateMatch(b.match_id, b.evidence, "builder")?.strength;
 const record = builderRecord();
 const settled = settledBuilders(15);
 
@@ -90,13 +94,14 @@ const faq = {
             <div class="ot-builder-foot">
               <span class="ot-price">Our price {b.price.toFixed(2)}</span>
               <span class="ot-prob">{Math.round(b.model_prob * 100)}% chance</span>
+              {strength(b) && <Battery strength={strength(b)!} />}
             </div>
             {b.stat_line && <p class="ot-stat-line">{b.stat_line}</p>}
           </article>
         ))}
       </div>
       <p class="ot-note">
-        Our price comes from the scorelines where every leg wins.
+        {BATTERY_LINE} Our price comes from the scorelines where every leg wins.
         Check the current odds with your bookmaker.
         {" "}<a href="/how-we-pick/#pricing">How we price a match</a>.
       </p>
@@ -180,7 +185,7 @@ const faq = {
   .ot-meta { display: block; font-weight: 400; font-size: .78rem; color: var(--ot-muted); }
   .ot-legs { margin: .5rem 0 .75rem; padding-left: 1.1rem; }
   .ot-legs li { color: var(--ot-green); font-weight: 600; margin-bottom: .2rem; }
-  .ot-builder-foot { display: flex; flex-wrap: wrap; gap: .5rem; align-items: baseline; }
+  .ot-builder-foot { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; }
   .ot-price { background: var(--ot-green); color: #fff; border-radius: 4px; padding: .15rem .5rem; font-weight: 700; }
   .ot-prob { font-size: .85rem; color: var(--ot-muted); }
   .ot-record { display: grid; grid-template-columns: repeat(auto-fit, minmax(8rem, 1fr)); gap: .75rem; }

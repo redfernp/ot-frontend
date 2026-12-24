@@ -4,7 +4,9 @@
 import { parseFragment } from "parse5";
 import type { Snapshot, SnapshotPost, SnapshotSeo } from "./snapshot";
 import { leagueTier } from "./footballTiers";
+import { rateAcca, type Rating } from "./battery";
 import { cmsLinkToPath } from "./cmsContent";
+import { BATTERY_FROM, linkDay, rateLink } from "./tipBattery";
 import { elements, text, attr, hasClass, find, pathOf } from "./bestTips";
 
 type Root = Parameters<typeof elements>[0];
@@ -18,12 +20,12 @@ export type AccaLeg = {
   kickoff: string;
   pick: string;
   odds: number | null;
-  power: number;
+  rating: Rating | null;
   href: string;
   tier: number;
 };
 
-export type Acca = { name: string; legs: AccaLeg[]; odds: number | null; power: number | null };
+export type Acca = { name: string; legs: AccaLeg[]; odds: number | null; rating: Rating | null };
 export type AccaDay = { label: string; accas: Acca[] };
 
 export type AccaPage = {
@@ -49,12 +51,12 @@ function legsOf(card: ReturnType<typeof find>, posts: Map<string, SnapshotPost>)
     const pickEl = find(li, "ot-acca__pick");
     const pick = text([...elements(pickEl)].find(el => el.tagName === "strong"));
     const odds = Number(text(pickEl).match(/@\s*([\d.]+)/)?.[1]);
-    const power = Number(text(find(li, "ot-power__num")));
     const fixture = text(link);
     if (!link || !fixture || !pick) continue;
     // "<small>Sun 17:30, Spain Segunda</small>"
     const comma = small.indexOf(",");
     const post = posts.get(pathOf(attr(link, "href")));
+    const href = post?.redirectTo ?? post?.uri ?? (cmsLinkToPath(attr(link, "href")) ?? "");
     legs.push({
       fixture,
       competition: comma >= 0 ? small.slice(comma + 1).trim() : small,
@@ -62,8 +64,8 @@ function legsOf(card: ReturnType<typeof find>, posts: Map<string, SnapshotPost>)
       kickoff: post?.eventStart ?? "",
       pick,
       odds: odds > 0 ? odds : null,
-      power: Number.isFinite(power) ? power : 0,
-      href: post?.redirectTo ?? post?.uri ?? (cmsLinkToPath(attr(link, "href")) ?? ""),
+      rating: (linkDay(href) ?? "") >= BATTERY_FROM ? rateLink(href, fixture, pick) : null,
+      href,
       tier: post ? leagueTier(post, fixture) : 3,
     });
   }
@@ -82,8 +84,11 @@ function accasOf(root: Root | undefined, posts: Map<string, SnapshotPost>) {
       const legs = legsOf(el, posts);
       const total = text(find(el, "ot-acca__total"));
       const odds = Number(total.match(/odds\s*([\d.]+)/i)?.[1]);
-      const power = Number(total.match(/Power\s*(\d+)/i)?.[1]);
-      if (legs.length) accas.push({ name, legs, odds: odds > 0 ? odds : null, power: Number.isFinite(power) ? power : null });
+      const rating = rateAcca(legs.map(l => l.rating));
+      // From the first battery day we only publish an acca if we priced every leg.
+      const old = legs.every(l => (linkDay(l.href) ?? "") < BATTERY_FROM);
+      if (legs.length && (rating || old)) accas.push({ name, legs, odds: odds > 0 ? odds : null, rating });
+      else if (legs.length) missing.push(name);
       name = "";
     } else if (hasClass(el, "ot-strong__empty") && name) {
       missing.push(name);

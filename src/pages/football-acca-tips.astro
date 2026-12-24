@@ -4,6 +4,8 @@
 // out today, and the last 7 days in expanders. The accas come from the
 // WordPress page the paul365 plugin writes; this route replaces the plain
 // WordPress render of that page.
+import Battery from "@/components/Battery.astro";
+import { chanceText } from "@/lib/battery";
 import BaseLayout from "@/layouts/BaseLayout.astro";
 import HubHero from "@/components/HubHero.astro";
 import OfferBanner from "@/components/OfferBanner.astro";
@@ -53,7 +55,6 @@ const crumbs = [
 ];
 const others = STRONG_TIP_PAGES.filter(p => p.market !== "acca");
 const bookie = featuredBookmaker;
-const powerClass = (p: number) => (p >= 75 ? "is-high" : p >= 55 ? "is-mid" : "is-low");
 const legsText = (n: number) => `${n} ${n === 1 ? "leg" : "legs"}`;
 ---
 
@@ -90,7 +91,7 @@ const legsText = (n: number) => `${n} ${n === 1 ? "leg" : "legs"}`;
                 <div>
                   <h3 id={`ac-${i}`}>{acca.name}</h3>
                   <p class="ac-meta">
-                    {legsText(acca.legs.length)}{acca.power != null && <> · Power {acca.power}/100</>}
+                    {legsText(acca.legs.length)}{acca.rating && <> · {chanceText(acca.rating.chance)} <Battery strength={acca.rating.strength} /></>}
                     {acca.outcome && <span class:list={["ac-outcome", `is-${acca.outcome}`]}>{acca.outcome === "won" ? "Acca won" : "Acca lost"}</span>}
                   </p>
                 </div>
@@ -111,13 +112,10 @@ const legsText = (n: number) => `${n} ${n === 1 ? "leg" : "legs"}`;
                       <a class="ac-fixture" href={leg.href}>{leg.fixture}</a>
                       <span class="ac-league">{leg.competition}</span>
                     </span>
-                    <span class="ac-pick">{leg.pick}</span>
+                    <span class="ac-pick">{leg.pick}{leg.rating && <small>{chanceText(leg.rating.chance)}</small>}</span>
                     <span class="ac-nums">
                       {leg.odds && <span class="ac-odds">{leg.odds.toFixed(2)}</span>}
-                      <span class:list={["ac-power", powerClass(leg.power)]} title={`Power ${leg.power} out of 100`}>
-                        <span class="ac-track"><span class="ac-fill" style={`width:${leg.power}%`}></span></span>
-                        <span class="ac-num">{leg.power}</span>
-                      </span>
+                      {leg.rating && <Battery strength={leg.rating.strength} />}
                     </span>
                   </li>
                 ))}
@@ -145,8 +143,8 @@ const legsText = (n: number) => `${n} ${n === 1 ? "leg" : "legs"}`;
       )}
 
       <p class="ac-legend">
-        <strong>Power</strong> is our rating out of 100 for each leg. It weighs up how likely the leg is
-        to win, the price and how much data sits behind it. Every leg has to win for an acca to pay out.
+        <strong>The fuller the battery, the stronger the leg for its bet type.</strong> An acca's
+        battery is the average of its legs. Every leg has to win for an acca to pay out.
         Odds were correct when we published and can move, so check the price before you bet.
         18+ BeGambleAware.org
       </p>
@@ -264,14 +262,10 @@ const legsText = (n: number) => `${n} ${n === 1 ? "leg" : "legs"}`;
   .ac-fixture:hover { text-decoration: underline; }
   .ac-league { font-size: .8rem; color: var(--ot-muted); }
   .ac-pick { font-weight: 600; color: var(--ot-text); font-size: .92rem; }
+  .ac-pick small { display: block; color: var(--ot-muted); font-size: .8rem; }
+  .ac-meta :global(.ot-battery) { margin-left: .4rem; vertical-align: middle; }
   .ac-nums { display: flex; align-items: center; gap: .75rem; justify-self: end; }
   .ac-odds { font-weight: 700; color: var(--ot-ink); border: 1px solid var(--ot-border); border-radius: 6px; padding: .2rem .45rem; font-size: .9rem; }
-  .ac-power { display: inline-flex; align-items: center; gap: .4rem; }
-  .ac-track { width: 3.5rem; height: .45rem; background: var(--ot-border); border-radius: 99px; overflow: hidden; }
-  .ac-fill { display: block; height: 100%; background: var(--ot-gold); }
-  .ac-power.is-high .ac-fill { background: var(--ot-green); }
-  .ac-power.is-low .ac-fill { background: var(--ot-muted); }
-  .ac-num { font-weight: 700; color: var(--ot-ink); min-width: 1.5rem; font-size: .9rem; }
 
   .ac-cta {
     justify-self: start; background: var(--ot-gold); color: var(--ot-ink); font-weight: 700; text-decoration: none;

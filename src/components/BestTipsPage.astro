@@ -3,6 +3,10 @@
 // Over 1.5 and Correct Score follow). Shows our best 10 for today, filled from
 // tier 1 leagues first so UK and Irish readers see the games they follow, then
 // the last 7 days in expanders, then the page's explainer copy from WordPress.
+import Battery from "@/components/Battery.astro";
+import { BATTERY_LINE, chanceText } from "@/lib/battery";
+import { scoreTips, BATTERY_FROM } from "@/lib/tipBattery";
+import { addDays, londonTodayIso } from "@/lib/footballHub";
 import BaseLayout from "@/layouts/BaseLayout.astro";
 import HubHero from "@/components/HubHero.astro";
 import OfferBanner from "@/components/OfferBanner.astro";
@@ -30,6 +34,17 @@ const { market, uri, eyebrow, crumb, unit, lede, count = 10 } = Astro.props;
 
 const snapshot = await loadSnapshot();
 const data = snapshot ? loadBestTipsPage(snapshot, uri) : null;
+// Correct scores come from our own model; WordPress still holds the older days.
+if (data && market === "cs") {
+  const isoToday = londonTodayIso();
+  const label = (day: string) => new Intl.DateTimeFormat("en-GB", { weekday: "long", day: "numeric", month: "long", year: "numeric", timeZone: "UTC" })
+    .format(new Date(`${day}T12:00:00Z`)).replace(",", "");
+  const recent = [1, 2, 3, 4, 5, 6, 7].map(n => addDays(isoToday, -n)).filter(day => day >= BATTERY_FROM)
+    .map(day => ({ label: label(day), tips: scoreTips(day) })).filter(day => day.tips.length);
+  data.dateLine = `Tips for ${label(isoToday)}.`;
+  data.today = scoreTips(isoToday);
+  data.history = [...recent, ...data.history.filter(day => (dayFromLabel(day.label) ?? "") < BATTERY_FROM)].slice(0, 7);
+}
 const now = Date.now();
 const started = (t: BestTip) => Boolean(t.kickoff) && new Date(t.kickoff).getTime() <= now;
 const best = data ? pickBest(data.today, count) : [];
@@ -59,7 +74,6 @@ const crumbs = [
 ];
 const others = STRONG_TIP_PAGES.filter(p => p.market !== market);
 const bookie = featuredBookmaker;
-const powerClass = (p: number) => (p >= 75 ? "is-high" : p >= 55 ? "is-mid" : "is-low");
 ---
 
 <BaseLayout
@@ -83,7 +97,7 @@ const powerClass = (p: number) => (p >= 75 ? "is-high" : p >= 55 ? "is-mid" : "i
 
     <section class="bt-today" aria-labelledby="bt-today-h">
       <header class="bt-head">
-        <h2 id="bt-today-h">Our {today.length || count} best {unit} for {dayLabel}</h2>
+        <h2 id="bt-today-h">{today.length === 1 ? `Our best ${unit.replace(/s$/, "")}` : `Our ${today.length || count} best ${unit}`} for {dayLabel}</h2>
         {updated && <p class="bt-updated">Updated {updated}</p>}
       </header>
 
@@ -103,14 +117,12 @@ const powerClass = (p: number) => (p >= 75 ? "is-high" : p >= 55 ? "is-mid" : "i
               </div>
               <div class="bt-pick">
                 <strong>{t.tip}</strong>
+                {t.rating && <span class="bt-chance">{chanceText(t.rating.chance)}</span>}
                 {t.statsBacked && <span class="bt-badge">Stats-backed</span>}
               </div>
               <div class="bt-nums">
                 {t.odds && <span class="bt-odds" title="Odds">{t.odds.toFixed(2)}</span>}
-                <span class:list={["bt-power", powerClass(t.power)]} title={`Power ${t.power} out of 100`}>
-                  <span class="bt-track"><span class="bt-fill" style={`width:${t.power}%`}></span></span>
-                  <span class="bt-num">{t.power}</span>
-                </span>
+                {t.rating && <Battery strength={t.rating.strength} />}
               </div>
               <a class="bt-cta" href={`/go/${bookie.slug}/`} rel="nofollow sponsored"
                 data-affiliate-location={`${market}_tip_row`}>Bet with {bookie.brand}</a>
@@ -122,10 +134,10 @@ const powerClass = (p: number) => (p >= 75 ? "is-high" : p >= 55 ? "is-mid" : "i
       )}
 
       <p class="bt-legend">
-        <strong>Power</strong> is our rating out of 100. It weighs up how likely the tip is to win,
-        the price and how much data sits behind it. <strong>Stats-backed</strong> tips have the
-        strongest data. Odds were correct when we published and can move, so check the price before
-        you bet. 18+ BeGambleAware.org
+        <strong>{BATTERY_LINE}</strong> Five bars means our chance is in the top 20% of all the games
+        we have rated for this bet. {market === "cs"
+          ? "Exact scores are hard to get right, so even a full battery loses more often than it wins."
+          : <><strong>Stats-backed</strong> tips have the strongest data. Odds were correct when we published and can move, so check the price before you bet.</>} 18+ BeGambleAware.org
       </p>
     </section>
 
@@ -141,7 +153,7 @@ const powerClass = (p: number) => (p >= 75 ? "is-high" : p >= 55 ? "is-mid" : "i
               </span>
             </summary>
             <ol class="bt-past">
-              <li class="bt-past-head" aria-hidden="true"><span>Kick-off</span><span>Match</span><span>Odds</span><span>Power</span><span>Result</span></li>
+              <li class="bt-past-head" aria-hidden="true"><span>Kick-off</span><span>Match</span><span>{market === "cs" ? "Score tip" : "Odds"}</span><span>Result</span></li>
               {day.tips.map((t) => (
                 <li>
                   <span class="bt-ko">{kickoffText(t)}</span>
@@ -149,8 +161,7 @@ const powerClass = (p: number) => (p >= 75 ? "is-high" : p >= 55 ? "is-mid" : "i
                     <a class="bt-fixture" href={t.href}>{t.fixture}</a>
                     <span class="bt-league">{t.competition}</span>
                   </span>
-                  <span class="bt-odds-sm">{t.odds ? t.odds.toFixed(2) : ""}</span>
-                  <span class="bt-num-sm">{t.power}</span>
+                  <span class="bt-odds-sm">{market === "cs" ? t.tip : t.odds ? t.odds.toFixed(2) : ""}</span>
                   <span class:list={["bt-result-sm", t.result && `is-${t.result.outcome}`]}>{t.result ? resultText(t.result) : ""}</span>
                 </li>
               ))}
@@ -225,15 +236,10 @@ const powerClass = (p: number) => (p >= 75 ? "is-high" : p >= 55 ? "is-mid" : "i
   .bt-league { font-size: .8rem; color: var(--ot-muted); }
   .bt-pick { display: grid; gap: .15rem; min-width: 0; }
   .bt-pick strong { color: var(--ot-text); font-size: .95rem; }
+  .bt-chance { font-size: .9rem; font-weight: 600; color: var(--ot-text); }
   .bt-badge { font-size: .72rem; font-weight: 700; color: var(--ot-green); }
   .bt-nums { display: flex; align-items: center; gap: .9rem; }
   .bt-odds { background: var(--ot-ink); color: #fff; font-weight: 700; border-radius: 6px; padding: .3rem .55rem; font-size: .95rem; }
-  .bt-power { display: inline-flex; align-items: center; gap: .45rem; }
-  .bt-track { width: 4.5rem; height: .45rem; background: var(--ot-border); border-radius: 99px; overflow: hidden; }
-  .bt-fill { display: block; height: 100%; background: var(--ot-gold); }
-  .bt-power.is-high .bt-fill { background: var(--ot-green); }
-  .bt-power.is-low .bt-fill { background: var(--ot-muted); }
-  .bt-num { font-weight: 700; color: var(--ot-ink); min-width: 1.6rem; }
   .bt-cta {
     background: var(--ot-gold); color: var(--ot-ink); font-weight: 700; text-decoration: none;
     border-radius: 999px; padding: .6rem 1rem; white-space: nowrap; font-size: .9rem; min-height: 44px;
@@ -253,13 +259,12 @@ const powerClass = (p: number) => (p >= 75 ? "is-high" : p >= 55 ? "is-mid" : "i
   .bt-day-count { font-weight: 500; color: var(--ot-muted); font-size: .9rem; }
   .bt-past { list-style: none; margin: 0; padding: 0 1rem .75rem; }
   .bt-past li {
-    display: grid; grid-template-columns: 5.5rem minmax(0, 1fr) 3.5rem 2.5rem 5.5rem; gap: .5rem .9rem; align-items: center;
+    display: grid; grid-template-columns: 5.5rem minmax(0, 1fr) 5rem 5.5rem; gap: .5rem .9rem; align-items: center;
     padding: .55rem 0; border-top: 1px solid var(--ot-border); font-size: .92rem;
   }
   .bt-past .bt-past-head { border-top: 0; padding-bottom: .25rem; font-size: .75rem; text-transform: uppercase; letter-spacing: .04em; color: var(--ot-muted); font-weight: 700; }
   .bt-past-head span:nth-child(n+3) { text-align: right; }
-  .bt-odds-sm, .bt-num-sm { text-align: right; font-weight: 600; }
-  .bt-num-sm { color: var(--ot-muted); }
+  .bt-odds-sm { text-align: right; font-weight: 600; }
   .bt-result-sm { text-align: right; font-weight: 700; font-size: .85rem; white-space: nowrap; }
   .bt-result { font-size: .72rem; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; white-space: nowrap; }
   .bt-result.is-won, .bt-result-sm.is-won { color: var(--ot-green); }
@@ -288,11 +293,9 @@ const powerClass = (p: number) => (p >= 75 ? "is-high" : p >= 55 ? "is-mid" : "i
     .bt-pick { grid-area: pick; display: flex; flex-wrap: wrap; gap: .5rem; align-items: baseline; }
     .bt-nums { grid-area: nums; justify-self: end; }
     .bt-cta { grid-area: cta; justify-content: center; margin-top: .35rem; }
-    .bt-track { width: 3.2rem; }
   }
   @media (max-width: 520px) {
     .bt-past li { grid-template-columns: 3.4rem minmax(0, 1fr) 2.6rem 4.4rem; font-size: .88rem; }
-    .bt-past li > :nth-child(4) { display: none; }
     .bt-result-sm { font-size: .8rem; }
     .bt-past .bt-ko { font-size: .82rem; white-space: normal; }
     .bt-copy { padding: 1rem; }

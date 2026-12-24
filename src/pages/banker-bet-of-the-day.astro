@@ -7,6 +7,9 @@
 // The record block is the point of the page. It is also the reason the copy must
 // never claim an edge: the engine settles every one of these publicly, so a
 // claim we cannot support gets disproved in public within weeks.
+import Battery from "@/components/Battery.astro";
+import { BATTERY_LINE } from "@/lib/battery";
+import { rateMatch } from "@/lib/tipBattery";
 import BaseLayout from "@/layouts/BaseLayout.astro";
 import JsonLd from "@/components/JsonLd.astro";
 import { publicSiteOrigin } from "@/lib/cmsContent";
@@ -22,6 +25,7 @@ const description =
   "Today's football bankers, the reasons behind each pick and the results of previous selections, including wins and losses.";
 
 const today = latestBankers();
+const strength = (t: { match_id: number; evidence: string }) => rateMatch(t.match_id, t.evidence)?.strength;
 const record = bankerRecord();
 const settled = settledBankers(20);
 
@@ -92,6 +96,7 @@ const faq = {
               <p class="ot-nums">
                 <span class="ot-price">{t.price.toFixed(2)}</span>
                 <span class="ot-prob">{Math.round(t.model_prob * 100)}% chance</span>
+                {strength(t) && <Battery strength={strength(t)!} />}
               </p>
               {t.stat_line && <p class="ot-stat-line">{t.stat_line}</p>}
             </div>
@@ -99,7 +104,7 @@ const faq = {
         ))}
       </ol>
       <p class="ot-note">
-        Prices are the latest we have from our data feed and will move. Always
+        {BATTERY_LINE} Prices are the latest we have from our data feed and will move. Always
         check the price before you bet.
       </p>
     </section>
@@ -184,7 +189,7 @@ const faq = {
   .ot-fixture { margin: 0 0 .25rem; font-weight: 700; }
   .ot-meta { display: block; font-weight: 400; font-size: .8rem; color: var(--ot-muted); }
   .ot-pick { margin: .25rem 0; color: var(--ot-green); font-weight: 700; font-size: 1.05rem; }
-  .ot-nums { margin: 0; display: flex; gap: .75rem; align-items: baseline; }
+  .ot-nums { margin: 0; display: flex; gap: .75rem; align-items: center; }
   .ot-price { background: var(--ot-green); color: #fff; border-radius: 4px; padding: .15rem .5rem; font-weight: 700; }
   .ot-prob { font-size: .85rem; color: var(--ot-muted); }
   .ot-record { display: grid; grid-template-columns: repeat(auto-fit, minmax(8rem, 1fr)); gap: .75rem; }

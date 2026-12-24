@@ -1,0 +1,27 @@
+---
+// Five-bar battery: how strong a tip is for its bet type (see lib/battery.ts).
+import { bars } from "@/lib/battery";
+type Props = { strength: number };
+const full = bars(Astro.props.strength);
+---
+
+<span class:list={["ot-battery", full >= 4 ? "is-high" : full === 3 ? "is-mid" : "is-low"]} role="img"
+  aria-label={`Tip strength: ${full} out of 5 bars`} title={`Tip strength: ${full} out of 5 bars`}>
+  {[1, 2, 3, 4, 5].map(n => <i class:list={[n <= full && "is-on"]}></i>)}
+</span>
+
+<style>
+  .ot-battery {
+    --cell: var(--ot-gold);
+    border: 2px solid var(--ot-muted); border-radius: 5px; box-sizing: border-box;
+    display: inline-flex; flex: none; gap: 2px; height: 1.25rem; margin-right: 5px; padding: 2px; position: relative; width: 3.4rem;
+  }
+  .ot-battery::after {
+    background: var(--ot-muted); border-radius: 0 2px 2px 0; content: ""; height: 45%;
+    position: absolute; right: -5px; top: 27.5%; width: 3px;
+  }
+  .ot-battery i { background: transparent; border-radius: 1.5px; flex: 1; }
+  .ot-battery.is-high { --cell: var(--ot-green); }
+  .ot-battery.is-low { --cell: var(--ot-muted); }
+  .ot-battery i.is-on { background: var(--cell); }
+</style>

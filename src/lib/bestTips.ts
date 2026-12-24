@@ -5,7 +5,9 @@
 import { parseFragment, type DefaultTreeAdapterMap } from "parse5";
 import type { Snapshot, SnapshotPost, SnapshotSeo } from "./snapshot";
 import { leagueTier } from "./footballTiers";
+import type { Rating } from "./battery";
 import { cmsLinkToPath } from "./cmsContent";
+import { BATTERY_FROM, linkDay, rateLink } from "./tipBattery";
 
 type Node = DefaultTreeAdapterMap["node"];
 type Element = DefaultTreeAdapterMap["element"];
@@ -16,7 +18,10 @@ export type BestTip = {
   tip: string;
   statsBacked: boolean;
   odds: number | null;
-  power: number;
+  /** Null on tips from before the battery. */
+  rating: Rating | null;
+  /** Best first within a tier: our strength, or the published order on older tips. */
+  order: number;
   href: string;
   /** ISO kick-off from the tip post; empty when the post is not in the snapshot. */
   kickoff: string;
@@ -72,14 +77,20 @@ function rowsOf(root: Node | undefined, posts: Map<string, SnapshotPost>): BestT
     const fixture = text(link);
     if (!link || !fixture || !text(pick) || !Number.isFinite(power)) continue;
     const post = posts.get(pathOf(attr(link, "href")));
+    const href = post?.redirectTo ?? post?.uri ?? (cmsLinkToPath(attr(link, "href")) ?? "");
+    const rated = (linkDay(href) ?? "") >= BATTERY_FROM;
+    const rating = rated ? rateLink(href, fixture, text(pick)) : null;
+    // We only publish a tip we have priced ourselves.
+    if (rated && !rating) continue;
     out.push({
       fixture,
       competition: text(small),
       tip: text(pick),
       statsBacked: /stats/i.test(text([...elements(pickCell)].find(el => el.tagName === "small"))),
       odds: odds > 0 ? odds : null,
-      power,
-      href: post?.redirectTo ?? post?.uri ?? (cmsLinkToPath(attr(link, "href")) ?? ""),
+      rating,
+      order: rating?.strength ?? power,
+      href,
       kickoff: post?.eventStart ?? "",
       koLabel: text(find(row, "ot-strong__ko")),
       tier: post ? leagueTier(post, fixture) : 3,
@@ -88,11 +99,11 @@ function rowsOf(root: Node | undefined, posts: Map<string, SnapshotPost>): BestT
   return out;
 }
 
-/** Best first: tier 1 before tier 2 before tier 3, then higher Power. */
+/** Best first: tier 1 before tier 2 before tier 3, then the stronger tip. */
 export function pickBest(tips: BestTip[], count = 10): BestTip[] {
   return tips
     .map((tip, i) => ({ tip, i }))
-    .sort((a, b) => a.tip.tier - b.tip.tier || b.tip.power - a.tip.power || a.i - b.i)
+    .sort((a, b) => a.tip.tier - b.tip.tier || b.tip.order - a.tip.order || a.i - b.i)
     .slice(0, count)
     .map(({ tip }) => tip);
 }

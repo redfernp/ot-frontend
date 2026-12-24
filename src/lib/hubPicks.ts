@@ -1,5 +1,6 @@
 import { resultAcca } from "./coreBets.ts";
 import { parseFragment, type DefaultTreeAdapterMap } from "parse5";
+import type { Rating } from "./battery";
 import type { Snapshot } from "./snapshot";
 import type { StrongTip, StrongTipsFile } from "./strongTips";
 import { leagueTier, topPick } from "./footballTiers.ts";
@@ -34,6 +35,7 @@ function path(url?: string | null) {
 }
 
 type PickRow = Pick<StrongTip, "fixture" | "tip" | "odds" | "power" | "tipUrl">;
+type Rated = PickRow & { rating: Rating | null };
 
 // The JSON feed stops at five. The same plugin publishes a longer ranked
 // table in the snapshot. Never include its archived results or unlinked rows.
@@ -53,7 +55,9 @@ function* tablePicks(html: string): Generator<PickRow> {
   }
 }
 
-export function hubPicks(data: StrongTipsFile, snapshot: Snapshot, dateKey: (date: Date) => string) {
+export function hubPicks(data: StrongTipsFile, snapshot: Snapshot, dateKey: (date: Date) => string,
+  // Rates a tip from its link. A tip it cannot rate is left out.
+  rate?: (tip: PickRow) => Rating | null) {
   // Only resolve posts linked from the current markets and accas. A snapshot
   // can contain thousands of past kickoffs.
   const posts = snapshot.posts;
@@ -64,16 +68,19 @@ export function hubPicks(data: StrongTipsFile, snapshot: Snapshot, dateKey: (dat
   }
   const byId = new Map(posts.map(post => [post.databaseId, post]));
   const byPath = new Map(posts.map(post => [path(post.uri), post]));
-  const markets = new Map<string, PickRow>();
+  const markets = new Map<string, Rated>();
   for (const [key, market] of Object.entries(data.markets)) {
     const html = snapshot.pages.find(page => page.uri === market.page)?.content;
-    const candidates = new Map<string, PickRow & { tier: number }>();
+    const candidates = new Map<string, Rated & { tier: number }>();
     for (const pick of [...market.tips, ...tablePicks(html ?? "")]) {
       const post = byPath.get(path(pick.tipUrl));
       if (!post || candidates.has(post.uri) || !today(post)) continue;
-      candidates.set(post.uri, { ...pick, tipUrl: post.redirectTo ?? post.uri, tier: leagueTier(post, pick.fixture) });
+      const linked = { ...pick, tipUrl: post.redirectTo ?? post.uri };
+      const rating = rate?.(linked) ?? null;
+      if (rate && !rating) continue;
+      candidates.set(post.uri, { ...linked, rating, tier: leagueTier(post, pick.fixture) });
     }
-    const best = topPick([...candidates.values()], row => row.tier, row => row.power);
+    const best = topPick([...candidates.values()], row => row.tier, row => row.rating?.strength ?? row.power);
     if (best) markets.set(key, best);
   }
 
