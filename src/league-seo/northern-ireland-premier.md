@@ -2,77 +2,86 @@
 league: NIFL Premiership
 category: 1198
 brief: OT/league-seo/briefs/northern-ireland-premier.md
-status: batch 2 draft, 23 December 2026
+status: rewrite after council review and passage audit, 24 December 2026
 ---
 
-Our NIFL Premiership predictions give a pick for every Irish League top-flight match in the next seven days: match result, both teams to score and over/under goals. This season {{btts_pct}} of NIFL Premiership games have seen both teams score, at {{goals_per_game}} goals a game. Open any fixture for our correct score prediction, a bet builder and the stats behind each pick.
+Our NIFL Premiership predictions cover every Irish League top-flight match: match result, both teams to score and over/under goals. Picks go up one to two days before kick-off. Games are averaging {{goals_per_game}} goals this season. OddsTips settles its published tips on [Our Record](/our-record/), win or lose. Open any fixture for our correct score prediction, a bet builder and the stats behind each pick.
 
-## NIFL Premiership predictions this week
+## When do Irish League predictions go up?
 
-Every NIFL Premiership fixture in the next seven days carries a free OddsTips pick. The list opens on match result. The market buttons switch every row to our best bet, both teams to score, over 1.5 goals or over 2.5 goals, and each row then shows that pick, our chance as a percentage and our price.
+Irish League predictions for the NIFL Premiership go up one to two days before kick-off, once bookmakers have priced the games. Most rounds are played on a Saturday, so picks usually appear on Thursday or Friday. The league also plays on some Friday and Tuesday nights.
 
-Irish League predictions for Saturday usually appear on Thursday or Friday, once bookmakers have priced the games. Belfast derbies such as Linfield v Glentoran get the same picks as every other game.
+Linfield v Glentoran, the Belfast derby known as the Big Two, gets the same treatment as every other fixture: a match result pick, a BTTS pick and an over/under goals pick, each with our percentage chance.
 
-## How the NIFL Premiership works in {{season}}
+## How we turn NIFL Premiership odds into predictions
 
-The NIFL Premiership is the top division of football in Northern Ireland, with {{clubs}} clubs. Fans also call it the Irish League or the Irish Premiership. It is played in two stages:
+OddsTips starts with the bookmaker odds for each NIFL Premiership game, strips out the bookmaker margin and blends the result with its own model of goals scored and conceded, where recent games count for more. The answer is a percentage chance for each pick.
 
-1. **Before the split**, every club plays the other 11 three times, for 33 games each and {{matches_total}} matches. The last pre-split round is scheduled for {{season_end}}.
-2. **After the split**, the top six form Section A and the bottom six form Section B. Each club plays the other five in its section once more, for 38 games in total. A club cannot move between sections after the split, whatever its points total.
+That percentage is not a promise. A NIFL Premiership pick we rate at 70% still loses about three times in ten. Some matches get no main bet, our headline pick for the game, because nothing passed our price rules. The full process is in our [betting tips methodology](/betting-tips-methodology/).
+
+## How the NIFL Premiership split works in {{season}}
+
+The NIFL Premiership is the top division of football in Northern Ireland, also called the Irish League or Irish Premiership. Its {{clubs}} clubs play 33 games each, then the table splits in two for the last five rounds.
 
 | NIFL Premiership | {{season}} |
 |---|---|
 | Clubs | {{clubs}} |
 | Games per club | 33 before the split, 38 in total |
 | Pre-split matches played | {{matches_played}} of {{matches_total}} |
-| Pre-split matches left | {{matches_left}} |
 | First round | {{season_start}} |
-| Relegation | Bottom club goes down; 11th place enters the play-off |
+| Last pre-split round | {{season_end}} |
+| Section A | Top six: the title and most European places |
+| Section B | Bottom six: survival, though 7th made the European play-offs in 2025/26 |
+| Relegation | 12th goes down, 11th enters a play-off |
 
-The club finishing 12th is relegated to the NIFL Championship. The club finishing 11th plays a two-legged play-off against a Championship side to keep its place.
+No club can change section after the split, however many points it wins. Carrick Rangers showed what that means in 2025/26. They finished on 53 points, seven more than Dungannon Swifts, yet came 7th while Dungannon stayed 6th.
 
-The champions enter Champions League qualifying. Conference League places are decided by the table, the Irish Cup and end-of-season play-offs: in 2025/26, clubs from 3rd to 7th were in line for one-off play-off matches for the last place. Post-split fixtures are set once the two sections are known, and their tips appear one to two days before each game.
+## Are there more goals after the NIFL Premiership split?
 
-## Goals and BTTS in the NIFL Premiership this season
+Yes, there were in 2025/26. The 198 NIFL Premiership matches before the split averaged 2.84 goals, and the 30 matches after it averaged 3.47.
 
-NIFL Premiership games this season have averaged {{goals_per_game}} goals. Both teams have scored in {{btts_pct}} of matches, {{over25_pct}} have gone over 2.5 goals and {{over15_pct}} have gone over 1.5 goals. Home sides have won {{home_win_pct}} of games, {{draw_pct}} have been drawn and away sides have won {{away_win_pct}}.
+| NIFL Premiership 2025/26 | Matches | Goals per game | Both teams scored |
+|---|---|---|---|
+| Before the split | 198 | 2.84 | 50% |
+| Section A (top six) | 15 | 3.80 | 53% |
+| Section B (bottom six) | 15 | 3.13 | 67% |
 
-These figures cover every completed {{season}} Premiership match in our data, updated four times a day (last update {{as_of}}). Our goals tips use each team's own attack and defence numbers, so a single match can still read "BTTS: No" or "Under 2.5 goals".
+Two results on 25 April 2026, the final day, pushed the Section A figure up: Larne 8-0 Dungannon Swifts and Coleraine 6-2 Glentoran. Thirty games is a small sample, so treat the jump as a pointer rather than a rule.
 
-Goals picks from every league we cover sit on our [BTTS tips](/football-btts-tips/), [over 2.5 goals tips](/football-over-2-5-goals-tips/) and [over 1.5 goals tips](/football-over-1-5-goals-tips/) pages.
+## NIFL Premiership goals and BTTS stats this season
 
-## How we make our NIFL Premiership predictions
+NIFL Premiership matches have averaged {{goals_per_game}} goals in {{season}}, and both teams have scored in {{btts_pct}}. Over 1.5 goals has come in for {{over15_pct}} of games and over 2.5 goals for {{over25_pct}}. Home sides have won {{home_win_pct}}, away sides {{away_win_pct}}, and {{draw_pct}} have been drawn (last update {{as_of}}).
 
-Each NIFL Premiership tip starts with the bookmaker market. OddsTips takes the prices for the game, removes the bookmaker margin and blends what is left with our own model, built from team stats such as expected goals, home and away form and goal timings. Every selection carries our chance as a percentage and our price in decimal odds.
+A season average is only a starting point: OddsTips works out each match from the two teams' own goals, so a pick can still be under 2.5 goals or BTTS: No.
 
-The main bet on a match page comes from match result (double chance included), total goals and both teams to score. A game gets no main bet when nothing passes our price rules. Our [betting tips methodology](/betting-tips-methodology/) sets out the full process, and our [odds and data sources](/odds-data-sources/) page shows where the numbers come from.
+For the same bets across every league, see our [BTTS tips](/football-btts-tips/), [over 2.5 goals tips](/football-over-2-5-goals-tips/) and [over 1.5 goals tips](/football-over-1-5-goals-tips/). Exact scorelines are on our [correct score tips](/football-correct-score-tips/) page, and multi-match bets are on our [acca tips](/football-acca-tips/) page.
 
-## NIFL Premiership correct scores, bet builders and accas
+## Who won the NIFL Premiership in 2025/26?
 
-Every NIFL Premiership match page gives our chance for the likeliest final scores, and our [correct score tips](/football-correct-score-tips/) bring those together across all leagues. Each match page also has a bet builder. It prices linked legs, such as a big home win and over 2.5 goals, together from one grid of possible scores. For picks from several matches in one bet, see our [acca tips](/football-acca-tips/).
+Larne won the 2025/26 NIFL Premiership with 83 points, three ahead of Coleraine and six ahead of Glentoran. Larne had led by four points at the split, and Coleraine climbed from third to second in the last five games.
+
+Glenavon finished bottom and went down after 21 years in the top flight. Limavady United replaced them, and 2026/27 is their first season at this level since 2008.
+
+## How do the Irish League European play-offs work?
+
+The Irish League European play-offs are one-off matches at the end of the season for the last Conference League place. In 2025/26 the clubs that finished 4th to 7th in the NIFL Premiership took part. Dungannon Swifts beat Carrick Rangers 3-1 and Cliftonville 2-1, then lost the final 3-1 to Linfield on 12 May 2026.
+
+The NIFL Premiership champions go into Champions League qualifying instead.
 
 ## More Northern Irish football tips
 
-Our [Northern Irish football betting tips](/football/northern-ireland/) page gathers the competitions in Northern Ireland. One tier down from the NIFL Premiership, see our [Northern Irish Championship predictions](/football/northern-ireland/northern-ireland-championship/). Across the border, our [League of Ireland Premier Division predictions](/football/ireland/league-of-ireland-premier-division/) run from February to the autumn, and our [Scottish Premiership predictions](/football/scotland/scotland-premiership/) follow another 12-club league with a split after 33 games. For every league and bet type in one place, go to our [football betting tips](/football/) hub.
+Our [Northern Irish football betting tips](/football/northern-ireland/) page gathers the competitions in Northern Ireland, including our [Northern Irish Championship predictions](/football/northern-ireland/northern-ireland-championship/) one tier down. Our [League of Ireland Premier Division predictions](/football/ireland/league-of-ireland-premier-division/) run from February to the autumn, so they fill the Irish League's summer break. Our [Scottish Premiership predictions](/football/scotland/scotland-premiership/) follow another 12-club league that splits after 33 games. Every other league is on our [football betting tips](/football/) hub.
 
 ## NIFL Premiership predictions FAQs
 
-### How does the NIFL Premiership split work?
-
-After 33 games each, the NIFL Premiership table splits into a top six (Section A) and a bottom six (Section B). Each club then plays the other five in its section once more, so every club plays 38 games.
-
 ### How many NIFL Premiership games are left before the split?
 
-{{matches_left}} of the {{matches_total}} pre-split matches are still to be played in {{season}}. The last pre-split round is scheduled for {{season_end}}.
+{{matches_left}} of the {{matches_total}} pre-split NIFL Premiership matches are still to be played in {{season}}. The last pre-split round is scheduled for {{season_end}}.
 
 ### Who gets relegated from the NIFL Premiership?
 
-The bottom club is relegated automatically. The 11th-placed club plays a two-legged play-off against a side from the NIFL Championship.
+The club that finishes 12th in the NIFL Premiership is relegated automatically. The club in 11th plays a two-legged play-off against a side from the NIFL Championship to keep its place.
 
-### Are OddsTips Irish League tips free?
+### Are your Irish League tips free?
 
-Yes. Every NIFL Premiership pick, stat and bet builder price on OddsTips is free to view.
-
-### Do your NIFL Premiership tips always win?
-
-No. A pick we rate at 70% will still lose about three times in ten. Keep stakes to money you can afford to lose, and use our [safer gambling guide](/safer-gambling/) if betting stops being fun.
+Yes. Every NIFL Premiership pick, stat and bet builder price on OddsTips is free. Keep stakes to money you can afford to lose, and use our [safer gambling guide](/safer-gambling/) if betting stops being fun.

@@ -2,79 +2,75 @@
 league: Scottish League One
 category: 1145
 brief: OT/league-seo/briefs/scotland-league-one.md
-status: batch 2 draft, 23 December 2026
+status: rewrite after council review and passage audit, 24 December 2026
 ---
 
-Our Scottish League One predictions give a pick for every third-tier match in Scotland over the next seven days: match result, both teams to score and over/under goals. Scottish League One games are averaging {{goals_per_game}} goals this season, and {{over25_pct}} have gone over 2.5. Open any fixture for our correct score prediction, a bet builder and the stats behind each pick.
+Our Scottish League One predictions cover every third-tier match in Scotland: match result, both teams to score and over/under goals. Picks go up one to two days before kick-off. Games are averaging {{goals_per_game}} goals this season. OddsTips settles its published tips on [Our Record](/our-record/), win or lose. Open any fixture for our correct score prediction, a bet builder and the stats behind each pick.
 
-## Scottish League One predictions this week
+## Scottish League One predictions and fixtures this weekend
 
-Every Scottish League One fixture in the next seven days gets a free OddsTips pick. The list opens on match result. The market buttons switch every row to our best bet, both teams to score, over 1.5 goals or over 2.5 goals, and each row then shows that pick, our chance as a percentage and our price.
+Scottish League One predictions appear one to two days before kick-off, once bookmakers have priced the round. More than nine in ten matches are played on a Saturday, and a full round is only five games, so the whole weekend fits on one short list. Each fixture gets a match result pick, a BTTS pick and an over/under goals pick, each with our percentage chance.
 
-A full League One round is only five matches. Fixtures appear one to two days before kick-off, once bookmakers have priced them.
+## How we turn Scottish League One odds into predictions
+
+OddsTips takes the bookmaker odds for each Scottish League One game, removes the bookmaker margin, then blends in its own rating of the two teams. That rating uses goals scored and conceded rather than league points, and recent games count for more.
+
+Points can mislead in Scottish League One. Hamilton Academical won 16 of their 36 games in 2025/26 and scored more than they let in, yet finished 9th because of a 21-point deduction.
+
+Every percentage is a chance, not a promise. A pick we rate at 70% still loses about three times in ten, and some matches get no main bet, our headline pick for the game, because nothing passed our price rules. The full process is in our [betting tips methodology](/betting-tips-methodology/).
 
 ## Scottish League One {{season}} at a glance
 
-Scottish League One is the third tier of Scottish football, with {{clubs}} clubs. Each club meets the other nine four times, twice at home and twice away, which makes 36 games per club and {{matches_total}} matches in total.
+Scottish League One is the third tier of Scottish football. Its {{clubs}} clubs meet four times each, twice at home and twice away, for 36 games per club.
 
 | Scottish League One | {{season}} |
 |---|---|
 | Clubs | {{clubs}} |
-| Games per club | 36 |
-| Matches in the season | {{matches_total}} |
-| Matches played so far | {{matches_played}} |
-| Matches left | {{matches_left}} |
+| Matches played | {{matches_played}} of {{matches_total}} |
 | First round | {{season_start}} |
 | Last scheduled league match | {{season_end}} |
-| Promoted | Champions, to the Scottish Championship |
-| Promotion play-offs | 2nd to 4th |
-| Relegation play-off | 9th |
-| Relegated | 10th, to Scottish League Two |
+| 1st | Promoted to the Scottish Championship |
+| 2nd to 4th | Promotion play-offs |
+| 5th to 8th | Stay in Scottish League One |
+| 9th | Relegation play-off |
+| 10th | Relegated to Scottish League Two |
 
-Only one club is promoted from Scottish League One automatically: the champions, who go up to the Scottish Championship. Second, third and fourth enter the promotion play-offs with the club that finishes ninth in the Championship. Tenth place goes straight down to Scottish League Two, and ninth has to win a play-off to stay up.
+Six of the ten places lead to promotion, relegation or a play-off. Three clubs joined for 2026/27: Ross County and Airdrieonians came down from the Championship, and East Kilbride came up from League Two.
 
-Fifth to eighth are the only places with neither promotion nor relegation at stake.
+## Highest-scoring Scottish League One wins of 2026/27
 
-## Goals and BTTS in Scottish League One this season
+Ross County had the two highest-scoring Scottish League One wins of 2026/27 before Christmas, both against Queen of the South: 8-0 on 15 September 2026 and 7-1 away on 17 October 2026.
 
-Scottish League One games this season have averaged {{goals_per_game}} goals. Both teams have scored in {{btts_pct}} of matches, {{over25_pct}} have gone over 2.5 goals and {{over15_pct}} have gone over 1.5 goals. Home sides have won {{home_win_pct}} of games, {{draw_pct}} have been drawn and away sides have won {{away_win_pct}}.
+Scottish League One clubs meet four times a season. The head to head section on each match page shows the earlier scores before the next meeting.
 
-These figures cover every completed {{season}} League One match in our data, updated four times a day (last update {{as_of}}). OddsTips works out each game from the two teams' own attack and defence numbers, so a row can read "Under 2.5 goals" or "BTTS: No" whatever the league average says.
+## Scottish League One goals and BTTS stats
 
-Goals picks from every league we cover sit on our [BTTS tips](/football-btts-tips/), [over 2.5 goals tips](/football-over-2-5-goals-tips/) and [over 1.5 goals tips](/football-over-1-5-goals-tips/) pages.
+Scottish League One matches have averaged {{goals_per_game}} goals in {{season}}, and both teams have scored in {{btts_pct}}. Over 1.5 goals has come in for {{over15_pct}} of games and over 2.5 goals for {{over25_pct}}. Home sides have won {{home_win_pct}}, away sides {{away_win_pct}}, and {{draw_pct}} have been drawn (last update {{as_of}}).
 
-## How we make our Scottish League One predictions
+League averages do not decide a single match. Our pick for each Scottish League One game comes from what those two teams score and concede, so it can go against the figures here.
 
-Each Scottish League One tip starts with the bookmaker market. OddsTips takes the prices for the game, removes the bookmaker margin and blends what is left with our own model, built from team stats such as expected goals, home and away form and goal timings. Every selection carries our chance as a percentage and our price in decimal odds.
+For the same bets across every league, see our [BTTS tips](/football-btts-tips/), [over 2.5 goals tips](/football-over-2-5-goals-tips/) and [over 1.5 goals tips](/football-over-1-5-goals-tips/). Exact scorelines are on our [correct score tips](/football-correct-score-tips/) page, and multi-match bets are on our [acca tips](/football-acca-tips/) page.
 
-The main bet on a League One match page comes from match result (double chance included), total goals and both teams to score. A game gets no main bet when nothing passes our price rules. Our [betting tips methodology](/betting-tips-methodology/) sets out the process, and our [odds and data sources](/odds-data-sources/) page shows where the numbers come from.
+## Scottish League One play-offs: dates and how they work
 
-## Scottish League One correct scores, bet builders and accas
+Second place in Scottish League One plays third, and fourth plays the club that finished 9th in the Scottish Championship. The two winners meet in the final for one Championship place. Every tie has two legs, with extra time and penalties when the scores are level on aggregate. The 2027 play-offs start on Tuesday 4 May, three days after the last league round.
 
-Every Scottish League One match page gives our chance for the likeliest final scores, and our [correct score tips](/football-correct-score-tips/) bring those together across all leagues. Each match page also has a bet builder that prices your legs from one grid of possible scores. Linked legs, such as an away win and both teams to score, are priced together. Clubs meet four times a season, which gives the head to head section on each match page recent games to work with. For picks from several matches in one bet, see our [acca tips](/football-acca-tips/).
+Stenhousemuir went up through the play-offs in 2025/26. They missed the title by two points, 67 to Inverness Caledonian Thistle's 69, then beat Alloa Athletic 3-2 on aggregate in the final on 16 May 2026. Inverness won the league despite a five-point deduction.
 
 ## More Scottish football tips
 
-Our [Scottish football betting tips](/football/scotland/) page gathers every Scottish competition we cover. One tier up, our [Scottish Championship predictions](/football/scotland/scotland-championship/) work the same way, and one tier down, our [Scottish League Two predictions](/football/scotland/scotland-league-two/) cover the fourth tier. For the knockouts, see our [Scottish Cup predictions](/football/scotland/scotland-fa-cup/), which League One clubs enter in the third round, and our [Scottish League Cup predictions](/football/scotland/scotland-league-cup/). For every league and bet type in one place, go to our [football betting tips](/football/) hub.
+Our [Scottish football betting tips](/football/scotland/) page gathers every Scottish competition we cover. One tier up are our [Scottish Championship predictions](/football/scotland/scotland-championship/), and one tier down are our [Scottish League Two predictions](/football/scotland/scotland-league-two/). League One clubs also play in the competitions covered by our [Scottish Cup predictions](/football/scotland/scotland-fa-cup/) and our [Scottish League Cup predictions](/football/scotland/scotland-league-cup/). Every other league is on our [football betting tips](/football/) hub.
 
 ## Scottish League One predictions FAQs
 
-### How many games are in a Scottish League One season?
+### How many Scottish League One games are left this season?
 
-A Scottish League One season has {{matches_total}} league matches. Each of the {{clubs}} clubs plays 36 games, four against every other club. {{matches_played}} have been played so far in {{season}}, leaving {{matches_left}}.
-
-### How do the Scottish League One play-offs work?
-
-Second plays third in Scottish League One, and fourth plays the club that finished ninth in the Scottish Championship. The two winners meet in the final for a Championship place. Every tie has two legs, with extra time and penalties when the scores are level on aggregate.
+{{matches_left}} of the {{matches_total}} Scottish League One matches are still to be played in {{season}}. The last league match is scheduled for {{season_end}}, and the play-offs follow.
 
 ### Who gets relegated from Scottish League One?
 
-The bottom club, tenth, is relegated to Scottish League Two automatically. Ninth place enters a separate play-off with the clubs that finished second, third and fourth in League Two, and only the winner plays in League One the next season.
+The club that finishes 10th in Scottish League One is relegated to Scottish League Two. Ninth place enters a play-off with the clubs that finished 2nd, 3rd and 4th in League Two, and only the winner plays in League One the next season.
 
-### When does the Scottish League One season end?
+### Are your Scottish League One tips free?
 
-The last scheduled Scottish League One match is on {{season_end}}. The play-offs follow once the league rounds are complete.
-
-### Do your Scottish League One tips always win?
-
-No. A pick we rate at 70% will still lose about three times in ten. Keep stakes to money you can afford to lose, and use our [safer gambling guide](/safer-gambling/) if betting stops being fun.
+Yes. Every Scottish League One pick, stat and bet builder price on OddsTips is free. Keep stakes to money you can afford to lose, and use our [safer gambling guide](/safer-gambling/) if betting stops being fun.
