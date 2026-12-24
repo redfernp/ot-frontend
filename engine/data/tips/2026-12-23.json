@@ -714,11 +714,11 @@
    "model_prob": 0.5623,
    "edge": -0.055,
    "evidence": "Ayr United to win",
-   "status": "pending",
-   "result": null,
-   "settled_at": null,
-   "profit": null,
-   "note": null,
+   "status": "settled",
+   "result": "won",
+   "settled_at": "2026-12-24T02:41:26+00:00",
+   "profit": 0.62,
+   "note": "FT 1-0",
    "role": "main",
    "stat_line": "Greenock Morton lost in 5 of their 9 away games.",
    "line_history": {
@@ -729,7 +729,15 @@
      "books": 13,
      "fair_price": 1.77839779094255
     },
-    "model_before_anchor": 0.5231453947130293
+    "model_before_anchor": 0.5231453947130293,
+    "settlement": {
+     "observed_at": "2026-12-24T02:41:27+00:00",
+     "quote": 1.6,
+     "books": 15,
+     "fair_price": 1.8270317311554425
+    },
+    "quote_clv_pct": 1.25,
+    "fair_price_clv_pct": -2.66191
    }
   },
   {
@@ -766,11 +774,11 @@
    "model_prob": 0.2692,
    "edge": -0.0003,
    "evidence": "Ayr United to win + Both teams to score: no + Under 3.5 goals",
-   "status": "pending",
-   "result": null,
-   "settled_at": null,
+   "status": "settled",
+   "result": "won",
+   "settled_at": "2026-12-24T02:41:26+00:00",
    "profit": null,
-   "note": null,
+   "note": "FT 1-0",
    "price_source": "model_fair",
    "role": "builder",
    "naive_prob": 0.1872,
@@ -814,6 +822,26 @@
        0.5224080267558529
       ]
      }
+    },
+    "settlement": {
+     "observed_at": "2026-12-24T02:41:27+00:00",
+     "quote": null,
+     "books": 0,
+     "FT Result": {
+      "books": 15,
+      "probabilities": [
+       0.5473358688563033,
+       0.25576538351616945,
+       0.19689874762752727
+      ]
+     },
+     "Goals Over/Under": {
+      "books": 5,
+      "probabilities": [
+       0.4938992042440318,
+       0.5061007957559682
+      ]
+     }
     }
    }
   },
@@ -835,11 +863,11 @@
    "model_prob": 0.5404,
    "edge": -0.0548,
    "evidence": "Inverness CT to win",
-   "status": "pending",
-   "result": null,
-   "settled_at": null,
-   "profit": null,
-   "note": null,
+   "status": "settled",
+   "result": "won",
+   "settled_at": "2026-12-24T02:41:26+00:00",
+   "profit": 0.68,
+   "note": "FT 0-1",
    "role": "main",
    "stat_line": null,
    "line_history": {
@@ -850,7 +878,15 @@
      "books": 13,
      "fair_price": 1.8506206979038056
     },
-    "model_before_anchor": 0.4030639183659818
+    "model_before_anchor": 0.4030639183659818,
+    "settlement": {
+     "observed_at": "2026-12-24T02:41:27+00:00",
+     "quote": 1.7,
+     "books": 15,
+     "fair_price": 2.0181568516730226
+    },
+    "quote_clv_pct": -1.176471,
+    "fair_price_clv_pct": -8.301444
    }
   },
   {
@@ -887,11 +923,11 @@
    "model_prob": 0.3817,
    "edge": 0.0,
    "evidence": "Inverness CT to win + Over 1.5 goals + Arbroath under 1.5 goals",
-   "status": "pending",
-   "result": null,
-   "settled_at": null,
+   "status": "settled",
+   "result": "lost",
+   "settled_at": "2026-12-24T02:41:26+00:00",
    "profit": null,
-   "note": null,
+   "note": "FT 0-1",
    "price_source": "model_fair",
    "role": "builder",
    "naive_prob": 0.3034,
@@ -933,6 +969,26 @@
       "probabilities": [
        0.47459893048128343,
        0.5254010695187166
+      ]
+     }
+    },
+    "settlement": {
+     "observed_at": "2026-12-24T02:41:27+00:00",
+     "quote": null,
+     "books": 0,
+     "FT Result": {
+      "books": 15,
+      "probabilities": [
+       0.23889947010419665,
+       0.2655989046524461,
+       0.49550162524335734
+      ]
+     },
+     "Goals Over/Under": {
+      "books": 5,
+      "probabilities": [
+       0.4780074191838898,
+       0.5219925808161102
       ]
      }
     }
@@ -1105,11 +1161,11 @@
    "model_prob": 0.5274,
    "edge": -0.0976,
    "evidence": "Both teams to score: no",
-   "status": "pending",
-   "result": null,
-   "settled_at": null,
-   "profit": null,
-   "note": null,
+   "status": "settled",
+   "result": "won",
+   "settled_at": "2026-12-24T02:41:26+00:00",
+   "profit": 0.6,
+   "note": "FT 0-0",
    "role": "main",
    "stat_line": null,
    "line_history": {
@@ -1120,7 +1176,15 @@
      "books": 3,
      "fair_price": 1.732115677321157
     },
-    "model_before_anchor": 0.5255688872421364
+    "model_before_anchor": 0.5255688872421364,
+    "settlement": {
+     "observed_at": "2026-12-24T02:41:27+00:00",
+     "quote": 1.6,
+     "books": 5,
+     "fair_price": 1.7419945105215002
+    },
+    "quote_clv_pct": 0.0,
+    "fair_price_clv_pct": -0.567099
    }
   },
   {
@@ -1157,11 +1221,11 @@
    "model_prob": 0.3042,
    "edge": 0.0002,
    "evidence": "Ross County to win + Both teams to score: no + Under 3.5 goals",
-   "status": "pending",
-   "result": null,
-   "settled_at": null,
+   "status": "settled",
+   "result": "lost",
+   "settled_at": "2026-12-24T02:41:26+00:00",
    "profit": null,
-   "note": null,
+   "note": "FT 0-0",
    "price_source": "model_fair",
    "role": "builder",
    "naive_prob": 0.222,
@@ -1205,6 +1269,26 @@
        0.700984102952309
       ]
      }
+    },
+    "settlement": {
+     "observed_at": "2026-12-24T02:41:27+00:00",
+     "quote": null,
+     "books": 0,
+     "FT Result": {
+      "books": 15,
+      "probabilities": [
+       0.853838518274068,
+       0.09698737563734382,
+       0.04917410608858814
+      ]
+     },
+     "Goals Over/Under": {
+      "books": 3,
+      "probabilities": [
+       0.24666666666666667,
+       0.7533333333333333
+      ]
+     }
     }
    }
   },
@@ -1226,11 +1310,11 @@
    "model_prob": 0.5604,
    "edge": -0.0494,
    "evidence": "Both teams to score",
-   "status": "pending",
-   "result": null,
-   "settled_at": null,
-   "profit": null,
-   "note": null,
+   "status": "settled",
+   "result": "lost",
+   "settled_at": "2026-12-24T02:41:26+00:00",
+   "profit": -1.0,
+   "note": "FT 0-1",
    "role": "main",
    "stat_line": "Both teams scored in 5 of Alloa Athletic's 9 home games. Both teams scored in 5 of East Fife's 9 away games.",
    "line_history": {
@@ -1241,7 +1325,15 @@
      "books": 3,
      "fair_price": 1.8080645161290323
     },
-    "model_before_anchor": 0.45471993882730305
+    "model_before_anchor": 0.45471993882730305,
+    "settlement": {
+     "observed_at": "2026-12-24T02:41:27+00:00",
+     "quote": 1.73,
+     "books": 5,
+     "fair_price": 1.8622754491017965
+    },
+    "quote_clv_pct": -5.202312,
+    "fair_price_clv_pct": -2.911005
    }
   },
   {
@@ -1278,11 +1370,11 @@
    "model_prob": 0.3043,
    "edge": 0.0003,
    "evidence": "Alloa Athletic to win + Over 1.5 goals + East Fife under 1.5 goals",
-   "status": "pending",
-   "result": null,
-   "settled_at": null,
+   "status": "settled",
+   "result": "lost",
+   "settled_at": "2026-12-24T02:41:26+00:00",
    "profit": null,
-   "note": null,
+   "note": "FT 0-1",
    "price_source": "model_fair",
    "role": "builder",
    "naive_prob": 0.2273,
@@ -1326,6 +1418,26 @@
        0.5241935483870968
       ]
      }
+    },
+    "settlement": {
+     "observed_at": "2026-12-24T02:41:27+00:00",
+     "quote": null,
+     "books": 0,
+     "FT Result": {
+      "books": 15,
+      "probabilities": [
+       0.4358577861760302,
+       0.27487003880277483,
+       0.28927217502119495
+      ]
+     },
+     "Goals Over/Under": {
+      "books": 6,
+      "probabilities": [
+       0.5090828533451485,
+       0.4909171466548515
+      ]
+     }
     }
    }
   },
@@ -1347,11 +1459,11 @@
    "model_prob": 0.7396,
    "edge": -0.0604,
    "evidence": "Either team to win",
-   "status": "pending",
-   "result": null,
-   "settled_at": null,
-   "profit": null,
-   "note": null,
+   "status": "settled",
+   "result": "won",
+   "settled_at": "2026-12-24T02:41:26+00:00",
+   "profit": 0.25,
+   "note": "FT 0-1",
    "role": "banker",
    "stat_line": null,
    "line_history": {
@@ -1361,7 +1473,13 @@
      "quote": 1.25,
      "books": 0
     },
-    "model_before_anchor": 0.7196328640513302
+    "model_before_anchor": 0.7196328640513302,
+    "settlement": {
+     "observed_at": "2026-12-24T02:41:27+00:00",
+     "quote": 1.13,
+     "books": 0
+    },
+    "quote_clv_pct": 10.619469
    }
   },
   {
@@ -1382,11 +1500,11 @@
    "model_prob": 0.5681,
    "edge": -0.0569,
    "evidence": "Elgin City to win",
-   "status": "pending",
-   "result": null,
-   "settled_at": null,
-   "profit": null,
-   "note": null,
+   "status": "settled",
+   "result": "lost",
+   "settled_at": "2026-12-24T02:41:26+00:00",
+   "profit": -1.0,
+   "note": "FT 0-4",
    "role": "main",
    "stat_line": "Forfar Athletic lost in 5 of their 8 away games.",
    "line_history": {
@@ -1397,7 +1515,15 @@
      "books": 9,
      "fair_price": 1.760171198219431
     },
-    "model_before_anchor": 0.6421638152607075
+    "model_before_anchor": 0.6421638152607075,
+    "settlement": {
+     "observed_at": "2026-12-24T02:41:26+00:00",
+     "quote": 1.49,
+     "books": 15,
+     "fair_price": 1.6635707333768275
+    },
+    "quote_clv_pct": 7.38255,
+    "fair_price_clv_pct": 5.806814
    }
   },
   {
@@ -1434,11 +1560,11 @@
    "model_prob": 0.2572,
    "edge": 0.0001,
    "evidence": "Elgin City to win + Both teams to score: no + Under 3.5 goals",
-   "status": "pending",
-   "result": null,
-   "settled_at": null,
+   "status": "settled",
+   "result": "lost",
+   "settled_at": "2026-12-24T02:41:26+00:00",
    "profit": null,
-   "note": null,
+   "note": "FT 0-4",
    "price_source": "model_fair",
    "role": "builder",
    "naive_prob": 0.1743,
@@ -1482,6 +1608,26 @@
        0.5493333333333332
       ]
      }
+    },
+    "settlement": {
+     "observed_at": "2026-12-24T02:41:26+00:00",
+     "quote": null,
+     "books": 0,
+     "FT Result": {
+      "books": 15,
+      "probabilities": [
+       0.6011166101546719,
+       0.22095097021901453,
+       0.1779324196263136
+      ]
+     },
+     "Goals Over/Under": {
+      "books": 1,
+      "probabilities": [
+       0.4005102040816326,
+       0.5994897959183673
+      ]
+     }
     }
    }
   },
@@ -1503,11 +1649,11 @@
    "model_prob": 0.58,
    "edge": -0.0489,
    "evidence": "Over 2.5 goals",
-   "status": "pending",
-   "result": null,
-   "settled_at": null,
-   "profit": null,
-   "note": null,
+   "status": "settled",
+   "result": "won",
+   "settled_at": "2026-12-24T02:41:26+00:00",
+   "profit": 0.59,
+   "note": "FT 2-4",
    "role": "main",
    "stat_line": "There were over 2.5 goals in 5 of Annan Athletic's 9 away games.",
    "line_history": {
@@ -1518,7 +1664,15 @@
      "books": 3,
      "fair_price": 1.7242424242424246
     },
-    "model_before_anchor": 0.5077527443338519
+    "model_before_anchor": 0.5077527443338519,
+    "settlement": {
+     "observed_at": "2026-12-24T02:41:27+00:00",
+     "quote": 1.62,
+     "books": 5,
+     "fair_price": 1.740437158469945
+    },
+    "quote_clv_pct": -1.851852,
+    "fair_price_clv_pct": -0.930498
    }
   },
   {
@@ -1555,11 +1709,11 @@
    "model_prob": 0.2956,
    "edge": -0.0003,
    "evidence": "Stranraer to win + Both teams to score: no + Under 3.5 goals",
-   "status": "pending",
-   "result": null,
-   "settled_at": null,
+   "status": "settled",
+   "result": "lost",
+   "settled_at": "2026-12-24T02:41:26+00:00",
    "profit": null,
-   "note": null,
+   "note": "FT 2-4",
    "price_source": "model_fair",
    "role": "builder",
    "naive_prob": 0.2068,
@@ -1601,6 +1755,26 @@
       "probabilities": [
        0.4200351493848858,
        0.5799648506151142
+      ]
+     }
+    },
+    "settlement": {
+     "observed_at": "2026-12-24T02:41:27+00:00",
+     "quote": null,
+     "books": 0,
+     "FT Result": {
+      "books": 15,
+      "probabilities": [
+       0.6402782217193166,
+       0.21028356351878985,
+       0.1494382147618936
+      ]
+     },
+     "Goals Over/Under": {
+      "books": 5,
+      "probabilities": [
+       0.42543171114599687,
+       0.5745682888540032
       ]
      }
     }
@@ -2518,11 +2692,11 @@
    "model_prob": 0.5114,
    "edge": -0.0442,
    "evidence": "Under 2.5 goals",
-   "status": "pending",
-   "result": null,
-   "settled_at": null,
-   "profit": null,
-   "note": null,
+   "status": "settled",
+   "result": "won",
+   "settled_at": "2026-12-24T02:41:26+00:00",
+   "profit": 0.8,
+   "note": "FT 2-0",
    "role": "main",
    "stat_line": "There were under 2.5 goals in 3 of Amal Tiznit's 3 away games.",
    "line_history": {
@@ -2533,7 +2707,15 @@
      "books": 2,
      "fair_price": 1.9554973821989527
     },
-    "model_before_anchor": 0.5828635752063042
+    "model_before_anchor": 0.5828635752063042,
+    "settlement": {
+     "observed_at": "2026-12-24T02:41:30+00:00",
+     "quote": 1.86,
+     "books": 5,
+     "fair_price": 2.017204301075269
+    },
+    "quote_clv_pct": -3.225806,
+    "fair_price_clv_pct": -3.059032
    }
   },
   {
@@ -2570,11 +2752,11 @@
    "model_prob": 0.3011,
    "edge": -0.0001,
    "evidence": "FAR Rabat to win + Both teams to score: no + FAR Rabat under 2.5 goals",
-   "status": "pending",
-   "result": null,
-   "settled_at": null,
+   "status": "settled",
+   "result": "won",
+   "settled_at": "2026-12-24T02:41:26+00:00",
    "profit": null,
-   "note": null,
+   "note": "FT 2-0",
    "price_source": "model_fair",
    "role": "builder",
    "naive_prob": 0.2986,
@@ -2618,6 +2800,26 @@
        0.48862115127175376
       ]
      }
+    },
+    "settlement": {
+     "observed_at": "2026-12-24T02:41:30+00:00",
+     "quote": null,
+     "books": 0,
+     "FT Result": {
+      "books": 15,
+      "probabilities": [
+       0.6991754279741059,
+       0.19667154275526866,
+       0.10415302927062543
+      ]
+     },
+     "Goals Over/Under": {
+      "books": 5,
+      "probabilities": [
+       0.4957356076759061,
+       0.5042643923240938
+      ]
+     }
     }
    }
   },
@@ -2639,11 +2841,11 @@
    "model_prob": 0.729,
    "edge": -0.0402,
    "evidence": "FAR Rabat to win",
-   "status": "pending",
-   "result": null,
-   "settled_at": null,
-   "profit": null,
-   "note": null,
+   "status": "settled",
+   "result": "won",
+   "settled_at": "2026-12-24T02:41:26+00:00",
+   "profit": 0.3,
+   "note": "FT 2-0",
    "role": "banker",
    "stat_line": "FAR Rabat won in 3 of their 4 home games.",
    "line_history": {
@@ -2654,7 +2856,15 @@
      "books": 5,
      "fair_price": 1.3717392759649212
     },
-    "model_before_anchor": 0.5205802560196146
+    "model_before_anchor": 0.5205802560196146,
+    "settlement": {
+     "observed_at": "2026-12-24T02:41:30+00:00",
+     "quote": 1.28,
+     "books": 15,
+     "fair_price": 1.4302562132332761
+    },
+    "quote_clv_pct": 1.5625,
+    "fair_price_clv_pct": -4.09136
    }
   },
   {
@@ -3866,11 +4076,11 @@
    "model_prob": 0.5242,
    "edge": -0.0606,
    "evidence": "Over 3.5 goals",
-   "status": "pending",
-   "result": null,
-   "settled_at": null,
-   "profit": null,
-   "note": null,
+   "status": "settled",
+   "result": "lost",
+   "settled_at": "2026-12-24T02:41:26+00:00",
+   "profit": -1.0,
+   "note": "FT 0-0",
    "role": "main",
    "stat_line": "There were over 3.5 goals in 6 of Ross County's 9 home games.",
    "line_history": {
@@ -3881,7 +4091,15 @@
      "books": 2,
      "fair_price": 1.8705583756345174
     },
-    "model_before_anchor": 0.6440980404976568
+    "model_before_anchor": 0.6440980404976568,
+    "settlement": {
+     "observed_at": "2026-12-24T02:41:27+00:00",
+     "quote": 1.69,
+     "books": 2,
+     "fair_price": 1.751740139211137
+    },
+    "quote_clv_pct": 1.183432,
+    "fair_price_clv_pct": 6.782869
    }
   },
   {
@@ -4539,11 +4757,11 @@
    "model_prob": 0.4819,
    "edge": -0.0557,
    "evidence": "Portmore United to win",
-   "status": "pending",
-   "result": null,
-   "settled_at": null,
-   "profit": null,
-   "note": null,
+   "status": "settled",
+   "result": "won",
+   "settled_at": "2026-12-24T02:41:26+00:00",
+   "profit": 0.86,
+   "note": "FT 2-0",
    "role": "main",
    "stat_line": null,
    "line_history": {
@@ -4554,7 +4772,15 @@
      "books": 1,
      "fair_price": 2.075010395010395
     },
-    "model_before_anchor": 0.482203139563755
+    "model_before_anchor": 0.482203139563755,
+    "settlement": {
+     "observed_at": "2026-12-24T02:41:30+00:00",
+     "quote": 1.56,
+     "books": 14,
+     "fair_price": 1.7427166440865072
+    },
+    "quote_clv_pct": 19.230769,
+    "fair_price_clv_pct": 19.067572
    }
   },
   {
@@ -4591,11 +4817,11 @@
    "model_prob": 0.3333,
    "edge": -0.0,
    "evidence": "Portmore United to win + Over 1.5 goals + Cavalier under 1.5 goals",
-   "status": "pending",
-   "result": null,
-   "settled_at": null,
+   "status": "settled",
+   "result": "won",
+   "settled_at": "2026-12-24T02:41:26+00:00",
    "profit": null,
-   "note": null,
+   "note": "FT 2-0",
    "price_source": "model_fair",
    "role": "builder",
    "naive_prob": 0.2585,
@@ -4630,6 +4856,26 @@
        0.4819252965694133,
        0.2758095543443412,
        0.24226514908624558
+      ]
+     }
+    },
+    "settlement": {
+     "observed_at": "2026-12-24T02:41:30+00:00",
+     "quote": null,
+     "books": 0,
+     "FT Result": {
+      "books": 14,
+      "probabilities": [
+       0.5738167494946819,
+       0.24381957121385758,
+       0.18236367929146058
+      ]
+     },
+     "Goals Over/Under": {
+      "books": 5,
+      "probabilities": [
+       0.4888059701492538,
+       0.5111940298507462
       ]
      }
     }
@@ -4669,11 +4915,11 @@
    "model_prob": 0.2842,
    "edge": 0.0001,
    "evidence": "Waterhouse to win + Both teams to score: no + Under 3.5 goals",
-   "status": "pending",
-   "result": null,
-   "settled_at": null,
+   "status": "settled",
+   "result": "lost",
+   "settled_at": "2026-12-24T02:41:26+00:00",
    "profit": null,
-   "note": null,
+   "note": "FT 6-0",
    "price_source": "model_fair",
    "role": "builder",
    "naive_prob": 0.196,
@@ -4710,6 +4956,26 @@
        0.09509291945036032
       ]
      }
+    },
+    "settlement": {
+     "observed_at": "2026-12-24T02:41:30+00:00",
+     "quote": null,
+     "books": 0,
+     "FT Result": {
+      "books": 13,
+      "probabilities": [
+       0.8847498690787661,
+       0.08389014865074575,
+       0.0313599822704882
+      ]
+     },
+     "Goals Over/Under": {
+      "books": 4,
+      "probabilities": [
+       0.23849167482859943,
+       0.7615083251714007
+      ]
+     }
     }
    }
   },
@@ -4731,11 +4997,11 @@
    "model_prob": 0.5074,
    "edge": -0.0331,
    "evidence": "Over 2.5 goals",
-   "status": "pending",
-   "result": null,
-   "settled_at": null,
-   "profit": null,
-   "note": null,
+   "status": "settled",
+   "result": "lost",
+   "settled_at": "2026-12-24T02:41:26+00:00",
+   "profit": -1.0,
+   "note": "FT 2-0",
    "role": "main",
    "stat_line": null,
    "line_history": {
@@ -4746,7 +5012,15 @@
      "books": 2,
      "fair_price": 1.9709762532981532
     },
-    "model_before_anchor": 0.41706939913740493
+    "model_before_anchor": 0.41706939913740493,
+    "settlement": {
+     "observed_at": "2026-12-24T02:41:30+00:00",
+     "quote": 1.81,
+     "books": 5,
+     "fair_price": 1.9830866807610994
+    },
+    "quote_clv_pct": 2.209945,
+    "fair_price_clv_pct": -0.610686
    }
   },
   {
@@ -4916,11 +5190,11 @@
    "model_prob": 0.5552,
    "edge": -0.0436,
    "evidence": "Both teams to score",
-   "status": "pending",
-   "result": null,
-   "settled_at": null,
-   "profit": null,
-   "note": null,
+   "status": "settled",
+   "result": "won",
+   "settled_at": "2026-12-24T02:41:26+00:00",
+   "profit": 0.67,
+   "note": "FT 2-2",
    "role": "main",
    "stat_line": null,
    "line_history": {
@@ -4931,7 +5205,15 @@
      "books": 4,
      "fair_price": 1.8135593220338986
     },
-    "model_before_anchor": 0.4763908276868796
+    "model_before_anchor": 0.4763908276868796,
+    "settlement": {
+     "observed_at": "2026-12-24T02:41:28+00:00",
+     "quote": 1.53,
+     "books": 5,
+     "fair_price": 1.6513994910941479
+    },
+    "quote_clv_pct": 9.150327,
+    "fair_price_clv_pct": 9.81954
    }
   },
   {
@@ -4968,11 +5250,11 @@
    "model_prob": 0.3286,
    "edge": -0.0003,
    "evidence": "CD Tondela to win + Over 1.5 goals + Benfica II under 1.5 goals",
-   "status": "pending",
-   "result": null,
-   "settled_at": null,
+   "status": "settled",
+   "result": "lost",
+   "settled_at": "2026-12-24T02:41:26+00:00",
    "profit": null,
-   "note": null,
+   "note": "FT 2-2",
    "price_source": "model_fair",
    "role": "builder",
    "naive_prob": 0.2503,
@@ -5014,6 +5296,26 @@
       "probabilities": [
        0.478,
        0.5219999999999999
+      ]
+     }
+    },
+    "settlement": {
+     "observed_at": "2026-12-24T02:41:28+00:00",
+     "quote": null,
+     "books": 0,
+     "FT Result": {
+      "books": 15,
+      "probabilities": [
+       0.3989376493520228,
+       0.2706710204572129,
+       0.3303913301907642
+      ]
+     },
+     "Goals Over/Under": {
+      "books": 5,
+      "probabilities": [
+       0.4387164650184114,
+       0.5612835349815887
       ]
      }
     }
@@ -5567,11 +5869,11 @@
    "model_prob": 0.5404,
    "edge": -0.0444,
    "evidence": "Both teams to score",
-   "status": "pending",
-   "result": null,
-   "settled_at": null,
-   "profit": null,
-   "note": null,
+   "status": "settled",
+   "result": "lost",
+   "settled_at": "2026-12-24T02:41:26+00:00",
+   "profit": -1.0,
+   "note": "FT 0-1",
    "role": "main",
    "stat_line": "Both teams scored in 6 of Arbroath's 9 home games. Both teams scored in 8 of Inverness CT's 10 away games.",
    "line_history": {
@@ -5582,7 +5884,15 @@
      "books": 4,
      "fair_price": 1.8691823899371067
     },
-    "model_before_anchor": 0.5331781140183594
+    "model_before_anchor": 0.5331781140183594,
+    "settlement": {
+     "observed_at": "2026-12-24T02:41:27+00:00",
+     "quote": 1.7,
+     "books": 5,
+     "fair_price": 1.8215324927255092
+    },
+    "quote_clv_pct": 0.588235,
+    "fair_price_clv_pct": 2.615924
    }
   },
   {
@@ -5752,11 +6062,11 @@
    "model_prob": 0.5335,
    "edge": -0.0379,
    "evidence": "Both teams to score",
-   "status": "pending",
-   "result": null,
-   "settled_at": null,
-   "profit": null,
-   "note": null,
+   "status": "settled",
+   "result": "lost",
+   "settled_at": "2026-12-24T02:41:26+00:00",
+   "profit": -1.0,
+   "note": "FT 2-0",
    "role": "main",
    "stat_line": null,
    "line_history": {
@@ -5767,7 +6077,15 @@
      "books": 1,
      "fair_price": 1.906735751295337
     },
-    "model_before_anchor": 0.5286550344865459
+    "model_before_anchor": 0.5286550344865459,
+    "settlement": {
+     "observed_at": "2026-12-24T02:41:30+00:00",
+     "quote": 1.73,
+     "books": 4,
+     "fair_price": 1.9646133682830929
+    },
+    "quote_clv_pct": 1.156069,
+    "fair_price_clv_pct": -2.946005
    }
   },
   {
@@ -5788,11 +6106,11 @@
    "model_prob": 0.7234,
    "edge": -0.0458,
    "evidence": "Over 2.5 goals",
-   "status": "pending",
-   "result": null,
-   "settled_at": null,
-   "profit": null,
-   "note": null,
+   "status": "settled",
+   "result": "won",
+   "settled_at": "2026-12-24T02:41:26+00:00",
+   "profit": 0.3,
+   "note": "FT 6-0",
    "role": "banker",
    "stat_line": "There were over 2.5 goals in 5 of Humble Lions's 6 away games.",
    "line_history": {
@@ -5803,7 +6121,15 @@
      "books": 1,
      "fair_price": 1.3823529411764708
     },
-    "model_before_anchor": 0.6535610456224432
+    "model_before_anchor": 0.6535610456224432,
+    "settlement": {
+     "observed_at": "2026-12-24T02:41:30+00:00",
+     "quote": 1.23,
+     "books": 4,
+     "fair_price": 1.3131832797427652
+    },
+    "quote_clv_pct": 5.691057,
+    "fair_price_clv_pct": 5.267327
    }
   },
   {
@@ -5824,11 +6150,11 @@
    "model_prob": 0.593,
    "edge": -0.0693,
    "evidence": "Both teams to score: no",
-   "status": "pending",
-   "result": null,
-   "settled_at": null,
-   "profit": null,
-   "note": null,
+   "status": "settled",
+   "result": "won",
+   "settled_at": "2026-12-24T02:41:26+00:00",
+   "profit": 0.51,
+   "note": "FT 2-0",
    "role": "main",
    "stat_line": "At least one side failed to score in 2 of Amal Tiznit's 3 away games.",
    "line_history": {
@@ -5839,7 +6165,15 @@
      "books": 3,
      "fair_price": 1.6130790190735693
     },
-    "model_before_anchor": 0.5681623255848927
+    "model_before_anchor": 0.5681623255848927,
+    "settlement": {
+     "observed_at": "2026-12-24T02:41:30+00:00",
+     "quote": 1.51,
+     "books": 5,
+     "fair_price": 1.6877748460861919
+    },
+    "quote_clv_pct": 0.0,
+    "fair_price_clv_pct": -4.425699
    }
   },
   {
