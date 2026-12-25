@@ -3565,11 +3565,11 @@
    "model_prob": 0.6242,
    "edge": -0.0337,
    "evidence": "Under 3.5 goals",
-   "status": "pending",
-   "result": null,
-   "settled_at": null,
-   "profit": null,
-   "note": null,
+   "status": "settled",
+   "result": "lost",
+   "settled_at": "2026-12-25T03:10:35+00:00",
+   "profit": -1.0,
+   "note": "FT 2-3",
    "role": "main",
    "stat_line": "There were under 3.5 goals in 7 of Chapelton's 7 away games.",
    "line_history": {
@@ -3579,7 +3579,14 @@
      "quote": 1.52,
      "books": 0
     },
-    "model_before_anchor": 0.7486689350799159
+    "model_before_anchor": 0.7486689350799159,
+    "settlement": {
+     "observed_at": "2026-12-25T03:10:36+00:00",
+     "quote": 1.68,
+     "books": 3,
+     "fair_price": 1.7664576802507836
+    },
+    "quote_clv_pct": -9.52381
    }
   },
   {
@@ -3616,11 +3623,11 @@
    "model_prob": 0.2932,
    "edge": -0.0001,
    "evidence": "Molynes United to win + Over 1.5 goals + Chapelton under 1.5 goals",
-   "status": "pending",
-   "result": null,
-   "settled_at": null,
+   "status": "settled",
+   "result": "lost",
+   "settled_at": "2026-12-25T03:10:35+00:00",
    "profit": null,
-   "note": null,
+   "note": "FT 2-3",
    "price_source": "model_fair",
    "role": "builder",
    "naive_prob": 0.206,
@@ -3662,6 +3669,26 @@
       "probabilities": [
        0.4005102040816326,
        0.5994897959183673
+      ]
+     }
+    },
+    "settlement": {
+     "observed_at": "2026-12-25T03:10:36+00:00",
+     "quote": null,
+     "books": 0,
+     "FT Result": {
+      "books": 8,
+      "probabilities": [
+       0.43717622246466287,
+       0.2544617742006849,
+       0.3083620033346523
+      ]
+     },
+     "Goals Over/Under": {
+      "books": 4,
+      "probabilities": [
+       0.36119775421085465,
+       0.6388022457891454
       ]
      }
     }
