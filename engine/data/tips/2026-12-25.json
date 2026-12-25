@@ -212,11 +212,11 @@
    "model_prob": 0.5462,
    "edge": -0.0352,
    "evidence": "Under 2.5 goals",
-   "status": "pending",
-   "result": null,
-   "settled_at": null,
-   "profit": null,
-   "note": null,
+   "status": "settled",
+   "result": "won",
+   "settled_at": "2026-12-25T22:58:32+00:00",
+   "profit": 0.72,
+   "note": "FT 2-0",
    "role": "main",
    "stat_line": "There were under 2.5 goals in 3 of USM Alger's 5 home games. There were under 2.5 goals in 5 of MC Alger's 5 away games.",
    "line_history": {
@@ -227,7 +227,15 @@
      "books": 1,
      "fair_price": 1.8309178743961352
     },
-    "model_before_anchor": 0.6504816279005202
+    "model_before_anchor": 0.6504816279005202,
+    "settlement": {
+     "observed_at": "2026-12-25T22:58:33+00:00",
+     "quote": 1.4,
+     "books": 4,
+     "fair_price": 1.5323047251687558
+    },
+    "quote_clv_pct": 22.857143,
+    "fair_price_clv_pct": 19.487844
    }
   },
   {
@@ -264,11 +272,11 @@
    "model_prob": 0.2752,
    "edge": -0.0003,
    "evidence": "USM Alger to win + Over 1.5 goals + MC Alger under 1.5 goals",
-   "status": "pending",
-   "result": null,
-   "settled_at": null,
+   "status": "settled",
+   "result": "won",
+   "settled_at": "2026-12-25T22:58:32+00:00",
    "profit": null,
-   "note": null,
+   "note": "FT 2-0",
    "price_source": "model_fair",
    "role": "builder",
    "naive_prob": 0.204,
@@ -310,6 +318,26 @@
       "probabilities": [
        0.5461741424802111,
        0.45382585751978893
+      ]
+     }
+    },
+    "settlement": {
+     "observed_at": "2026-12-25T22:58:33+00:00",
+     "quote": null,
+     "books": 0,
+     "FT Result": {
+      "books": 13,
+      "probabilities": [
+       0.35909836638490245,
+       0.3309017379006256,
+       0.309999895714472
+      ]
+     },
+     "Goals Over/Under": {
+      "books": 4,
+      "probabilities": [
+       0.6526117054751417,
+       0.34738829452485837
       ]
      }
     }
@@ -649,11 +677,11 @@
    "model_prob": 0.6126,
    "edge": -0.0284,
    "evidence": "Over 1.5 goals",
-   "status": "pending",
-   "result": null,
-   "settled_at": null,
-   "profit": null,
-   "note": null,
+   "status": "settled",
+   "result": "lost",
+   "settled_at": "2026-12-25T22:58:32+00:00",
+   "profit": -1.0,
+   "note": "FT 0-0",
    "role": "main",
    "stat_line": "There were over 1.5 goals in 4 of Kawkab Marrakech's 5 home games.",
    "line_history": {
@@ -664,7 +692,15 @@
      "books": 1,
      "fair_price": 1.7027027027027026
     },
-    "model_before_anchor": 0.5143580893216242
+    "model_before_anchor": 0.5143580893216242,
+    "settlement": {
+     "observed_at": "2026-12-25T22:58:35+00:00",
+     "quote": 1.45,
+     "books": 5,
+     "fair_price": 1.5438596491228072
+    },
+    "quote_clv_pct": 7.586207,
+    "fair_price_clv_pct": 10.288698
    }
   },
   {
@@ -701,11 +737,11 @@
    "model_prob": 0.1946,
    "edge": 0.0,
    "evidence": "Kawkab Marrakech to win + Both teams to score: no + Kawkab Marrakech under 2.5 goals",
-   "status": "pending",
-   "result": null,
-   "settled_at": null,
+   "status": "settled",
+   "result": "lost",
+   "settled_at": "2026-12-25T22:58:32+00:00",
    "profit": null,
-   "note": null,
+   "note": "FT 0-0",
    "price_source": "model_fair",
    "role": "builder",
    "naive_prob": 0.1839,
@@ -747,6 +783,26 @@
       "probabilities": [
        0.6706539074960127,
        0.3293460925039873
+      ]
+     }
+    },
+    "settlement": {
+     "observed_at": "2026-12-25T22:58:35+00:00",
+     "quote": null,
+     "books": 0,
+     "FT Result": {
+      "books": 14,
+      "probabilities": [
+       0.357893827995752,
+       0.3124003588151975,
+       0.3297058131890506
+      ]
+     },
+     "Goals Over/Under": {
+      "books": 6,
+      "probabilities": [
+       0.5842745438748914,
+       0.4157254561251086
       ]
      }
     }
@@ -1247,11 +1303,11 @@
    "model_prob": 0.5886,
    "edge": -0.0483,
    "evidence": "Both teams to score",
-   "status": "pending",
-   "result": null,
-   "settled_at": null,
-   "profit": null,
-   "note": null,
+   "status": "settled",
+   "result": "won",
+   "settled_at": "2026-12-25T22:58:32+00:00",
+   "profit": 0.57,
+   "note": "FT 1-2",
    "role": "main",
    "stat_line": null,
    "line_history": {
@@ -1262,7 +1318,15 @@
      "books": 3,
      "fair_price": 1.7022222222222223
     },
-    "model_before_anchor": 0.3561666956926446
+    "model_before_anchor": 0.3561666956926446,
+    "settlement": {
+     "observed_at": "2026-12-25T22:58:34+00:00",
+     "quote": 1.56,
+     "books": 5,
+     "fair_price": 1.686046511627907
+    },
+    "quote_clv_pct": 0.641026,
+    "fair_price_clv_pct": 0.959387
    }
   },
   {
@@ -1299,11 +1363,11 @@
    "model_prob": 0.3081,
    "edge": 0.0004,
    "evidence": "Shabab Al Ahli Dubai to win + Over 1.5 goals + Al Wahda under 1.5 goals",
-   "status": "pending",
-   "result": null,
-   "settled_at": null,
+   "status": "settled",
+   "result": "lost",
+   "settled_at": "2026-12-25T22:58:32+00:00",
    "profit": null,
-   "note": null,
+   "note": "FT 1-2",
    "price_source": "model_fair",
    "role": "builder",
    "naive_prob": 0.2267,
@@ -1347,6 +1411,26 @@
        0.5573227302849569
       ]
      }
+    },
+    "settlement": {
+     "observed_at": "2026-12-25T22:58:34+00:00",
+     "quote": null,
+     "books": 0,
+     "FT Result": {
+      "books": 15,
+      "probabilities": [
+       0.47626410554017645,
+       0.2529902078333146,
+       0.27074568662650894
+      ]
+     },
+     "Goals Over/Under": {
+      "books": 6,
+      "probabilities": [
+       0.4237063246351172,
+       0.5762936753648829
+      ]
+     }
     }
    }
   },
@@ -1368,11 +1452,11 @@
    "model_prob": 0.7422,
    "edge": -0.0578,
    "evidence": "Either team to win",
-   "status": "pending",
-   "result": null,
-   "settled_at": null,
-   "profit": null,
-   "note": null,
+   "status": "settled",
+   "result": "won",
+   "settled_at": "2026-12-25T22:58:32+00:00",
+   "profit": 0.25,
+   "note": "FT 1-2",
    "role": "banker",
    "stat_line": null,
    "line_history": {
@@ -1382,7 +1466,13 @@
      "quote": 1.25,
      "books": 0
     },
-    "model_before_anchor": 0.7375468759728993
+    "model_before_anchor": 0.7375468759728993,
+    "settlement": {
+     "observed_at": "2026-12-25T22:58:34+00:00",
+     "quote": 1.22,
+     "books": 0
+    },
+    "quote_clv_pct": 2.459016
    }
   },
   {
@@ -1875,11 +1965,11 @@
    "model_prob": 0.5261,
    "edge": -0.0295,
    "evidence": "Both teams to score: no",
-   "status": "pending",
-   "result": null,
-   "settled_at": null,
-   "profit": null,
-   "note": null,
+   "status": "settled",
+   "result": "won",
+   "settled_at": "2026-12-25T22:58:32+00:00",
+   "profit": 0.8,
+   "note": "FT 2-0",
    "role": "main",
    "stat_line": "At least one side failed to score in 3 of USM Alger's 5 home games. At least one side failed to score in 3 of MC Alger's 5 away games.",
    "line_history": {
@@ -1890,7 +1980,15 @@
      "books": 3,
      "fair_price": 1.922413793103448
     },
-    "model_before_anchor": 0.5881411718531879
+    "model_before_anchor": 0.5881411718531879,
+    "settlement": {
+     "observed_at": "2026-12-25T22:58:33+00:00",
+     "quote": 1.47,
+     "books": 4,
+     "fair_price": 1.772289156626506
+    },
+    "quote_clv_pct": 22.44898,
+    "fair_price_clv_pct": 8.470663
    }
   },
   {
@@ -1999,11 +2097,11 @@
    "model_prob": 0.6731,
    "edge": -0.0622,
    "evidence": "Kawkab Marrakech or draw",
-   "status": "pending",
-   "result": null,
-   "settled_at": null,
-   "profit": null,
-   "note": null,
+   "status": "settled",
+   "result": "won",
+   "settled_at": "2026-12-25T22:58:32+00:00",
+   "profit": 0.36,
+   "note": "FT 0-0",
    "role": "banker",
    "stat_line": null,
    "line_history": {
@@ -2013,7 +2111,13 @@
      "quote": 1.36,
      "books": 0
     },
-    "model_before_anchor": 0.6906729314971661
+    "model_before_anchor": 0.6906729314971661,
+    "settlement": {
+     "observed_at": "2026-12-25T22:58:35+00:00",
+     "quote": 1.36,
+     "books": 0
+    },
+    "quote_clv_pct": 0.0
    }
   },
   {
@@ -2034,11 +2138,11 @@
    "model_prob": 0.6851,
    "edge": 0.0601,
    "evidence": "Under 2.5 goals",
-   "status": "pending",
-   "result": null,
-   "settled_at": null,
-   "profit": null,
-   "note": null,
+   "status": "settled",
+   "result": "won",
+   "settled_at": "2026-12-25T22:58:32+00:00",
+   "profit": 0.6,
+   "note": "FT 0-0",
    "role": "main",
    "stat_line": "There were under 2.5 goals in 3 of FUS Rabat's 5 away games.",
    "line_history": {
@@ -2049,7 +2153,15 @@
      "books": 4,
      "fair_price": 1.45964316057774
     },
-    "model_before_anchor": 0.7368562355987198
+    "model_before_anchor": 0.7368562355987198,
+    "settlement": {
+     "observed_at": "2026-12-25T22:58:35+00:00",
+     "quote": 1.52,
+     "books": 6,
+     "fair_price": 1.7115241635687732
+    },
+    "quote_clv_pct": 5.263158,
+    "fair_price_clv_pct": -14.716766
    }
   }
  ]
