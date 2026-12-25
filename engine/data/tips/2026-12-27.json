@@ -1,0 +1,439 @@
+{
+ "date": "2026-12-27",
+ "tips": [
+  {
+   "id": "t_8614430_btts_yes",
+   "published_at": "2026-12-25T11:51:17+00:00",
+   "match_id": 8614430,
+   "season_id": 17404,
+   "competition": "Italy Serie B",
+   "tier": 2,
+   "home": "Modena",
+   "away": "Palermo",
+   "kickoff": "2026-12-27T11:30:00+00:00",
+   "kickoff_unix": 1798371000,
+   "market": "btts",
+   "selection": "yes",
+   "line": null,
+   "price": 1.62,
+   "model_prob": 0.5677,
+   "edge": -0.0496,
+   "evidence": "Both teams to score",
+   "status": "pending",
+   "result": null,
+   "settled_at": null,
+   "profit": null,
+   "note": null,
+   "role": "main",
+   "stat_line": "Both teams scored in 7 of Palermo's 9 away games.",
+   "line_history": {
+    "field": "odds_btts_yes",
+    "publication": {
+     "observed_at": "2026-12-25T11:51:17+00:00",
+     "quote": 1.62,
+     "books": 4,
+     "fair_price": 1.7584204413472708
+    },
+    "model_before_anchor": 0.5581072113438289
+   }
+  },
+  {
+   "id": "t_8614430_bet_builder_builder",
+   "published_at": "2026-12-25T11:51:17+00:00",
+   "match_id": 8614430,
+   "season_id": 17404,
+   "competition": "Italy Serie B",
+   "tier": 2,
+   "home": "Modena",
+   "away": "Palermo",
+   "kickoff": "2026-12-27T11:30:00+00:00",
+   "kickoff_unix": 1798371000,
+   "market": "bet_builder",
+   "selection": [
+    {
+     "market": "1x2",
+     "selection": "home",
+     "line": null
+    },
+    {
+     "market": "goals",
+     "selection": "over",
+     "line": 1.5
+    },
+    {
+     "market": "team_total",
+     "selection": "away_under",
+     "line": 1.5
+    }
+   ],
+   "line": null,
+   "price": 3.46,
+   "model_prob": 0.2889,
+   "edge": -0.0001,
+   "evidence": "Modena to win + Over 1.5 goals + Palermo under 1.5 goals",
+   "status": "pending",
+   "result": null,
+   "settled_at": null,
+   "profit": null,
+   "note": null,
+   "price_source": "model_fair",
+   "role": "builder",
+   "naive_prob": 0.2113,
+   "leg_detail": [
+    {
+     "label": "Modena to win",
+     "prob": 0.4197,
+     "adds": 1.11
+    },
+    {
+     "label": "Over 1.5 goals",
+     "prob": 0.7745,
+     "adds": 0.76
+    },
+    {
+     "label": "Palermo under 1.5 goals",
+     "prob": 0.6501,
+     "adds": 0.51
+    }
+   ],
+   "correlation_effect": 36.7,
+   "stat_line": "There were over 1.5 goals in 7 of Modena's 9 home games. There were over 1.5 goals in 8 of Palermo's 9 away games.",
+   "line_history": {
+    "field": null,
+    "publication": {
+     "observed_at": "2026-12-25T11:51:17+00:00",
+     "quote": null,
+     "books": 0,
+     "FT Result": {
+      "books": 13,
+      "probabilities": [
+       0.4197084899966124,
+       0.28474851481746777,
+       0.2955429951859198
+      ]
+     },
+     "Goals Over/Under": {
+      "books": 5,
+      "probabilities": [
+       0.4835456475583864,
+       0.5164543524416134
+      ]
+     }
+    }
+   }
+  },
+  {
+   "id": "t_8641696_btts_yes",
+   "published_at": "2026-12-25T11:51:33+00:00",
+   "match_id": 8641696,
+   "season_id": 17539,
+   "competition": "Indonesia Liga 1",
+   "tier": 3,
+   "home": "Bhayangkara",
+   "away": "Persik Kediri",
+   "kickoff": "2026-12-27T08:30:00+00:00",
+   "kickoff_unix": 1798360200,
+   "market": "btts",
+   "selection": "yes",
+   "line": null,
+   "price": 1.6,
+   "model_prob": 0.5673,
+   "edge": -0.0577,
+   "evidence": "Both teams to score",
+   "status": "pending",
+   "result": null,
+   "settled_at": null,
+   "profit": null,
+   "note": null,
+   "role": "main",
+   "stat_line": null,
+   "line_history": {
+    "field": "odds_btts_yes",
+    "publication": {
+     "observed_at": "2026-12-25T11:51:33+00:00",
+     "quote": 1.6,
+     "books": 3,
+     "fair_price": 1.7476923076923079
+    },
+    "model_before_anchor": 0.43605363329523156
+   }
+  },
+  {
+   "id": "t_8641696_bet_builder_builder",
+   "published_at": "2026-12-25T11:51:33+00:00",
+   "match_id": 8641696,
+   "season_id": 17539,
+   "competition": "Indonesia Liga 1",
+   "tier": 3,
+   "home": "Bhayangkara",
+   "away": "Persik Kediri",
+   "kickoff": "2026-12-27T08:30:00+00:00",
+   "kickoff_unix": 1798360200,
+   "market": "bet_builder",
+   "selection": [
+    {
+     "market": "1x2",
+     "selection": "home",
+     "line": null
+    },
+    {
+     "market": "goals",
+     "selection": "over",
+     "line": 1.5
+    },
+    {
+     "market": "team_total",
+     "selection": "away_under",
+     "line": 1.5
+    }
+   ],
+   "line": null,
+   "price": 3.18,
+   "model_prob": 0.3141,
+   "edge": -0.0004,
+   "evidence": "Bhayangkara to win + Over 1.5 goals + Persik Kediri under 1.5 goals",
+   "status": "pending",
+   "result": null,
+   "settled_at": null,
+   "profit": null,
+   "note": null,
+   "price_source": "model_fair",
+   "role": "builder",
+   "naive_prob": 0.2351,
+   "leg_detail": [
+    {
+     "label": "Bhayangkara to win",
+     "prob": 0.4557,
+     "adds": 0.92
+    },
+    {
+     "label": "Over 1.5 goals",
+     "prob": 0.7784,
+     "adds": 0.69
+    },
+    {
+     "label": "Persik Kediri under 1.5 goals",
+     "prob": 0.6627,
+     "adds": 0.47
+    }
+   ],
+   "correlation_effect": 33.6,
+   "stat_line": "There were over 1.5 goals in 7 of Persik Kediri's 8 away games.",
+   "line_history": {
+    "field": null,
+    "publication": {
+     "observed_at": "2026-12-25T11:51:33+00:00",
+     "quote": null,
+     "books": 0,
+     "FT Result": {
+      "books": 6,
+      "probabilities": [
+       0.4557195836104601,
+       0.267502229709245,
+       0.27677818668029475
+      ]
+     },
+     "Goals Over/Under": {
+      "books": 3,
+      "probabilities": [
+       0.4702750665483585,
+       0.5297249334516416
+      ]
+     }
+    }
+   }
+  },
+  {
+   "id": "t_8641696_1x2_home",
+   "published_at": "2026-12-25T11:51:33+00:00",
+   "match_id": 8641696,
+   "season_id": 17539,
+   "competition": "Indonesia Liga 1",
+   "tier": 3,
+   "home": "Bhayangkara",
+   "away": "Persik Kediri",
+   "kickoff": "2026-12-27T08:30:00+00:00",
+   "kickoff_unix": 1798360200,
+   "market": "1x2",
+   "selection": "home",
+   "line": null,
+   "price": 1.88,
+   "model_prob": 0.4557,
+   "edge": -0.0762,
+   "evidence": "Bhayangkara to win",
+   "status": "pending",
+   "result": null,
+   "settled_at": null,
+   "profit": null,
+   "note": null,
+   "role": "banker",
+   "stat_line": "Bhayangkara won in 5 of their 8 home games. Persik Kediri lost in 5 of their 8 away games.",
+   "line_history": {
+    "field": "odds_ft_1",
+    "publication": {
+     "observed_at": "2026-12-25T11:51:33+00:00",
+     "quote": 1.88,
+     "books": 6,
+     "fair_price": 2.1943318566155363
+    },
+    "model_before_anchor": 0.47137451814543974
+   }
+  },
+  {
+   "id": "t_8573969_goals_2p5_under",
+   "published_at": "2026-12-25T11:51:41+00:00",
+   "match_id": 8573969,
+   "season_id": 17215,
+   "competition": "Portugal LigaPro",
+   "tier": 3,
+   "home": "GD Chaves",
+   "away": "Torreense",
+   "kickoff": "2026-12-27T11:00:00+00:00",
+   "kickoff_unix": 1798369200,
+   "market": "goals",
+   "selection": "under",
+   "line": 2.5,
+   "price": 1.8,
+   "model_prob": 0.5321,
+   "edge": -0.0235,
+   "evidence": "Under 2.5 goals",
+   "status": "pending",
+   "result": null,
+   "settled_at": null,
+   "profit": null,
+   "note": null,
+   "role": "main",
+   "stat_line": "There were under 2.5 goals in 5 of Torreense's 7 away games.",
+   "line_history": {
+    "field": "odds_ft_under25",
+    "publication": {
+     "observed_at": "2026-12-25T11:51:41+00:00",
+     "quote": 1.8,
+     "books": 6,
+     "fair_price": 1.8792672772689427
+    },
+    "model_before_anchor": 0.5438463554885027
+   }
+  },
+  {
+   "id": "t_8573969_bet_builder_builder",
+   "published_at": "2026-12-25T11:51:41+00:00",
+   "match_id": 8573969,
+   "season_id": 17215,
+   "competition": "Portugal LigaPro",
+   "tier": 3,
+   "home": "GD Chaves",
+   "away": "Torreense",
+   "kickoff": "2026-12-27T11:00:00+00:00",
+   "kickoff_unix": 1798369200,
+   "market": "bet_builder",
+   "selection": [
+    {
+     "market": "1x2",
+     "selection": "home",
+     "line": null
+    },
+    {
+     "market": "goals",
+     "selection": "over",
+     "line": 1.5
+    },
+    {
+     "market": "team_total",
+     "selection": "away_under",
+     "line": 1.5
+    }
+   ],
+   "line": null,
+   "price": 4.08,
+   "model_prob": 0.245,
+   "edge": -0.0001,
+   "evidence": "GD Chaves to win + Over 1.5 goals + Torreense under 1.5 goals",
+   "status": "pending",
+   "result": null,
+   "settled_at": null,
+   "profit": null,
+   "note": null,
+   "price_source": "model_fair",
+   "role": "builder",
+   "naive_prob": 0.1785,
+   "leg_detail": [
+    {
+     "label": "GD Chaves to win",
+     "prob": 0.3758,
+     "adds": 1.45
+    },
+    {
+     "label": "Over 1.5 goals",
+     "prob": 0.7306,
+     "adds": 1.13
+    },
+    {
+     "label": "Torreense under 1.5 goals",
+     "prob": 0.65,
+     "adds": 0.53
+    }
+   ],
+   "correlation_effect": 37.3,
+   "stat_line": "There were over 1.5 goals in 5 of GD Chaves's 7 home games. There were over 1.5 goals in 4 of Torreense's 7 away games.",
+   "line_history": {
+    "field": null,
+    "publication": {
+     "observed_at": "2026-12-25T11:51:41+00:00",
+     "quote": null,
+     "books": 0,
+     "FT Result": {
+      "books": 12,
+      "probabilities": [
+       0.3758329442723144,
+       0.28412772519559165,
+       0.34003933053209395
+      ]
+     },
+     "Goals Over/Under": {
+      "books": 6,
+      "probabilities": [
+       0.5321222862206468,
+       0.4678777137793531
+      ]
+     }
+    }
+   }
+  },
+  {
+   "id": "t_8573969_double_chance_12",
+   "published_at": "2026-12-25T11:51:41+00:00",
+   "match_id": 8573969,
+   "season_id": 17215,
+   "competition": "Portugal LigaPro",
+   "tier": 3,
+   "home": "GD Chaves",
+   "away": "Torreense",
+   "kickoff": "2026-12-27T11:00:00+00:00",
+   "kickoff_unix": 1798369200,
+   "market": "double_chance",
+   "selection": "12",
+   "line": null,
+   "price": 1.3,
+   "model_prob": 0.7159,
+   "edge": -0.0533,
+   "evidence": "Either team to win",
+   "status": "pending",
+   "result": null,
+   "settled_at": null,
+   "profit": null,
+   "note": null,
+   "role": "banker",
+   "stat_line": null,
+   "line_history": {
+    "field": "odds_doublechance_12",
+    "publication": {
+     "observed_at": "2026-12-25T11:51:41+00:00",
+     "quote": 1.3,
+     "books": 0
+    },
+    "model_before_anchor": 0.7132824898548648
+   }
+  }
+ ]
+}

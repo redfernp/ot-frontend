@@ -3,7 +3,7 @@
  "builders": [
   {
    "id": "t_8566535_bet_builder_builder",
-   "published_at": "2026-12-25T02:48:42+00:00",
+   "published_at": "2026-12-25T11:50:49+00:00",
    "match_id": 8566535,
    "season_id": 17184,
    "competition": "England Championship",
@@ -63,14 +63,14 @@
    "stat_line": "There were over 1.5 goals in 10 of West Ham United's 11 home games. There were over 1.5 goals in 10 of Norwich City's 11 away games."
   },
   {
-   "id": "t_8698481_bet_builder_builder",
-   "published_at": "2026-12-25T02:49:45+00:00",
-   "match_id": 8698481,
+   "id": "t_8698550_bet_builder_builder",
+   "published_at": "2026-12-25T11:51:42+00:00",
+   "match_id": 8698550,
    "season_id": 17837,
    "competition": "Rwanda Premier League",
    "tier": 3,
-   "home": "Mukura",
-   "away": "APR",
+   "home": "Sunrise",
+   "away": "Al Hilal Omdurman",
    "kickoff": "2026-12-26T13:00:00+00:00",
    "kickoff_unix": 1798290000,
    "market": "bet_builder",
@@ -81,20 +81,20 @@
      "line": null
     },
     {
-     "market": "goals",
-     "selection": "over",
-     "line": 1.5
+     "market": "btts",
+     "selection": "no",
+     "line": null
     },
     {
-     "market": "team_total",
-     "selection": "home_under",
-     "line": 1.5
+     "market": "goals",
+     "selection": "under",
+     "line": 3.5
     }
    ],
    "line": null,
-   "price": 2.61,
-   "model_prob": 0.3825,
-   "evidence": "APR to win + Over 1.5 goals + Mukura under 1.5 goals",
+   "price": 2.69,
+   "model_prob": 0.3718,
+   "evidence": "Al Hilal Omdurman to win + Both teams to score: no + Under 3.5 goals",
    "status": "pending",
    "result": null,
    "settled_at": null,
@@ -102,30 +102,30 @@
    "note": null,
    "price_source": "model_fair",
    "role": "builder",
-   "naive_prob": 0.301,
+   "naive_prob": 0.2919,
    "leg_detail": [
     {
-     "label": "APR to win",
-     "prob": 0.5245,
-     "adds": 0.68
+     "label": "Al Hilal Omdurman to win",
+     "prob": 0.6573,
+     "adds": 0.79
     },
     {
-     "label": "Over 1.5 goals",
-     "prob": 0.7891,
-     "adds": 0.48
+     "label": "Both teams to score: no",
+     "prob": 0.5889,
+     "adds": 0.53
     },
     {
-     "label": "Mukura under 1.5 goals",
-     "prob": 0.7272,
-     "adds": 0.33
+     "label": "Under 3.5 goals",
+     "prob": 0.7539,
+     "adds": 0.38
     }
    ],
-   "correlation_effect": 27.1,
-   "stat_line": "There were over 1.5 goals in 5 of APR's 5 away games."
+   "correlation_effect": 27.4,
+   "stat_line": "There were under 3.5 goals in 7 of Sunrise's 7 home games. There were under 3.5 goals in 6 of Al Hilal Omdurman's 6 away games."
   },
   {
    "id": "t_8557096_bet_builder_builder",
-   "published_at": "2026-12-25T02:49:21+00:00",
+   "published_at": "2026-12-25T11:51:21+00:00",
    "match_id": 8557096,
    "season_id": 17140,
    "competition": "Scotland League Two",
@@ -186,7 +186,7 @@
   },
   {
    "id": "t_8787177_bet_builder_builder",
-   "published_at": "2026-12-25T02:49:42+00:00",
+   "published_at": "2026-12-25T11:51:38+00:00",
    "match_id": 8787177,
    "season_id": 17890,
    "competition": "Morocco Botola Pro",
@@ -247,7 +247,7 @@
   },
   {
    "id": "t_8565254_bet_builder_builder",
-   "published_at": "2026-12-25T02:48:45+00:00",
+   "published_at": "2026-12-25T11:50:52+00:00",
    "match_id": 8565254,
    "season_id": 17180,
    "competition": "England EFL League One",
@@ -308,7 +308,7 @@
   },
   {
    "id": "t_8697138_bet_builder_builder",
-   "published_at": "2026-12-25T02:49:25+00:00",
+   "published_at": "2026-12-25T11:51:23+00:00",
    "match_id": 8697138,
    "season_id": 17829,
    "competition": "Albania First Division",
@@ -369,7 +369,7 @@
   },
   {
    "id": "t_8557949_bet_builder_builder",
-   "published_at": "2026-12-25T02:49:00+00:00",
+   "published_at": "2026-12-25T11:51:04+00:00",
    "match_id": 8557949,
    "season_id": 17146,
    "competition": "England Premier League",
@@ -430,7 +430,7 @@
   },
   {
    "id": "t_8585930_bet_builder_builder",
-   "published_at": "2026-12-25T02:48:56+00:00",
+   "published_at": "2026-12-25T11:51:01+00:00",
    "match_id": 8585930,
    "season_id": 17279,
    "competition": "England National League",
@@ -491,7 +491,7 @@
   },
   {
    "id": "t_8556990_bet_builder_builder",
-   "published_at": "2026-12-25T02:49:21+00:00",
+   "published_at": "2026-12-25T11:51:21+00:00",
    "match_id": 8556990,
    "season_id": 17140,
    "competition": "Scotland League Two",
@@ -552,7 +552,7 @@
   },
   {
    "id": "t_8697049_bet_builder_builder",
-   "published_at": "2026-12-25T02:49:24+00:00",
+   "published_at": "2026-12-25T11:51:23+00:00",
    "match_id": 8697049,
    "season_id": 17829,
    "competition": "Albania First Division",
@@ -613,7 +613,7 @@
   },
   {
    "id": "t_8557922_bet_builder_builder",
-   "published_at": "2026-12-25T02:49:00+00:00",
+   "published_at": "2026-12-25T11:51:04+00:00",
    "match_id": 8557922,
    "season_id": 17146,
    "competition": "England Premier League",
@@ -674,7 +674,7 @@
   },
   {
    "id": "t_8641726_bet_builder_builder",
-   "published_at": "2026-12-25T02:49:36+00:00",
+   "published_at": "2026-12-25T11:51:33+00:00",
    "match_id": 8641726,
    "season_id": 17539,
    "competition": "Indonesia Liga 1",
@@ -735,7 +735,7 @@
   },
   {
    "id": "t_8614271_bet_builder_builder",
-   "published_at": "2026-12-25T02:49:17+00:00",
+   "published_at": "2026-12-25T11:51:17+00:00",
    "match_id": 8614271,
    "season_id": 17404,
    "competition": "Italy Serie B",
@@ -796,7 +796,7 @@
   },
   {
    "id": "t_8565670_bet_builder_builder",
-   "published_at": "2026-12-25T02:48:47+00:00",
+   "published_at": "2026-12-25T11:50:54+00:00",
    "match_id": 8565670,
    "season_id": 17180,
    "competition": "England EFL League One",
@@ -857,7 +857,7 @@
   },
   {
    "id": "t_8585828_bet_builder_builder",
-   "published_at": "2026-12-25T02:48:55+00:00",
+   "published_at": "2026-12-25T11:51:00+00:00",
    "match_id": 8585828,
    "season_id": 17279,
    "competition": "England National League",
@@ -918,7 +918,7 @@
   },
   {
    "id": "t_8566773_bet_builder_builder",
-   "published_at": "2026-12-25T02:48:49+00:00",
+   "published_at": "2026-12-25T11:50:56+00:00",
    "match_id": 8566773,
    "season_id": 17185,
    "competition": "England EFL League Two",
@@ -979,7 +979,7 @@
   },
   {
    "id": "t_8566211_bet_builder_builder",
-   "published_at": "2026-12-25T02:48:41+00:00",
+   "published_at": "2026-12-25T11:50:49+00:00",
    "match_id": 8566211,
    "season_id": 17184,
    "competition": "England Championship",
@@ -1040,7 +1040,7 @@
   },
   {
    "id": "t_8563086_bet_builder_builder",
-   "published_at": "2026-12-25T02:49:05+00:00",
+   "published_at": "2026-12-25T11:51:07+00:00",
    "match_id": 8563086,
    "season_id": 17177,
    "competition": "Northern Ireland NIFL Premiership",
@@ -1101,7 +1101,7 @@
   },
   {
    "id": "t_8567090_bet_builder_builder",
-   "published_at": "2026-12-25T02:48:51+00:00",
+   "published_at": "2026-12-25T11:50:57+00:00",
    "match_id": 8567090,
    "season_id": 17185,
    "competition": "England EFL League Two",
@@ -1162,7 +1162,7 @@
   },
   {
    "id": "t_8563211_bet_builder_builder",
-   "published_at": "2026-12-25T02:49:05+00:00",
+   "published_at": "2026-12-25T11:51:08+00:00",
    "match_id": 8563211,
    "season_id": 17177,
    "competition": "Northern Ireland NIFL Premiership",
@@ -1223,7 +1223,7 @@
   },
   {
    "id": "t_8585931_bet_builder_builder",
-   "published_at": "2026-12-25T02:48:56+00:00",
+   "published_at": "2026-12-25T11:51:01+00:00",
    "match_id": 8585931,
    "season_id": 17279,
    "competition": "England National League",
@@ -1284,7 +1284,7 @@
   },
   {
    "id": "t_8566840_bet_builder_builder",
-   "published_at": "2026-12-25T02:48:50+00:00",
+   "published_at": "2026-12-25T11:50:56+00:00",
    "match_id": 8566840,
    "season_id": 17185,
    "competition": "England EFL League Two",
@@ -1345,7 +1345,7 @@
   },
   {
    "id": "t_8557583_bet_builder_builder",
-   "published_at": "2026-12-25T02:49:08+00:00",
+   "published_at": "2026-12-25T11:51:10+00:00",
    "match_id": 8557583,
    "season_id": 17144,
    "competition": "Scotland Championship",
@@ -1406,7 +1406,7 @@
   },
   {
    "id": "t_8641741_bet_builder_builder",
-   "published_at": "2026-12-25T02:49:36+00:00",
+   "published_at": "2026-12-25T11:51:34+00:00",
    "match_id": 8641741,
    "season_id": 17539,
    "competition": "Indonesia Liga 1",
@@ -1467,7 +1467,7 @@
   },
   {
    "id": "t_8565372_bet_builder_builder",
-   "published_at": "2026-12-25T02:48:45+00:00",
+   "published_at": "2026-12-25T11:50:52+00:00",
    "match_id": 8565372,
    "season_id": 17180,
    "competition": "England EFL League One",
@@ -1528,7 +1528,7 @@
   },
   {
    "id": "t_8562246_bet_builder_builder",
-   "published_at": "2026-12-25T02:49:13+00:00",
+   "published_at": "2026-12-25T11:51:14+00:00",
    "match_id": 8562246,
    "season_id": 17171,
    "competition": "Belgium Pro League",
@@ -1589,7 +1589,7 @@
   },
   {
    "id": "t_8558164_bet_builder_builder",
-   "published_at": "2026-12-25T02:49:19+00:00",
+   "published_at": "2026-12-25T11:51:19+00:00",
    "match_id": 8558164,
    "season_id": 17147,
    "competition": "Scotland League One",
@@ -1650,7 +1650,7 @@
   },
   {
    "id": "t_8566244_bet_builder_builder",
-   "published_at": "2026-12-25T02:48:41+00:00",
+   "published_at": "2026-12-25T11:50:49+00:00",
    "match_id": 8566244,
    "season_id": 17184,
    "competition": "England Championship",
@@ -1711,7 +1711,7 @@
   },
   {
    "id": "t_8585830_bet_builder_builder",
-   "published_at": "2026-12-25T02:48:55+00:00",
+   "published_at": "2026-12-25T11:51:00+00:00",
    "match_id": 8585830,
    "season_id": 17279,
    "competition": "England National League",
@@ -1772,7 +1772,7 @@
   },
   {
    "id": "t_8641704_bet_builder_builder",
-   "published_at": "2026-12-25T02:49:35+00:00",
+   "published_at": "2026-12-25T11:51:33+00:00",
    "match_id": 8641704,
    "season_id": 17539,
    "competition": "Indonesia Liga 1",
@@ -1833,7 +1833,7 @@
   },
   {
    "id": "t_8565575_bet_builder_builder",
-   "published_at": "2026-12-25T02:48:46+00:00",
+   "published_at": "2026-12-25T11:50:53+00:00",
    "match_id": 8565575,
    "season_id": 17180,
    "competition": "England EFL League One",
@@ -1894,7 +1894,7 @@
   },
   {
    "id": "t_8557470_bet_builder_builder",
-   "published_at": "2026-12-25T02:49:07+00:00",
+   "published_at": "2026-12-25T11:51:10+00:00",
    "match_id": 8557470,
    "season_id": 17144,
    "competition": "Scotland Championship",
@@ -1955,7 +1955,7 @@
   },
   {
    "id": "t_8634933_bet_builder_builder",
-   "published_at": "2026-12-25T02:49:27+00:00",
+   "published_at": "2026-12-25T11:51:25+00:00",
    "match_id": 8634933,
    "season_id": 17519,
    "competition": "Algeria Ligue 1",
@@ -2016,7 +2016,7 @@
   },
   {
    "id": "t_8566850_bet_builder_builder",
-   "published_at": "2026-12-25T02:48:50+00:00",
+   "published_at": "2026-12-25T11:50:56+00:00",
    "match_id": 8566850,
    "season_id": 17185,
    "competition": "England EFL League Two",
@@ -2077,7 +2077,7 @@
   },
   {
    "id": "t_8567117_bet_builder_builder",
-   "published_at": "2026-12-25T02:48:51+00:00",
+   "published_at": "2026-12-25T11:50:57+00:00",
    "match_id": 8567117,
    "season_id": 17185,
    "competition": "England EFL League Two",
@@ -2138,7 +2138,7 @@
   },
   {
    "id": "t_8565561_bet_builder_builder",
-   "published_at": "2026-12-25T02:48:46+00:00",
+   "published_at": "2026-12-25T11:50:53+00:00",
    "match_id": 8565561,
    "season_id": 17180,
    "competition": "England EFL League One",
@@ -2199,7 +2199,7 @@
   },
   {
    "id": "t_8586288_bet_builder_builder",
-   "published_at": "2026-12-25T02:48:57+00:00",
+   "published_at": "2026-12-25T11:51:02+00:00",
    "match_id": 8586288,
    "season_id": 17279,
    "competition": "England National League",
@@ -2260,7 +2260,7 @@
   },
   {
    "id": "t_8556978_bet_builder_builder",
-   "published_at": "2026-12-25T02:49:21+00:00",
+   "published_at": "2026-12-25T11:51:20+00:00",
    "match_id": 8556978,
    "season_id": 17140,
    "competition": "Scotland League Two",
@@ -2321,7 +2321,7 @@
   },
   {
    "id": "t_8586148_bet_builder_builder",
-   "published_at": "2026-12-25T02:48:57+00:00",
+   "published_at": "2026-12-25T11:51:01+00:00",
    "match_id": 8586148,
    "season_id": 17279,
    "competition": "England National League",
@@ -2382,7 +2382,7 @@
   },
   {
    "id": "t_8566591_bet_builder_builder",
-   "published_at": "2026-12-25T02:48:43+00:00",
+   "published_at": "2026-12-25T11:50:50+00:00",
    "match_id": 8566591,
    "season_id": 17184,
    "competition": "England Championship",
@@ -2443,7 +2443,7 @@
   },
   {
    "id": "t_8700488_bet_builder_builder",
-   "published_at": "2026-12-25T02:49:53+00:00",
+   "published_at": "2026-12-25T11:51:49+00:00",
    "match_id": 8700488,
    "season_id": 17693,
    "competition": "Vietnam V.League 1",
@@ -2504,7 +2504,7 @@
   },
   {
    "id": "t_8566202_bet_builder_builder",
-   "published_at": "2026-12-25T02:48:41+00:00",
+   "published_at": "2026-12-25T11:50:48+00:00",
    "match_id": 8566202,
    "season_id": 17184,
    "competition": "England Championship",
@@ -2565,7 +2565,7 @@
   },
   {
    "id": "t_8565557_bet_builder_builder",
-   "published_at": "2026-12-25T02:48:46+00:00",
+   "published_at": "2026-12-25T11:50:52+00:00",
    "match_id": 8565557,
    "season_id": 17180,
    "competition": "England EFL League One",
@@ -2626,7 +2626,7 @@
   },
   {
    "id": "t_8558155_bet_builder_builder",
-   "published_at": "2026-12-25T02:49:19+00:00",
+   "published_at": "2026-12-25T11:51:19+00:00",
    "match_id": 8558155,
    "season_id": 17147,
    "competition": "Scotland League One",
@@ -2687,7 +2687,7 @@
   },
   {
    "id": "t_8558161_bet_builder_builder",
-   "published_at": "2026-12-25T02:49:19+00:00",
+   "published_at": "2026-12-25T11:51:19+00:00",
    "match_id": 8558161,
    "season_id": 17147,
    "competition": "Scotland League One",
@@ -2748,7 +2748,7 @@
   },
   {
    "id": "t_8586243_bet_builder_builder",
-   "published_at": "2026-12-25T02:48:57+00:00",
+   "published_at": "2026-12-25T11:51:02+00:00",
    "match_id": 8586243,
    "season_id": 17279,
    "competition": "England National League",
@@ -2809,7 +2809,7 @@
   },
   {
    "id": "t_8558421_bet_builder_builder",
-   "published_at": "2026-12-25T02:49:09+00:00",
+   "published_at": "2026-12-25T11:51:11+00:00",
    "match_id": 8558421,
    "season_id": 17148,
    "competition": "Scotland Premiership",
@@ -2870,7 +2870,7 @@
   },
   {
    "id": "t_8697100_bet_builder_builder",
-   "published_at": "2026-12-25T02:49:25+00:00",
+   "published_at": "2026-12-25T11:51:23+00:00",
    "match_id": 8697100,
    "season_id": 17829,
    "competition": "Albania First Division",
@@ -2931,7 +2931,7 @@
   },
   {
    "id": "t_8557478_bet_builder_builder",
-   "published_at": "2026-12-25T02:49:08+00:00",
+   "published_at": "2026-12-25T11:51:10+00:00",
    "match_id": 8557478,
    "season_id": 17144,
    "competition": "Scotland Championship",
@@ -2992,7 +2992,7 @@
   },
   {
    "id": "t_8563052_bet_builder_builder",
-   "published_at": "2026-12-25T02:49:04+00:00",
+   "published_at": "2026-12-25T11:51:07+00:00",
    "match_id": 8563052,
    "season_id": 17177,
    "competition": "Northern Ireland NIFL Premiership",
@@ -3053,7 +3053,7 @@
   },
   {
    "id": "t_8697085_bet_builder_builder",
-   "published_at": "2026-12-25T02:49:24+00:00",
+   "published_at": "2026-12-25T11:51:23+00:00",
    "match_id": 8697085,
    "season_id": 17829,
    "competition": "Albania First Division",
@@ -3114,7 +3114,7 @@
   },
   {
    "id": "t_8565692_bet_builder_builder",
-   "published_at": "2026-12-25T02:48:47+00:00",
+   "published_at": "2026-12-25T11:50:54+00:00",
    "match_id": 8565692,
    "season_id": 17180,
    "competition": "England EFL League One",
@@ -3175,7 +3175,7 @@
   },
   {
    "id": "t_8558079_bet_builder_builder",
-   "published_at": "2026-12-25T02:49:01+00:00",
+   "published_at": "2026-12-25T11:51:04+00:00",
    "match_id": 8558079,
    "season_id": 17146,
    "competition": "England Premier League",
@@ -3235,59 +3235,8 @@
    "stat_line": "There were over 1.5 goals in 6 of Aston Villa's 8 home games. There were over 1.5 goals in 5 of Leeds United's 8 away games."
   },
   {
-   "id": "t_8698498_bet_builder_builder",
-   "published_at": "2026-12-25T02:49:45+00:00",
-   "match_id": 8698498,
-   "season_id": 17837,
-   "competition": "Rwanda Premier League",
-   "tier": 3,
-   "home": "Gorilla",
-   "away": "Marines",
-   "kickoff": "2026-12-26T13:00:00+00:00",
-   "kickoff_unix": 1798290000,
-   "market": "bet_builder",
-   "selection": [
-    {
-     "market": "1x2",
-     "selection": "home",
-     "line": null
-    },
-    {
-     "market": "team_total",
-     "selection": "home_under",
-     "line": 2.5
-    }
-   ],
-   "line": null,
-   "price": 3.43,
-   "model_prob": 0.2915,
-   "evidence": "Gorilla to win + Gorilla under 2.5 goals",
-   "status": "pending",
-   "result": null,
-   "settled_at": null,
-   "profit": null,
-   "note": null,
-   "price_source": "model_fair",
-   "role": "builder",
-   "naive_prob": 0.3225,
-   "leg_detail": [
-    {
-     "label": "Gorilla to win",
-     "prob": 0.3395,
-     "adds": 2.38
-    },
-    {
-     "label": "Gorilla under 2.5 goals",
-     "prob": 0.9498,
-     "adds": 0.49
-    }
-   ],
-   "correlation_effect": -9.6,
-   "stat_line": "Gorilla won in 4 of their 6 home games."
-  },
-  {
    "id": "t_8565262_bet_builder_builder",
-   "published_at": "2026-12-25T02:48:45+00:00",
+   "published_at": "2026-12-25T11:50:52+00:00",
    "match_id": 8565262,
    "season_id": 17180,
    "competition": "England EFL League One",
@@ -3348,7 +3297,7 @@
   },
   {
    "id": "t_8566147_bet_builder_builder",
-   "published_at": "2026-12-25T02:48:40+00:00",
+   "published_at": "2026-12-25T11:50:48+00:00",
    "match_id": 8566147,
    "season_id": 17184,
    "competition": "England Championship",
@@ -3409,7 +3358,7 @@
   },
   {
    "id": "t_8585836_bet_builder_builder",
-   "published_at": "2026-12-25T02:48:55+00:00",
+   "published_at": "2026-12-25T11:51:00+00:00",
    "match_id": 8585836,
    "season_id": 17279,
    "competition": "England National League",
@@ -3470,7 +3419,7 @@
   },
   {
    "id": "t_8558039_bet_builder_builder",
-   "published_at": "2026-12-25T02:49:00+00:00",
+   "published_at": "2026-12-25T11:51:04+00:00",
    "match_id": 8558039,
    "season_id": 17146,
    "competition": "England Premier League",
@@ -3531,7 +3480,7 @@
   },
   {
    "id": "t_8695453_bet_builder_builder",
-   "published_at": "2026-12-25T02:49:54+00:00",
+   "published_at": "2026-12-25T11:51:50+00:00",
    "match_id": 8695453,
    "season_id": 17818,
    "competition": "Zambia Super League",
@@ -3592,7 +3541,7 @@
   },
   {
    "id": "t_8562254_bet_builder_builder",
-   "published_at": "2026-12-25T02:49:13+00:00",
+   "published_at": "2026-12-25T11:51:14+00:00",
    "match_id": 8562254,
    "season_id": 17171,
    "competition": "Belgium Pro League",
@@ -3653,7 +3602,7 @@
   },
   {
    "id": "t_8565636_bet_builder_builder",
-   "published_at": "2026-12-25T02:48:46+00:00",
+   "published_at": "2026-12-25T11:50:53+00:00",
    "match_id": 8565636,
    "season_id": 17180,
    "competition": "England EFL League One",
@@ -3714,7 +3663,7 @@
   },
   {
    "id": "t_8565626_bet_builder_builder",
-   "published_at": "2026-12-25T02:48:46+00:00",
+   "published_at": "2026-12-25T11:50:53+00:00",
    "match_id": 8565626,
    "season_id": 17180,
    "competition": "England EFL League One",
@@ -3775,7 +3724,7 @@
   },
   {
    "id": "t_8566586_bet_builder_builder",
-   "published_at": "2026-12-25T02:48:42+00:00",
+   "published_at": "2026-12-25T11:50:50+00:00",
    "match_id": 8566586,
    "season_id": 17184,
    "competition": "England Championship",
@@ -3836,7 +3785,7 @@
   },
   {
    "id": "t_8565747_bet_builder_builder",
-   "published_at": "2026-12-25T02:48:47+00:00",
+   "published_at": "2026-12-25T11:50:54+00:00",
    "match_id": 8565747,
    "season_id": 17180,
    "competition": "England EFL League One",
@@ -3897,7 +3846,7 @@
   },
   {
    "id": "t_8628592_bet_builder_builder",
-   "published_at": "2026-12-25T02:49:49+00:00",
+   "published_at": "2026-12-25T11:51:45+00:00",
    "match_id": 8628592,
    "season_id": 17480,
    "competition": "Tunisia Ligue 1",
@@ -3958,7 +3907,7 @@
   },
   {
    "id": "t_8567152_bet_builder_builder",
-   "published_at": "2026-12-25T02:48:52+00:00",
+   "published_at": "2026-12-25T11:50:57+00:00",
    "match_id": 8567152,
    "season_id": 17185,
    "competition": "England EFL League Two",
@@ -4018,8 +3967,69 @@
    "stat_line": "Salford City won in 7 of their 10 home games."
   },
   {
+   "id": "t_8698481_bet_builder_builder",
+   "published_at": "2026-12-25T11:51:42+00:00",
+   "match_id": 8698481,
+   "season_id": 17837,
+   "competition": "Rwanda Premier League",
+   "tier": 3,
+   "home": "Mukura",
+   "away": "APR",
+   "kickoff": "2026-12-26T13:00:00+00:00",
+   "kickoff_unix": 1798290000,
+   "market": "bet_builder",
+   "selection": [
+    {
+     "market": "1x2",
+     "selection": "away",
+     "line": null
+    },
+    {
+     "market": "btts",
+     "selection": "no",
+     "line": null
+    },
+    {
+     "market": "goals",
+     "selection": "under",
+     "line": 3.5
+    }
+   ],
+   "line": null,
+   "price": 3.62,
+   "model_prob": 0.2759,
+   "evidence": "APR to win + Both teams to score: no + Under 3.5 goals",
+   "status": "pending",
+   "result": null,
+   "settled_at": null,
+   "profit": null,
+   "note": null,
+   "price_source": "model_fair",
+   "role": "builder",
+   "naive_prob": 0.2009,
+   "leg_detail": [
+    {
+     "label": "APR to win",
+     "prob": 0.5245,
+     "adds": 1.51
+    },
+    {
+     "label": "Both teams to score: no",
+     "prob": 0.508,
+     "adds": 0.93
+    },
+    {
+     "label": "Under 3.5 goals",
+     "prob": 0.7539,
+     "adds": 0.38
+    }
+   ],
+   "correlation_effect": 37.4,
+   "stat_line": "There were under 3.5 goals in 5 of Mukura's 6 home games. There were under 3.5 goals in 4 of APR's 5 away games."
+  },
+  {
    "id": "t_8586292_bet_builder_builder",
-   "published_at": "2026-12-25T02:48:58+00:00",
+   "published_at": "2026-12-25T11:51:02+00:00",
    "match_id": 8586292,
    "season_id": 17279,
    "competition": "England National League",
@@ -4080,7 +4090,7 @@
   },
   {
    "id": "t_8586096_bet_builder_builder",
-   "published_at": "2026-12-25T02:48:56+00:00",
+   "published_at": "2026-12-25T11:51:01+00:00",
    "match_id": 8586096,
    "season_id": 17279,
    "competition": "England National League",
@@ -4141,7 +4151,7 @@
   },
   {
    "id": "t_8566598_bet_builder_builder",
-   "published_at": "2026-12-25T02:48:43+00:00",
+   "published_at": "2026-12-25T11:50:50+00:00",
    "match_id": 8566598,
    "season_id": 17184,
    "competition": "England Championship",
@@ -4202,7 +4212,7 @@
   },
   {
    "id": "t_8567126_bet_builder_builder",
-   "published_at": "2026-12-25T02:48:51+00:00",
+   "published_at": "2026-12-25T11:50:57+00:00",
    "match_id": 8567126,
    "season_id": 17185,
    "competition": "England EFL League Two",
@@ -4263,7 +4273,7 @@
   },
   {
    "id": "t_8558465_bet_builder_builder",
-   "published_at": "2026-12-25T02:49:10+00:00",
+   "published_at": "2026-12-25T11:51:12+00:00",
    "match_id": 8558465,
    "season_id": 17148,
    "competition": "Scotland Premiership",
@@ -4324,7 +4334,7 @@
   },
   {
    "id": "t_8567136_bet_builder_builder",
-   "published_at": "2026-12-25T02:48:51+00:00",
+   "published_at": "2026-12-25T11:50:57+00:00",
    "match_id": 8567136,
    "season_id": 17185,
    "competition": "England EFL League Two",
@@ -4385,7 +4395,7 @@
   },
   {
    "id": "t_8567172_bet_builder_builder",
-   "published_at": "2026-12-25T02:48:52+00:00",
+   "published_at": "2026-12-25T11:50:57+00:00",
    "match_id": 8567172,
    "season_id": 17185,
    "competition": "England EFL League Two",
@@ -4446,7 +4456,7 @@
   },
   {
    "id": "t_8641692_bet_builder_builder",
-   "published_at": "2026-12-25T02:49:35+00:00",
+   "published_at": "2026-12-25T11:51:33+00:00",
    "match_id": 8641692,
    "season_id": 17539,
    "competition": "Indonesia Liga 1",
@@ -4507,7 +4517,7 @@
   },
   {
    "id": "t_8562354_bet_builder_builder",
-   "published_at": "2026-12-25T02:49:13+00:00",
+   "published_at": "2026-12-25T11:51:14+00:00",
    "match_id": 8562354,
    "season_id": 17171,
    "competition": "Belgium Pro League",
@@ -4568,7 +4578,7 @@
   },
   {
    "id": "t_8558350_bet_builder_builder",
-   "published_at": "2026-12-25T02:49:09+00:00",
+   "published_at": "2026-12-25T11:51:11+00:00",
    "match_id": 8558350,
    "season_id": 17148,
    "competition": "Scotland Premiership",
@@ -4629,7 +4639,7 @@
   },
   {
    "id": "t_8586239_bet_builder_builder",
-   "published_at": "2026-12-25T02:48:57+00:00",
+   "published_at": "2026-12-25T11:51:01+00:00",
    "match_id": 8586239,
    "season_id": 17279,
    "competition": "England National League",
@@ -4690,7 +4700,7 @@
   },
   {
    "id": "t_8563161_bet_builder_builder",
-   "published_at": "2026-12-25T02:49:05+00:00",
+   "published_at": "2026-12-25T11:51:07+00:00",
    "match_id": 8563161,
    "season_id": 17177,
    "competition": "Northern Ireland NIFL Premiership",
@@ -4751,7 +4761,7 @@
   },
   {
    "id": "t_8566846_bet_builder_builder",
-   "published_at": "2026-12-25T02:48:50+00:00",
+   "published_at": "2026-12-25T11:50:56+00:00",
    "match_id": 8566846,
    "season_id": 17185,
    "competition": "England EFL League Two",
@@ -4812,7 +4822,7 @@
   },
   {
    "id": "t_8565668_bet_builder_builder",
-   "published_at": "2026-12-25T02:48:47+00:00",
+   "published_at": "2026-12-25T11:50:53+00:00",
    "match_id": 8565668,
    "season_id": 17180,
    "competition": "England EFL League One",
@@ -4873,7 +4883,7 @@
   },
   {
    "id": "t_8718208_bet_builder_builder",
-   "published_at": "2026-12-25T02:49:31+00:00",
+   "published_at": "2026-12-25T11:51:29+00:00",
    "match_id": 8718208,
    "season_id": 17951,
    "competition": "Ethiopia Premier League",
@@ -4934,7 +4944,7 @@
   },
   {
    "id": "t_8563212_bet_builder_builder",
-   "published_at": "2026-12-25T02:49:05+00:00",
+   "published_at": "2026-12-25T11:51:08+00:00",
    "match_id": 8563212,
    "season_id": 17177,
    "competition": "Northern Ireland NIFL Premiership",
@@ -4995,7 +5005,7 @@
   },
   {
    "id": "t_8562355_bet_builder_builder",
-   "published_at": "2026-12-25T02:49:13+00:00",
+   "published_at": "2026-12-25T11:51:14+00:00",
    "match_id": 8562355,
    "season_id": 17171,
    "competition": "Belgium Pro League",
@@ -5055,69 +5065,8 @@
    "stat_line": "There were over 1.5 goals in 6 of RAAL La Louvière's 7 home games. There were over 1.5 goals in 5 of Waasland-Beveren's 7 away games."
   },
   {
-   "id": "t_8698559_bet_builder_builder",
-   "published_at": "2026-12-25T02:49:45+00:00",
-   "match_id": 8698559,
-   "season_id": 17837,
-   "competition": "Rwanda Premier League",
-   "tier": 3,
-   "home": "Gicumbi",
-   "away": "Etincelles",
-   "kickoff": "2026-12-26T13:00:00+00:00",
-   "kickoff_unix": 1798290000,
-   "market": "bet_builder",
-   "selection": [
-    {
-     "market": "1x2",
-     "selection": "home",
-     "line": null
-    },
-    {
-     "market": "btts",
-     "selection": "no",
-     "line": null
-    },
-    {
-     "market": "team_total",
-     "selection": "home_under",
-     "line": 2.5
-    }
-   ],
-   "line": null,
-   "price": 3.85,
-   "model_prob": 0.2594,
-   "evidence": "Gicumbi to win + Both teams to score: no + Gicumbi under 2.5 goals",
-   "status": "pending",
-   "result": null,
-   "settled_at": null,
-   "profit": null,
-   "note": null,
-   "price_source": "model_fair",
-   "role": "builder",
-   "naive_prob": 0.2448,
-   "leg_detail": [
-    {
-     "label": "Gicumbi to win",
-     "prob": 0.5047,
-     "adds": 1.89
-    },
-    {
-     "label": "Both teams to score: no",
-     "prob": 0.5804,
-     "adds": 0.97
-    },
-    {
-     "label": "Gicumbi under 2.5 goals",
-     "prob": 0.8357,
-     "adds": 0.84
-    }
-   ],
-   "correlation_effect": 6.0,
-   "stat_line": "At least one side failed to score in 3 of Etincelles's 4 away games."
-  },
-  {
    "id": "t_8562257_bet_builder_builder",
-   "published_at": "2026-12-25T02:49:13+00:00",
+   "published_at": "2026-12-25T11:51:14+00:00",
    "match_id": 8562257,
    "season_id": 17171,
    "competition": "Belgium Pro League",
@@ -5178,7 +5127,7 @@
   },
   {
    "id": "t_8797075_bet_builder_builder",
-   "published_at": "2026-12-25T02:49:39+00:00",
+   "published_at": "2026-12-25T11:51:36+00:00",
    "match_id": 8797075,
    "season_id": 17955,
    "competition": "Ivory Coast Ligue 1",
@@ -5239,7 +5188,7 @@
   },
   {
    "id": "t_8566275_bet_builder_builder",
-   "published_at": "2026-12-25T02:48:41+00:00",
+   "published_at": "2026-12-25T11:50:49+00:00",
    "match_id": 8566275,
    "season_id": 17184,
    "competition": "England Championship",
@@ -5300,7 +5249,7 @@
   },
   {
    "id": "t_8557785_bet_builder_builder",
-   "published_at": "2026-12-25T02:49:00+00:00",
+   "published_at": "2026-12-25T11:51:04+00:00",
    "match_id": 8557785,
    "season_id": 17146,
    "competition": "England Premier League",
@@ -5361,7 +5310,7 @@
   },
   {
    "id": "t_8558425_bet_builder_builder",
-   "published_at": "2026-12-25T02:49:10+00:00",
+   "published_at": "2026-12-25T11:51:11+00:00",
    "match_id": 8558425,
    "season_id": 17148,
    "competition": "Scotland Premiership",
@@ -5422,7 +5371,7 @@
   },
   {
    "id": "t_8566370_bet_builder_builder",
-   "published_at": "2026-12-25T02:48:42+00:00",
+   "published_at": "2026-12-25T11:50:49+00:00",
    "match_id": 8566370,
    "season_id": 17184,
    "competition": "England Championship",
@@ -5483,7 +5432,7 @@
   },
   {
    "id": "t_8566838_bet_builder_builder",
-   "published_at": "2026-12-25T02:48:49+00:00",
+   "published_at": "2026-12-25T11:50:56+00:00",
    "match_id": 8566838,
    "season_id": 17185,
    "competition": "England EFL League Two",
@@ -5544,7 +5493,7 @@
   },
   {
    "id": "t_8566847_bet_builder_builder",
-   "published_at": "2026-12-25T02:48:50+00:00",
+   "published_at": "2026-12-25T11:50:56+00:00",
    "match_id": 8566847,
    "season_id": 17185,
    "competition": "England EFL League Two",
@@ -5605,7 +5554,7 @@
   },
   {
    "id": "t_8585922_bet_builder_builder",
-   "published_at": "2026-12-25T02:48:56+00:00",
+   "published_at": "2026-12-25T11:51:01+00:00",
    "match_id": 8585922,
    "season_id": 17279,
    "competition": "England National League",
@@ -5666,7 +5615,7 @@
   },
   {
    "id": "t_8558442_bet_builder_builder",
-   "published_at": "2026-12-25T02:49:10+00:00",
+   "published_at": "2026-12-25T11:51:12+00:00",
    "match_id": 8558442,
    "season_id": 17148,
    "competition": "Scotland Premiership",
@@ -5727,7 +5676,7 @@
   },
   {
    "id": "t_8697144_bet_builder_builder",
-   "published_at": "2026-12-25T02:49:25+00:00",
+   "published_at": "2026-12-25T11:51:24+00:00",
    "match_id": 8697144,
    "season_id": 17829,
    "competition": "Albania First Division",
@@ -5787,8 +5736,191 @@
    "stat_line": "There were over 1.5 goals in 5 of Burreli's 8 home games. There were over 1.5 goals in 7 of Iliria Fushë-Krujë's 8 away games."
   },
   {
+   "id": "t_8695298_bet_builder_builder",
+   "published_at": "2026-12-25T11:51:49+00:00",
+   "match_id": 8695298,
+   "season_id": 17818,
+   "competition": "Zambia Super League",
+   "tier": 3,
+   "home": "Roan United",
+   "away": "Red Arrows",
+   "kickoff": "2026-12-26T13:00:00+00:00",
+   "kickoff_unix": 1798290000,
+   "market": "bet_builder",
+   "selection": [
+    {
+     "market": "1x2",
+     "selection": "away",
+     "line": null
+    },
+    {
+     "market": "btts",
+     "selection": "no",
+     "line": null
+    },
+    {
+     "market": "team_total",
+     "selection": "away_under",
+     "line": 2.5
+    }
+   ],
+   "line": null,
+   "price": 4.11,
+   "model_prob": 0.2432,
+   "evidence": "Red Arrows to win + Both teams to score: no + Red Arrows under 2.5 goals",
+   "status": "pending",
+   "result": null,
+   "settled_at": null,
+   "profit": null,
+   "note": null,
+   "price_source": "model_fair",
+   "role": "builder",
+   "naive_prob": 0.23,
+   "leg_detail": [
+    {
+     "label": "Red Arrows to win",
+     "prob": 0.4807,
+     "adds": 2.11
+    },
+    {
+     "label": "Both teams to score: no",
+     "prob": 0.568,
+     "adds": 1.07
+    },
+    {
+     "label": "Red Arrows under 2.5 goals",
+     "prob": 0.8425,
+     "adds": 0.91
+    }
+   ],
+   "correlation_effect": 5.7,
+   "stat_line": "Red Arrows won in 2 of their 3 away games."
+  },
+  {
+   "id": "t_8621094_bet_builder_builder",
+   "published_at": "2026-12-25T11:51:31+00:00",
+   "match_id": 8621094,
+   "season_id": 17427,
+   "competition": "Ghana Premier League",
+   "tier": 3,
+   "home": "Vision",
+   "away": "Asante Kotoko",
+   "kickoff": "2026-12-26T15:00:00+00:00",
+   "kickoff_unix": 1798297200,
+   "market": "bet_builder",
+   "selection": [
+    {
+     "market": "1x2",
+     "selection": "home",
+     "line": null
+    },
+    {
+     "market": "btts",
+     "selection": "no",
+     "line": null
+    },
+    {
+     "market": "team_total",
+     "selection": "home_under",
+     "line": 2.5
+    }
+   ],
+   "line": null,
+   "price": 4.18,
+   "model_prob": 0.2393,
+   "evidence": "Vision to win + Both teams to score: no + Vision under 2.5 goals",
+   "status": "pending",
+   "result": null,
+   "settled_at": null,
+   "profit": null,
+   "note": null,
+   "price_source": "model_fair",
+   "role": "builder",
+   "naive_prob": 0.226,
+   "leg_detail": [
+    {
+     "label": "Vision to win",
+     "prob": 0.4375,
+     "adds": 2.31
+    },
+    {
+     "label": "Both teams to score: no",
+     "prob": 0.5897,
+     "adds": 1.04
+    },
+    {
+     "label": "Vision under 2.5 goals",
+     "prob": 0.8762,
+     "adds": 0.76
+    }
+   ],
+   "correlation_effect": 5.9,
+   "stat_line": "Asante Kotoko lost in 4 of their 7 away games."
+  },
+  {
+   "id": "t_8698559_bet_builder_builder",
+   "published_at": "2026-12-25T11:51:42+00:00",
+   "match_id": 8698559,
+   "season_id": 17837,
+   "competition": "Rwanda Premier League",
+   "tier": 3,
+   "home": "Gicumbi",
+   "away": "Etincelles",
+   "kickoff": "2026-12-26T13:00:00+00:00",
+   "kickoff_unix": 1798290000,
+   "market": "bet_builder",
+   "selection": [
+    {
+     "market": "1x2",
+     "selection": "home",
+     "line": null
+    },
+    {
+     "market": "btts",
+     "selection": "no",
+     "line": null
+    },
+    {
+     "market": "team_total",
+     "selection": "home_under",
+     "line": 2.5
+    }
+   ],
+   "line": null,
+   "price": 4.18,
+   "model_prob": 0.2392,
+   "evidence": "Gicumbi to win + Both teams to score: no + Gicumbi under 2.5 goals",
+   "status": "pending",
+   "result": null,
+   "settled_at": null,
+   "profit": null,
+   "note": null,
+   "price_source": "model_fair",
+   "role": "builder",
+   "naive_prob": 0.225,
+   "leg_detail": [
+    {
+     "label": "Gicumbi to win",
+     "prob": 0.5047,
+     "adds": 2.05
+    },
+    {
+     "label": "Both teams to score: no",
+     "prob": 0.5455,
+     "adds": 1.15
+    },
+    {
+     "label": "Gicumbi under 2.5 goals",
+     "prob": 0.8172,
+     "adds": 1.0
+    }
+   ],
+   "correlation_effect": 6.3,
+   "stat_line": "At least one side failed to score in 3 of Etincelles's 4 away games."
+  },
+  {
    "id": "t_8641722_bet_builder_builder",
-   "published_at": "2026-12-25T02:49:35+00:00",
+   "published_at": "2026-12-25T11:51:33+00:00",
    "match_id": 8641722,
    "season_id": 17539,
    "competition": "Indonesia Liga 1",
@@ -5849,7 +5981,7 @@
   },
   {
    "id": "t_8558056_bet_builder_builder",
-   "published_at": "2026-12-25T02:49:00+00:00",
+   "published_at": "2026-12-25T11:51:04+00:00",
    "match_id": 8558056,
    "season_id": 17146,
    "competition": "England Premier League",
@@ -5910,7 +6042,7 @@
   },
   {
    "id": "t_8563190_bet_builder_builder",
-   "published_at": "2026-12-25T02:49:05+00:00",
+   "published_at": "2026-12-25T11:51:08+00:00",
    "match_id": 8563190,
    "season_id": 17177,
    "competition": "Northern Ireland NIFL Premiership",
@@ -5971,7 +6103,7 @@
   },
   {
    "id": "t_8557783_bet_builder_builder",
-   "published_at": "2026-12-25T02:48:59+00:00",
+   "published_at": "2026-12-25T11:51:03+00:00",
    "match_id": 8557783,
    "season_id": 17146,
    "competition": "England Premier League",
@@ -6032,7 +6164,7 @@
   },
   {
    "id": "t_8718301_bet_builder_builder",
-   "published_at": "2026-12-25T02:49:31+00:00",
+   "published_at": "2026-12-25T11:51:29+00:00",
    "match_id": 8718301,
    "season_id": 17951,
    "competition": "Ethiopia Premier League",
@@ -6093,7 +6225,7 @@
   },
   {
    "id": "t_8566223_bet_builder_builder",
-   "published_at": "2026-12-25T02:48:41+00:00",
+   "published_at": "2026-12-25T11:50:49+00:00",
    "match_id": 8566223,
    "season_id": 17184,
    "competition": "England Championship",
@@ -6154,7 +6286,7 @@
   },
   {
    "id": "t_8566537_bet_builder_builder",
-   "published_at": "2026-12-25T02:48:42+00:00",
+   "published_at": "2026-12-25T11:50:50+00:00",
    "match_id": 8566537,
    "season_id": 17184,
    "competition": "England Championship",
@@ -6215,7 +6347,7 @@
   },
   {
    "id": "t_8787174_bet_builder_builder",
-   "published_at": "2026-12-25T02:49:42+00:00",
+   "published_at": "2026-12-25T11:51:38+00:00",
    "match_id": 8787174,
    "season_id": 17890,
    "competition": "Morocco Botola Pro",
@@ -6276,7 +6408,7 @@
   },
   {
    "id": "t_8718352_bet_builder_builder",
-   "published_at": "2026-12-25T02:49:32+00:00",
+   "published_at": "2026-12-25T11:51:29+00:00",
    "match_id": 8718352,
    "season_id": 17951,
    "competition": "Ethiopia Premier League",
@@ -6337,7 +6469,7 @@
   },
   {
    "id": "t_8787172_bet_builder_builder",
-   "published_at": "2026-12-25T02:49:42+00:00",
+   "published_at": "2026-12-25T11:51:38+00:00",
    "match_id": 8787172,
    "season_id": 17890,
    "competition": "Morocco Botola Pro",
@@ -6398,7 +6530,7 @@
   },
   {
    "id": "t_8628628_bet_builder_builder",
-   "published_at": "2026-12-25T02:49:49+00:00",
+   "published_at": "2026-12-25T11:51:45+00:00",
    "match_id": 8628628,
    "season_id": 17480,
    "competition": "Tunisia Ligue 1",
@@ -6459,7 +6591,7 @@
   },
   {
    "id": "t_8718273_bet_builder_builder",
-   "published_at": "2026-12-25T02:49:31+00:00",
+   "published_at": "2026-12-25T11:51:29+00:00",
    "match_id": 8718273,
    "season_id": 17951,
    "competition": "Ethiopia Premier League",
@@ -6517,6 +6649,67 @@
    ],
    "correlation_effect": 5.9,
    "stat_line": "At least one side failed to score in 4 of Adama Kenema's 6 home games."
+  },
+  {
+   "id": "t_8698498_bet_builder_builder",
+   "published_at": "2026-12-25T11:51:42+00:00",
+   "match_id": 8698498,
+   "season_id": 17837,
+   "competition": "Rwanda Premier League",
+   "tier": 3,
+   "home": "Gorilla",
+   "away": "Marines",
+   "kickoff": "2026-12-26T13:00:00+00:00",
+   "kickoff_unix": 1798290000,
+   "market": "bet_builder",
+   "selection": [
+    {
+     "market": "1x2",
+     "selection": "home",
+     "line": null
+    },
+    {
+     "market": "btts",
+     "selection": "no",
+     "line": null
+    },
+    {
+     "market": "team_total",
+     "selection": "home_under",
+     "line": 2.5
+    }
+   ],
+   "line": null,
+   "price": 5.24,
+   "model_prob": 0.1908,
+   "evidence": "Gorilla to win + Both teams to score: no + Gorilla under 2.5 goals",
+   "status": "pending",
+   "result": null,
+   "settled_at": null,
+   "profit": null,
+   "note": null,
+   "price_source": "model_fair",
+   "role": "builder",
+   "naive_prob": 0.1801,
+   "leg_detail": [
+    {
+     "label": "Gorilla to win",
+     "prob": 0.3395,
+     "adds": 3.42
+    },
+    {
+     "label": "Both teams to score: no",
+     "prob": 0.5798,
+     "adds": 1.4
+    },
+    {
+     "label": "Gorilla under 2.5 goals",
+     "prob": 0.9149,
+     "adds": 0.72
+    }
+   ],
+   "correlation_effect": 6.0,
+   "stat_line": "At least one side failed to score in 5 of Gorilla's 6 home games. At least one side failed to score in 4 of Marines's 5 away games."
   }
  ]
 }

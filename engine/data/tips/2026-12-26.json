@@ -13402,6 +13402,514 @@
     },
     "model_before_anchor": 0.3686602285326207
    }
+  },
+  {
+   "id": "t_8566535_goals_3p5_under",
+   "published_at": "2026-12-25T11:50:49+00:00",
+   "match_id": 8566535,
+   "season_id": 17184,
+   "competition": "England Championship",
+   "tier": 1,
+   "home": "West Ham United",
+   "away": "Norwich City",
+   "kickoff": "2026-12-26T15:00:00+00:00",
+   "kickoff_unix": 1798297200,
+   "market": "goals",
+   "selection": "under",
+   "line": 3.5,
+   "price": 1.54,
+   "model_prob": 0.6329,
+   "edge": -0.0165,
+   "evidence": "Under 3.5 goals",
+   "status": "pending",
+   "result": null,
+   "settled_at": null,
+   "profit": null,
+   "note": null,
+   "role": "main",
+   "stat_line": "There were under 3.5 goals in 7 of West Ham United's 11 home games.",
+   "line_history": {
+    "field": "odds_ft_under35",
+    "publication": {
+     "observed_at": "2026-12-25T11:50:49+00:00",
+     "quote": 1.54,
+     "books": 4,
+     "fair_price": 1.6195876288659794
+    },
+    "model_before_anchor": 0.5265314113665073
+   }
+  },
+  {
+   "id": "t_8566598_1x2_home",
+   "published_at": "2026-12-25T11:50:50+00:00",
+   "match_id": 8566598,
+   "season_id": 17184,
+   "competition": "England Championship",
+   "tier": 1,
+   "home": "Wolverhampton Wanderers",
+   "away": "Swansea City",
+   "kickoff": "2026-12-26T15:00:00+00:00",
+   "kickoff_unix": 1798297200,
+   "market": "1x2",
+   "selection": "home",
+   "line": null,
+   "price": 1.5,
+   "model_prob": 0.6145,
+   "edge": -0.0522,
+   "evidence": "Wolverhampton Wanderers to win",
+   "status": "pending",
+   "result": null,
+   "settled_at": null,
+   "profit": null,
+   "note": null,
+   "role": "main",
+   "stat_line": "Wolverhampton Wanderers won in 7 of their 11 home games.",
+   "line_history": {
+    "field": "odds_ft_1",
+    "publication": {
+     "observed_at": "2026-12-25T11:50:50+00:00",
+     "quote": 1.5,
+     "books": 14,
+     "fair_price": 1.6272580630737383
+    },
+    "model_before_anchor": 0.5471012643063948
+   }
+  },
+  {
+   "id": "t_8556978_goals_3p5_under",
+   "published_at": "2026-12-25T11:51:20+00:00",
+   "match_id": 8556978,
+   "season_id": 17140,
+   "competition": "Scotland League Two",
+   "tier": 2,
+   "home": "Kelty Hearts",
+   "away": "Stirling Albion",
+   "kickoff": "2026-12-26T15:00:00+00:00",
+   "kickoff_unix": 1798297200,
+   "market": "goals",
+   "selection": "under",
+   "line": 3.5,
+   "price": 1.53,
+   "model_prob": 0.6558,
+   "edge": 0.0022,
+   "evidence": "Under 3.5 goals",
+   "status": "pending",
+   "result": null,
+   "settled_at": null,
+   "profit": null,
+   "note": null,
+   "role": "main",
+   "stat_line": "There were under 3.5 goals in 5 of Kelty Hearts's 9 home games.",
+   "line_history": {
+    "field": "odds_ft_under35",
+    "publication": {
+     "observed_at": "2026-12-25T11:51:20+00:00",
+     "quote": 1.53,
+     "books": 4,
+     "fair_price": 1.5511961722488037
+    },
+    "model_before_anchor": 0.6283538712752933
+   }
+  },
+  {
+   "id": "t_8621094_1x2_home",
+   "published_at": "2026-12-25T11:51:31+00:00",
+   "match_id": 8621094,
+   "season_id": 17427,
+   "competition": "Ghana Premier League",
+   "tier": 3,
+   "home": "Vision",
+   "away": "Asante Kotoko",
+   "kickoff": "2026-12-26T15:00:00+00:00",
+   "kickoff_unix": 1798297200,
+   "market": "1x2",
+   "selection": "home",
+   "line": null,
+   "price": 2.06,
+   "model_prob": 0.4375,
+   "edge": -0.0479,
+   "evidence": "Vision to win",
+   "status": "pending",
+   "result": null,
+   "settled_at": null,
+   "profit": null,
+   "note": null,
+   "role": "main",
+   "stat_line": "Asante Kotoko lost in 4 of their 7 away games.",
+   "line_history": {
+    "field": "odds_ft_1",
+    "publication": {
+     "observed_at": "2026-12-25T11:51:31+00:00",
+     "quote": 2.06,
+     "books": 0
+    },
+    "model_before_anchor": 0.4485500613570925
+   }
+  },
+  {
+   "id": "t_8621094_bet_builder_builder",
+   "published_at": "2026-12-25T11:51:31+00:00",
+   "match_id": 8621094,
+   "season_id": 17427,
+   "competition": "Ghana Premier League",
+   "tier": 3,
+   "home": "Vision",
+   "away": "Asante Kotoko",
+   "kickoff": "2026-12-26T15:00:00+00:00",
+   "kickoff_unix": 1798297200,
+   "market": "bet_builder",
+   "selection": [
+    {
+     "market": "1x2",
+     "selection": "home",
+     "line": null
+    },
+    {
+     "market": "btts",
+     "selection": "no",
+     "line": null
+    },
+    {
+     "market": "team_total",
+     "selection": "home_under",
+     "line": 2.5
+    }
+   ],
+   "line": null,
+   "price": 4.18,
+   "model_prob": 0.2393,
+   "edge": 0.0001,
+   "evidence": "Vision to win + Both teams to score: no + Vision under 2.5 goals",
+   "status": "pending",
+   "result": null,
+   "settled_at": null,
+   "profit": null,
+   "note": null,
+   "price_source": "model_fair",
+   "role": "builder",
+   "naive_prob": 0.226,
+   "leg_detail": [
+    {
+     "label": "Vision to win",
+     "prob": 0.4375,
+     "adds": 2.31
+    },
+    {
+     "label": "Both teams to score: no",
+     "prob": 0.5897,
+     "adds": 1.04
+    },
+    {
+     "label": "Vision under 2.5 goals",
+     "prob": 0.8762,
+     "adds": 0.76
+    }
+   ],
+   "correlation_effect": 5.9,
+   "stat_line": "Asante Kotoko lost in 4 of their 7 away games.",
+   "line_history": {
+    "field": null,
+    "publication": {
+     "observed_at": "2026-12-25T11:51:31+00:00",
+     "quote": null,
+     "books": 0
+    }
+   }
+  },
+  {
+   "id": "t_8698481_goals_2p5_under",
+   "published_at": "2026-12-25T11:51:42+00:00",
+   "match_id": 8698481,
+   "season_id": 17837,
+   "competition": "Rwanda Premier League",
+   "tier": 3,
+   "home": "Mukura",
+   "away": "APR",
+   "kickoff": "2026-12-26T13:00:00+00:00",
+   "kickoff_unix": 1798290000,
+   "market": "goals",
+   "selection": "under",
+   "line": 2.5,
+   "price": 1.75,
+   "model_prob": 0.5395,
+   "edge": -0.0319,
+   "evidence": "Under 2.5 goals",
+   "status": "pending",
+   "result": null,
+   "settled_at": null,
+   "profit": null,
+   "note": null,
+   "role": "main",
+   "stat_line": "There were under 2.5 goals in 5 of Mukura's 6 home games. There were under 2.5 goals in 3 of APR's 5 away games.",
+   "line_history": {
+    "field": "odds_ft_under25",
+    "publication": {
+     "observed_at": "2026-12-25T11:51:42+00:00",
+     "quote": 1.75,
+     "books": 0
+    },
+    "model_before_anchor": 0.4729963311838425
+   }
+  },
+  {
+   "id": "t_8698550_goals_2p5_under",
+   "published_at": "2026-12-25T11:51:42+00:00",
+   "match_id": 8698550,
+   "season_id": 17837,
+   "competition": "Rwanda Premier League",
+   "tier": 3,
+   "home": "Sunrise",
+   "away": "Al Hilal Omdurman",
+   "kickoff": "2026-12-26T13:00:00+00:00",
+   "kickoff_unix": 1798290000,
+   "market": "goals",
+   "selection": "under",
+   "line": 2.5,
+   "price": 1.75,
+   "model_prob": 0.5395,
+   "edge": -0.0319,
+   "evidence": "Under 2.5 goals",
+   "status": "pending",
+   "result": null,
+   "settled_at": null,
+   "profit": null,
+   "note": null,
+   "role": "main",
+   "stat_line": "There were under 2.5 goals in 5 of Sunrise's 7 home games. There were under 2.5 goals in 4 of Al Hilal Omdurman's 6 away games.",
+   "line_history": {
+    "field": "odds_ft_under25",
+    "publication": {
+     "observed_at": "2026-12-25T11:51:42+00:00",
+     "quote": 1.75,
+     "books": 0
+    },
+    "model_before_anchor": 0.5771149306938271
+   }
+  },
+  {
+   "id": "t_8698550_bet_builder_builder",
+   "published_at": "2026-12-25T11:51:42+00:00",
+   "match_id": 8698550,
+   "season_id": 17837,
+   "competition": "Rwanda Premier League",
+   "tier": 3,
+   "home": "Sunrise",
+   "away": "Al Hilal Omdurman",
+   "kickoff": "2026-12-26T13:00:00+00:00",
+   "kickoff_unix": 1798290000,
+   "market": "bet_builder",
+   "selection": [
+    {
+     "market": "1x2",
+     "selection": "away",
+     "line": null
+    },
+    {
+     "market": "btts",
+     "selection": "no",
+     "line": null
+    },
+    {
+     "market": "goals",
+     "selection": "under",
+     "line": 3.5
+    }
+   ],
+   "line": null,
+   "price": 2.69,
+   "model_prob": 0.3718,
+   "edge": 0.0001,
+   "evidence": "Al Hilal Omdurman to win + Both teams to score: no + Under 3.5 goals",
+   "status": "pending",
+   "result": null,
+   "settled_at": null,
+   "profit": null,
+   "note": null,
+   "price_source": "model_fair",
+   "role": "builder",
+   "naive_prob": 0.2919,
+   "leg_detail": [
+    {
+     "label": "Al Hilal Omdurman to win",
+     "prob": 0.6573,
+     "adds": 0.79
+    },
+    {
+     "label": "Both teams to score: no",
+     "prob": 0.5889,
+     "adds": 0.53
+    },
+    {
+     "label": "Under 3.5 goals",
+     "prob": 0.7539,
+     "adds": 0.38
+    }
+   ],
+   "correlation_effect": 27.4,
+   "stat_line": "There were under 3.5 goals in 7 of Sunrise's 7 home games. There were under 3.5 goals in 6 of Al Hilal Omdurman's 6 away games.",
+   "line_history": {
+    "field": null,
+    "publication": {
+     "observed_at": "2026-12-25T11:51:42+00:00",
+     "quote": null,
+     "books": 0
+    }
+   }
+  },
+  {
+   "id": "t_8698559_goals_2p5_under",
+   "published_at": "2026-12-25T11:51:42+00:00",
+   "match_id": 8698559,
+   "season_id": 17837,
+   "competition": "Rwanda Premier League",
+   "tier": 3,
+   "home": "Gicumbi",
+   "away": "Etincelles",
+   "kickoff": "2026-12-26T13:00:00+00:00",
+   "kickoff_unix": 1798290000,
+   "market": "goals",
+   "selection": "under",
+   "line": 2.5,
+   "price": 1.61,
+   "model_prob": 0.5829,
+   "edge": -0.0382,
+   "evidence": "Under 2.5 goals",
+   "status": "pending",
+   "result": null,
+   "settled_at": null,
+   "profit": null,
+   "note": null,
+   "role": "main",
+   "stat_line": "There were under 2.5 goals in 4 of Etincelles's 4 away games.",
+   "line_history": {
+    "field": "odds_ft_under25",
+    "publication": {
+     "observed_at": "2026-12-25T11:51:42+00:00",
+     "quote": 1.61,
+     "books": 0
+    },
+    "model_before_anchor": 0.6190597518887703
+   }
+  },
+  {
+   "id": "t_8695298_btts_no",
+   "published_at": "2026-12-25T11:51:49+00:00",
+   "match_id": 8695298,
+   "season_id": 17818,
+   "competition": "Zambia Super League",
+   "tier": 3,
+   "home": "Roan United",
+   "away": "Red Arrows",
+   "kickoff": "2026-12-26T13:00:00+00:00",
+   "kickoff_unix": 1798290000,
+   "market": "btts",
+   "selection": "no",
+   "line": null,
+   "price": 1.6,
+   "model_prob": 0.568,
+   "edge": -0.057,
+   "evidence": "Both teams to score: no",
+   "status": "pending",
+   "result": null,
+   "settled_at": null,
+   "profit": null,
+   "note": null,
+   "role": "main",
+   "stat_line": null,
+   "line_history": {
+    "field": "odds_btts_no",
+    "publication": {
+     "observed_at": "2026-12-25T11:51:49+00:00",
+     "quote": 1.6,
+     "books": 0
+    },
+    "model_before_anchor": 0.5540625410694512
+   }
+  },
+  {
+   "id": "t_8695298_bet_builder_builder",
+   "published_at": "2026-12-25T11:51:49+00:00",
+   "match_id": 8695298,
+   "season_id": 17818,
+   "competition": "Zambia Super League",
+   "tier": 3,
+   "home": "Roan United",
+   "away": "Red Arrows",
+   "kickoff": "2026-12-26T13:00:00+00:00",
+   "kickoff_unix": 1798290000,
+   "market": "bet_builder",
+   "selection": [
+    {
+     "market": "1x2",
+     "selection": "away",
+     "line": null
+    },
+    {
+     "market": "btts",
+     "selection": "no",
+     "line": null
+    },
+    {
+     "market": "team_total",
+     "selection": "away_under",
+     "line": 2.5
+    }
+   ],
+   "line": null,
+   "price": 4.11,
+   "model_prob": 0.2432,
+   "edge": -0.0001,
+   "evidence": "Red Arrows to win + Both teams to score: no + Red Arrows under 2.5 goals",
+   "status": "pending",
+   "result": null,
+   "settled_at": null,
+   "profit": null,
+   "note": null,
+   "price_source": "model_fair",
+   "role": "builder",
+   "naive_prob": 0.23,
+   "leg_detail": [
+    {
+     "label": "Red Arrows to win",
+     "prob": 0.4807,
+     "adds": 2.11
+    },
+    {
+     "label": "Both teams to score: no",
+     "prob": 0.568,
+     "adds": 1.07
+    },
+    {
+     "label": "Red Arrows under 2.5 goals",
+     "prob": 0.8425,
+     "adds": 0.91
+    }
+   ],
+   "correlation_effect": 5.7,
+   "stat_line": "Red Arrows won in 2 of their 3 away games.",
+   "line_history": {
+    "field": null,
+    "publication": {
+     "observed_at": "2026-12-25T11:51:49+00:00",
+     "quote": null,
+     "books": 0,
+     "FT Result": {
+      "books": 3,
+      "probabilities": [
+       0.21537348647659743,
+       0.30391591980586524,
+       0.48071059371753744
+      ]
+     },
+     "Goals Over/Under": {
+      "books": 1,
+      "probabilities": [
+       0.625,
+       0.375
+      ]
+     }
+    }
+   }
   }
  ]
 }
