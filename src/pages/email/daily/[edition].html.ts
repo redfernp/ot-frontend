@@ -19,7 +19,7 @@ export const getStaticPaths: GetStaticPaths = () =>
 export const GET: APIRoute = async ({ props }) => {
   const { day, edition } = props as { day: string; edition: "uk" | "intl" };
   const email = await dailyEmail(day, edition);
-  const meta = `<meta name="ot-preview" content="${email.preview.replace(/"/g, "&quot;")}"><meta name="ot-sendable" content="${email.sendable}">`;
+  const meta = `<meta name="ot-preview" content="${email.preview.replace(/"/g, "&quot;")}"><meta name="ot-sendable" content="${email.sendable}"><meta name="ot-small" content="${email.small}">`;
   return new Response(email.html.replace("</head>", `${meta}</head>`), {
     headers: { "Content-Type": "text/html; charset=utf-8" },
   });

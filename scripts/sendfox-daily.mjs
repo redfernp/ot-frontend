@@ -92,6 +92,7 @@ async function readEmail(edition) {
     subject: pick(html, /<title>([^<]*)<\/title>/),
     preview: pick(html, /<meta name="ot-preview" content="([^"]*)"/),
     sendable: pick(html, /<meta name="ot-sendable" content="([^"]*)"/) === "true",
+    small: pick(html, /<meta name="ot-small" content="([^"]*)"/) === "true",
   };
 }
 
@@ -108,7 +109,8 @@ if (CHECK) {
     const e = await readEmail(edition);
     let people = 0;
     for (const id of lists) people += Number((await api("GET", `/contacts?count_only=true&filter[in_list_ids][]=${id}`)).count ?? 0);
-    console.log(`${edition}: ${e.sendable ? "ready" : "NOTHING TO SEND (no football we cover, no racing)"}, ${people} on the list${lists.length > 1 ? "s" : ""}`);
+    console.log(`${edition}: ${e.sendable ? "ready" : "NOTHING TO SEND (no football, no racing)"}, ${people} on the list${lists.length > 1 ? "s" : ""}`);
+    if (e.small) console.log("  SMALLER LEAGUES: confirm every fixture and kick-off before drafting");
     console.log(`  subject: ${e.subject}\n  preview: ${e.preview}\n  ${e.url}`);
   }
   for (const c of dayCampaigns) console.log(`${day}: campaign ${c.id} ${c.sent_at ? `sent ${c.sent_at}` : c.scheduled_at ? `scheduled ${c.scheduled_at} UTC` : "draft"}`);
@@ -158,7 +160,7 @@ if (CHECK) {
     }
     const { html, subject, preview, sendable } = await readEmail(edition);
     if (!sendable) {
-      console.log(`${edition}: nothing worth sending on ${day} (no Tier 1 or 2 football, no racing). Skipped.`);
+      console.log(`${edition}: nothing worth sending on ${day} (no football, no racing). Skipped.`);
       continue;
     }
     const body = {
