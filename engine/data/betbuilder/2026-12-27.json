@@ -2,16 +2,77 @@
  "date": "2026-12-27",
  "builders": [
   {
-   "id": "t_8562242_bet_builder_builder",
-   "published_at": "2026-12-25T21:43:17+00:00",
-   "match_id": 8562242,
-   "season_id": 17171,
-   "competition": "Belgium Pro League",
-   "tier": 2,
-   "home": "KAA Gent",
-   "away": "Royal Antwerp FC",
-   "kickoff": "2026-12-27T17:30:00+00:00",
-   "kickoff_unix": 1798392600,
+   "id": "t_8621277_bet_builder_builder",
+   "published_at": "2026-12-26T02:41:42+00:00",
+   "match_id": 8621277,
+   "season_id": 17427,
+   "competition": "Ghana Premier League",
+   "tier": 3,
+   "home": "Dreams",
+   "away": "Young Apostles",
+   "kickoff": "2026-12-27T15:00:00+00:00",
+   "kickoff_unix": 1798383600,
+   "market": "bet_builder",
+   "selection": [
+    {
+     "market": "1x2",
+     "selection": "home",
+     "line": null
+    },
+    {
+     "market": "btts",
+     "selection": "no",
+     "line": null
+    },
+    {
+     "market": "goals",
+     "selection": "under",
+     "line": 3.5
+    }
+   ],
+   "line": null,
+   "price": 2.58,
+   "model_prob": 0.3873,
+   "evidence": "Dreams to win + Both teams to score: no + Under 3.5 goals",
+   "status": "pending",
+   "result": null,
+   "settled_at": null,
+   "profit": null,
+   "note": null,
+   "price_source": "model_fair",
+   "role": "builder",
+   "naive_prob": 0.3128,
+   "leg_detail": [
+    {
+     "label": "Dreams to win",
+     "prob": 0.6362,
+     "adds": 0.81
+    },
+    {
+     "label": "Both teams to score: no",
+     "prob": 0.6189,
+     "adds": 0.47
+    },
+    {
+     "label": "Under 3.5 goals",
+     "prob": 0.7945,
+     "adds": 0.31
+    }
+   ],
+   "correlation_effect": 23.8,
+   "stat_line": "Young Apostles lost in 6 of their 7 away games."
+  },
+  {
+   "id": "t_8736897_bet_builder_builder",
+   "published_at": "2026-12-26T02:41:37+00:00",
+   "match_id": 8736897,
+   "season_id": 18011,
+   "competition": "Cameroon Elite One",
+   "tier": 3,
+   "home": "Colombe",
+   "away": "Panthère",
+   "kickoff": "2026-12-27T15:00:00+00:00",
+   "kickoff_unix": 1798383600,
    "market": "bet_builder",
    "selection": [
     {
@@ -31,9 +92,9 @@
     }
    ],
    "line": null,
-   "price": 2.55,
-   "model_prob": 0.3924,
-   "evidence": "KAA Gent to win + Over 1.5 goals + Royal Antwerp FC under 1.5 goals",
+   "price": 2.6,
+   "model_prob": 0.3848,
+   "evidence": "Colombe to win + Over 1.5 goals + Panthère under 1.5 goals",
    "status": "pending",
    "result": null,
    "settled_at": null,
@@ -41,30 +102,30 @@
    "note": null,
    "price_source": "model_fair",
    "role": "builder",
-   "naive_prob": 0.3139,
+   "naive_prob": 0.3071,
    "leg_detail": [
     {
-     "label": "KAA Gent to win",
-     "prob": 0.5522,
-     "adds": 0.58
+     "label": "Colombe to win",
+     "prob": 0.5409,
+     "adds": 0.63
     },
     {
      "label": "Over 1.5 goals",
-     "prob": 0.7744,
-     "adds": 0.53
+     "prob": 0.7665,
+     "adds": 0.55
     },
     {
-     "label": "Royal Antwerp FC under 1.5 goals",
-     "prob": 0.734,
-     "adds": 0.32
+     "label": "Panthère under 1.5 goals",
+     "prob": 0.7407,
+     "adds": 0.31
     }
    ],
-   "correlation_effect": 25.0,
-   "stat_line": "There were over 1.5 goals in 5 of KAA Gent's 7 home games. There were over 1.5 goals in 6 of Royal Antwerp FC's 7 away games."
+   "correlation_effect": 25.3,
+   "stat_line": "There were over 1.5 goals in 3 of Colombe's 3 home games. There were over 1.5 goals in 4 of Panthère's 4 away games."
   },
   {
    "id": "t_8628558_bet_builder_builder",
-   "published_at": "2026-12-25T21:43:53+00:00",
+   "published_at": "2026-12-26T02:41:55+00:00",
    "match_id": 8628558,
    "season_id": 17480,
    "competition": "Tunisia Ligue 1",
@@ -102,7 +163,7 @@
    "note": null,
    "price_source": "model_fair",
    "role": "builder",
-   "naive_prob": 0.307,
+   "naive_prob": 0.3071,
    "leg_detail": [
     {
      "label": "CS Sfaxien to win",
@@ -116,7 +177,7 @@
     },
     {
      "label": "Under 3.5 goals",
-     "prob": 0.7691,
+     "prob": 0.7692,
      "adds": 0.36
     }
    ],
@@ -125,7 +186,7 @@
   },
   {
    "id": "t_8740588_bet_builder_builder",
-   "published_at": "2026-12-25T21:43:42+00:00",
+   "published_at": "2026-12-26T02:41:46+00:00",
    "match_id": 8740588,
    "season_id": 17930,
    "competition": "Jamaica Jamaica National Premier League",
@@ -186,7 +247,7 @@
   },
   {
    "id": "t_8614380_bet_builder_builder",
-   "published_at": "2026-12-25T21:43:21+00:00",
+   "published_at": "2026-12-26T02:41:27+00:00",
    "match_id": 8614380,
    "season_id": 17404,
    "competition": "Italy Serie B",
@@ -215,7 +276,7 @@
    ],
    "line": null,
    "price": 2.75,
-   "model_prob": 0.3638,
+   "model_prob": 0.3641,
    "evidence": "Catanzaro to win + Over 1.5 goals + Empoli under 1.5 goals",
    "status": "pending",
    "result": null,
@@ -224,21 +285,21 @@
    "note": null,
    "price_source": "model_fair",
    "role": "builder",
-   "naive_prob": 0.2816,
+   "naive_prob": 0.2818,
    "leg_detail": [
     {
      "label": "Catanzaro to win",
-     "prob": 0.5142,
+     "prob": 0.5144,
      "adds": 0.68
     },
     {
      "label": "Over 1.5 goals",
-     "prob": 0.7948,
+     "prob": 0.7951,
      "adds": 0.53
     },
     {
      "label": "Empoli under 1.5 goals",
-     "prob": 0.6891,
+     "prob": 0.689,
      "adds": 0.4
     }
    ],
@@ -247,7 +308,7 @@
   },
   {
    "id": "t_8562239_bet_builder_builder",
-   "published_at": "2026-12-25T21:43:17+00:00",
+   "published_at": "2026-12-26T02:41:23+00:00",
    "match_id": 8562239,
    "season_id": 17171,
    "competition": "Belgium Pro League",
@@ -275,8 +336,8 @@
     }
    ],
    "line": null,
-   "price": 2.8,
-   "model_prob": 0.3572,
+   "price": 2.82,
+   "model_prob": 0.3552,
    "evidence": "RSC Anderlecht to win + Over 1.5 goals + Sint-Truiden under 1.5 goals",
    "status": "pending",
    "result": null,
@@ -285,30 +346,30 @@
    "note": null,
    "price_source": "model_fair",
    "role": "builder",
-   "naive_prob": 0.2679,
+   "naive_prob": 0.266,
    "leg_detail": [
     {
      "label": "RSC Anderlecht to win",
-     "prob": 0.5082,
-     "adds": 0.66
+     "prob": 0.5058,
+     "adds": 0.67
     },
     {
      "label": "Over 1.5 goals",
-     "prob": 0.8374,
-     "adds": 0.45
+     "prob": 0.8365,
+     "adds": 0.46
     },
     {
      "label": "Sint-Truiden under 1.5 goals",
-     "prob": 0.6295,
-     "adds": 0.52
+     "prob": 0.6288,
+     "adds": 0.53
     }
    ],
-   "correlation_effect": 33.3,
+   "correlation_effect": 33.5,
    "stat_line": "RSC Anderlecht won in 6 of their 7 home games."
   },
   {
    "id": "t_8628653_bet_builder_builder",
-   "published_at": "2026-12-25T21:43:53+00:00",
+   "published_at": "2026-12-26T02:41:56+00:00",
    "match_id": 8628653,
    "season_id": 17480,
    "competition": "Tunisia Ligue 1",
@@ -336,8 +397,8 @@
     }
    ],
    "line": null,
-   "price": 2.94,
-   "model_prob": 0.3397,
+   "price": 2.93,
+   "model_prob": 0.3416,
    "evidence": "Club Africain to win + Both teams to score: no + Club Africain under 2.5 goals",
    "status": "pending",
    "result": null,
@@ -346,30 +407,30 @@
    "note": null,
    "price_source": "model_fair",
    "role": "builder",
-   "naive_prob": 0.3338,
+   "naive_prob": 0.3357,
    "leg_detail": [
     {
      "label": "Club Africain to win",
-     "prob": 0.6541,
-     "adds": 1.05
+     "prob": 0.6562,
+     "adds": 1.04
     },
     {
      "label": "Both teams to score: no",
-     "prob": 0.6678,
-     "adds": 0.57
+     "prob": 0.6698,
+     "adds": 0.56
     },
     {
      "label": "Club Africain under 2.5 goals",
-     "prob": 0.7642,
-     "adds": 0.86
+     "prob": 0.7639,
+     "adds": 0.85
     }
    ],
-   "correlation_effect": 1.8,
+   "correlation_effect": 1.7,
    "stat_line": "At least one side failed to score in 4 of Club Africain's 5 home games. At least one side failed to score in 4 of Hammam-Lif's 5 away games."
   },
   {
    "id": "t_8740603_bet_builder_builder",
-   "published_at": "2026-12-25T21:43:42+00:00",
+   "published_at": "2026-12-26T02:41:46+00:00",
    "match_id": 8740603,
    "season_id": 17930,
    "competition": "Jamaica Jamaica National Premier League",
@@ -398,7 +459,7 @@
    ],
    "line": null,
    "price": 3.07,
-   "model_prob": 0.3261,
+   "model_prob": 0.3262,
    "evidence": "Portmore United to win + Both teams to score: no + Under 3.5 goals",
    "status": "pending",
    "result": null,
@@ -416,12 +477,12 @@
     },
     {
      "label": "Both teams to score: no",
-     "prob": 0.5309,
+     "prob": 0.531,
      "adds": 0.65
     },
     {
      "label": "Under 3.5 goals",
-     "prob": 0.5838,
+     "prob": 0.5839,
      "adds": 0.87
     }
    ],
@@ -430,7 +491,7 @@
   },
   {
    "id": "t_8698383_bet_builder_builder",
-   "published_at": "2026-12-25T21:43:49+00:00",
+   "published_at": "2026-12-26T02:41:52+00:00",
    "match_id": 8698383,
    "season_id": 17837,
    "competition": "Rwanda Premier League",
@@ -477,12 +538,12 @@
     },
     {
      "label": "Both teams to score: no",
-     "prob": 0.6801,
+     "prob": 0.68,
      "adds": 0.58
     },
     {
      "label": "Al Merreikh under 2.5 goals",
-     "prob": 0.8652,
+     "prob": 0.8651,
      "adds": 0.57
     }
    ],
@@ -490,8 +551,69 @@
    "stat_line": "Al Merreikh won in 3 of their 5 home games."
   },
   {
+   "id": "t_8557784_bet_builder_builder",
+   "published_at": "2026-12-26T02:41:13+00:00",
+   "match_id": 8557784,
+   "season_id": 17146,
+   "competition": "England Premier League",
+   "tier": 1,
+   "home": "Manchester United",
+   "away": "Nottingham Forest",
+   "kickoff": "2026-12-27T16:30:00+00:00",
+   "kickoff_unix": 1798389000,
+   "market": "bet_builder",
+   "selection": [
+    {
+     "market": "1x2",
+     "selection": "home",
+     "line": null
+    },
+    {
+     "market": "goals",
+     "selection": "over",
+     "line": 1.5
+    },
+    {
+     "market": "team_total",
+     "selection": "away_under",
+     "line": 1.5
+    }
+   ],
+   "line": null,
+   "price": 3.11,
+   "model_prob": 0.3211,
+   "evidence": "Manchester United to win + Over 1.5 goals + Nottingham Forest under 1.5 goals",
+   "status": "pending",
+   "result": null,
+   "settled_at": null,
+   "profit": null,
+   "note": null,
+   "price_source": "model_fair",
+   "role": "builder",
+   "naive_prob": 0.2347,
+   "leg_detail": [
+    {
+     "label": "Manchester United to win",
+     "prob": 0.4634,
+     "adds": 0.83
+    },
+    {
+     "label": "Over 1.5 goals",
+     "prob": 0.821,
+     "adds": 0.57
+    },
+    {
+     "label": "Nottingham Forest under 1.5 goals",
+     "prob": 0.6169,
+     "adds": 0.56
+    }
+   ],
+   "correlation_effect": 36.8,
+   "stat_line": "There were over 1.5 goals in 6 of Manchester United's 7 home games. There were over 1.5 goals in 8 of Nottingham Forest's 8 away games."
+  },
+  {
    "id": "t_8574399_bet_builder_builder",
-   "published_at": "2026-12-25T21:43:11+00:00",
+   "published_at": "2026-12-26T02:41:18+00:00",
    "match_id": 8574399,
    "season_id": 17217,
    "competition": "Portugal Liga NOS",
@@ -551,69 +673,8 @@
    "stat_line": "There were over 1.5 goals in 6 of Santa Clara's 8 home games. There were over 1.5 goals in 6 of Estrela Amadora's 7 away games."
   },
   {
-   "id": "t_8557784_bet_builder_builder",
-   "published_at": "2026-12-25T21:43:06+00:00",
-   "match_id": 8557784,
-   "season_id": 17146,
-   "competition": "England Premier League",
-   "tier": 1,
-   "home": "Manchester United",
-   "away": "Nottingham Forest",
-   "kickoff": "2026-12-27T16:30:00+00:00",
-   "kickoff_unix": 1798389000,
-   "market": "bet_builder",
-   "selection": [
-    {
-     "market": "1x2",
-     "selection": "home",
-     "line": null
-    },
-    {
-     "market": "goals",
-     "selection": "over",
-     "line": 1.5
-    },
-    {
-     "market": "team_total",
-     "selection": "away_under",
-     "line": 1.5
-    }
-   ],
-   "line": null,
-   "price": 3.13,
-   "model_prob": 0.3197,
-   "evidence": "Manchester United to win + Over 1.5 goals + Nottingham Forest under 1.5 goals",
-   "status": "pending",
-   "result": null,
-   "settled_at": null,
-   "profit": null,
-   "note": null,
-   "price_source": "model_fair",
-   "role": "builder",
-   "naive_prob": 0.2335,
-   "leg_detail": [
-    {
-     "label": "Manchester United to win",
-     "prob": 0.4622,
-     "adds": 0.83
-    },
-    {
-     "label": "Over 1.5 goals",
-     "prob": 0.8203,
-     "adds": 0.57
-    },
-    {
-     "label": "Nottingham Forest under 1.5 goals",
-     "prob": 0.6157,
-     "adds": 0.57
-    }
-   ],
-   "correlation_effect": 36.9,
-   "stat_line": "There were over 1.5 goals in 6 of Manchester United's 7 home games. There were over 1.5 goals in 8 of Nottingham Forest's 8 away games."
-  },
-  {
    "id": "t_8614215_bet_builder_builder",
-   "published_at": "2026-12-25T21:43:21+00:00",
+   "published_at": "2026-12-26T02:41:27+00:00",
    "match_id": 8614215,
    "season_id": 17404,
    "competition": "Italy Serie B",
@@ -642,7 +703,7 @@
    ],
    "line": null,
    "price": 3.13,
-   "model_prob": 0.3195,
+   "model_prob": 0.3192,
    "evidence": "Cremonese to win + Over 1.5 goals + Ascoli under 1.5 goals",
    "status": "pending",
    "result": null,
@@ -651,30 +712,30 @@
    "note": null,
    "price_source": "model_fair",
    "role": "builder",
-   "naive_prob": 0.237,
+   "naive_prob": 0.2367,
    "leg_detail": [
     {
      "label": "Cremonese to win",
-     "prob": 0.4594,
+     "prob": 0.4589,
      "adds": 0.88
     },
     {
      "label": "Over 1.5 goals",
-     "prob": 0.7978,
+     "prob": 0.7979,
      "adds": 0.62
     },
     {
      "label": "Ascoli under 1.5 goals",
-     "prob": 0.6467,
+     "prob": 0.6464,
      "adds": 0.5
     }
    ],
-   "correlation_effect": 34.8,
+   "correlation_effect": 34.9,
    "stat_line": "There were over 1.5 goals in 5 of Cremonese's 8 home games. There were over 1.5 goals in 5 of Ascoli's 8 away games."
   },
   {
    "id": "t_8641696_bet_builder_builder",
-   "published_at": "2026-12-25T21:43:39+00:00",
+   "published_at": "2026-12-26T02:41:43+00:00",
    "match_id": 8641696,
    "season_id": 17539,
    "competition": "Indonesia Liga 1",
@@ -702,8 +763,8 @@
     }
    ],
    "line": null,
-   "price": 3.2,
-   "model_prob": 0.312,
+   "price": 3.23,
+   "model_prob": 0.3099,
    "evidence": "Bhayangkara to win + Over 1.5 goals + Persik Kediri under 1.5 goals",
    "status": "pending",
    "result": null,
@@ -712,30 +773,30 @@
    "note": null,
    "price_source": "model_fair",
    "role": "builder",
-   "naive_prob": 0.2324,
+   "naive_prob": 0.2307,
    "leg_detail": [
     {
      "label": "Bhayangkara to win",
-     "prob": 0.4533,
-     "adds": 0.92
+     "prob": 0.4509,
+     "adds": 0.93
     },
     {
      "label": "Over 1.5 goals",
-     "prob": 0.7824,
-     "adds": 0.69
+     "prob": 0.7809,
+     "adds": 0.7
     },
     {
      "label": "Persik Kediri under 1.5 goals",
-     "prob": 0.6554,
-     "adds": 0.48
+     "prob": 0.6552,
+     "adds": 0.49
     }
    ],
-   "correlation_effect": 34.2,
+   "correlation_effect": 34.4,
    "stat_line": "There were over 1.5 goals in 7 of Persik Kediri's 8 away games."
   },
   {
    "id": "t_8787181_bet_builder_builder",
-   "published_at": "2026-12-25T21:43:45+00:00",
+   "published_at": "2026-12-26T02:41:49+00:00",
    "match_id": 8787181,
    "season_id": 17890,
    "competition": "Morocco Botola Pro",
@@ -763,8 +824,8 @@
     }
    ],
    "line": null,
-   "price": 3.29,
-   "model_prob": 0.3044,
+   "price": 3.3,
+   "model_prob": 0.3031,
    "evidence": "Wydad Casablanca to win + Both teams to score: no + Under 3.5 goals",
    "status": "pending",
    "result": null,
@@ -773,16 +834,16 @@
    "note": null,
    "price_source": "model_fair",
    "role": "builder",
-   "naive_prob": 0.2274,
+   "naive_prob": 0.2261,
    "leg_detail": [
     {
      "label": "Wydad Casablanca to win",
-     "prob": 0.5517,
-     "adds": 1.29
+     "prob": 0.5489,
+     "adds": 1.3
     },
     {
      "label": "Both teams to score: no",
-     "prob": 0.5376,
+     "prob": 0.5372,
      "adds": 0.78
     },
     {
@@ -791,12 +852,12 @@
      "adds": 0.34
     }
    ],
-   "correlation_effect": 33.8,
+   "correlation_effect": 34.0,
    "stat_line": "There were under 3.5 goals in 4 of Wydad Casablanca's 5 home games. There were under 3.5 goals in 4 of Hassania Agadir's 6 away games."
   },
   {
    "id": "t_8698432_bet_builder_builder",
-   "published_at": "2026-12-25T21:43:49+00:00",
+   "published_at": "2026-12-26T02:41:52+00:00",
    "match_id": 8698432,
    "season_id": 17837,
    "competition": "Rwanda Premier League",
@@ -838,7 +899,7 @@
     },
     {
      "label": "Police under 2.5 goals",
-     "prob": 0.9526,
+     "prob": 0.9525,
      "adds": 0.44
     }
    ],
@@ -847,7 +908,7 @@
   },
   {
    "id": "t_8641803_bet_builder_builder",
-   "published_at": "2026-12-25T21:43:40+00:00",
+   "published_at": "2026-12-26T02:41:44+00:00",
    "match_id": 8641803,
    "season_id": 17539,
    "competition": "Indonesia Liga 1",
@@ -875,8 +936,8 @@
     }
    ],
    "line": null,
-   "price": 3.33,
-   "model_prob": 0.3004,
+   "price": 3.34,
+   "model_prob": 0.299,
    "evidence": "Persib to win + Both teams to score: no + Under 3.5 goals",
    "status": "pending",
    "result": null,
@@ -885,30 +946,30 @@
    "note": null,
    "price_source": "model_fair",
    "role": "builder",
-   "naive_prob": 0.2109,
+   "naive_prob": 0.2092,
    "leg_detail": [
     {
      "label": "Persib to win",
-     "prob": 0.7021,
-     "adds": 0.82
+     "prob": 0.7003,
+     "adds": 0.83
     },
     {
      "label": "Both teams to score: no",
-     "prob": 0.4879,
+     "prob": 0.4859,
      "adds": 0.81
     },
     {
      "label": "Under 3.5 goals",
-     "prob": 0.6156,
-     "adds": 0.76
+     "prob": 0.6149,
+     "adds": 0.75
     }
    ],
-   "correlation_effect": 42.4,
+   "correlation_effect": 42.9,
    "stat_line": "Persib won in 5 of their 7 home games. PSIM Yogyakarta lost in 5 of their 7 away games."
   },
   {
    "id": "t_8614382_bet_builder_builder",
-   "published_at": "2026-12-25T21:43:22+00:00",
+   "published_at": "2026-12-26T02:41:27+00:00",
    "match_id": 8614382,
    "season_id": 17404,
    "competition": "Italy Serie B",
@@ -936,8 +997,8 @@
     }
    ],
    "line": null,
-   "price": 3.36,
-   "model_prob": 0.2973,
+   "price": 3.37,
+   "model_prob": 0.2964,
    "evidence": "Pisa to win + Over 1.5 goals + Cesena under 1.5 goals",
    "status": "pending",
    "result": null,
@@ -946,91 +1007,30 @@
    "note": null,
    "price_source": "model_fair",
    "role": "builder",
-   "naive_prob": 0.2172,
+   "naive_prob": 0.2164,
    "leg_detail": [
     {
      "label": "Pisa to win",
-     "prob": 0.4312,
-     "adds": 1.02
+     "prob": 0.43,
+     "adds": 1.03
     },
     {
      "label": "Over 1.5 goals",
-     "prob": 0.7877,
+     "prob": 0.7878,
      "adds": 0.71
     },
     {
      "label": "Cesena under 1.5 goals",
-     "prob": 0.6394,
-     "adds": 0.52
+     "prob": 0.6387,
+     "adds": 0.53
     }
    ],
-   "correlation_effect": 36.9,
+   "correlation_effect": 37.0,
    "stat_line": "There were over 1.5 goals in 7 of Cesena's 9 home games. There were over 1.5 goals in 7 of Pisa's 9 away games."
   },
   {
-   "id": "t_8614509_bet_builder_builder",
-   "published_at": "2026-12-25T21:43:22+00:00",
-   "match_id": 8614509,
-   "season_id": 17404,
-   "competition": "Italy Serie B",
-   "tier": 2,
-   "home": "Virtus Entella",
-   "away": "Benevento",
-   "kickoff": "2026-12-27T14:00:00+00:00",
-   "kickoff_unix": 1798380000,
-   "market": "bet_builder",
-   "selection": [
-    {
-     "market": "1x2",
-     "selection": "away",
-     "line": null
-    },
-    {
-     "market": "goals",
-     "selection": "over",
-     "line": 1.5
-    },
-    {
-     "market": "team_total",
-     "selection": "home_under",
-     "line": 1.5
-    }
-   ],
-   "line": null,
-   "price": 3.43,
-   "model_prob": 0.2912,
-   "evidence": "Benevento to win + Over 1.5 goals + Virtus Entella under 1.5 goals",
-   "status": "pending",
-   "result": null,
-   "settled_at": null,
-   "profit": null,
-   "note": null,
-   "price_source": "model_fair",
-   "role": "builder",
-   "naive_prob": 0.2219,
-   "leg_detail": [
-    {
-     "label": "Benevento to win",
-     "prob": 0.4343,
-     "adds": 1.11
-    },
-    {
-     "label": "Over 1.5 goals",
-     "prob": 0.7201,
-     "adds": 0.92
-    },
-    {
-     "label": "Virtus Entella under 1.5 goals",
-     "prob": 0.7096,
-     "adds": 0.39
-    }
-   ],
-   "correlation_effect": 31.2,
-   "stat_line": "There were over 1.5 goals in 7 of Virtus Entella's 9 home games. There were over 1.5 goals in 6 of Benevento's 8 away games."
-  },
-  {
    "id": "t_8614430_bet_builder_builder",
-   "published_at": "2026-12-25T21:43:22+00:00",
+   "published_at": "2026-12-26T02:41:28+00:00",
    "match_id": 8614430,
    "season_id": 17404,
    "competition": "Italy Serie B",
@@ -1058,8 +1058,8 @@
     }
    ],
    "line": null,
-   "price": 3.47,
-   "model_prob": 0.2882,
+   "price": 3.45,
+   "model_prob": 0.2902,
    "evidence": "Modena to win + Over 1.5 goals + Palermo under 1.5 goals",
    "status": "pending",
    "result": null,
@@ -1068,30 +1068,30 @@
    "note": null,
    "price_source": "model_fair",
    "role": "builder",
-   "naive_prob": 0.2108,
+   "naive_prob": 0.2125,
    "leg_detail": [
     {
      "label": "Modena to win",
-     "prob": 0.4192,
-     "adds": 1.11
+     "prob": 0.4208,
+     "adds": 1.1
     },
     {
      "label": "Over 1.5 goals",
-     "prob": 0.7743,
-     "adds": 0.77
+     "prob": 0.7749,
+     "adds": 0.75
     },
     {
      "label": "Palermo under 1.5 goals",
-     "prob": 0.6494,
-     "adds": 0.51
+     "prob": 0.6515,
+     "adds": 0.5
     }
    ],
-   "correlation_effect": 36.8,
+   "correlation_effect": 36.6,
    "stat_line": "There were over 1.5 goals in 7 of Modena's 9 home games. There were over 1.5 goals in 8 of Palermo's 9 away games."
   },
   {
    "id": "t_8557779_bet_builder_builder",
-   "published_at": "2026-12-25T21:43:05+00:00",
+   "published_at": "2026-12-26T02:41:13+00:00",
    "match_id": 8557779,
    "season_id": 17146,
    "competition": "England Premier League",
@@ -1119,8 +1119,8 @@
     }
    ],
    "line": null,
-   "price": 3.49,
-   "model_prob": 0.2861,
+   "price": 3.45,
+   "model_prob": 0.2895,
    "evidence": "Arsenal to win + Both teams to score: no + Under 3.5 goals",
    "status": "pending",
    "result": null,
@@ -1129,30 +1129,91 @@
    "note": null,
    "price_source": "model_fair",
    "role": "builder",
-   "naive_prob": 0.1965,
+   "naive_prob": 0.1997,
    "leg_detail": [
     {
      "label": "Arsenal to win",
-     "prob": 0.6693,
-     "adds": 0.96
+     "prob": 0.6767,
+     "adds": 0.93
     },
     {
      "label": "Both teams to score: no",
-     "prob": 0.4705,
-     "adds": 0.89
+     "prob": 0.4743,
+     "adds": 0.87
     },
     {
      "label": "Under 3.5 goals",
-     "prob": 0.624,
-     "adds": 0.72
+     "prob": 0.6223,
+     "adds": 0.73
     }
    ],
-   "correlation_effect": 45.6,
+   "correlation_effect": 44.9,
    "stat_line": "There were under 3.5 goals in 7 of Arsenal's 8 away games."
   },
   {
+   "id": "t_8614509_bet_builder_builder",
+   "published_at": "2026-12-26T02:41:28+00:00",
+   "match_id": 8614509,
+   "season_id": 17404,
+   "competition": "Italy Serie B",
+   "tier": 2,
+   "home": "Virtus Entella",
+   "away": "Benevento",
+   "kickoff": "2026-12-27T14:00:00+00:00",
+   "kickoff_unix": 1798380000,
+   "market": "bet_builder",
+   "selection": [
+    {
+     "market": "1x2",
+     "selection": "away",
+     "line": null
+    },
+    {
+     "market": "goals",
+     "selection": "over",
+     "line": 1.5
+    },
+    {
+     "market": "team_total",
+     "selection": "home_under",
+     "line": 1.5
+    }
+   ],
+   "line": null,
+   "price": 3.49,
+   "model_prob": 0.2865,
+   "evidence": "Benevento to win + Over 1.5 goals + Virtus Entella under 1.5 goals",
+   "status": "pending",
+   "result": null,
+   "settled_at": null,
+   "profit": null,
+   "note": null,
+   "price_source": "model_fair",
+   "role": "builder",
+   "naive_prob": 0.2172,
+   "leg_detail": [
+    {
+     "label": "Benevento to win",
+     "prob": 0.4265,
+     "adds": 1.15
+    },
+    {
+     "label": "Over 1.5 goals",
+     "prob": 0.722,
+     "adds": 0.92
+    },
+    {
+     "label": "Virtus Entella under 1.5 goals",
+     "prob": 0.7052,
+     "adds": 0.4
+    }
+   ],
+   "correlation_effect": 31.9,
+   "stat_line": "There were over 1.5 goals in 7 of Virtus Entella's 9 home games. There were over 1.5 goals in 6 of Benevento's 8 away games."
+  },
+  {
    "id": "t_8574062_bet_builder_builder",
-   "published_at": "2026-12-25T21:43:48+00:00",
+   "published_at": "2026-12-26T02:41:51+00:00",
    "match_id": 8574062,
    "season_id": 17215,
    "competition": "Portugal LigaPro",
@@ -1181,7 +1242,7 @@
    ],
    "line": null,
    "price": 3.5,
-   "model_prob": 0.2857,
+   "model_prob": 0.2859,
    "evidence": "Felgueiras 1932 to win + Over 1.5 goals + Associação Académica de Coimbra OAF under 1.5 goals",
    "status": "pending",
    "result": null,
@@ -1190,11 +1251,11 @@
    "note": null,
    "price_source": "model_fair",
    "role": "builder",
-   "naive_prob": 0.2168,
+   "naive_prob": 0.217,
    "leg_detail": [
     {
      "label": "Felgueiras 1932 to win",
-     "prob": 0.4287,
+     "prob": 0.429,
      "adds": 1.13
     },
     {
@@ -1204,16 +1265,16 @@
     },
     {
      "label": "Associação Académica de Coimbra OAF under 1.5 goals",
-     "prob": 0.7015,
-     "adds": 0.41
+     "prob": 0.7017,
+     "adds": 0.4
     }
    ],
-   "correlation_effect": 31.8,
+   "correlation_effect": 31.7,
    "stat_line": "There were over 1.5 goals in 7 of Felgueiras 1932's 7 home games. There were over 1.5 goals in 7 of Associação Académica de Coimbra OAF's 8 away games."
   },
   {
    "id": "t_8695459_bet_builder_builder",
-   "published_at": "2026-12-25T21:43:57+00:00",
+   "published_at": "2026-12-26T02:41:59+00:00",
    "match_id": 8695459,
    "season_id": 17818,
    "competition": "Zambia Super League",
@@ -1274,7 +1335,7 @@
   },
   {
    "id": "t_8614506_bet_builder_builder",
-   "published_at": "2026-12-25T21:43:22+00:00",
+   "published_at": "2026-12-26T02:41:28+00:00",
    "match_id": 8614506,
    "season_id": 17404,
    "competition": "Italy Serie B",
@@ -1302,8 +1363,8 @@
     }
    ],
    "line": null,
-   "price": 3.61,
-   "model_prob": 0.2773,
+   "price": 3.6,
+   "model_prob": 0.2776,
    "evidence": "Arezzo to win + Over 1.5 goals + Vicenza under 1.5 goals",
    "status": "pending",
    "result": null,
@@ -1312,30 +1373,152 @@
    "note": null,
    "price_source": "model_fair",
    "role": "builder",
-   "naive_prob": 0.2118,
+   "naive_prob": 0.2106,
    "leg_detail": [
     {
      "label": "Arezzo to win",
-     "prob": 0.4222,
-     "adds": 1.21
+     "prob": 0.4181,
+     "adds": 1.22
     },
     {
      "label": "Over 1.5 goals",
-     "prob": 0.7005,
-     "adds": 1.04
+     "prob": 0.7095,
+     "adds": 1.0
     },
     {
      "label": "Vicenza under 1.5 goals",
-     "prob": 0.7161,
-     "adds": 0.38
+     "prob": 0.71,
+     "adds": 0.39
     }
    ],
-   "correlation_effect": 30.9,
+   "correlation_effect": 31.8,
    "stat_line": "There were over 1.5 goals in 5 of Arezzo's 8 home games. There were over 1.5 goals in 9 of Vicenza's 9 away games."
   },
   {
+   "id": "t_8621211_bet_builder_builder",
+   "published_at": "2026-12-26T02:41:42+00:00",
+   "match_id": 8621211,
+   "season_id": 17427,
+   "competition": "Ghana Premier League",
+   "tier": 3,
+   "home": "Karela",
+   "away": "Heart of Lions",
+   "kickoff": "2026-12-27T15:00:00+00:00",
+   "kickoff_unix": 1798383600,
+   "market": "bet_builder",
+   "selection": [
+    {
+     "market": "1x2",
+     "selection": "home",
+     "line": null
+    },
+    {
+     "market": "btts",
+     "selection": "no",
+     "line": null
+    },
+    {
+     "market": "team_total",
+     "selection": "home_under",
+     "line": 2.5
+    }
+   ],
+   "line": null,
+   "price": 3.61,
+   "model_prob": 0.2769,
+   "evidence": "Karela to win + Both teams to score: no + Karela under 2.5 goals",
+   "status": "pending",
+   "result": null,
+   "settled_at": null,
+   "profit": null,
+   "note": null,
+   "price_source": "model_fair",
+   "role": "builder",
+   "naive_prob": 0.264,
+   "leg_detail": [
+    {
+     "label": "Karela to win",
+     "prob": 0.5418,
+     "adds": 1.64
+    },
+    {
+     "label": "Both teams to score: no",
+     "prob": 0.5962,
+     "adds": 0.86
+    },
+    {
+     "label": "Karela under 2.5 goals",
+     "prob": 0.8174,
+     "adds": 0.87
+    }
+   ],
+   "correlation_effect": 4.9,
+   "stat_line": "Karela won in 4 of their 7 home games. Heart of Lions lost in 4 of their 7 away games."
+  },
+  {
+   "id": "t_8562251_bet_builder_builder",
+   "published_at": "2026-12-26T02:41:23+00:00",
+   "match_id": 8562251,
+   "season_id": 17171,
+   "competition": "Belgium Pro League",
+   "tier": 2,
+   "home": "KV Mechelen",
+   "away": "Zulte-Waregem",
+   "kickoff": "2026-12-27T18:15:00+00:00",
+   "kickoff_unix": 1798395300,
+   "market": "bet_builder",
+   "selection": [
+    {
+     "market": "1x2",
+     "selection": "away",
+     "line": null
+    },
+    {
+     "market": "goals",
+     "selection": "over",
+     "line": 1.5
+    },
+    {
+     "market": "team_total",
+     "selection": "home_under",
+     "line": 1.5
+    }
+   ],
+   "line": null,
+   "price": 3.63,
+   "model_prob": 0.2755,
+   "evidence": "Zulte-Waregem to win + Over 1.5 goals + KV Mechelen under 1.5 goals",
+   "status": "pending",
+   "result": null,
+   "settled_at": null,
+   "profit": null,
+   "note": null,
+   "price_source": "model_fair",
+   "role": "builder",
+   "naive_prob": 0.1987,
+   "leg_detail": [
+    {
+     "label": "Zulte-Waregem to win",
+     "prob": 0.4081,
+     "adds": 1.15
+    },
+    {
+     "label": "Over 1.5 goals",
+     "prob": 0.7778,
+     "adds": 0.83
+    },
+    {
+     "label": "KV Mechelen under 1.5 goals",
+     "prob": 0.626,
+     "adds": 0.57
+    }
+   ],
+   "correlation_effect": 38.7,
+   "stat_line": "There were over 1.5 goals in 5 of KV Mechelen's 7 home games. There were over 1.5 goals in 6 of Zulte-Waregem's 8 away games."
+  },
+  {
    "id": "t_8573964_bet_builder_builder",
-   "published_at": "2026-12-25T21:43:47+00:00",
+   "published_at": "2026-12-26T02:41:51+00:00",
    "match_id": 8573964,
    "season_id": 17215,
    "competition": "Portugal LigaPro",
@@ -1364,7 +1547,7 @@
    ],
    "line": null,
    "price": 3.66,
-   "model_prob": 0.2733,
+   "model_prob": 0.2729,
    "evidence": "AVS to win + Over 1.5 goals + Porto II under 1.5 goals",
    "status": "pending",
    "result": null,
@@ -1373,30 +1556,30 @@
    "note": null,
    "price_source": "model_fair",
    "role": "builder",
-   "naive_prob": 0.1952,
+   "naive_prob": 0.1946,
    "leg_detail": [
     {
      "label": "AVS to win",
-     "prob": 0.4043,
-     "adds": 1.16
+     "prob": 0.4033,
+     "adds": 1.17
     },
     {
      "label": "Over 1.5 goals",
-     "prob": 0.7862,
+     "prob": 0.7873,
      "adds": 0.81
     },
     {
      "label": "Porto II under 1.5 goals",
-     "prob": 0.6142,
-     "adds": 0.59
+     "prob": 0.6128,
+     "adds": 0.6
     }
    ],
-   "correlation_effect": 40.0,
+   "correlation_effect": 40.2,
    "stat_line": "There were over 1.5 goals in 4 of AVS's 7 home games. There were over 1.5 goals in 5 of Porto II's 7 away games."
   },
   {
    "id": "t_8574082_bet_builder_builder",
-   "published_at": "2026-12-25T21:43:48+00:00",
+   "published_at": "2026-12-26T02:41:51+00:00",
    "match_id": 8574082,
    "season_id": 17215,
    "competition": "Portugal LigaPro",
@@ -1424,8 +1607,8 @@
     }
    ],
    "line": null,
-   "price": 3.67,
-   "model_prob": 0.2722,
+   "price": 3.68,
+   "model_prob": 0.2719,
    "evidence": "Farense to win + Over 1.5 goals + Portimonense under 1.5 goals",
    "status": "pending",
    "result": null,
@@ -1434,21 +1617,21 @@
    "note": null,
    "price_source": "model_fair",
    "role": "builder",
-   "naive_prob": 0.2073,
+   "naive_prob": 0.2071,
    "leg_detail": [
     {
      "label": "Farense to win",
-     "prob": 0.4164,
-     "adds": 1.24
+     "prob": 0.416,
+     "adds": 1.25
     },
     {
      "label": "Over 1.5 goals",
-     "prob": 0.6986,
+     "prob": 0.698,
      "adds": 1.07
     },
     {
      "label": "Portimonense under 1.5 goals",
-     "prob": 0.7128,
+     "prob": 0.7132,
      "adds": 0.39
     }
    ],
@@ -1457,7 +1640,7 @@
   },
   {
    "id": "t_8614521_bet_builder_builder",
-   "published_at": "2026-12-25T21:43:22+00:00",
+   "published_at": "2026-12-26T02:41:28+00:00",
    "match_id": 8614521,
    "season_id": 17404,
    "competition": "Italy Serie B",
@@ -1485,8 +1668,8 @@
     }
    ],
    "line": null,
-   "price": 3.68,
-   "model_prob": 0.2716,
+   "price": 3.71,
+   "model_prob": 0.2697,
    "evidence": "Mantova to win + Both teams to score: no + Under 3.5 goals",
    "status": "pending",
    "result": null,
@@ -1495,91 +1678,30 @@
    "note": null,
    "price_source": "model_fair",
    "role": "builder",
-   "naive_prob": 0.1844,
+   "naive_prob": 0.183,
    "leg_detail": [
     {
      "label": "Mantova to win",
-     "prob": 0.6203,
-     "adds": 1.18
+     "prob": 0.6148,
+     "adds": 1.2
     },
     {
      "label": "Both teams to score: no",
-     "prob": 0.4591,
-     "adds": 0.99
+     "prob": 0.458,
+     "adds": 1.0
     },
     {
      "label": "Under 3.5 goals",
-     "prob": 0.6475,
-     "adds": 0.65
+     "prob": 0.65,
+     "adds": 0.64
     }
    ],
-   "correlation_effect": 47.3,
+   "correlation_effect": 47.4,
    "stat_line": "There were under 3.5 goals in 6 of Mantova's 9 home games. There were under 3.5 goals in 7 of Calcio Padova's 9 away games."
   },
   {
-   "id": "t_8562251_bet_builder_builder",
-   "published_at": "2026-12-25T21:43:17+00:00",
-   "match_id": 8562251,
-   "season_id": 17171,
-   "competition": "Belgium Pro League",
-   "tier": 2,
-   "home": "KV Mechelen",
-   "away": "Zulte-Waregem",
-   "kickoff": "2026-12-27T18:15:00+00:00",
-   "kickoff_unix": 1798395300,
-   "market": "bet_builder",
-   "selection": [
-    {
-     "market": "1x2",
-     "selection": "away",
-     "line": null
-    },
-    {
-     "market": "goals",
-     "selection": "over",
-     "line": 1.5
-    },
-    {
-     "market": "team_total",
-     "selection": "home_under",
-     "line": 1.5
-    }
-   ],
-   "line": null,
-   "price": 3.69,
-   "model_prob": 0.2712,
-   "evidence": "Zulte-Waregem to win + Over 1.5 goals + KV Mechelen under 1.5 goals",
-   "status": "pending",
-   "result": null,
-   "settled_at": null,
-   "profit": null,
-   "note": null,
-   "price_source": "model_fair",
-   "role": "builder",
-   "naive_prob": 0.1942,
-   "leg_detail": [
-    {
-     "label": "Zulte-Waregem to win",
-     "prob": 0.4018,
-     "adds": 1.19
-    },
-    {
-     "label": "Over 1.5 goals",
-     "prob": 0.7805,
-     "adds": 0.84
-    },
-    {
-     "label": "KV Mechelen under 1.5 goals",
-     "prob": 0.6192,
-     "adds": 0.58
-    }
-   ],
-   "correlation_effect": 39.7,
-   "stat_line": "There were over 1.5 goals in 5 of KV Mechelen's 7 home games. There were over 1.5 goals in 6 of Zulte-Waregem's 8 away games."
-  },
-  {
    "id": "t_8562337_bet_builder_builder",
-   "published_at": "2026-12-25T21:43:18+00:00",
+   "published_at": "2026-12-26T02:41:24+00:00",
    "match_id": 8562337,
    "season_id": 17171,
    "competition": "Belgium Pro League",
@@ -1608,7 +1730,7 @@
    ],
    "line": null,
    "price": 3.78,
-   "model_prob": 0.2647,
+   "model_prob": 0.2646,
    "evidence": "KRC Genk to win + Both teams to score + Over 3.5 goals",
    "status": "pending",
    "result": null,
@@ -1621,12 +1743,12 @@
    "leg_detail": [
     {
      "label": "KRC Genk to win",
-     "prob": 0.6868,
-     "adds": 1.09
+     "prob": 0.6858,
+     "adds": 1.1
     },
     {
      "label": "Both teams to score",
-     "prob": 0.588,
+     "prob": 0.5886,
      "adds": 0.92
     },
     {
@@ -1635,20 +1757,20 @@
      "adds": 1.0
     }
    ],
-   "correlation_effect": 42.8,
+   "correlation_effect": 42.7,
    "stat_line": "KRC Genk won in 5 of their 7 home games."
   },
   {
-   "id": "t_8736897_bet_builder_builder",
-   "published_at": "2026-12-25T21:43:32+00:00",
-   "match_id": 8736897,
+   "id": "t_8736914_bet_builder_builder",
+   "published_at": "2026-12-26T02:41:37+00:00",
+   "match_id": 8736914,
    "season_id": 18011,
    "competition": "Cameroon Elite One",
    "tier": 3,
-   "home": "Colombe",
-   "away": "Panthère",
-   "kickoff": "2026-12-27T15:00:00+00:00",
-   "kickoff_unix": 1798383600,
+   "home": "Dynamo de Douala",
+   "away": "Canon de Yaoundé",
+   "kickoff": "2026-12-27T14:30:00+00:00",
+   "kickoff_unix": 1798381800,
    "market": "bet_builder",
    "selection": [
     {
@@ -1668,9 +1790,9 @@
     }
    ],
    "line": null,
-   "price": 3.92,
-   "model_prob": 0.2549,
-   "evidence": "Colombe to win + Both teams to score: no + Under 3.5 goals",
+   "price": 3.8,
+   "model_prob": 0.2631,
+   "evidence": "Dynamo de Douala to win + Both teams to score: no + Under 3.5 goals",
    "status": "pending",
    "result": null,
    "settled_at": null,
@@ -1678,30 +1800,274 @@
    "note": null,
    "price_source": "model_fair",
    "role": "builder",
-   "naive_prob": 0.1708,
+   "naive_prob": 0.1795,
    "leg_detail": [
     {
-     "label": "Colombe to win",
-     "prob": 0.6118,
-     "adds": 1.28
+     "label": "Dynamo de Douala to win",
+     "prob": 0.5834,
+     "adds": 1.35
     },
     {
      "label": "Both teams to score: no",
-     "prob": 0.4393,
-     "adds": 1.1
+     "prob": 0.4584,
+     "adds": 1.04
     },
     {
      "label": "Under 3.5 goals",
-     "prob": 0.6353,
-     "adds": 0.74
+     "prob": 0.671,
+     "adds": 0.59
     }
    ],
-   "correlation_effect": 49.2,
-   "stat_line": "There were under 3.5 goals in 3 of Colombe's 3 home games."
+   "correlation_effect": 46.6,
+   "stat_line": "There were under 3.5 goals in 5 of Canon de Yaoundé's 5 away games."
+  },
+  {
+   "id": "t_8621264_bet_builder_builder",
+   "published_at": "2026-12-26T02:41:42+00:00",
+   "match_id": 8621264,
+   "season_id": 17427,
+   "competition": "Ghana Premier League",
+   "tier": 3,
+   "home": "Bechem United",
+   "away": "Medeama",
+   "kickoff": "2026-12-27T15:00:00+00:00",
+   "kickoff_unix": 1798383600,
+   "market": "bet_builder",
+   "selection": [
+    {
+     "market": "1x2",
+     "selection": "home",
+     "line": null
+    },
+    {
+     "market": "btts",
+     "selection": "no",
+     "line": null
+    },
+    {
+     "market": "team_total",
+     "selection": "home_under",
+     "line": 2.5
+    }
+   ],
+   "line": null,
+   "price": 3.81,
+   "model_prob": 0.2626,
+   "evidence": "Bechem United to win + Both teams to score: no + Bechem United under 2.5 goals",
+   "status": "pending",
+   "result": null,
+   "settled_at": null,
+   "profit": null,
+   "note": null,
+   "price_source": "model_fair",
+   "role": "builder",
+   "naive_prob": 0.2492,
+   "leg_detail": [
+    {
+     "label": "Bechem United to win",
+     "prob": 0.4963,
+     "adds": 1.89
+    },
+    {
+     "label": "Both teams to score: no",
+     "prob": 0.5938,
+     "adds": 0.92
+    },
+    {
+     "label": "Bechem United under 2.5 goals",
+     "prob": 0.8456,
+     "adds": 0.82
+    }
+   ],
+   "correlation_effect": 5.4,
+   "stat_line": "Bechem United won in 7 of their 7 home games."
+  },
+  {
+   "id": "t_8736802_bet_builder_builder",
+   "published_at": "2026-12-26T02:41:36+00:00",
+   "match_id": 8736802,
+   "season_id": 18011,
+   "competition": "Cameroon Elite One",
+   "tier": 3,
+   "home": "Aigle Royal Menoua",
+   "away": "Unisport Bafang",
+   "kickoff": "2026-12-27T14:30:00+00:00",
+   "kickoff_unix": 1798381800,
+   "market": "bet_builder",
+   "selection": [
+    {
+     "market": "1x2",
+     "selection": "home",
+     "line": null
+    },
+    {
+     "market": "goals",
+     "selection": "over",
+     "line": 1.5
+    },
+    {
+     "market": "team_total",
+     "selection": "away_under",
+     "line": 1.5
+    }
+   ],
+   "line": null,
+   "price": 3.84,
+   "model_prob": 0.2604,
+   "evidence": "Aigle Royal Menoua to win + Over 1.5 goals + Unisport Bafang under 1.5 goals",
+   "status": "pending",
+   "result": null,
+   "settled_at": null,
+   "profit": null,
+   "note": null,
+   "price_source": "model_fair",
+   "role": "builder",
+   "naive_prob": 0.1839,
+   "leg_detail": [
+    {
+     "label": "Aigle Royal Menoua to win",
+     "prob": 0.3835,
+     "adds": 1.31
+    },
+    {
+     "label": "Over 1.5 goals",
+     "prob": 0.7808,
+     "adds": 0.86
+    },
+    {
+     "label": "Unisport Bafang under 1.5 goals",
+     "prob": 0.6141,
+     "adds": 0.6
+    }
+   ],
+   "correlation_effect": 41.6,
+   "stat_line": "Aigle Royal Menoua won in 4 of their 5 home games."
+  },
+  {
+   "id": "t_8562242_bet_builder_builder",
+   "published_at": "2026-12-26T02:41:23+00:00",
+   "match_id": 8562242,
+   "season_id": 17171,
+   "competition": "Belgium Pro League",
+   "tier": 2,
+   "home": "KAA Gent",
+   "away": "Royal Antwerp FC",
+   "kickoff": "2026-12-27T17:30:00+00:00",
+   "kickoff_unix": 1798392600,
+   "market": "bet_builder",
+   "selection": [
+    {
+     "market": "1x2",
+     "selection": "home",
+     "line": null
+    },
+    {
+     "market": "btts",
+     "selection": "no",
+     "line": null
+    },
+    {
+     "market": "goals",
+     "selection": "under",
+     "line": 3.5
+    }
+   ],
+   "line": null,
+   "price": 3.87,
+   "model_prob": 0.2583,
+   "evidence": "KAA Gent to win + Both teams to score: no + Under 3.5 goals",
+   "status": "pending",
+   "result": null,
+   "settled_at": null,
+   "profit": null,
+   "note": null,
+   "price_source": "model_fair",
+   "role": "builder",
+   "naive_prob": 0.1748,
+   "leg_detail": [
+    {
+     "label": "KAA Gent to win",
+     "prob": 0.5724,
+     "adds": 1.42
+    },
+    {
+     "label": "Both teams to score: no",
+     "prob": 0.4549,
+     "adds": 1.07
+    },
+    {
+     "label": "Under 3.5 goals",
+     "prob": 0.6712,
+     "adds": 0.57
+    }
+   ],
+   "correlation_effect": 47.8,
+   "stat_line": "There were under 3.5 goals in 5 of KAA Gent's 7 home games."
+  },
+  {
+   "id": "t_8718276_bet_builder_builder",
+   "published_at": "2026-12-26T02:41:40+00:00",
+   "match_id": 8718276,
+   "season_id": 17951,
+   "competition": "Ethiopia Premier League",
+   "tier": 3,
+   "home": "Negele Arsi Ketema",
+   "away": "Fasil Ketema",
+   "kickoff": "2026-12-27T12:00:00+00:00",
+   "kickoff_unix": 1798372800,
+   "market": "bet_builder",
+   "selection": [
+    {
+     "market": "1x2",
+     "selection": "home",
+     "line": null
+    },
+    {
+     "market": "btts",
+     "selection": "no",
+     "line": null
+    },
+    {
+     "market": "team_total",
+     "selection": "home_under",
+     "line": 2.5
+    }
+   ],
+   "line": null,
+   "price": 3.93,
+   "model_prob": 0.2543,
+   "evidence": "Negele Arsi Ketema to win + Both teams to score: no + Negele Arsi Ketema under 2.5 goals",
+   "status": "pending",
+   "result": null,
+   "settled_at": null,
+   "profit": null,
+   "note": null,
+   "price_source": "model_fair",
+   "role": "builder",
+   "naive_prob": 0.2407,
+   "leg_detail": [
+    {
+     "label": "Negele Arsi Ketema to win",
+     "prob": 0.429,
+     "adds": 2.2
+    },
+    {
+     "label": "Both teams to score: no",
+     "prob": 0.6269,
+     "adds": 0.88
+    },
+    {
+     "label": "Negele Arsi Ketema under 2.5 goals",
+     "prob": 0.8952,
+     "adds": 0.63
+    }
+   ],
+   "correlation_effect": 5.6,
+   "stat_line": "At least one side failed to score in 4 of Negele Arsi Ketema's 6 home games. At least one side failed to score in 5 of Fasil Ketema's 6 away games."
   },
   {
    "id": "t_8614545_bet_builder_builder",
-   "published_at": "2026-12-25T21:43:22+00:00",
+   "published_at": "2026-12-26T02:41:28+00:00",
    "match_id": 8614545,
    "season_id": 17404,
    "competition": "Italy Serie B",
@@ -1729,8 +2095,8 @@
     }
    ],
    "line": null,
-   "price": 4.04,
-   "model_prob": 0.2473,
+   "price": 4.05,
+   "model_prob": 0.2469,
    "evidence": "Hellas Verona to win + Over 1.5 goals + Sampdoria under 1.5 goals",
    "status": "pending",
    "result": null,
@@ -1739,30 +2105,30 @@
    "note": null,
    "price_source": "model_fair",
    "role": "builder",
-   "naive_prob": 0.1803,
+   "naive_prob": 0.1797,
    "leg_detail": [
     {
      "label": "Hellas Verona to win",
-     "prob": 0.3743,
-     "adds": 1.48
+     "prob": 0.3728,
+     "adds": 1.49
     },
     {
      "label": "Over 1.5 goals",
-     "prob": 0.7286,
+     "prob": 0.7292,
      "adds": 1.09
     },
     {
      "label": "Sampdoria under 1.5 goals",
-     "prob": 0.6611,
+     "prob": 0.6612,
      "adds": 0.5
     }
    ],
-   "correlation_effect": 37.2,
+   "correlation_effect": 37.4,
    "stat_line": "There were over 1.5 goals in 7 of Sampdoria's 8 home games. There were over 1.5 goals in 5 of Hellas Verona's 8 away games."
   },
   {
    "id": "t_8573969_bet_builder_builder",
-   "published_at": "2026-12-25T21:43:47+00:00",
+   "published_at": "2026-12-26T02:41:51+00:00",
    "match_id": 8573969,
    "season_id": 17215,
    "competition": "Portugal LigaPro",
@@ -1790,8 +2156,8 @@
     }
    ],
    "line": null,
-   "price": 4.09,
-   "model_prob": 0.2448,
+   "price": 4.08,
+   "model_prob": 0.2452,
    "evidence": "GD Chaves to win + Over 1.5 goals + Torreense under 1.5 goals",
    "status": "pending",
    "result": null,
@@ -1800,21 +2166,21 @@
    "note": null,
    "price_source": "model_fair",
    "role": "builder",
-   "naive_prob": 0.1782,
+   "naive_prob": 0.1785,
    "leg_detail": [
     {
      "label": "GD Chaves to win",
-     "prob": 0.3754,
-     "adds": 1.46
+     "prob": 0.3758,
+     "adds": 1.45
     },
     {
      "label": "Over 1.5 goals",
-     "prob": 0.7306,
+     "prob": 0.7309,
      "adds": 1.13
     },
     {
      "label": "Torreense under 1.5 goals",
-     "prob": 0.6498,
+     "prob": 0.6501,
      "adds": 0.53
     }
    ],
@@ -1823,7 +2189,7 @@
   },
   {
    "id": "t_8558444_bet_builder_builder",
-   "published_at": "2026-12-25T21:43:15+00:00",
+   "published_at": "2026-12-26T02:41:21+00:00",
    "match_id": 8558444,
    "season_id": 17148,
    "competition": "Scotland Premiership",
@@ -1851,8 +2217,8 @@
     }
    ],
    "line": null,
-   "price": 4.12,
-   "model_prob": 0.2426,
+   "price": 4.1,
+   "model_prob": 0.244,
    "evidence": "Hearts to win + Both teams to score: no + Under 3.5 goals",
    "status": "pending",
    "result": null,
@@ -1861,30 +2227,30 @@
    "note": null,
    "price_source": "model_fair",
    "role": "builder",
-   "naive_prob": 0.1573,
+   "naive_prob": 0.1587,
    "leg_detail": [
     {
      "label": "Hearts to win",
-     "prob": 0.592,
+     "prob": 0.5916,
      "adds": 1.42
     },
     {
      "label": "Both teams to score: no",
-     "prob": 0.4249,
-     "adds": 1.2
+     "prob": 0.427,
+     "adds": 1.19
     },
     {
      "label": "Under 3.5 goals",
-     "prob": 0.6256,
-     "adds": 0.72
+     "prob": 0.6282,
+     "adds": 0.71
     }
    ],
-   "correlation_effect": 54.2,
+   "correlation_effect": 53.7,
    "stat_line": "There were under 3.5 goals in 7 of Hibernian's 8 away games."
   },
   {
    "id": "t_8740557_bet_builder_builder",
-   "published_at": "2026-12-25T21:43:42+00:00",
+   "published_at": "2026-12-26T02:41:46+00:00",
    "match_id": 8740557,
    "season_id": 17930,
    "competition": "Jamaica Jamaica National Premier League",
@@ -1922,7 +2288,7 @@
    "note": null,
    "price_source": "model_fair",
    "role": "builder",
-   "naive_prob": 0.1546,
+   "naive_prob": 0.1547,
    "leg_detail": [
     {
      "label": "Montego Bay United to win",
@@ -1945,7 +2311,7 @@
   },
   {
    "id": "t_8698423_bet_builder_builder",
-   "published_at": "2026-12-25T21:43:49+00:00",
+   "published_at": "2026-12-26T02:41:52+00:00",
    "match_id": 8698423,
    "season_id": 17837,
    "competition": "Rwanda Premier League",
@@ -2006,7 +2372,7 @@
   },
   {
    "id": "t_8670109_bet_builder_builder",
-   "published_at": "2026-12-25T21:43:34+00:00",
+   "published_at": "2026-12-26T02:41:39+00:00",
    "match_id": 8670109,
    "season_id": 17689,
    "competition": "Egypt Premier League",
@@ -2034,8 +2400,8 @@
     }
    ],
    "line": null,
-   "price": 4.2,
-   "model_prob": 0.2379,
+   "price": 4.23,
+   "model_prob": 0.2366,
    "evidence": "Pyramids FC to win + Both teams to score: no + Pyramids FC under 2.5 goals",
    "status": "pending",
    "result": null,
@@ -2044,91 +2410,30 @@
    "note": null,
    "price_source": "model_fair",
    "role": "builder",
-   "naive_prob": 0.2248,
+   "naive_prob": 0.2235,
    "leg_detail": [
     {
      "label": "Pyramids FC to win",
-     "prob": 0.5191,
-     "adds": 2.01
+     "prob": 0.5188,
+     "adds": 2.02
     },
     {
      "label": "Both teams to score: no",
-     "prob": 0.5392,
-     "adds": 1.17
+     "prob": 0.5371,
+     "adds": 1.19
     },
     {
      "label": "Pyramids FC under 2.5 goals",
-     "prob": 0.803,
-     "adds": 1.09
+     "prob": 0.802,
+     "adds": 1.1
     }
    ],
    "correlation_effect": 5.9,
    "stat_line": "Pyramids FC won in 5 of their 5 home games."
   },
   {
-   "id": "t_8736802_bet_builder_builder",
-   "published_at": "2026-12-25T21:43:31+00:00",
-   "match_id": 8736802,
-   "season_id": 18011,
-   "competition": "Cameroon Elite One",
-   "tier": 3,
-   "home": "Aigle Royal Menoua",
-   "away": "Unisport Bafang",
-   "kickoff": "2026-12-27T14:30:00+00:00",
-   "kickoff_unix": 1798381800,
-   "market": "bet_builder",
-   "selection": [
-    {
-     "market": "1x2",
-     "selection": "home",
-     "line": null
-    },
-    {
-     "market": "goals",
-     "selection": "over",
-     "line": 1.5
-    },
-    {
-     "market": "team_total",
-     "selection": "away_under",
-     "line": 1.5
-    }
-   ],
-   "line": null,
-   "price": 4.24,
-   "model_prob": 0.2361,
-   "evidence": "Aigle Royal Menoua to win + Over 1.5 goals + Unisport Bafang under 1.5 goals",
-   "status": "pending",
-   "result": null,
-   "settled_at": null,
-   "profit": null,
-   "note": null,
-   "price_source": "model_fair",
-   "role": "builder",
-   "naive_prob": 0.1699,
-   "leg_detail": [
-    {
-     "label": "Aigle Royal Menoua to win",
-     "prob": 0.36,
-     "adds": 1.58
-    },
-    {
-     "label": "Over 1.5 goals",
-     "prob": 0.7326,
-     "adds": 1.16
-    },
-    {
-     "label": "Unisport Bafang under 1.5 goals",
-     "prob": 0.644,
-     "adds": 0.55
-    }
-   ],
-   "correlation_effect": 39.0,
-   "stat_line": "Aigle Royal Menoua won in 4 of their 5 home games."
-  },
-  {
    "id": "t_8628560_bet_builder_builder",
-   "published_at": "2026-12-25T21:43:53+00:00",
+   "published_at": "2026-12-26T02:41:55+00:00",
    "match_id": 8628560,
    "season_id": 17480,
    "competition": "Tunisia Ligue 1",
@@ -2156,8 +2461,8 @@
     }
    ],
    "line": null,
-   "price": 4.25,
-   "model_prob": 0.2356,
+   "price": 4.23,
+   "model_prob": 0.2366,
    "evidence": "Zarzis to win + Over 1.5 goals + Etoile du Sahel under 1.5 goals",
    "status": "pending",
    "result": null,
@@ -2166,91 +2471,30 @@
    "note": null,
    "price_source": "model_fair",
    "role": "builder",
-   "naive_prob": 0.1765,
+   "naive_prob": 0.1775,
    "leg_detail": [
     {
      "label": "Zarzis to win",
-     "prob": 0.3702,
-     "adds": 1.62
+     "prob": 0.3716,
+     "adds": 1.61
     },
     {
      "label": "Over 1.5 goals",
-     "prob": 0.6793,
-     "adds": 1.34
+     "prob": 0.6794,
+     "adds": 1.33
     },
     {
      "label": "Etoile du Sahel under 1.5 goals",
-     "prob": 0.702,
+     "prob": 0.703,
      "adds": 0.43
     }
    ],
-   "correlation_effect": 33.4,
+   "correlation_effect": 33.3,
    "stat_line": "Zarzis won in 3 of their 5 home games. Etoile du Sahel lost in 3 of their 5 away games."
   },
   {
-   "id": "t_8787182_bet_builder_builder",
-   "published_at": "2026-12-25T21:43:45+00:00",
-   "match_id": 8787182,
-   "season_id": 17890,
-   "competition": "Morocco Botola Pro",
-   "tier": 3,
-   "home": "Amal Tiznit",
-   "away": "Raja Casablanca",
-   "kickoff": "2026-12-27T16:00:00+00:00",
-   "kickoff_unix": 1798387200,
-   "market": "bet_builder",
-   "selection": [
-    {
-     "market": "1x2",
-     "selection": "away",
-     "line": null
-    },
-    {
-     "market": "btts",
-     "selection": "no",
-     "line": null
-    },
-    {
-     "market": "team_total",
-     "selection": "away_under",
-     "line": 2.5
-    }
-   ],
-   "line": null,
-   "price": 4.25,
-   "model_prob": 0.2354,
-   "evidence": "Raja Casablanca to win + Both teams to score: no + Raja Casablanca under 2.5 goals",
-   "status": "pending",
-   "result": null,
-   "settled_at": null,
-   "profit": null,
-   "note": null,
-   "price_source": "model_fair",
-   "role": "builder",
-   "naive_prob": 0.2221,
-   "leg_detail": [
-    {
-     "label": "Raja Casablanca to win",
-     "prob": 0.5027,
-     "adds": 2.1
-    },
-    {
-     "label": "Both teams to score: no",
-     "prob": 0.5417,
-     "adds": 1.18
-    },
-    {
-     "label": "Raja Casablanca under 2.5 goals",
-     "prob": 0.8157,
-     "adds": 1.05
-    }
-   ],
-   "correlation_effect": 6.0,
-   "stat_line": "Amal Tiznit lost in 4 of their 6 home games."
-  },
-  {
    "id": "t_8695306_bet_builder_builder",
-   "published_at": "2026-12-25T21:43:56+00:00",
+   "published_at": "2026-12-26T02:41:58+00:00",
    "match_id": 8695306,
    "season_id": 17818,
    "competition": "Zambia Super League",
@@ -2302,7 +2546,7 @@
     },
     {
      "label": "Mutondo Stars under 1.5 goals",
-     "prob": 0.6875,
+     "prob": 0.6876,
      "adds": 1.2
     }
    ],
@@ -2311,7 +2555,7 @@
   },
   {
    "id": "t_8718314_bet_builder_builder",
-   "published_at": "2026-12-25T21:43:35+00:00",
+   "published_at": "2026-12-26T02:41:40+00:00",
    "match_id": 8718314,
    "season_id": 17951,
    "competition": "Ethiopia Premier League",
@@ -2358,7 +2602,7 @@
     },
     {
      "label": "Both teams to score: no",
-     "prob": 0.6564,
+     "prob": 0.6563,
      "adds": 0.89
     },
     {
@@ -2371,69 +2615,8 @@
    "stat_line": "At least one side failed to score in 4 of Sidama Bunna's 5 home games. At least one side failed to score in 3 of Kedus Giorgis's 3 away games."
   },
   {
-   "id": "t_8787167_bet_builder_builder",
-   "published_at": "2026-12-25T21:43:44+00:00",
-   "match_id": 8787167,
-   "season_id": 17890,
-   "competition": "Morocco Botola Pro",
-   "tier": 3,
-   "home": "Difaâ El Jadida",
-   "away": "RSB Berkane",
-   "kickoff": "2026-12-27T20:00:00+00:00",
-   "kickoff_unix": 1798401600,
-   "market": "bet_builder",
-   "selection": [
-    {
-     "market": "1x2",
-     "selection": "away",
-     "line": null
-    },
-    {
-     "market": "btts",
-     "selection": "no",
-     "line": null
-    },
-    {
-     "market": "team_total",
-     "selection": "away_under",
-     "line": 2.5
-    }
-   ],
-   "line": null,
-   "price": 4.28,
-   "model_prob": 0.2336,
-   "evidence": "RSB Berkane to win + Both teams to score: no + RSB Berkane under 2.5 goals",
-   "status": "pending",
-   "result": null,
-   "settled_at": null,
-   "profit": null,
-   "note": null,
-   "price_source": "model_fair",
-   "role": "builder",
-   "naive_prob": 0.2203,
-   "leg_detail": [
-    {
-     "label": "RSB Berkane to win",
-     "prob": 0.4941,
-     "adds": 2.15
-    },
-    {
-     "label": "Both teams to score: no",
-     "prob": 0.5425,
-     "adds": 1.19
-    },
-    {
-     "label": "RSB Berkane under 2.5 goals",
-     "prob": 0.8218,
-     "adds": 1.03
-    }
-   ],
-   "correlation_effect": 6.1,
-   "stat_line": "At least one side failed to score in 3 of RSB Berkane's 5 away games."
-  },
-  {
    "id": "t_8614347_bet_builder_builder",
-   "published_at": "2026-12-25T21:43:21+00:00",
+   "published_at": "2026-12-26T02:41:27+00:00",
    "match_id": 8614347,
    "season_id": 17404,
    "competition": "Italy Serie B",
@@ -2461,8 +2644,8 @@
     }
    ],
    "line": null,
-   "price": 4.29,
-   "model_prob": 0.2334,
+   "price": 4.31,
+   "model_prob": 0.2321,
    "evidence": "Carrarese to win + Over 1.5 goals + Südtirol under 1.5 goals",
    "status": "pending",
    "result": null,
@@ -2471,30 +2654,91 @@
    "note": null,
    "price_source": "model_fair",
    "role": "builder",
-   "naive_prob": 0.1694,
+   "naive_prob": 0.1684,
    "leg_detail": [
     {
      "label": "Carrarese to win",
-     "prob": 0.3551,
-     "adds": 1.67
+     "prob": 0.3528,
+     "adds": 1.69
     },
     {
      "label": "Over 1.5 goals",
-     "prob": 0.7146,
-     "adds": 1.2
+     "prob": 0.7131,
+     "adds": 1.21
     },
     {
      "label": "Südtirol under 1.5 goals",
-     "prob": 0.6679,
+     "prob": 0.6695,
      "adds": 0.5
     }
    ],
-   "correlation_effect": 37.7,
+   "correlation_effect": 37.8,
    "stat_line": "There were over 1.5 goals in 5 of Südtirol's 9 home games. There were over 1.5 goals in 6 of Carrarese's 8 away games."
   },
   {
+   "id": "t_8787182_bet_builder_builder",
+   "published_at": "2026-12-26T02:41:49+00:00",
+   "match_id": 8787182,
+   "season_id": 17890,
+   "competition": "Morocco Botola Pro",
+   "tier": 3,
+   "home": "Amal Tiznit",
+   "away": "Raja Casablanca",
+   "kickoff": "2026-12-27T16:00:00+00:00",
+   "kickoff_unix": 1798387200,
+   "market": "bet_builder",
+   "selection": [
+    {
+     "market": "1x2",
+     "selection": "away",
+     "line": null
+    },
+    {
+     "market": "btts",
+     "selection": "no",
+     "line": null
+    },
+    {
+     "market": "team_total",
+     "selection": "away_under",
+     "line": 2.5
+    }
+   ],
+   "line": null,
+   "price": 4.31,
+   "model_prob": 0.2319,
+   "evidence": "Raja Casablanca to win + Both teams to score: no + Raja Casablanca under 2.5 goals",
+   "status": "pending",
+   "result": null,
+   "settled_at": null,
+   "profit": null,
+   "note": null,
+   "price_source": "model_fair",
+   "role": "builder",
+   "naive_prob": 0.2182,
+   "leg_detail": [
+    {
+     "label": "Raja Casablanca to win",
+     "prob": 0.5204,
+     "adds": 2.06
+    },
+    {
+     "label": "Both teams to score: no",
+     "prob": 0.5268,
+     "adds": 1.24
+    },
+    {
+     "label": "Raja Casablanca under 2.5 goals",
+     "prob": 0.7958,
+     "adds": 1.14
+    }
+   ],
+   "correlation_effect": 6.3,
+   "stat_line": "Amal Tiznit lost in 4 of their 6 home games."
+  },
+  {
    "id": "t_8718247_bet_builder_builder",
-   "published_at": "2026-12-25T21:43:35+00:00",
+   "published_at": "2026-12-26T02:41:40+00:00",
    "match_id": 8718247,
    "season_id": 17951,
    "competition": "Ethiopia Premier League",
@@ -2541,7 +2785,7 @@
     },
     {
      "label": "Both teams to score: no",
-     "prob": 0.6526,
+     "prob": 0.6525,
      "adds": 0.93
     },
     {
@@ -2555,7 +2799,7 @@
   },
   {
    "id": "t_8557782_bet_builder_builder",
-   "published_at": "2026-12-25T21:43:05+00:00",
+   "published_at": "2026-12-26T02:41:13+00:00",
    "match_id": 8557782,
    "season_id": 17146,
    "competition": "England Premier League",
@@ -2583,8 +2827,8 @@
     }
    ],
    "line": null,
-   "price": 4.45,
-   "model_prob": 0.2248,
+   "price": 4.43,
+   "model_prob": 0.2257,
    "evidence": "Chelsea to win + Both teams to score: no + Under 3.5 goals",
    "status": "pending",
    "result": null,
@@ -2593,30 +2837,91 @@
    "note": null,
    "price_source": "model_fair",
    "role": "builder",
-   "naive_prob": 0.1409,
+   "naive_prob": 0.142,
    "leg_detail": [
     {
      "label": "Chelsea to win",
-     "prob": 0.5752,
-     "adds": 1.6
+     "prob": 0.5728,
+     "adds": 1.61
     },
     {
      "label": "Both teams to score: no",
-     "prob": 0.4031,
-     "adds": 1.36
+     "prob": 0.4052,
+     "adds": 1.35
     },
     {
      "label": "Under 3.5 goals",
-     "prob": 0.6075,
-     "adds": 0.78
+     "prob": 0.6117,
+     "adds": 0.77
     }
    ],
-   "correlation_effect": 59.6,
+   "correlation_effect": 59.0,
    "stat_line": "At least one side failed to score in 5 of Coventry City's 8 home games."
   },
   {
+   "id": "t_8787167_bet_builder_builder",
+   "published_at": "2026-12-26T02:41:48+00:00",
+   "match_id": 8787167,
+   "season_id": 17890,
+   "competition": "Morocco Botola Pro",
+   "tier": 3,
+   "home": "Difaâ El Jadida",
+   "away": "RSB Berkane",
+   "kickoff": "2026-12-27T20:00:00+00:00",
+   "kickoff_unix": 1798401600,
+   "market": "bet_builder",
+   "selection": [
+    {
+     "market": "1x2",
+     "selection": "away",
+     "line": null
+    },
+    {
+     "market": "btts",
+     "selection": "no",
+     "line": null
+    },
+    {
+     "market": "team_total",
+     "selection": "away_under",
+     "line": 2.5
+    }
+   ],
+   "line": null,
+   "price": 4.6,
+   "model_prob": 0.2176,
+   "evidence": "RSB Berkane to win + Both teams to score: no + RSB Berkane under 2.5 goals",
+   "status": "pending",
+   "result": null,
+   "settled_at": null,
+   "profit": null,
+   "note": null,
+   "price_source": "model_fair",
+   "role": "builder",
+   "naive_prob": 0.2043,
+   "leg_detail": [
+    {
+     "label": "RSB Berkane to win",
+     "prob": 0.4788,
+     "adds": 2.38
+    },
+    {
+     "label": "Both teams to score: no",
+     "prob": 0.5203,
+     "adds": 1.35
+    },
+    {
+     "label": "RSB Berkane under 2.5 goals",
+     "prob": 0.8201,
+     "adds": 1.11
+    }
+   ],
+   "correlation_effect": 6.5,
+   "stat_line": "At least one side failed to score in 3 of RSB Berkane's 5 away games."
+  },
+  {
    "id": "t_8670106_bet_builder_builder",
-   "published_at": "2026-12-25T21:43:34+00:00",
+   "published_at": "2026-12-26T02:41:39+00:00",
    "match_id": 8670106,
    "season_id": 17689,
    "competition": "Egypt Premier League",
@@ -2644,8 +2949,8 @@
     }
    ],
    "line": null,
-   "price": 4.74,
-   "model_prob": 0.2108,
+   "price": 5.1,
+   "model_prob": 0.1961,
    "evidence": "National Bank of Egypt to win + Both teams to score: no + National Bank of Egypt under 2.5 goals",
    "status": "pending",
    "result": null,
@@ -2654,30 +2959,30 @@
    "note": null,
    "price_source": "model_fair",
    "role": "builder",
-   "naive_prob": 0.1987,
+   "naive_prob": 0.1854,
    "leg_detail": [
     {
      "label": "National Bank of Egypt to win",
-     "prob": 0.415,
-     "adds": 2.74
+     "prob": 0.3802,
+     "adds": 3.13
     },
     {
      "label": "Both teams to score: no",
-     "prob": 0.5499,
-     "adds": 1.33
+     "prob": 0.5498,
+     "adds": 1.45
     },
     {
      "label": "National Bank of Egypt under 2.5 goals",
-     "prob": 0.8706,
-     "adds": 0.91
+     "prob": 0.8868,
+     "adds": 0.9
     }
    ],
-   "correlation_effect": 6.1,
+   "correlation_effect": 5.8,
    "stat_line": "At least one side failed to score in 4 of National Bank of Egypt's 6 away games."
   },
   {
    "id": "t_8787173_bet_builder_builder",
-   "published_at": "2026-12-25T21:43:44+00:00",
+   "published_at": "2026-12-26T02:41:48+00:00",
    "match_id": 8787173,
    "season_id": 17890,
    "competition": "Morocco Botola Pro",
@@ -2705,8 +3010,8 @@
     }
    ],
    "line": null,
-   "price": 5.3,
-   "model_prob": 0.1886,
+   "price": 5.28,
+   "model_prob": 0.1894,
    "evidence": "Ittihad Tanger to win + Both teams to score: no + Ittihad Tanger under 2.5 goals",
    "status": "pending",
    "result": null,
@@ -2715,17 +3020,17 @@
    "note": null,
    "price_source": "model_fair",
    "role": "builder",
-   "naive_prob": 0.1785,
+   "naive_prob": 0.1792,
    "leg_detail": [
     {
      "label": "Ittihad Tanger to win",
-     "prob": 0.3545,
-     "adds": 3.39
+     "prob": 0.3553,
+     "adds": 3.37
     },
     {
      "label": "Both teams to score: no",
-     "prob": 0.5588,
-     "adds": 1.49
+     "prob": 0.5596,
+     "adds": 1.48
     },
     {
      "label": "Ittihad Tanger under 2.5 goals",
@@ -2733,7 +3038,7 @@
      "adds": 0.84
     }
    ],
-   "correlation_effect": 5.6,
+   "correlation_effect": 5.7,
    "stat_line": "At least one side failed to score in 3 of Widad Témara's 4 home games. At least one side failed to score in 3 of Ittihad Tanger's 5 away games."
   }
  ]
