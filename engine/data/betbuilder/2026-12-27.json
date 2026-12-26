@@ -3,7 +3,7 @@
  "builders": [
   {
    "id": "t_8621277_bet_builder_builder",
-   "published_at": "2026-12-26T02:41:42+00:00",
+   "published_at": "2026-12-26T11:21:20+00:00",
    "match_id": 8621277,
    "season_id": 17427,
    "competition": "Ghana Premier League",
@@ -64,7 +64,7 @@
   },
   {
    "id": "t_8736897_bet_builder_builder",
-   "published_at": "2026-12-26T02:41:37+00:00",
+   "published_at": "2026-12-26T11:21:13+00:00",
    "match_id": 8736897,
    "season_id": 18011,
    "competition": "Cameroon Elite One",
@@ -125,7 +125,7 @@
   },
   {
    "id": "t_8628558_bet_builder_builder",
-   "published_at": "2026-12-26T02:41:55+00:00",
+   "published_at": "2026-12-26T11:21:40+00:00",
    "match_id": 8628558,
    "season_id": 17480,
    "competition": "Tunisia Ligue 1",
@@ -172,7 +172,7 @@
     },
     {
      "label": "Both teams to score: no",
-     "prob": 0.606,
+     "prob": 0.6061,
      "adds": 0.49
     },
     {
@@ -186,7 +186,7 @@
   },
   {
    "id": "t_8740588_bet_builder_builder",
-   "published_at": "2026-12-26T02:41:46+00:00",
+   "published_at": "2026-12-26T11:21:26+00:00",
    "match_id": 8740588,
    "season_id": 17930,
    "competition": "Jamaica Jamaica National Premier League",
@@ -247,7 +247,7 @@
   },
   {
    "id": "t_8614380_bet_builder_builder",
-   "published_at": "2026-12-26T02:41:27+00:00",
+   "published_at": "2026-12-26T11:21:00+00:00",
    "match_id": 8614380,
    "season_id": 17404,
    "competition": "Italy Serie B",
@@ -308,7 +308,7 @@
   },
   {
    "id": "t_8562239_bet_builder_builder",
-   "published_at": "2026-12-26T02:41:23+00:00",
+   "published_at": "2026-12-26T11:20:54+00:00",
    "match_id": 8562239,
    "season_id": 17171,
    "competition": "Belgium Pro League",
@@ -369,7 +369,7 @@
   },
   {
    "id": "t_8628653_bet_builder_builder",
-   "published_at": "2026-12-26T02:41:56+00:00",
+   "published_at": "2026-12-26T11:21:41+00:00",
    "match_id": 8628653,
    "season_id": 17480,
    "competition": "Tunisia Ligue 1",
@@ -429,8 +429,69 @@
    "stat_line": "At least one side failed to score in 4 of Club Africain's 5 home games. At least one side failed to score in 4 of Hammam-Lif's 5 away games."
   },
   {
+   "id": "t_8695306_bet_builder_builder",
+   "published_at": "2026-12-26T11:21:44+00:00",
+   "match_id": 8695306,
+   "season_id": 17818,
+   "competition": "Zambia Super League",
+   "tier": 3,
+   "home": "Mutondo Stars",
+   "away": "ZESCO United",
+   "kickoff": "2026-12-27T13:00:00+00:00",
+   "kickoff_unix": 1798376400,
+   "market": "bet_builder",
+   "selection": [
+    {
+     "market": "1x2",
+     "selection": "away",
+     "line": null
+    },
+    {
+     "market": "btts",
+     "selection": "no",
+     "line": null
+    },
+    {
+     "market": "goals",
+     "selection": "under",
+     "line": 3.5
+    }
+   ],
+   "line": null,
+   "price": 2.96,
+   "model_prob": 0.3378,
+   "evidence": "ZESCO United to win + Both teams to score: no + Under 3.5 goals",
+   "status": "pending",
+   "result": null,
+   "settled_at": null,
+   "profit": null,
+   "note": null,
+   "price_source": "model_fair",
+   "role": "builder",
+   "naive_prob": 0.261,
+   "leg_detail": [
+    {
+     "label": "ZESCO United to win",
+     "prob": 0.5849,
+     "adds": 1.07
+    },
+    {
+     "label": "Both teams to score: no",
+     "prob": 0.5709,
+     "adds": 0.63
+    },
+    {
+     "label": "Under 3.5 goals",
+     "prob": 0.7816,
+     "adds": 0.32
+    }
+   ],
+   "correlation_effect": 29.4,
+   "stat_line": "There were under 3.5 goals in 5 of ZESCO United's 7 away games."
+  },
+  {
    "id": "t_8740603_bet_builder_builder",
-   "published_at": "2026-12-26T02:41:46+00:00",
+   "published_at": "2026-12-26T11:21:26+00:00",
    "match_id": 8740603,
    "season_id": 17930,
    "competition": "Jamaica Jamaica National Premier League",
@@ -458,8 +519,8 @@
     }
    ],
    "line": null,
-   "price": 3.07,
-   "model_prob": 0.3262,
+   "price": 3.06,
+   "model_prob": 0.3263,
    "evidence": "Portmore United to win + Both teams to score: no + Under 3.5 goals",
    "status": "pending",
    "result": null,
@@ -468,7 +529,7 @@
    "note": null,
    "price_source": "model_fair",
    "role": "builder",
-   "naive_prob": 0.2403,
+   "naive_prob": 0.2405,
    "leg_detail": [
     {
      "label": "Portmore United to win",
@@ -477,12 +538,12 @@
     },
     {
      "label": "Both teams to score: no",
-     "prob": 0.531,
+     "prob": 0.5311,
      "adds": 0.65
     },
     {
      "label": "Under 3.5 goals",
-     "prob": 0.5839,
+     "prob": 0.5841,
      "adds": 0.87
     }
    ],
@@ -491,7 +552,7 @@
   },
   {
    "id": "t_8698383_bet_builder_builder",
-   "published_at": "2026-12-26T02:41:52+00:00",
+   "published_at": "2026-12-26T11:21:35+00:00",
    "match_id": 8698383,
    "season_id": 17837,
    "competition": "Rwanda Premier League",
@@ -538,7 +599,7 @@
     },
     {
      "label": "Both teams to score: no",
-     "prob": 0.68,
+     "prob": 0.6799,
      "adds": 0.58
     },
     {
@@ -552,7 +613,7 @@
   },
   {
    "id": "t_8557784_bet_builder_builder",
-   "published_at": "2026-12-26T02:41:13+00:00",
+   "published_at": "2026-12-26T11:20:40+00:00",
    "match_id": 8557784,
    "season_id": 17146,
    "competition": "England Premier League",
@@ -613,7 +674,7 @@
   },
   {
    "id": "t_8574399_bet_builder_builder",
-   "published_at": "2026-12-26T02:41:18+00:00",
+   "published_at": "2026-12-26T11:20:47+00:00",
    "match_id": 8574399,
    "season_id": 17217,
    "competition": "Portugal Liga NOS",
@@ -674,7 +735,7 @@
   },
   {
    "id": "t_8614215_bet_builder_builder",
-   "published_at": "2026-12-26T02:41:27+00:00",
+   "published_at": "2026-12-26T11:20:59+00:00",
    "match_id": 8614215,
    "season_id": 17404,
    "competition": "Italy Serie B",
@@ -735,7 +796,7 @@
   },
   {
    "id": "t_8641696_bet_builder_builder",
-   "published_at": "2026-12-26T02:41:43+00:00",
+   "published_at": "2026-12-26T11:21:22+00:00",
    "match_id": 8641696,
    "season_id": 17539,
    "competition": "Indonesia Liga 1",
@@ -796,7 +857,7 @@
   },
   {
    "id": "t_8787181_bet_builder_builder",
-   "published_at": "2026-12-26T02:41:49+00:00",
+   "published_at": "2026-12-26T11:21:30+00:00",
    "match_id": 8787181,
    "season_id": 17890,
    "competition": "Morocco Botola Pro",
@@ -856,33 +917,38 @@
    "stat_line": "There were under 3.5 goals in 4 of Wydad Casablanca's 5 home games. There were under 3.5 goals in 4 of Hassania Agadir's 6 away games."
   },
   {
-   "id": "t_8698432_bet_builder_builder",
-   "published_at": "2026-12-26T02:41:52+00:00",
-   "match_id": 8698432,
-   "season_id": 17837,
-   "competition": "Rwanda Premier League",
+   "id": "t_8628587_bet_builder_builder",
+   "published_at": "2026-12-26T11:21:40+00:00",
+   "match_id": 8628587,
+   "season_id": 17480,
+   "competition": "Tunisia Ligue 1",
    "tier": 3,
-   "home": "AS Kigali",
-   "away": "Police",
+   "home": "Monastir",
+   "away": "Olympique Béja",
    "kickoff": "2026-12-27T13:00:00+00:00",
    "kickoff_unix": 1798376400,
    "market": "bet_builder",
    "selection": [
     {
      "market": "1x2",
-     "selection": "away",
+     "selection": "home",
      "line": null
     },
     {
-     "market": "team_total",
-     "selection": "away_under",
-     "line": 2.5
+     "market": "btts",
+     "selection": "no",
+     "line": null
+    },
+    {
+     "market": "goals",
+     "selection": "under",
+     "line": 3.5
     }
    ],
    "line": null,
-   "price": 3.32,
-   "model_prob": 0.3015,
-   "evidence": "Police to win + Police under 2.5 goals",
+   "price": 3.33,
+   "model_prob": 0.2999,
+   "evidence": "Monastir to win + Both teams to score: no + Under 3.5 goals",
    "status": "pending",
    "result": null,
    "settled_at": null,
@@ -890,25 +956,30 @@
    "note": null,
    "price_source": "model_fair",
    "role": "builder",
-   "naive_prob": 0.3307,
+   "naive_prob": 0.2163,
    "leg_detail": [
     {
-     "label": "Police to win",
-     "prob": 0.3472,
-     "adds": 2.27
+     "label": "Monastir to win",
+     "prob": 0.639,
+     "adds": 1.0
     },
     {
-     "label": "Police under 2.5 goals",
-     "prob": 0.9525,
-     "adds": 0.44
+     "label": "Both teams to score: no",
+     "prob": 0.4968,
+     "adds": 0.82
+    },
+    {
+     "label": "Under 3.5 goals",
+     "prob": 0.6814,
+     "adds": 0.61
     }
    ],
-   "correlation_effect": -8.8,
-   "stat_line": null
+   "correlation_effect": 38.6,
+   "stat_line": "There were under 3.5 goals in 3 of Monastir's 5 home games. There were under 3.5 goals in 4 of Olympique Béja's 5 away games."
   },
   {
    "id": "t_8641803_bet_builder_builder",
-   "published_at": "2026-12-26T02:41:44+00:00",
+   "published_at": "2026-12-26T11:21:23+00:00",
    "match_id": 8641803,
    "season_id": 17539,
    "competition": "Indonesia Liga 1",
@@ -969,7 +1040,7 @@
   },
   {
    "id": "t_8614382_bet_builder_builder",
-   "published_at": "2026-12-26T02:41:27+00:00",
+   "published_at": "2026-12-26T11:21:00+00:00",
    "match_id": 8614382,
    "season_id": 17404,
    "competition": "Italy Serie B",
@@ -1030,7 +1101,7 @@
   },
   {
    "id": "t_8614430_bet_builder_builder",
-   "published_at": "2026-12-26T02:41:28+00:00",
+   "published_at": "2026-12-26T11:21:00+00:00",
    "match_id": 8614430,
    "season_id": 17404,
    "competition": "Italy Serie B",
@@ -1091,7 +1162,7 @@
   },
   {
    "id": "t_8557779_bet_builder_builder",
-   "published_at": "2026-12-26T02:41:13+00:00",
+   "published_at": "2026-12-26T11:20:40+00:00",
    "match_id": 8557779,
    "season_id": 17146,
    "competition": "England Premier League",
@@ -1152,7 +1223,7 @@
   },
   {
    "id": "t_8614509_bet_builder_builder",
-   "published_at": "2026-12-26T02:41:28+00:00",
+   "published_at": "2026-12-26T11:21:01+00:00",
    "match_id": 8614509,
    "season_id": 17404,
    "competition": "Italy Serie B",
@@ -1213,7 +1284,7 @@
   },
   {
    "id": "t_8574062_bet_builder_builder",
-   "published_at": "2026-12-26T02:41:51+00:00",
+   "published_at": "2026-12-26T11:21:33+00:00",
    "match_id": 8574062,
    "season_id": 17215,
    "competition": "Portugal LigaPro",
@@ -1273,69 +1344,8 @@
    "stat_line": "There were over 1.5 goals in 7 of Felgueiras 1932's 7 home games. There were over 1.5 goals in 7 of Associação Académica de Coimbra OAF's 8 away games."
   },
   {
-   "id": "t_8695459_bet_builder_builder",
-   "published_at": "2026-12-26T02:41:59+00:00",
-   "match_id": 8695459,
-   "season_id": 17818,
-   "competition": "Zambia Super League",
-   "tier": 3,
-   "home": "Kansanshi Dynamos",
-   "away": "Zanaco",
-   "kickoff": "2026-12-27T13:00:00+00:00",
-   "kickoff_unix": 1798376400,
-   "market": "bet_builder",
-   "selection": [
-    {
-     "market": "1x2",
-     "selection": "away",
-     "line": null
-    },
-    {
-     "market": "goals",
-     "selection": "over",
-     "line": 1.5
-    },
-    {
-     "market": "team_total",
-     "selection": "home_under",
-     "line": 1.5
-    }
-   ],
-   "line": null,
-   "price": 3.53,
-   "model_prob": 0.2829,
-   "evidence": "Zanaco to win + Over 1.5 goals + Kansanshi Dynamos under 1.5 goals",
-   "status": "pending",
-   "result": null,
-   "settled_at": null,
-   "profit": null,
-   "note": null,
-   "price_source": "model_fair",
-   "role": "builder",
-   "naive_prob": 0.2101,
-   "leg_detail": [
-    {
-     "label": "Zanaco to win",
-     "prob": 0.4078,
-     "adds": 1.24
-    },
-    {
-     "label": "Over 1.5 goals",
-     "prob": 0.7407,
-     "adds": 0.83
-    },
-    {
-     "label": "Kansanshi Dynamos under 1.5 goals",
-     "prob": 0.6957,
-     "adds": 0.42
-    }
-   ],
-   "correlation_effect": 34.6,
-   "stat_line": "Zanaco won in 4 of their 6 away games."
-  },
-  {
    "id": "t_8614506_bet_builder_builder",
-   "published_at": "2026-12-26T02:41:28+00:00",
+   "published_at": "2026-12-26T11:21:01+00:00",
    "match_id": 8614506,
    "season_id": 17404,
    "competition": "Italy Serie B",
@@ -1396,7 +1406,7 @@
   },
   {
    "id": "t_8621211_bet_builder_builder",
-   "published_at": "2026-12-26T02:41:42+00:00",
+   "published_at": "2026-12-26T11:21:20+00:00",
    "match_id": 8621211,
    "season_id": 17427,
    "competition": "Ghana Premier League",
@@ -1457,7 +1467,7 @@
   },
   {
    "id": "t_8562251_bet_builder_builder",
-   "published_at": "2026-12-26T02:41:23+00:00",
+   "published_at": "2026-12-26T11:20:55+00:00",
    "match_id": 8562251,
    "season_id": 17171,
    "competition": "Belgium Pro League",
@@ -1518,7 +1528,7 @@
   },
   {
    "id": "t_8573964_bet_builder_builder",
-   "published_at": "2026-12-26T02:41:51+00:00",
+   "published_at": "2026-12-26T11:21:32+00:00",
    "match_id": 8573964,
    "season_id": 17215,
    "competition": "Portugal LigaPro",
@@ -1579,7 +1589,7 @@
   },
   {
    "id": "t_8574082_bet_builder_builder",
-   "published_at": "2026-12-26T02:41:51+00:00",
+   "published_at": "2026-12-26T11:21:33+00:00",
    "match_id": 8574082,
    "season_id": 17215,
    "competition": "Portugal LigaPro",
@@ -1640,7 +1650,7 @@
   },
   {
    "id": "t_8614521_bet_builder_builder",
-   "published_at": "2026-12-26T02:41:28+00:00",
+   "published_at": "2026-12-26T11:21:01+00:00",
    "match_id": 8614521,
    "season_id": 17404,
    "competition": "Italy Serie B",
@@ -1701,7 +1711,7 @@
   },
   {
    "id": "t_8562337_bet_builder_builder",
-   "published_at": "2026-12-26T02:41:24+00:00",
+   "published_at": "2026-12-26T11:20:55+00:00",
    "match_id": 8562337,
    "season_id": 17171,
    "competition": "Belgium Pro League",
@@ -1762,7 +1772,7 @@
   },
   {
    "id": "t_8736914_bet_builder_builder",
-   "published_at": "2026-12-26T02:41:37+00:00",
+   "published_at": "2026-12-26T11:21:13+00:00",
    "match_id": 8736914,
    "season_id": 18011,
    "competition": "Cameroon Elite One",
@@ -1823,7 +1833,7 @@
   },
   {
    "id": "t_8621264_bet_builder_builder",
-   "published_at": "2026-12-26T02:41:42+00:00",
+   "published_at": "2026-12-26T11:21:20+00:00",
    "match_id": 8621264,
    "season_id": 17427,
    "competition": "Ghana Premier League",
@@ -1884,7 +1894,7 @@
   },
   {
    "id": "t_8736802_bet_builder_builder",
-   "published_at": "2026-12-26T02:41:36+00:00",
+   "published_at": "2026-12-26T11:21:12+00:00",
    "match_id": 8736802,
    "season_id": 18011,
    "competition": "Cameroon Elite One",
@@ -1945,7 +1955,7 @@
   },
   {
    "id": "t_8562242_bet_builder_builder",
-   "published_at": "2026-12-26T02:41:23+00:00",
+   "published_at": "2026-12-26T11:20:54+00:00",
    "match_id": 8562242,
    "season_id": 17171,
    "competition": "Belgium Pro League",
@@ -2006,7 +2016,7 @@
   },
   {
    "id": "t_8718276_bet_builder_builder",
-   "published_at": "2026-12-26T02:41:40+00:00",
+   "published_at": "2026-12-26T11:21:17+00:00",
    "match_id": 8718276,
    "season_id": 17951,
    "competition": "Ethiopia Premier League",
@@ -2067,7 +2077,7 @@
   },
   {
    "id": "t_8614545_bet_builder_builder",
-   "published_at": "2026-12-26T02:41:28+00:00",
+   "published_at": "2026-12-26T11:21:01+00:00",
    "match_id": 8614545,
    "season_id": 17404,
    "competition": "Italy Serie B",
@@ -2128,7 +2138,7 @@
   },
   {
    "id": "t_8573969_bet_builder_builder",
-   "published_at": "2026-12-26T02:41:51+00:00",
+   "published_at": "2026-12-26T11:21:33+00:00",
    "match_id": 8573969,
    "season_id": 17215,
    "competition": "Portugal LigaPro",
@@ -2189,7 +2199,7 @@
   },
   {
    "id": "t_8558444_bet_builder_builder",
-   "published_at": "2026-12-26T02:41:21+00:00",
+   "published_at": "2026-12-26T11:20:51+00:00",
    "match_id": 8558444,
    "season_id": 17148,
    "competition": "Scotland Premiership",
@@ -2250,7 +2260,7 @@
   },
   {
    "id": "t_8740557_bet_builder_builder",
-   "published_at": "2026-12-26T02:41:46+00:00",
+   "published_at": "2026-12-26T11:21:26+00:00",
    "match_id": 8740557,
    "season_id": 17930,
    "competition": "Jamaica Jamaica National Premier League",
@@ -2279,7 +2289,7 @@
    ],
    "line": null,
    "price": 4.14,
-   "model_prob": 0.2414,
+   "model_prob": 0.2415,
    "evidence": "Montego Bay United to win + Both teams to score: no + Under 3.5 goals",
    "status": "pending",
    "result": null,
@@ -2297,12 +2307,12 @@
     },
     {
      "label": "Both teams to score: no",
-     "prob": 0.4156,
+     "prob": 0.4157,
      "adds": 1.2
     },
     {
      "label": "Under 3.5 goals",
-     "prob": 0.5915,
+     "prob": 0.5916,
      "adds": 0.87
     }
    ],
@@ -2310,69 +2320,8 @@
    "stat_line": "At least one side failed to score in 4 of Montego Bay United's 7 home games. At least one side failed to score in 4 of Racing United's 7 away games."
   },
   {
-   "id": "t_8698423_bet_builder_builder",
-   "published_at": "2026-12-26T02:41:52+00:00",
-   "match_id": 8698423,
-   "season_id": 17837,
-   "competition": "Rwanda Premier League",
-   "tier": 3,
-   "home": "Amagaju",
-   "away": "Rayon Sports",
-   "kickoff": "2026-12-27T13:00:00+00:00",
-   "kickoff_unix": 1798376400,
-   "market": "bet_builder",
-   "selection": [
-    {
-     "market": "1x2",
-     "selection": "away",
-     "line": null
-    },
-    {
-     "market": "btts",
-     "selection": "no",
-     "line": null
-    },
-    {
-     "market": "team_total",
-     "selection": "away_under",
-     "line": 2.5
-    }
-   ],
-   "line": null,
-   "price": 4.15,
-   "model_prob": 0.2409,
-   "evidence": "Rayon Sports to win + Both teams to score: no + Rayon Sports under 2.5 goals",
-   "status": "pending",
-   "result": null,
-   "settled_at": null,
-   "profit": null,
-   "note": null,
-   "price_source": "model_fair",
-   "role": "builder",
-   "naive_prob": 0.2277,
-   "leg_detail": [
-    {
-     "label": "Rayon Sports to win",
-     "prob": 0.4724,
-     "adds": 2.16
-    },
-    {
-     "label": "Both teams to score: no",
-     "prob": 0.5686,
-     "adds": 1.08
-    },
-    {
-     "label": "Rayon Sports under 2.5 goals",
-     "prob": 0.8477,
-     "adds": 0.89
-    }
-   ],
-   "correlation_effect": 5.8,
-   "stat_line": "At least one side failed to score in 4 of Amagaju's 7 home games. At least one side failed to score in 5 of Rayon Sports's 7 away games."
-  },
-  {
    "id": "t_8670109_bet_builder_builder",
-   "published_at": "2026-12-26T02:41:39+00:00",
+   "published_at": "2026-12-26T11:21:16+00:00",
    "match_id": 8670109,
    "season_id": 17689,
    "competition": "Egypt Premier League",
@@ -2433,7 +2382,7 @@
   },
   {
    "id": "t_8628560_bet_builder_builder",
-   "published_at": "2026-12-26T02:41:55+00:00",
+   "published_at": "2026-12-26T11:21:40+00:00",
    "match_id": 8628560,
    "season_id": 17480,
    "competition": "Tunisia Ligue 1",
@@ -2493,69 +2442,8 @@
    "stat_line": "Zarzis won in 3 of their 5 home games. Etoile du Sahel lost in 3 of their 5 away games."
   },
   {
-   "id": "t_8695306_bet_builder_builder",
-   "published_at": "2026-12-26T02:41:58+00:00",
-   "match_id": 8695306,
-   "season_id": 17818,
-   "competition": "Zambia Super League",
-   "tier": 3,
-   "home": "Mutondo Stars",
-   "away": "ZESCO United",
-   "kickoff": "2026-12-27T13:00:00+00:00",
-   "kickoff_unix": 1798376400,
-   "market": "bet_builder",
-   "selection": [
-    {
-     "market": "1x2",
-     "selection": "away",
-     "line": null
-    },
-    {
-     "market": "btts",
-     "selection": "yes",
-     "line": null
-    },
-    {
-     "market": "team_total",
-     "selection": "home_under",
-     "line": 1.5
-    }
-   ],
-   "line": null,
-   "price": 4.25,
-   "model_prob": 0.2354,
-   "evidence": "ZESCO United to win + Both teams to score + Mutondo Stars under 1.5 goals",
-   "status": "pending",
-   "result": null,
-   "settled_at": null,
-   "profit": null,
-   "note": null,
-   "price_source": "model_fair",
-   "role": "builder",
-   "naive_prob": 0.2544,
-   "leg_detail": [
-    {
-     "label": "ZESCO United to win",
-     "prob": 0.5849,
-     "adds": 1.41
-    },
-    {
-     "label": "Both teams to score",
-     "prob": 0.6325,
-     "adds": 2.22
-    },
-    {
-     "label": "Mutondo Stars under 1.5 goals",
-     "prob": 0.6876,
-     "adds": 1.2
-    }
-   ],
-   "correlation_effect": -7.5,
-   "stat_line": "Both teams scored in 7 of Mutondo Stars's 7 home games. Both teams scored in 4 of ZESCO United's 7 away games."
-  },
-  {
    "id": "t_8718314_bet_builder_builder",
-   "published_at": "2026-12-26T02:41:40+00:00",
+   "published_at": "2026-12-26T11:21:18+00:00",
    "match_id": 8718314,
    "season_id": 17951,
    "competition": "Ethiopia Premier League",
@@ -2584,7 +2472,7 @@
    ],
    "line": null,
    "price": 4.26,
-   "model_prob": 0.2348,
+   "model_prob": 0.2347,
    "evidence": "Sidama Bunna to win + Both teams to score: no + Sidama Bunna under 2.5 goals",
    "status": "pending",
    "result": null,
@@ -2593,7 +2481,7 @@
    "note": null,
    "price_source": "model_fair",
    "role": "builder",
-   "naive_prob": 0.222,
+   "naive_prob": 0.2219,
    "leg_detail": [
     {
      "label": "Sidama Bunna to win",
@@ -2616,7 +2504,7 @@
   },
   {
    "id": "t_8614347_bet_builder_builder",
-   "published_at": "2026-12-26T02:41:27+00:00",
+   "published_at": "2026-12-26T11:21:00+00:00",
    "match_id": 8614347,
    "season_id": 17404,
    "competition": "Italy Serie B",
@@ -2677,7 +2565,7 @@
   },
   {
    "id": "t_8787182_bet_builder_builder",
-   "published_at": "2026-12-26T02:41:49+00:00",
+   "published_at": "2026-12-26T11:21:30+00:00",
    "match_id": 8787182,
    "season_id": 17890,
    "competition": "Morocco Botola Pro",
@@ -2737,8 +2625,69 @@
    "stat_line": "Amal Tiznit lost in 4 of their 6 home games."
   },
   {
+   "id": "t_8698423_bet_builder_builder",
+   "published_at": "2026-12-26T11:21:35+00:00",
+   "match_id": 8698423,
+   "season_id": 17837,
+   "competition": "Rwanda Premier League",
+   "tier": 3,
+   "home": "Amagaju",
+   "away": "Rayon Sports",
+   "kickoff": "2026-12-27T13:00:00+00:00",
+   "kickoff_unix": 1798376400,
+   "market": "bet_builder",
+   "selection": [
+    {
+     "market": "1x2",
+     "selection": "away",
+     "line": null
+    },
+    {
+     "market": "btts",
+     "selection": "no",
+     "line": null
+    },
+    {
+     "market": "team_total",
+     "selection": "away_under",
+     "line": 2.5
+    }
+   ],
+   "line": null,
+   "price": 4.36,
+   "model_prob": 0.2293,
+   "evidence": "Rayon Sports to win + Both teams to score: no + Rayon Sports under 2.5 goals",
+   "status": "pending",
+   "result": null,
+   "settled_at": null,
+   "profit": null,
+   "note": null,
+   "price_source": "model_fair",
+   "role": "builder",
+   "naive_prob": 0.2168,
+   "leg_detail": [
+    {
+     "label": "Rayon Sports to win",
+     "prob": 0.4724,
+     "adds": 2.28
+    },
+    {
+     "label": "Both teams to score: no",
+     "prob": 0.5479,
+     "adds": 1.2
+    },
+    {
+     "label": "Rayon Sports under 2.5 goals",
+     "prob": 0.8374,
+     "adds": 1.0
+    }
+   ],
+   "correlation_effect": 5.8,
+   "stat_line": "At least one side failed to score in 4 of Amagaju's 7 home games. At least one side failed to score in 5 of Rayon Sports's 7 away games."
+  },
+  {
    "id": "t_8718247_bet_builder_builder",
-   "published_at": "2026-12-26T02:41:40+00:00",
+   "published_at": "2026-12-26T11:21:17+00:00",
    "match_id": 8718247,
    "season_id": 17951,
    "competition": "Ethiopia Premier League",
@@ -2776,7 +2725,7 @@
    "note": null,
    "price_source": "model_fair",
    "role": "builder",
-   "naive_prob": 0.2165,
+   "naive_prob": 0.2164,
    "leg_detail": [
     {
      "label": "Welayta Dicha to win",
@@ -2798,8 +2747,69 @@
    "stat_line": "At least one side failed to score in 2 of Ethiopia Nigd Bank's 3 home games."
   },
   {
+   "id": "t_8695459_bet_builder_builder",
+   "published_at": "2026-12-26T11:21:45+00:00",
+   "match_id": 8695459,
+   "season_id": 17818,
+   "competition": "Zambia Super League",
+   "tier": 3,
+   "home": "Kansanshi Dynamos",
+   "away": "Zanaco",
+   "kickoff": "2026-12-27T13:00:00+00:00",
+   "kickoff_unix": 1798376400,
+   "market": "bet_builder",
+   "selection": [
+    {
+     "market": "1x2",
+     "selection": "away",
+     "line": null
+    },
+    {
+     "market": "btts",
+     "selection": "no",
+     "line": null
+    },
+    {
+     "market": "team_total",
+     "selection": "away_under",
+     "line": 2.5
+    }
+   ],
+   "line": null,
+   "price": 4.43,
+   "model_prob": 0.2259,
+   "evidence": "Zanaco to win + Both teams to score: no + Zanaco under 2.5 goals",
+   "status": "pending",
+   "result": null,
+   "settled_at": null,
+   "profit": null,
+   "note": null,
+   "price_source": "model_fair",
+   "role": "builder",
+   "naive_prob": 0.2129,
+   "leg_detail": [
+    {
+     "label": "Zanaco to win",
+     "prob": 0.4078,
+     "adds": 2.58
+    },
+    {
+     "label": "Both teams to score: no",
+     "prob": 0.587,
+     "adds": 1.12
+    },
+    {
+     "label": "Zanaco under 2.5 goals",
+     "prob": 0.8895,
+     "adds": 0.74
+    }
+   ],
+   "correlation_effect": 6.1,
+   "stat_line": "Zanaco won in 4 of their 6 away games."
+  },
+  {
    "id": "t_8557782_bet_builder_builder",
-   "published_at": "2026-12-26T02:41:13+00:00",
+   "published_at": "2026-12-26T11:20:40+00:00",
    "match_id": 8557782,
    "season_id": 17146,
    "competition": "England Premier League",
@@ -2860,7 +2870,7 @@
   },
   {
    "id": "t_8787167_bet_builder_builder",
-   "published_at": "2026-12-26T02:41:48+00:00",
+   "published_at": "2026-12-26T11:21:29+00:00",
    "match_id": 8787167,
    "season_id": 17890,
    "competition": "Morocco Botola Pro",
@@ -2921,7 +2931,7 @@
   },
   {
    "id": "t_8670106_bet_builder_builder",
-   "published_at": "2026-12-26T02:41:39+00:00",
+   "published_at": "2026-12-26T11:21:15+00:00",
    "match_id": 8670106,
    "season_id": 17689,
    "competition": "Egypt Premier League",
@@ -2981,8 +2991,130 @@
    "stat_line": "At least one side failed to score in 4 of National Bank of Egypt's 6 away games."
   },
   {
+   "id": "t_8698432_bet_builder_builder",
+   "published_at": "2026-12-26T11:21:35+00:00",
+   "match_id": 8698432,
+   "season_id": 17837,
+   "competition": "Rwanda Premier League",
+   "tier": 3,
+   "home": "AS Kigali",
+   "away": "Police",
+   "kickoff": "2026-12-27T13:00:00+00:00",
+   "kickoff_unix": 1798376400,
+   "market": "bet_builder",
+   "selection": [
+    {
+     "market": "1x2",
+     "selection": "away",
+     "line": null
+    },
+    {
+     "market": "btts",
+     "selection": "no",
+     "line": null
+    },
+    {
+     "market": "team_total",
+     "selection": "away_under",
+     "line": 2.5
+    }
+   ],
+   "line": null,
+   "price": 5.1,
+   "model_prob": 0.1959,
+   "evidence": "Police to win + Both teams to score: no + Police under 2.5 goals",
+   "status": "pending",
+   "result": null,
+   "settled_at": null,
+   "profit": null,
+   "note": null,
+   "price_source": "model_fair",
+   "role": "builder",
+   "naive_prob": 0.1846,
+   "leg_detail": [
+    {
+     "label": "Police to win",
+     "prob": 0.3472,
+     "adds": 3.29
+    },
+    {
+     "label": "Both teams to score: no",
+     "prob": 0.5823,
+     "adds": 1.34
+    },
+    {
+     "label": "Police under 2.5 goals",
+     "prob": 0.9129,
+     "adds": 0.71
+    }
+   ],
+   "correlation_effect": 6.1,
+   "stat_line": "At least one side failed to score in 5 of AS Kigali's 6 home games. At least one side failed to score in 6 of Police's 7 away games."
+  },
+  {
+   "id": "t_8698562_bet_builder_builder",
+   "published_at": "2026-12-26T11:21:36+00:00",
+   "match_id": 8698562,
+   "season_id": 17837,
+   "competition": "Rwanda Premier League",
+   "tier": 3,
+   "home": "Etoile de l'Est",
+   "away": "Gasogi United",
+   "kickoff": "2026-12-27T13:00:00+00:00",
+   "kickoff_unix": 1798376400,
+   "market": "bet_builder",
+   "selection": [
+    {
+     "market": "1x2",
+     "selection": "away",
+     "line": null
+    },
+    {
+     "market": "goals",
+     "selection": "over",
+     "line": 1.5
+    },
+    {
+     "market": "team_total",
+     "selection": "home_under",
+     "line": 1.5
+    }
+   ],
+   "line": null,
+   "price": 5.2,
+   "model_prob": 0.1924,
+   "evidence": "Gasogi United to win + Over 1.5 goals + Etoile de l'Est under 1.5 goals",
+   "status": "pending",
+   "result": null,
+   "settled_at": null,
+   "profit": null,
+   "note": null,
+   "price_source": "model_fair",
+   "role": "builder",
+   "naive_prob": 0.1412,
+   "leg_detail": [
+    {
+     "label": "Gasogi United to win",
+     "prob": 0.3172,
+     "adds": 2.21
+    },
+    {
+     "label": "Over 1.5 goals",
+     "prob": 0.668,
+     "adds": 1.81
+    },
+    {
+     "label": "Etoile de l'Est under 1.5 goals",
+     "prob": 0.6664,
+     "adds": 0.54
+    }
+   ],
+   "correlation_effect": 36.3,
+   "stat_line": "There were over 1.5 goals in 6 of Etoile de l'Est's 7 home games. There were over 1.5 goals in 5 of Gasogi United's 7 away games."
+  },
+  {
    "id": "t_8787173_bet_builder_builder",
-   "published_at": "2026-12-26T02:41:48+00:00",
+   "published_at": "2026-12-26T11:21:29+00:00",
    "match_id": 8787173,
    "season_id": 17890,
    "competition": "Morocco Botola Pro",

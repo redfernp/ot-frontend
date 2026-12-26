@@ -6182,6 +6182,286 @@
     },
     "model_before_anchor": 0.6755141577805632
    }
+  },
+  {
+   "id": "t_8698423_goals_2p5_under",
+   "published_at": "2026-12-26T11:21:35+00:00",
+   "match_id": 8698423,
+   "season_id": 17837,
+   "competition": "Rwanda Premier League",
+   "tier": 3,
+   "home": "Amagaju",
+   "away": "Rayon Sports",
+   "kickoff": "2026-12-27T13:00:00+00:00",
+   "kickoff_unix": 1798376400,
+   "market": "goals",
+   "selection": "under",
+   "line": 2.5,
+   "price": 1.53,
+   "model_prob": 0.6077,
+   "edge": -0.0459,
+   "evidence": "Under 2.5 goals",
+   "status": "pending",
+   "result": null,
+   "settled_at": null,
+   "profit": null,
+   "note": null,
+   "role": "main",
+   "stat_line": "There were under 2.5 goals in 4 of Amagaju's 7 home games. There were under 2.5 goals in 6 of Rayon Sports's 7 away games.",
+   "line_history": {
+    "field": "odds_ft_under25",
+    "publication": {
+     "observed_at": "2026-12-26T11:21:35+00:00",
+     "quote": 1.53,
+     "books": 0
+    },
+    "model_before_anchor": 0.628825863722456
+   }
+  },
+  {
+   "id": "t_8698432_goals_2p5_under",
+   "published_at": "2026-12-26T11:21:35+00:00",
+   "match_id": 8698432,
+   "season_id": 17837,
+   "competition": "Rwanda Premier League",
+   "tier": 3,
+   "home": "AS Kigali",
+   "away": "Police",
+   "kickoff": "2026-12-27T13:00:00+00:00",
+   "kickoff_unix": 1798376400,
+   "market": "goals",
+   "selection": "under",
+   "line": 2.5,
+   "price": 1.4,
+   "model_prob": 0.6627,
+   "edge": -0.0516,
+   "evidence": "Under 2.5 goals",
+   "status": "pending",
+   "result": null,
+   "settled_at": null,
+   "profit": null,
+   "note": null,
+   "role": "banker",
+   "stat_line": "There were under 2.5 goals in 6 of AS Kigali's 6 home games. There were under 2.5 goals in 6 of Police's 7 away games.",
+   "line_history": {
+    "field": "odds_ft_under25",
+    "publication": {
+     "observed_at": "2026-12-26T11:21:35+00:00",
+     "quote": 1.4,
+     "books": 0
+    },
+    "model_before_anchor": 0.78784517702086
+   }
+  },
+  {
+   "id": "t_8698562_goals_2p5_under",
+   "published_at": "2026-12-26T11:21:36+00:00",
+   "match_id": 8698562,
+   "season_id": 17837,
+   "competition": "Rwanda Premier League",
+   "tier": 3,
+   "home": "Etoile de l'Est",
+   "away": "Gasogi United",
+   "kickoff": "2026-12-27T13:00:00+00:00",
+   "kickoff_unix": 1798376400,
+   "market": "goals",
+   "selection": "under",
+   "line": 2.5,
+   "price": 1.53,
+   "model_prob": 0.6077,
+   "edge": -0.0459,
+   "evidence": "Under 2.5 goals",
+   "status": "pending",
+   "result": null,
+   "settled_at": null,
+   "profit": null,
+   "note": null,
+   "role": "main",
+   "stat_line": "There were under 2.5 goals in 5 of Etoile de l'Est's 7 home games. There were under 2.5 goals in 5 of Gasogi United's 7 away games.",
+   "line_history": {
+    "field": "odds_ft_under25",
+    "publication": {
+     "observed_at": "2026-12-26T11:21:36+00:00",
+     "quote": 1.53,
+     "books": 0
+    },
+    "model_before_anchor": 0.5860675360776045
+   }
+  },
+  {
+   "id": "t_8698562_bet_builder_builder",
+   "published_at": "2026-12-26T11:21:36+00:00",
+   "match_id": 8698562,
+   "season_id": 17837,
+   "competition": "Rwanda Premier League",
+   "tier": 3,
+   "home": "Etoile de l'Est",
+   "away": "Gasogi United",
+   "kickoff": "2026-12-27T13:00:00+00:00",
+   "kickoff_unix": 1798376400,
+   "market": "bet_builder",
+   "selection": [
+    {
+     "market": "1x2",
+     "selection": "away",
+     "line": null
+    },
+    {
+     "market": "goals",
+     "selection": "over",
+     "line": 1.5
+    },
+    {
+     "market": "team_total",
+     "selection": "home_under",
+     "line": 1.5
+    }
+   ],
+   "line": null,
+   "price": 5.2,
+   "model_prob": 0.1924,
+   "edge": 0.0001,
+   "evidence": "Gasogi United to win + Over 1.5 goals + Etoile de l'Est under 1.5 goals",
+   "status": "pending",
+   "result": null,
+   "settled_at": null,
+   "profit": null,
+   "note": null,
+   "price_source": "model_fair",
+   "role": "builder",
+   "naive_prob": 0.1412,
+   "leg_detail": [
+    {
+     "label": "Gasogi United to win",
+     "prob": 0.3172,
+     "adds": 2.21
+    },
+    {
+     "label": "Over 1.5 goals",
+     "prob": 0.668,
+     "adds": 1.81
+    },
+    {
+     "label": "Etoile de l'Est under 1.5 goals",
+     "prob": 0.6664,
+     "adds": 0.54
+    }
+   ],
+   "correlation_effect": 36.3,
+   "stat_line": "There were over 1.5 goals in 6 of Etoile de l'Est's 7 home games. There were over 1.5 goals in 5 of Gasogi United's 7 away games.",
+   "line_history": {
+    "field": null,
+    "publication": {
+     "observed_at": "2026-12-26T11:21:36+00:00",
+     "quote": null,
+     "books": 0
+    }
+   }
+  },
+  {
+   "id": "t_8628587_bet_builder_builder",
+   "published_at": "2026-12-26T11:21:40+00:00",
+   "match_id": 8628587,
+   "season_id": 17480,
+   "competition": "Tunisia Ligue 1",
+   "tier": 3,
+   "home": "Monastir",
+   "away": "Olympique Béja",
+   "kickoff": "2026-12-27T13:00:00+00:00",
+   "kickoff_unix": 1798376400,
+   "market": "bet_builder",
+   "selection": [
+    {
+     "market": "1x2",
+     "selection": "home",
+     "line": null
+    },
+    {
+     "market": "btts",
+     "selection": "no",
+     "line": null
+    },
+    {
+     "market": "goals",
+     "selection": "under",
+     "line": 3.5
+    }
+   ],
+   "line": null,
+   "price": 3.33,
+   "model_prob": 0.2999,
+   "edge": -0.0004,
+   "evidence": "Monastir to win + Both teams to score: no + Under 3.5 goals",
+   "status": "pending",
+   "result": null,
+   "settled_at": null,
+   "profit": null,
+   "note": null,
+   "price_source": "model_fair",
+   "role": "builder",
+   "naive_prob": 0.2163,
+   "leg_detail": [
+    {
+     "label": "Monastir to win",
+     "prob": 0.639,
+     "adds": 1.0
+    },
+    {
+     "label": "Both teams to score: no",
+     "prob": 0.4968,
+     "adds": 0.82
+    },
+    {
+     "label": "Under 3.5 goals",
+     "prob": 0.6814,
+     "adds": 0.61
+    }
+   ],
+   "correlation_effect": 38.6,
+   "stat_line": "There were under 3.5 goals in 3 of Monastir's 5 home games. There were under 3.5 goals in 4 of Olympique Béja's 5 away games.",
+   "line_history": {
+    "field": null,
+    "publication": {
+     "observed_at": "2026-12-26T11:21:40+00:00",
+     "quote": null,
+     "books": 0
+    }
+   }
+  },
+  {
+   "id": "t_8695459_goals_1p5_over",
+   "published_at": "2026-12-26T11:21:45+00:00",
+   "match_id": 8695459,
+   "season_id": 17818,
+   "competition": "Zambia Super League",
+   "tier": 3,
+   "home": "Kansanshi Dynamos",
+   "away": "Zanaco",
+   "kickoff": "2026-12-27T13:00:00+00:00",
+   "kickoff_unix": 1798376400,
+   "market": "goals",
+   "selection": "over",
+   "line": 1.5,
+   "price": 1.54,
+   "model_prob": 0.6152,
+   "edge": -0.0342,
+   "evidence": "Over 1.5 goals",
+   "status": "pending",
+   "result": null,
+   "settled_at": null,
+   "profit": null,
+   "note": null,
+   "role": "main",
+   "stat_line": "There were over 1.5 goals in 4 of Kansanshi Dynamos's 6 home games. There were over 1.5 goals in 4 of Zanaco's 6 away games.",
+   "line_history": {
+    "field": "odds_ft_over15",
+    "publication": {
+     "observed_at": "2026-12-26T11:21:45+00:00",
+     "quote": 1.54,
+     "books": 0
+    },
+    "model_before_anchor": 0.7310312645608096
+   }
   }
  ]
 }

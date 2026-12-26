@@ -1,0 +1,162 @@
+{
+ "date": "2026-12-28",
+ "tips": [
+  {
+   "id": "t_8641732_goals_3p5_under",
+   "published_at": "2026-12-26T11:21:23+00:00",
+   "match_id": 8641732,
+   "season_id": 17539,
+   "competition": "Indonesia Liga 1",
+   "tier": 3,
+   "home": "Arema",
+   "away": "Persita",
+   "kickoff": "2026-12-28T08:30:00+00:00",
+   "kickoff_unix": 1798446600,
+   "market": "goals",
+   "selection": "under",
+   "line": 3.5,
+   "price": 1.55,
+   "model_prob": 0.6131,
+   "edge": -0.0321,
+   "evidence": "Under 3.5 goals",
+   "status": "pending",
+   "result": null,
+   "settled_at": null,
+   "profit": null,
+   "note": null,
+   "role": "main",
+   "stat_line": null,
+   "line_history": {
+    "field": "odds_ft_under35",
+    "publication": {
+     "observed_at": "2026-12-26T11:21:23+00:00",
+     "quote": 1.55,
+     "books": 1,
+     "fair_price": 1.6458333333333333
+    },
+    "model_before_anchor": 0.475498359490071
+   }
+  },
+  {
+   "id": "t_8641732_bet_builder_builder",
+   "published_at": "2026-12-26T11:21:23+00:00",
+   "match_id": 8641732,
+   "season_id": 17539,
+   "competition": "Indonesia Liga 1",
+   "tier": 3,
+   "home": "Arema",
+   "away": "Persita",
+   "kickoff": "2026-12-28T08:30:00+00:00",
+   "kickoff_unix": 1798446600,
+   "market": "bet_builder",
+   "selection": [
+    {
+     "market": "1x2",
+     "selection": "away",
+     "line": null
+    },
+    {
+     "market": "goals",
+     "selection": "over",
+     "line": 1.5
+    },
+    {
+     "market": "team_total",
+     "selection": "home_under",
+     "line": 1.5
+    }
+   ],
+   "line": null,
+   "price": 3.22,
+   "model_prob": 0.3107,
+   "edge": 0.0001,
+   "evidence": "Persita to win + Over 1.5 goals + Arema under 1.5 goals",
+   "status": "pending",
+   "result": null,
+   "settled_at": null,
+   "profit": null,
+   "note": null,
+   "price_source": "model_fair",
+   "role": "builder",
+   "naive_prob": 0.2218,
+   "leg_detail": [
+    {
+     "label": "Persita to win",
+     "prob": 0.4475,
+     "adds": 0.89
+    },
+    {
+     "label": "Over 1.5 goals",
+     "prob": 0.8358,
+     "adds": 0.53
+    },
+    {
+     "label": "Arema under 1.5 goals",
+     "prob": 0.593,
+     "adds": 0.63
+    }
+   ],
+   "correlation_effect": 40.1,
+   "stat_line": "There were over 1.5 goals in 7 of Arema's 8 home games. There were over 1.5 goals in 7 of Persita's 8 away games.",
+   "line_history": {
+    "field": null,
+    "publication": {
+     "observed_at": "2026-12-26T11:21:23+00:00",
+     "quote": null,
+     "books": 0,
+     "FT Result": {
+      "books": 6,
+      "probabilities": [
+       0.2936656511412117,
+       0.25886712022563463,
+       0.44746722863315364
+      ]
+     },
+     "Goals Over/Under": {
+      "books": 1,
+      "probabilities": [
+       0.389873417721519,
+       0.610126582278481
+      ]
+     }
+    }
+   }
+  },
+  {
+   "id": "t_8641732_btts_yes",
+   "published_at": "2026-12-26T11:21:23+00:00",
+   "match_id": 8641732,
+   "season_id": 17539,
+   "competition": "Indonesia Liga 1",
+   "tier": 3,
+   "home": "Arema",
+   "away": "Persita",
+   "kickoff": "2026-12-28T08:30:00+00:00",
+   "kickoff_unix": 1798446600,
+   "market": "btts",
+   "selection": "yes",
+   "line": null,
+   "price": 1.47,
+   "model_prob": 0.6359,
+   "edge": -0.0444,
+   "evidence": "Both teams to score",
+   "status": "pending",
+   "result": null,
+   "settled_at": null,
+   "profit": null,
+   "note": null,
+   "role": "banker",
+   "stat_line": "Both teams scored in 6 of Persita's 8 away games.",
+   "line_history": {
+    "field": "odds_btts_yes",
+    "publication": {
+     "observed_at": "2026-12-26T11:21:23+00:00",
+     "quote": 1.47,
+     "books": 2,
+     "fair_price": 1.575098814229249
+    },
+    "model_before_anchor": 0.6933393691942921
+   }
+  }
+ ]
+}
