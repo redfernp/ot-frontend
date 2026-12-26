@@ -373,7 +373,7 @@ export async function dailyEmail(day: string, edition: "uk" | "intl"): Promise<D
     : plus || "Today's shortlist from OddsTips.";
 
   const greeting = settled.length
-    ? `Morning. Yesterday our picks went ${won} from ${settled.length}; they&rsquo;re all at the bottom, the losers too. Here&rsquo;s what we&rsquo;d back today.`
+    ? `Morning. Yesterday our picks went ${won} from ${settled.length}; they&rsquo;re all at the bottom${won < settled.length ? ", the losers too" : ""}. Here&rsquo;s what we&rsquo;d back today.`
     : "Morning. Here&rsquo;s what we&rsquo;d back today.";
   const smallIntro = special?.intro ?? "It&rsquo;s a quiet day in our usual leagues, so today&rsquo;s football comes from smaller ones. We have fewer stats on these, so keep stakes small.";
   const intro = small && (lead || banker || builder)
