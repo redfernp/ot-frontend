@@ -14,4 +14,14 @@ export default {
     ],
     builder: "t_8558056_bet_builder_builder",
   },
+  "2026-12-27": {
+    banker: "t_8558444_goals_3p5_under",
+    acca: [
+      "t_8558444_goals_3p5_under",
+      "t_8574399_double_chance_1X",
+      "t_8557784_double_chance_12",
+      "t_8557779_goals_3p5_under",
+    ],
+    builder: "t_8557784_bet_builder_builder",
+  },
 };
