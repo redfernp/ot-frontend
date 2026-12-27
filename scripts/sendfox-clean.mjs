@@ -8,7 +8,11 @@
 //                     (the Re-engagement automation) and starts a GRACE_DAYS clock.
 //   No reply          still no open or click GRACE_DAYS after that email:        deleted.
 //   Came back         opened or clicked after the email: the tag comes off.
-//   Bounced, invalid  deleted.
+//   Bounced, invalid  deleted after one bounce of any kind (Paul, 27 Dec 2026: "I want
+//                     no bounces"). SendFox only marks a contact as bounced when the
+//                     address doesn't exist; a full inbox or a delivery loop is logged
+//                     on the email alone and it keeps sending, so we read those too.
+//                     Opens don't save them: mail scanners "open" emails that bounce.
 //   Unsubscribed      kept as they are, so SendFox never emails them again.
 //
 // One warning per subscriber, ever: SendFox enrols a contact in an automation
@@ -104,10 +108,20 @@ async function withFields(rows) {
   return out;
 }
 
-const bounced = [
+const bouncedIds = new Set();
+for (const c of recent) {
+  for (const row of await all(`/campaigns/${c.id}/engagement?type=bounced`)) bouncedIds.add(row.contact_id);
+}
+const bouncedOnSend = [];
+for (const id of bouncedIds) {
+  try { bouncedOnSend.push(await api("GET", `/contacts/${id}`)); }
+  catch (e) { if (!/: 404 /.test(e.message)) throw e; } // already deleted
+}
+const bounced = [...new Map([
   ...(await all("/contacts?" + qs({ status: "bounced" }))),
   ...(await all("/contacts?" + qs({ status: "invalid" }))),
-];
+  ...bouncedOnSend.map((c) => c.data ?? c).filter((c) => c.id),
+].map((c) => [c.id, c])).values()];
 
 const neverOpened = (await all("/contacts?" + qs({ never_opened: true, never_clicked: true, created_before: iso(ago(NEW_DAYS)) })))
   .filter((c) => !c.unsubscribed_at && c.first_sent_at && t(c.first_sent_at) <= ago(NEW_DAYS));
