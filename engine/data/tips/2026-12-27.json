@@ -7655,6 +7655,428 @@
     },
     "model_before_anchor": 0.6497966412732742
    }
+  },
+  {
+   "id": "t_8736802_btts_yes",
+   "published_at": "2026-12-27T11:29:34+00:00",
+   "match_id": 8736802,
+   "season_id": 18011,
+   "competition": "Cameroon Elite One",
+   "tier": 3,
+   "home": "Aigle Royal Menoua",
+   "away": "Unisport Bafang",
+   "kickoff": "2026-12-27T14:30:00+00:00",
+   "kickoff_unix": 1798381800,
+   "market": "btts",
+   "selection": "yes",
+   "line": null,
+   "price": 1.57,
+   "model_prob": 0.6164,
+   "edge": -0.0205,
+   "evidence": "Both teams to score",
+   "status": "pending",
+   "result": null,
+   "settled_at": null,
+   "profit": null,
+   "note": null,
+   "role": "main",
+   "stat_line": null,
+   "line_history": {
+    "field": "odds_btts_yes",
+    "publication": {
+     "observed_at": "2026-12-27T11:29:34+00:00",
+     "quote": 1.57,
+     "books": 0
+    },
+    "model_before_anchor": 0.49428366148214964
+   }
+  },
+  {
+   "id": "t_8736879_goals_2p5_over",
+   "published_at": "2026-12-27T11:29:35+00:00",
+   "match_id": 8736879,
+   "season_id": 18011,
+   "competition": "Cameroon Elite One",
+   "tier": 3,
+   "home": "Union Abong-Mbang",
+   "away": "Cotonsport",
+   "kickoff": "2026-12-27T14:30:00+00:00",
+   "kickoff_unix": 1798381800,
+   "market": "goals",
+   "selection": "over",
+   "line": 2.5,
+   "price": 1.53,
+   "model_prob": 0.6077,
+   "edge": -0.0459,
+   "evidence": "Over 2.5 goals",
+   "status": "pending",
+   "result": null,
+   "settled_at": null,
+   "profit": null,
+   "note": null,
+   "role": "main",
+   "stat_line": "There were over 2.5 goals in 4 of Union Abong-Mbang's 6 home games.",
+   "line_history": {
+    "field": "odds_ft_over25",
+    "publication": {
+     "observed_at": "2026-12-27T11:29:35+00:00",
+     "quote": 1.53,
+     "books": 0
+    },
+    "model_before_anchor": 0.4930002154392397
+   }
+  },
+  {
+   "id": "t_8736879_bet_builder_builder",
+   "published_at": "2026-12-27T11:29:35+00:00",
+   "match_id": 8736879,
+   "season_id": 18011,
+   "competition": "Cameroon Elite One",
+   "tier": 3,
+   "home": "Union Abong-Mbang",
+   "away": "Cotonsport",
+   "kickoff": "2026-12-27T14:30:00+00:00",
+   "kickoff_unix": 1798381800,
+   "market": "bet_builder",
+   "selection": [
+    {
+     "market": "1x2",
+     "selection": "away",
+     "line": null
+    },
+    {
+     "market": "btts",
+     "selection": "no",
+     "line": null
+    },
+    {
+     "market": "goals",
+     "selection": "under",
+     "line": 3.5
+    }
+   ],
+   "line": null,
+   "price": 3.23,
+   "model_prob": 0.3098,
+   "edge": 0.0002,
+   "evidence": "Cotonsport to win + Both teams to score: no + Under 3.5 goals",
+   "status": "pending",
+   "result": null,
+   "settled_at": null,
+   "profit": null,
+   "note": null,
+   "price_source": "model_fair",
+   "role": "builder",
+   "naive_prob": 0.2236,
+   "leg_detail": [
+    {
+     "label": "Cotonsport to win",
+     "prob": 0.721,
+     "adds": 0.74
+    },
+    {
+     "label": "Both teams to score: no",
+     "prob": 0.5036,
+     "adds": 0.75
+    },
+    {
+     "label": "Under 3.5 goals",
+     "prob": 0.6156,
+     "adds": 0.79
+    }
+   ],
+   "correlation_effect": 38.6,
+   "stat_line": "Cotonsport won in 3 of their 5 away games.",
+   "line_history": {
+    "field": null,
+    "publication": {
+     "observed_at": "2026-12-27T11:29:35+00:00",
+     "quote": null,
+     "books": 0
+    }
+   }
+  },
+  {
+   "id": "t_8736879_1x2_away",
+   "published_at": "2026-12-27T11:29:35+00:00",
+   "match_id": 8736879,
+   "season_id": 18011,
+   "competition": "Cameroon Elite One",
+   "tier": 3,
+   "home": "Union Abong-Mbang",
+   "away": "Cotonsport",
+   "kickoff": "2026-12-27T14:30:00+00:00",
+   "kickoff_unix": 1798381800,
+   "market": "1x2",
+   "selection": "away",
+   "line": null,
+   "price": 1.25,
+   "model_prob": 0.721,
+   "edge": -0.079,
+   "evidence": "Cotonsport to win",
+   "status": "pending",
+   "result": null,
+   "settled_at": null,
+   "profit": null,
+   "note": null,
+   "role": "banker",
+   "stat_line": "Cotonsport won in 3 of their 5 away games.",
+   "line_history": {
+    "field": "odds_ft_2",
+    "publication": {
+     "observed_at": "2026-12-27T11:29:35+00:00",
+     "quote": 1.25,
+     "books": 0
+    },
+    "model_before_anchor": 0.5567851206087939
+   }
+  },
+  {
+   "id": "t_8736897_btts_yes",
+   "published_at": "2026-12-27T11:29:35+00:00",
+   "match_id": 8736897,
+   "season_id": 18011,
+   "competition": "Cameroon Elite One",
+   "tier": 3,
+   "home": "Colombe",
+   "away": "Panthère",
+   "kickoff": "2026-12-27T16:45:00+00:00",
+   "kickoff_unix": 1798389900,
+   "market": "btts",
+   "selection": "yes",
+   "line": null,
+   "price": 1.64,
+   "model_prob": 0.5619,
+   "edge": -0.0479,
+   "evidence": "Both teams to score",
+   "status": "pending",
+   "result": null,
+   "settled_at": null,
+   "profit": null,
+   "note": null,
+   "role": "main",
+   "stat_line": "Both teams scored in 2 of Colombe's 3 home games.",
+   "line_history": {
+    "field": "odds_btts_yes",
+    "publication": {
+     "observed_at": "2026-12-27T11:29:35+00:00",
+     "quote": 1.64,
+     "books": 0
+    },
+    "model_before_anchor": 0.6299835024475053
+   }
+  },
+  {
+   "id": "t_8621095_goals_1p5_over",
+   "published_at": "2026-12-27T11:29:41+00:00",
+   "match_id": 8621095,
+   "season_id": 17427,
+   "competition": "Ghana Premier League",
+   "tier": 3,
+   "home": "Basake Holy Stars",
+   "away": "Aduana Stars",
+   "kickoff": "2026-12-27T15:00:00+00:00",
+   "kickoff_unix": 1798383600,
+   "market": "goals",
+   "selection": "over",
+   "line": 1.5,
+   "price": 1.56,
+   "model_prob": 0.6138,
+   "edge": -0.0272,
+   "evidence": "Over 1.5 goals",
+   "status": "pending",
+   "result": null,
+   "settled_at": null,
+   "profit": null,
+   "note": null,
+   "role": "main",
+   "stat_line": null,
+   "line_history": {
+    "field": "odds_ft_over15",
+    "publication": {
+     "observed_at": "2026-12-27T11:29:41+00:00",
+     "quote": 1.56,
+     "books": 0
+    },
+    "model_before_anchor": 0.5248457127599205
+   }
+  },
+  {
+   "id": "t_8621264_goals_1p5_over",
+   "published_at": "2026-12-27T11:29:41+00:00",
+   "match_id": 8621264,
+   "season_id": 17427,
+   "competition": "Ghana Premier League",
+   "tier": 3,
+   "home": "Bechem United",
+   "away": "Medeama",
+   "kickoff": "2026-12-27T15:00:00+00:00",
+   "kickoff_unix": 1798383600,
+   "market": "goals",
+   "selection": "over",
+   "line": 1.5,
+   "price": 1.5,
+   "model_prob": 0.6355,
+   "edge": -0.0312,
+   "evidence": "Over 1.5 goals",
+   "status": "pending",
+   "result": null,
+   "settled_at": null,
+   "profit": null,
+   "note": null,
+   "role": "main",
+   "stat_line": "There were over 1.5 goals in 4 of Bechem United's 7 home games. There were over 1.5 goals in 6 of Medeama's 7 away games.",
+   "line_history": {
+    "field": "odds_ft_over15",
+    "publication": {
+     "observed_at": "2026-12-27T11:29:41+00:00",
+     "quote": 1.5,
+     "books": 0
+    },
+    "model_before_anchor": 0.7377624811245209
+   }
+  },
+  {
+   "id": "t_8787173_btts_no",
+   "published_at": "2026-12-27T11:29:47+00:00",
+   "match_id": 8787173,
+   "season_id": 17890,
+   "competition": "Morocco Botola Pro",
+   "tier": 3,
+   "home": "Widad Témara",
+   "away": "Ittihad Tanger",
+   "kickoff": "2026-12-27T18:00:00+00:00",
+   "kickoff_unix": 1798394400,
+   "market": "btts",
+   "selection": "no",
+   "line": null,
+   "price": 1.65,
+   "model_prob": 0.5514,
+   "edge": -0.0547,
+   "evidence": "Both teams to score: no",
+   "status": "pending",
+   "result": null,
+   "settled_at": null,
+   "profit": null,
+   "note": null,
+   "role": "main",
+   "stat_line": "At least one side failed to score in 3 of Widad Témara's 4 home games. At least one side failed to score in 3 of Ittihad Tanger's 5 away games.",
+   "line_history": {
+    "field": "odds_btts_no",
+    "publication": {
+     "observed_at": "2026-12-27T11:29:47+00:00",
+     "quote": 1.65,
+     "books": 5,
+     "fair_price": 1.8165048543689324
+    },
+    "model_before_anchor": 0.5156261908234323
+   }
+  },
+  {
+   "id": "t_8698383_goals_1p5_over",
+   "published_at": "2026-12-27T11:29:52+00:00",
+   "match_id": 8698383,
+   "season_id": 17837,
+   "competition": "Rwanda Premier League",
+   "tier": 3,
+   "home": "Al Merreikh",
+   "away": "Kiyovu Sports",
+   "kickoff": "2026-12-27T16:00:00+00:00",
+   "kickoff_unix": 1798387200,
+   "market": "goals",
+   "selection": "over",
+   "line": 1.5,
+   "price": 1.51,
+   "model_prob": 0.6306,
+   "edge": -0.0317,
+   "evidence": "Over 1.5 goals",
+   "status": "pending",
+   "result": null,
+   "settled_at": null,
+   "profit": null,
+   "note": null,
+   "role": "main",
+   "stat_line": "There were over 1.5 goals in 4 of Al Merreikh's 5 home games.",
+   "line_history": {
+    "field": "odds_ft_over15",
+    "publication": {
+     "observed_at": "2026-12-27T11:29:52+00:00",
+     "quote": 1.51,
+     "books": 0
+    },
+    "model_before_anchor": 0.5514323866947405
+   }
+  },
+  {
+   "id": "t_8698432_goals_1p5_over",
+   "published_at": "2026-12-27T11:29:53+00:00",
+   "match_id": 8698432,
+   "season_id": 17837,
+   "competition": "Rwanda Premier League",
+   "tier": 3,
+   "home": "AS Kigali",
+   "away": "Police",
+   "kickoff": "2026-12-27T13:00:00+00:00",
+   "kickoff_unix": 1798376400,
+   "market": "goals",
+   "selection": "over",
+   "line": 1.5,
+   "price": 1.55,
+   "model_prob": 0.6162,
+   "edge": -0.029,
+   "evidence": "Over 1.5 goals",
+   "status": "pending",
+   "result": null,
+   "settled_at": null,
+   "profit": null,
+   "note": null,
+   "role": "main",
+   "stat_line": null,
+   "line_history": {
+    "field": "odds_ft_over15",
+    "publication": {
+     "observed_at": "2026-12-27T11:29:53+00:00",
+     "quote": 1.55,
+     "books": 0
+    },
+    "model_before_anchor": 0.4608363800547422
+   }
+  },
+  {
+   "id": "t_8695306_btts_no",
+   "published_at": "2026-12-27T11:29:59+00:00",
+   "match_id": 8695306,
+   "season_id": 17818,
+   "competition": "Zambia Super League",
+   "tier": 3,
+   "home": "Mutondo Stars",
+   "away": "ZESCO United",
+   "kickoff": "2026-12-27T13:00:00+00:00",
+   "kickoff_unix": 1798376400,
+   "market": "btts",
+   "selection": "no",
+   "line": null,
+   "price": 1.73,
+   "model_prob": 0.5862,
+   "edge": 0.0082,
+   "evidence": "Both teams to score: no",
+   "status": "pending",
+   "result": null,
+   "settled_at": null,
+   "profit": null,
+   "note": null,
+   "role": "main",
+   "stat_line": null,
+   "line_history": {
+    "field": "odds_btts_no",
+    "publication": {
+     "observed_at": "2026-12-27T11:29:59+00:00",
+     "quote": 1.73,
+     "books": 3,
+     "fair_price": 1.6734693877551021
+    },
+    "model_before_anchor": 0.39229543530637634
+   }
   }
  ]
 }

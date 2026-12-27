@@ -2815,6 +2815,182 @@
     },
     "model_before_anchor": 0.46344302256327646
    }
+  },
+  {
+   "id": "t_8585916_btts_yes",
+   "published_at": "2026-12-27T11:29:15+00:00",
+   "match_id": 8585916,
+   "season_id": 17279,
+   "competition": "England National League",
+   "tier": 1,
+   "home": "Woking",
+   "away": "Yeovil Town",
+   "kickoff": "2026-12-28T15:00:00+00:00",
+   "kickoff_unix": 1798470000,
+   "market": "btts",
+   "selection": "yes",
+   "line": null,
+   "price": 1.4,
+   "model_prob": 0.6519,
+   "edge": -0.0624,
+   "evidence": "Both teams to score",
+   "status": "pending",
+   "result": null,
+   "settled_at": null,
+   "profit": null,
+   "note": null,
+   "role": "banker",
+   "stat_line": "Both teams scored in 8 of Woking's 11 home games. Both teams scored in 7 of Yeovil Town's 10 away games.",
+   "line_history": {
+    "field": "odds_btts_yes",
+    "publication": {
+     "observed_at": "2026-12-27T11:29:15+00:00",
+     "quote": 1.4,
+     "books": 5,
+     "fair_price": 1.520265291083272
+    },
+    "model_before_anchor": 0.6675753940239292
+   }
+  },
+  {
+   "id": "t_8586255_double_chance_12",
+   "published_at": "2026-12-27T11:29:16+00:00",
+   "match_id": 8586255,
+   "season_id": 17279,
+   "competition": "England National League",
+   "tier": 1,
+   "home": "Altrincham",
+   "away": "Barrow",
+   "kickoff": "2026-12-28T15:00:00+00:00",
+   "kickoff_unix": 1798470000,
+   "market": "double_chance",
+   "selection": "12",
+   "line": null,
+   "price": 1.3,
+   "model_prob": 0.738,
+   "edge": -0.0312,
+   "evidence": "Either team to win",
+   "status": "pending",
+   "result": null,
+   "settled_at": null,
+   "profit": null,
+   "note": null,
+   "role": "banker",
+   "stat_line": null,
+   "line_history": {
+    "field": "odds_doublechance_12",
+    "publication": {
+     "observed_at": "2026-12-27T11:29:16+00:00",
+     "quote": 1.3,
+     "books": 0
+    },
+    "model_before_anchor": 0.7539790877384995
+   }
+  },
+  {
+   "id": "t_8797072_1x2_home",
+   "published_at": "2026-12-27T11:29:44+00:00",
+   "match_id": 8797072,
+   "season_id": 17955,
+   "competition": "Ivory Coast Ligue 1",
+   "tier": 3,
+   "home": "AFAD",
+   "away": "Mouna",
+   "kickoff": "2026-12-28T15:30:00+00:00",
+   "kickoff_unix": 1798471800,
+   "market": "1x2",
+   "selection": "home",
+   "line": null,
+   "price": 2.33,
+   "model_prob": 0.3867,
+   "edge": -0.0425,
+   "evidence": "AFAD to win",
+   "status": "pending",
+   "result": null,
+   "settled_at": null,
+   "profit": null,
+   "note": null,
+   "role": "main",
+   "stat_line": null,
+   "line_history": {
+    "field": "odds_ft_1",
+    "publication": {
+     "observed_at": "2026-12-27T11:29:44+00:00",
+     "quote": 2.33,
+     "books": 0
+    },
+    "model_before_anchor": 0.379361956750142
+   }
+  },
+  {
+   "id": "t_8797072_bet_builder_builder",
+   "published_at": "2026-12-27T11:29:44+00:00",
+   "match_id": 8797072,
+   "season_id": 17955,
+   "competition": "Ivory Coast Ligue 1",
+   "tier": 3,
+   "home": "AFAD",
+   "away": "Mouna",
+   "kickoff": "2026-12-28T15:30:00+00:00",
+   "kickoff_unix": 1798471800,
+   "market": "bet_builder",
+   "selection": [
+    {
+     "market": "1x2",
+     "selection": "home",
+     "line": null
+    },
+    {
+     "market": "btts",
+     "selection": "no",
+     "line": null
+    },
+    {
+     "market": "team_total",
+     "selection": "home_under",
+     "line": 2.5
+    }
+   ],
+   "line": null,
+   "price": 4.85,
+   "model_prob": 0.2062,
+   "edge": 0.0,
+   "evidence": "AFAD to win + Both teams to score: no + AFAD under 2.5 goals",
+   "status": "pending",
+   "result": null,
+   "settled_at": null,
+   "profit": null,
+   "note": null,
+   "price_source": "model_fair",
+   "role": "builder",
+   "naive_prob": 0.1944,
+   "leg_detail": [
+    {
+     "label": "AFAD to win",
+     "prob": 0.3867,
+     "adds": 2.94
+    },
+    {
+     "label": "Both teams to score: no",
+     "prob": 0.5646,
+     "adds": 1.32
+    },
+    {
+     "label": "AFAD under 2.5 goals",
+     "prob": 0.8901,
+     "adds": 0.82
+    }
+   ],
+   "correlation_effect": 6.1,
+   "stat_line": "At least one side failed to score in 3 of Mouna's 4 away games.",
+   "line_history": {
+    "field": null,
+    "publication": {
+     "observed_at": "2026-12-27T11:29:44+00:00",
+     "quote": null,
+     "books": 0
+    }
+   }
   }
  ]
 }
