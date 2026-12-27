@@ -32,6 +32,7 @@ import { betfredPick } from "./betfredPick";
 import { LADDER, fracValue, racesOn, topRatedNap, courseName, raceAnchor, GOING, type Race, type Runner } from "./racing";
 import { emailShell, masthead, SITE, WELCOME_TERMS } from "../../newsletter/sequences.mjs";
 import SPECIAL_DAYS, { SKIP_MATCHES } from "../../newsletter/special-days.js";
+import SENT_PICKS from "../../newsletter/sent-picks.js";
 import registry from "../../engine/data/leagues.json" with { type: "json" };
 
 type SpecialDay = { lead: number; matches: number[]; leadLabel: string; subject: string; preview: string; intro: string };
@@ -284,8 +285,27 @@ function offerBlock(): string {
 
 type Result = { line: string; won: boolean | null; score: string | null };
 
+/** The picks we emailed that day, or a rebuild from the tips file if none were
+ *  recorded. A recorded tip that has gone missing stops the email being built. */
+function emailedPicks(day: string): FootballPicks {
+  const sent = (SENT_PICKS as Record<string, { banker?: string; acca?: string[]; builder?: string; lead?: string }>)[day];
+  if (!sent) return footballPicks(day);
+  const tips = new Map(tipsOn(day).map((t) => [t.id, t]));
+  const get = (id: string): Tip => {
+    const t = tips.get(id);
+    if (!t) throw new Error(`Emailed pick ${id} is not in the tips for ${day}`);
+    return t;
+  };
+  return {
+    lead: sent.lead ? get(sent.lead) : null,
+    banker: sent.banker ? get(sent.banker) : null,
+    acca: (sent.acca ?? []).map(get),
+    builder: sent.builder ? get(sent.builder) : null,
+  };
+}
+
 function results(day: string, racing: RacingPick): Result[] {
-  const { banker, acca, builder, lead } = footballPicks(day);
+  const { banker, acca, builder, lead } = emailedPicks(day);
   const out: Result[] = [];
   const seen = new Set<string>();
   const add = (t: Tip | null, label: string) => {

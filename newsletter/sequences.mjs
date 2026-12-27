@@ -12,6 +12,11 @@
 //   4. Emails that name Betfred state no offer figures, and the "Already with
 //      Betfred?" link only goes in emails without an offer line.
 //
+// No offers for now (Paul, 26 December 2026): SendFox does not allow affiliate
+// emails, so the welcome emails carry no bookmaker names or offers and the
+// Betfred sequence is switched off (`paused`, skipped by sendfox-setup.mjs).
+// Do not bring offers back without SendFox's written yes and Paul's.
+//
 // Automation emails are fixed text, so anything that changes daily (today's
 // pick) is a link to a page that always shows it. Every link is a tracked
 // door (newsletter/doors.js).
@@ -20,6 +25,7 @@
 //   [[door|link text]]   tracked link      **bold**
 //   lines starting "- "  bullet list      lines starting "1. " numbered list
 //   ">> door|Button text" a button         "Key terms: ..." small grey line
+// `tipsOnly: true` on a sequence drops "and bookmaker offers" from the footer.
 // `promo: true` marks an email that promotes a bookmaker (adds #Ad to the footer).
 
 export const SITE = "https://www.oddstips.co.uk";
@@ -45,21 +51,19 @@ const ALREADY = "Already with Betfred? [[betfred-customer|Tell us here]].";
 export const welcome = {
   title: "Welcome sequence",
   trigger: "list",
+  tipsOnly: true,
   emails: [
     {
       delayHours: 0,
       subject: "You're in. Here's how this works",
       preview: "One email every morning, and why we show you our losers",
-      promo: true,
       body: [
         "Hi,",
         "Thanks for joining OddsTips.",
         "Here's the deal. Every morning you'll get our best bets for the day: the banker, the acca, a bet builder, and the picks for both teams to score and goals. Short, no padding, straight to the bets.",
         "Today's strongest picks are on our [[banker|Banker Bet of the Day]] page.",
         "One thing you'll notice about us: we publish every tip we've ever given, including the ones that lost. Most tipping sites don't. Tomorrow we'll tell you why we decided to.",
-        "OddsTips",
-        "P.S. " + OFFER_BET,
-        WELCOME_TERMS,
+        "OddsTips Team",
       ],
     },
     {
@@ -74,7 +78,7 @@ export const welcome = {
         "That's the reason OddsTips has a public record. Every tip we publish is settled and counted on [[record|Our Record]], win or lose, with the date it was given. You can check any day you like.",
         "It doesn't make us right every time. Nobody is. It just means you can see exactly how we've done before you follow a single tip.",
         "Tomorrow: how to read one of our match pages in under a minute, so you can make your own mind up.",
-        "OddsTips",
+        "OddsTips Team",
       ],
     },
     {
@@ -87,7 +91,7 @@ export const welcome = {
         "1. **Our best bet** at the top. That's the one bet we'd back on the match, with the reason in one line.\n2. **The stats in brief.** Form, goals, head to head. If the stats and the bet don't agree, you'll see it straight away.\n3. **The bet builder.** Three or four legs that fit together for a bigger price.",
         "That's it. One minute, and you know whether you agree with us.",
         "Tomorrow: the parts of the site most people never find, including the one we use most on a Saturday.",
-        "OddsTips",
+        "OddsTips Team",
       ],
     },
     {
@@ -100,24 +104,22 @@ export const welcome = {
         "Here's what they miss:",
         "- **League pages with a market picker.** Open the [[epl|English Premier League page]] and switch from match result to BTTS, over 2.5 goals or our best bet. Every match in the week, one tap.\n- **[[banker|Banker Bet of the Day]].** Our strongest single selection, every day.\n- **[[acca|The acca]].** Built from the day's picks, with each leg linked to its match page.",
         "The one we use most on a Saturday is the league page with the picker on BTTS.",
-        "Tomorrow we'll tell you which bookie we'd pick if we were opening a new account today, and why.",
-        "OddsTips",
+        "Tomorrow: how to get the most out of the morning email.",
+        "OddsTips Team",
       ],
     },
     {
       delayHours: 24,
-      subject: "The bookie we'd pick today",
-      preview: "And it isn't because of a sign-up offer",
-      promo: true,
+      subject: "How to use the morning email",
+      preview: "Three ways to get the most from it",
       body: [
         "Hi,",
-        "If we were opening one new betting account today, it would be [[review|Betfred]]. Here's why:",
-        "- A heritage UK bookmaker, around since 1967 and licensed by the UK Gambling Commission.\n- A good mobile app with Cash Out, Bet Builder and live streaming.\n- Strong on horse racing as well as football.",
-        "Our [[review|full Betfred review]] has the scores, the pros and the cons.",
-        "We also pick one bet every day that qualifies for a bookmaker offer, with the offer and its full terms on one page.",
-        ">> offer|See today's offer bet",
-        "From tomorrow it's just the morning email. See you then.",
-        "OddsTips",
+        "This is the last of our welcome emails. From tomorrow it's just the Daily Shortlist each morning there's something worth sending.",
+        "Three ways to get the most from it:",
+        "- **Start with the [[banker|banker]].** It's our strongest pick of the day.\n- **Read the reason, not just the pick.** If you don't agree with it, leave it alone.\n- **Set a budget first.** No bet is a sure thing, and some days the best bet is no bet.",
+        "You can check how we're doing any time on [[record|Our Record]], wins and losses.",
+        "See you in the morning.",
+        "OddsTips Team",
       ],
     },
   ],
@@ -126,6 +128,7 @@ export const welcome = {
 export const betfred = {
   title: "Betfred sequence",
   trigger: "tag:betfred",
+  paused: true,
   emails: [
     {
       delayHours: 1,
@@ -213,6 +216,7 @@ export const betfred = {
 export const reengage = {
   title: "Re-engagement",
   trigger: "tag:reengage",
+  tipsOnly: true,
   emails: [
     {
       delayHours: 0,
@@ -272,8 +276,8 @@ export const HEADER = `<table role="presentation" width="100%" cellpadding="0" c
 <td align="right" style="padding:16px 22px;font:700 12px/1.3 Arial,Helvetica,sans-serif;color:#ffffff;text-transform:uppercase;letter-spacing:0.8px;">Free football tips</td></tr>
 </table>`;
 
-export function emailHtml(email) {
-  return emailShell(email.body.map(block).join("\n"), { promo: email.promo });
+export function emailHtml(email, { tipsOnly = false } = {}) {
+  return emailShell(email.body.map(block).join("\n"), { promo: email.promo, tipsOnly, unsubscribe: true });
 }
 
 /** The page around an email body: header, white card, footer. `preheader` is

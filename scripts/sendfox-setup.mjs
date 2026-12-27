@@ -35,7 +35,7 @@ if (previewAt >= 0) {
   for (const seq of SEQUENCES) {
     seq.emails.forEach((email, i) => {
       const name = `${seq.title.split(" ")[0].toLowerCase()}-${i + 1}.html`;
-      const html = emailHtml(email).replace("<body", `<body data-subject="${email.subject}"`)
+      const html = emailHtml(email, seq).replace("<body", `<body data-subject="${email.subject}"`)
         .replace('<table role="presentation" width="100%"', `<p style="font:13px Arial;color:#5a6478;margin:0 4px 10px;">Subject: <b>${email.subject}</b><br>Preview: ${email.preview}<br>Sends ${i === 0 ? `${email.delayHours}h after the trigger` : "24h after the previous email"}</p><table role="presentation" width="100%"`);
       fs.writeFileSync(path.join(dir, name), html);
     });
@@ -134,6 +134,7 @@ else {
 // 3. Automations, created switched off
 const existing = new Set((await all("/automations")).map((a) => a.title));
 for (const seq of SEQUENCES) {
+  if (seq.paused) { console.log(`Automation "${seq.title}" is paused, skipped`); continue; }
   if (existing.has(seq.title)) { console.log(`Automation "${seq.title}" exists, skipped`); continue; }
   const trigger = seq.trigger === "list"
     ? { trigger_type: "apply_list", trigger_list_id: LIST_ID }
@@ -147,7 +148,7 @@ for (const seq of SEQUENCES) {
     await api("POST", `/automations/${autoId}/emails`, {
       subject: email.subject,
       preview_text: email.preview,
-      html: emailHtml(email),
+      html: emailHtml(email, seq),
       from_name: "OddsTips",
       ...(FROM_EMAIL ? { from_email: FROM_EMAIL } : {}),
       delay_hours: email.delayHours,
