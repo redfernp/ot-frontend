@@ -19,11 +19,11 @@
    "model_prob": 0.5849,
    "edge": -0.0687,
    "evidence": "ZESCO United to win",
-   "status": "pending",
-   "result": null,
-   "settled_at": null,
-   "profit": null,
-   "note": null,
+   "status": "settled",
+   "result": "won",
+   "settled_at": "2026-12-27T15:23:19+00:00",
+   "profit": 0.53,
+   "note": "FT 0-3",
    "role": "main",
    "stat_line": null,
    "line_history": {
@@ -34,7 +34,15 @@
      "books": 1,
      "fair_price": 1.709565217391304
     },
-    "model_before_anchor": 0.60060700115819
+    "model_before_anchor": 0.60060700115819,
+    "settlement": {
+     "observed_at": "2026-12-27T15:23:21+00:00",
+     "quote": 1.43,
+     "books": 13,
+     "fair_price": 1.6182757157835794
+    },
+    "quote_clv_pct": 6.993007,
+    "fair_price_clv_pct": 5.641159
    }
   },
   {
@@ -71,11 +79,11 @@
    "model_prob": 0.2344,
    "edge": 0.0002,
    "evidence": "ZESCO United to win + Both teams to score + Mutondo Stars under 1.5 goals",
-   "status": "pending",
-   "result": null,
-   "settled_at": null,
+   "status": "settled",
+   "result": "lost",
+   "settled_at": "2026-12-27T15:23:19+00:00",
    "profit": null,
-   "note": null,
+   "note": "FT 0-3",
    "price_source": "model_fair",
    "role": "builder",
    "naive_prob": 0.254,
@@ -110,6 +118,26 @@
        0.15564598168870805,
        0.25940996948118006,
        0.584944048830112
+      ]
+     }
+    },
+    "settlement": {
+     "observed_at": "2026-12-27T15:23:21+00:00",
+     "quote": null,
+     "books": 0,
+     "FT Result": {
+      "books": 13,
+      "probabilities": [
+       0.14556984140951346,
+       0.23648848755960564,
+       0.6179416710308809
+      ]
+     },
+     "Goals Over/Under": {
+      "books": 5,
+      "probabilities": [
+       0.50080688542227,
+       0.49919311457773
       ]
      }
     }
