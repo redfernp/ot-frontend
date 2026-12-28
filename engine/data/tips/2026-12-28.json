@@ -3410,11 +3410,11 @@
    "model_prob": 0.2589,
    "edge": -0.0002,
    "evidence": "Montego Bay United to win + Both teams to score: no + Under 3.5 goals",
-   "status": "pending",
-   "result": null,
-   "settled_at": null,
+   "status": "settled",
+   "result": "lost",
+   "settled_at": "2026-12-28T08:10:29+00:00",
    "profit": null,
-   "note": null,
+   "note": "FT 6-1",
    "price_source": "model_fair",
    "role": "builder",
    "naive_prob": 0.1692,
@@ -3456,6 +3456,26 @@
       "probabilities": [
        0.3478260869565217,
        0.6521739130434782
+      ]
+     }
+    },
+    "settlement": {
+     "observed_at": "2026-12-28T08:10:31+00:00",
+     "quote": null,
+     "books": 0,
+     "FT Result": {
+      "books": 13,
+      "probabilities": [
+       0.7370152507890725,
+       0.16202288447184623,
+       0.10096186473908138
+      ]
+     },
+     "Goals Over/Under": {
+      "books": 1,
+      "probabilities": [
+       0.3611793611793612,
+       0.6388206388206389
       ]
      }
     }
