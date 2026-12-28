@@ -230,9 +230,14 @@ const unit = (n: number) => `${n} ${n === 1 ? "tip" : "tips"}`;
       render(section, { rows, start: state.offset, shown: state.offset + state.shown, date: state.date });
     });
 
+    let pageLoad = true;
     document.addEventListener("ot:datechange", async (event) => {
       const date = event.detail && event.detail.date;
       if (!date) return;
+      // The date rail fires once on load. If today has no games, the build
+      // already put the next day's list on the page, so leave it there.
+      const keepIfEmpty = pageLoad && !new URLSearchParams(window.location.search).has("date");
+      pageLoad = false;
 
       for (const section of document.querySelectorAll("[data-league-list]")) {
         const state = stateFor(section);
@@ -241,6 +246,7 @@ const unit = (n: number) => `${n} ${n === 1 ? "tip" : "tips"}`;
         section.setAttribute("aria-busy", "true");
         const rows = await fetchRows(section.dataset.fragmentBase, date);
         section.removeAttribute("aria-busy");
+        if (keepIfEmpty && !(rows && rows.length)) continue;
         const size = Number(section.dataset.pageSize) || 20;
         const list = section.querySelector("[data-rows]");
         list.replaceChildren(...(rows || []).slice(0, size).map((row) => row.cloneNode(true)));

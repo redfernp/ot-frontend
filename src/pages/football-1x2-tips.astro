@@ -17,6 +17,7 @@ import {
   PAGE_SIZE,
   RAIL_DAYS_AFTER,
   RAIL_DAYS_BEFORE,
+  addDays,
   getLeagueTipsForDate,
   getUpcomingInternationals,
   londonTodayIso,
@@ -43,7 +44,13 @@ const heroLede = rewriteCmsHtml(copy.top || "");
 const bottomSeo = rewriteCmsHtml(copy.bottom || "");
 
 const today = londonTodayIso();
-const liveLeagueTips = await getLeagueTipsForDate(today).catch(() => []);
+// Never an empty page: a day without games shows the next day that has some.
+let listDate = today;
+let liveLeagueTips = await getLeagueTipsForDate(today).catch(() => []);
+for (let n = 1; !liveLeagueTips.length && n <= RAIL_DAYS_AFTER; n++) {
+  const rows = await getLeagueTipsForDate(addDays(today, n)).catch(() => []);
+  if (rows.length) [listDate, liveLeagueTips] = [addDays(today, n), rows];
+}
 const leagueTips = liveLeagueTips.length || hasWpGraphQL ? liveLeagueTips : placeholderRelatedTips.map((post) => ({ post, day: today }));
 
 const liveInternational = await getUpcomingInternationals().catch(() => []);
@@ -117,8 +124,8 @@ const schemaNodes = [
 
   <LeagueTipList
     rows={leagueTips}
-    date={today}
-    heading="Today's Football Betting Predictions"
+    date={listDate}
+    heading={listDate === today ? "Today's Football Betting Predictions" : "Our Next Football Betting Predictions"}
     headingId="latest-football-heading"
   />
 

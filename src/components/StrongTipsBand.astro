@@ -5,7 +5,7 @@
 import Battery from "@/components/Battery.astro";
 import { BATTERY_LINE, chanceText, type Rating } from "@/lib/battery";
 import { pickBest } from "@/lib/bestTips";
-import { feedAccas, feedTips, isFeedMarket } from "@/lib/feedTips";
+import { currentAccas, currentTips, isFeedMarket } from "@/lib/feedTips";
 import { latestBankers, latestBuilders, matchSlug, type Fixture } from "@/lib/engineTips";
 import { londonDateKey, londonTodayIso } from "@/lib/footballHub";
 import { matchTier, topPick } from "@/lib/footballTiers";
@@ -24,6 +24,9 @@ const { heading = "Today's Strongest Football Tips", eyebrow = "Backed by our ti
 
 const today = londonTodayIso();
 const sub = (text: string, rating: Rating | null) => (rating ? `${text} · ${chanceText(rating.chance)}` : text);
+// Tips fall back to the next day with games; say so when it is not today.
+const shortDay = new Intl.DateTimeFormat("en-GB", { weekday: "short", day: "numeric", month: "short", timeZone: "UTC" });
+const when = (day: string) => (day === today ? "" : `${shortDay.format(new Date(`${day}T12:00:00Z`))}: `);
 const empty = { pick: null, sub: null, strength: null, tipHref: null };
 
 const regular = STRONG_TIP_PAGES.map((page) => {
@@ -41,22 +44,23 @@ const regular = STRONG_TIP_PAGES.map((page) => {
     return { ...page, pick: `${best.home} v ${best.away}`, sub: sub(best.evidence, rating), strength: rating.strength, tipHref: null };
   }
   if (page.market === "acca") {
-    const [acca] = feedAccas(today).accas;
+    const { day, accas: [acca] } = currentAccas(today);
     if (!acca) return { ...page, ...empty };
     return {
       ...page,
       pick: `${acca.legs.length}-fold @ ${acca.odds!.toFixed(2)}`,
-      sub: sub(acca.name, acca.rating),
+      sub: sub(when(day) + acca.name, acca.rating),
       strength: acca.rating!.strength,
       tipHref: null,
     };
   }
-  const [top] = isFeedMarket(page.market) ? pickBest(feedTips(page.market, today), 1) : [];
+  const { day, found } = isFeedMarket(page.market) ? currentTips(page.market, today) : { day: today, found: [] };
+  const [top] = pickBest(found, 1);
   if (!top) return { ...page, ...empty };
   return {
     ...page,
     pick: top.fixture,
-    sub: sub(`${top.tip} @ ${top.odds!.toFixed(2)}`, top.rating),
+    sub: sub(when(day) + (top.odds ? `${top.tip} @ ${top.odds.toFixed(2)}` : top.tip), top.rating),
     strength: top.rating!.strength,
     // The fixture opens the full match page.
     tipHref: top.href,

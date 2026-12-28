@@ -16,14 +16,14 @@ import { breadcrumbNode } from "@/lib/schema";
 import { STRONG_TIP_PAGES } from "@/lib/strongTips";
 import { featuredBookmaker } from "@/lib/bookmakers";
 import { loadAccaPage, orderAccas, legKickoff, type Acca, type AccaLeg } from "@/lib/accaTips";
-import { dayLabel as longDay, feedAccas, FEED_DAY } from "@/lib/feedTips";
+import { dayLabel as longDay, currentAccas, feedAccas, FEED_DAY } from "@/lib/feedTips";
 import { addDays, londonTodayIso } from "@/lib/footballHub";
 import { tipResult, dayFromLabel, tipDay, type TipResult } from "@/lib/tipResults";
 
 const uri = "/football-acca-tips/";
 const crumb = "Acca Tips";
 const lede =
-  "Today's football accas, built from our strongest selections. Start with the Acca of the Day, then the UK and Ireland acca and the European acca. Every leg is backed by expected goals (xG) and form data, and we only publish an acca when there are enough strong legs.";
+  "Today's football accas, built from our strongest selections. Start with the Acca of the Day, then the UK and Ireland acca and the European acca. Every leg is backed by expected goals (xG) and form data, and legs come from the biggest leagues playing that day first.";
 
 const snapshot = await loadSnapshot();
 const data = snapshot ? loadAccaPage(snapshot, uri) : null;
@@ -31,8 +31,8 @@ if (data) {
   const isoToday = londonTodayIso();
   const recent = [1, 2, 3, 4, 5, 6, 7].map(n => addDays(isoToday, -n)).filter(day => day >= FEED_DAY)
     .map(day => ({ label: longDay(day), accas: feedAccas(day).accas })).filter(day => day.accas.length);
-  const { accas, missing } = feedAccas(isoToday);
-  data.dateLine = `Accas for ${longDay(isoToday)}.`;
+  const { day, accas, missing } = currentAccas(isoToday);
+  data.dateLine = `Accas for ${longDay(day)}.`;
   data.today = accas;
   data.missing = missing;
   data.history = [...recent, ...data.history.filter(day => (dayFromLabel(day.label) ?? "") < FEED_DAY)].slice(0, 7);
@@ -90,7 +90,7 @@ const legsText = (n: number) => `${n} ${n === 1 ? "leg" : "legs"}`;
 
     <section aria-labelledby="ac-today-h">
       <header class="ac-head">
-        <h2 id="ac-today-h">Today's accas for {dayLabel}</h2>
+        <h2 id="ac-today-h">Our accas for {dayLabel}</h2>
         {updated && <p class="ac-updated">Updated {updated}</p>}
       </header>
 
@@ -148,7 +148,7 @@ const legsText = (n: number) => `${n} ${n === 1 ? "leg" : "legs"}`;
 
       {today.length > 0 && data && data.missing.length > 0 && (
         <p class="ac-missing">
-          <strong>No acca today for:</strong> {data.missing.join(", ")}. We only publish an acca when
+          <strong>Not enough legs for:</strong> {data.missing.join(", ")}. We only publish an acca when
           there are enough strong selections, rather than pad it with weaker picks.
         </p>
       )}

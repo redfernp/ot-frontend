@@ -5,8 +5,8 @@ import type { Acca, AccaLeg } from "./accaTips";
 import { rateAcca } from "./battery";
 import { pickBest, type BestTip } from "./bestTips";
 import { matchSlug, statPackFixtures, type Fixture } from "./engineTips";
-import { londonDateKey } from "./footballHub";
-import { matchRegion, matchTier } from "./footballTiers";
+import { addDays, londonDateKey } from "./footballHub";
+import { matchRegion, matchTier, type Region } from "./footballTiers";
 import { fullName } from "./footballTree";
 import { rateMatch } from "./tipBattery";
 
@@ -15,11 +15,14 @@ import { rateMatch } from "./tipBattery";
 export const FEED_FROM = "2026-12-28T19:00:00Z";
 export const FEED_DAY = FEED_FROM.slice(0, 10);
 
-// A tip is more likely than not, at least three bars for its bet type, and at
-// a price worth taking.
+// These pages must never be empty (Paul, 28 December 2026). Tier 1 leagues come
+// first, then tier 2, then tier 3 (pickBest). A tip is normally more likely
+// than not and at a price worth taking; a day with fewer than MIN_TIPS of
+// those is topped up with likely tips at shorter odds.
 const MIN_CHANCE = 0.5;
-const MIN_STRENGTH = 40;
 const MIN_ODDS = 1.2;
+const MIN_TIPS = 3;
+const DAYS_AHEAD = 6;
 
 type FeedMarket = "1x2" | "btts" | "o25" | "o15";
 const BETS: Record<FeedMarket, { group: string; selection?: string; tip?: string }> = {
@@ -33,23 +36,54 @@ export const isFeedMarket = (market: string): market is FeedMarket => Object.has
 const gamesOn = (day: string) => statPackFixtures().filter(fx =>
   Date.parse(fx.kickoff) >= Date.parse(FEED_FROM) && londonDateKey(new Date(fx.kickoff)) === day);
 
-function tipFor(fx: Fixture, market: FeedMarket): BestTip | null {
+type FeedTip = BestTip & { region: Region };
+function tipFor(fx: Fixture, market: FeedMarket): FeedTip | null {
   const { group, selection, tip } = BETS[market];
   const row = fx.probabilities.filter(p => p.group === group && (!selection || p.selection === selection))
     .sort((a, b) => b.prob - a.prob)[0];
-  if (!row || row.prob < MIN_CHANCE || !row.book_price || row.book_price < MIN_ODDS) return null;
+  if (!row) return null;
   const pick = tip ?? row.selection;
   const rating = rateMatch(fx.match_id, pick);
-  if (!rating || rating.strength < MIN_STRENGTH) return null;
+  if (!rating) return null;
   return {
-    fixture: `${fx.home} v ${fx.away}`, competition: fullName(fx), tip: pick, statsBacked: false, odds: row.book_price,
+    fixture: `${fx.home} v ${fx.away}`, competition: fullName(fx), tip: pick, statsBacked: false, odds: row.book_price ?? null,
     rating, order: rating.strength, href: `/${matchSlug(fx)}/`, kickoff: fx.kickoff, koLabel: "", tier: matchTier(fx),
+    region: matchRegion(fx),
   };
 }
 
-/** Every tip strong enough to publish in one market for a UK day, unranked. */
-export function feedTips(market: FeedMarket, day: string): BestTip[] {
-  return gamesOn(day).flatMap(fx => tipFor(fx, market) ?? []);
+const everyTip = (market: FeedMarket, day: string) => gamesOn(day).flatMap(fx => tipFor(fx, market) ?? []);
+
+/** The likely tips for one market on a UK day, unranked. */
+export function feedTips(market: FeedMarket, day: string): FeedTip[] {
+  const likely = everyTip(market, day).filter(t => t.rating!.chance >= MIN_CHANCE);
+  const good = likely.filter(t => (t.odds ?? 0) >= MIN_ODDS);
+  if (good.length >= MIN_TIPS) return good;
+  const rest = pickBest(likely.filter(t => !good.includes(t)), MIN_TIPS - good.length) as FeedTip[];
+  return [...good, ...rest];
+}
+
+/** The first day from today that has something to show. */
+export function firstDay<T>(today: string, get: (day: string) => T[]): { day: string; found: T[] } | null {
+  for (let n = 0; n <= DAYS_AHEAD; n++) {
+    const day = addDays(today, n);
+    const found = get(day);
+    if (found.length) return { day, found };
+  }
+  return null;
+}
+
+/** What to show now: today's tips, else the next day's. Unlikely picks only if the week has nothing better. */
+export function currentTips(market: FeedMarket, today: string): { day: string; found: FeedTip[] } {
+  return firstDay(today, d => feedTips(market, d))
+    ?? firstDay(today, d => pickBest(everyTip(market, d), MIN_TIPS) as FeedTip[])
+    ?? { day: today, found: [] };
+}
+
+/** The accas to show now: today's, else the next day's. */
+export function currentAccas(today: string): { day: string; accas: Acca[]; missing: string[] } {
+  const day = firstDay(today, d => feedAccas(d).accas)?.day ?? today;
+  return { day, ...feedAccas(day) };
 }
 
 const MIN_LEGS = 3;
@@ -62,10 +96,7 @@ const ACCAS = [
 
 /** Match result accas for a UK day. No game is used twice. */
 export function feedAccas(day: string): { accas: Acca[]; missing: string[] } {
-  let pool = gamesOn(day).flatMap(fx => {
-    const tip = tipFor(fx, "1x2");
-    return tip ? [{ ...tip, region: matchRegion(fx) }] : [];
-  });
+  let pool = feedTips("1x2", day).filter(t => t.odds);
   const accas: Acca[] = [];
   const missing: string[] = [];
   for (const { name, region } of ACCAS) {

@@ -6,7 +6,7 @@
 import Battery from "@/components/Battery.astro";
 import { BATTERY_LINE, chanceText } from "@/lib/battery";
 import { scoreTips, BATTERY_FROM } from "@/lib/tipBattery";
-import { dayLabel as longDay, feedTips, FEED_DAY, isFeedMarket } from "@/lib/feedTips";
+import { dayLabel as longDay, currentTips, feedTips, firstDay, FEED_DAY, isFeedMarket } from "@/lib/feedTips";
 import { addDays, londonTodayIso } from "@/lib/footballHub";
 import BaseLayout from "@/layouts/BaseLayout.astro";
 import HubHero from "@/components/HubHero.astro";
@@ -36,14 +36,15 @@ const { market, uri, eyebrow, crumb, unit, lede, count = 10 } = Astro.props;
 const snapshot = await loadSnapshot();
 const data = snapshot ? loadBestTipsPage(snapshot, uri) : null;
 // The tips come from our own model; WordPress still holds the older days.
-const own = market === "cs" ? { from: BATTERY_FROM, tips: scoreTips }
-  : isFeedMarket(market) ? { from: FEED_DAY, tips: (day: string) => feedTips(market, day) } : null;
+const own = market === "cs" ? { from: BATTERY_FROM, tips: scoreTips, current: (today: string) => firstDay(today, scoreTips) ?? { day: today, found: [] } }
+  : isFeedMarket(market) ? { from: FEED_DAY, tips: (day: string) => feedTips(market, day), current: (today: string) => currentTips(market, today) } : null;
 if (data && own) {
   const isoToday = londonTodayIso();
   const recent = [1, 2, 3, 4, 5, 6, 7].map(n => addDays(isoToday, -n)).filter(day => day >= own.from)
     .map(day => ({ label: longDay(day), tips: own.tips(day) })).filter(day => day.tips.length);
-  data.dateLine = `Tips for ${longDay(isoToday)}.`;
-  data.today = own.tips(isoToday);
+  const { day, found } = own.current(isoToday);
+  data.dateLine = `Tips for ${longDay(day)}.`;
+  data.today = found;
   data.history = [...recent, ...data.history.filter(day => (dayFromLabel(day.label) ?? "") < own.from)].slice(0, 7);
 }
 const now = Date.now();
@@ -131,7 +132,7 @@ const bookie = featuredBookmaker;
           ))}
         </ol>
       ) : (
-        <p class="bt-empty">We have no {unit} strong enough to publish for today, so we have left the list empty rather than pad it with weaker picks. New tips go up every morning.</p>
+        <p class="bt-empty">The next matches are not priced yet. New tips go up every morning, so check back soon.</p>
       )}
 
       <p class="bt-legend">
