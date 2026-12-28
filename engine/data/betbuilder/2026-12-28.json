@@ -2,130 +2,8 @@
  "date": "2026-12-28",
  "builders": [
   {
-   "id": "t_8574450_bet_builder_builder",
-   "published_at": "2026-12-28T02:29:17+00:00",
-   "match_id": 8574450,
-   "season_id": 17217,
-   "competition": "Portugal Liga NOS",
-   "tier": 1,
-   "home": "CS Marítimo",
-   "away": "Sporting Braga",
-   "kickoff": "2026-12-28T18:00:00+00:00",
-   "kickoff_unix": 1798480800,
-   "market": "bet_builder",
-   "selection": [
-    {
-     "market": "1x2",
-     "selection": "away",
-     "line": null
-    },
-    {
-     "market": "goals",
-     "selection": "over",
-     "line": 1.5
-    },
-    {
-     "market": "team_total",
-     "selection": "home_under",
-     "line": 1.5
-    }
-   ],
-   "line": null,
-   "price": 2.56,
-   "model_prob": 0.3902,
-   "evidence": "Sporting Braga to win + Over 1.5 goals + CS Marítimo under 1.5 goals",
-   "status": "pending",
-   "result": null,
-   "settled_at": null,
-   "profit": null,
-   "note": null,
-   "price_source": "model_fair",
-   "role": "builder",
-   "naive_prob": 0.3137,
-   "leg_detail": [
-    {
-     "label": "Sporting Braga to win",
-     "prob": 0.5501,
-     "adds": 0.6
-    },
-    {
-     "label": "Over 1.5 goals",
-     "prob": 0.7596,
-     "adds": 0.56
-    },
-    {
-     "label": "CS Marítimo under 1.5 goals",
-     "prob": 0.7507,
-     "adds": 0.3
-    }
-   ],
-   "correlation_effect": 24.4,
-   "stat_line": "There were over 1.5 goals in 6 of CS Marítimo's 7 home games. There were over 1.5 goals in 5 of Sporting Braga's 8 away games."
-  },
-  {
-   "id": "t_8663189_bet_builder_builder",
-   "published_at": "2026-12-28T02:29:31+00:00",
-   "match_id": 8663189,
-   "season_id": 17661,
-   "competition": "Nigeria Premier League",
-   "tier": 3,
-   "home": "Doma United",
-   "away": "Shooting Stars",
-   "kickoff": "2026-12-28T14:00:00+00:00",
-   "kickoff_unix": 1798466400,
-   "market": "bet_builder",
-   "selection": [
-    {
-     "market": "1x2",
-     "selection": "home",
-     "line": null
-    },
-    {
-     "market": "btts",
-     "selection": "no",
-     "line": null
-    },
-    {
-     "market": "goals",
-     "selection": "under",
-     "line": 3.5
-    }
-   ],
-   "line": null,
-   "price": 2.65,
-   "model_prob": 0.3769,
-   "evidence": "Doma United to win + Both teams to score: no + Under 3.5 goals",
-   "status": "pending",
-   "result": null,
-   "settled_at": null,
-   "profit": null,
-   "note": null,
-   "price_source": "model_fair",
-   "role": "builder",
-   "naive_prob": 0.303,
-   "leg_detail": [
-    {
-     "label": "Doma United to win",
-     "prob": 0.6158,
-     "adds": 0.89
-    },
-    {
-     "label": "Both teams to score: no",
-     "prob": 0.6135,
-     "adds": 0.5
-    },
-    {
-     "label": "Under 3.5 goals",
-     "prob": 0.802,
-     "adds": 0.29
-    }
-   ],
-   "correlation_effect": 24.4,
-   "stat_line": "There were under 3.5 goals in 7 of Doma United's 9 home games. There were under 3.5 goals in 6 of Shooting Stars's 9 away games."
-  },
-  {
    "id": "t_8663223_bet_builder_builder",
-   "published_at": "2026-12-28T02:29:32+00:00",
+   "published_at": "2026-12-28T13:45:45+00:00",
    "match_id": 8663223,
    "season_id": 17661,
    "competition": "Nigeria Premier League",
@@ -153,8 +31,8 @@
     }
    ],
    "line": null,
-   "price": 2.75,
-   "model_prob": 0.3635,
+   "price": 2.79,
+   "model_prob": 0.359,
    "evidence": "Nasarawa United to win + Both teams to score: no + Under 3.5 goals",
    "status": "pending",
    "result": null,
@@ -163,30 +41,30 @@
    "note": null,
    "price_source": "model_fair",
    "role": "builder",
-   "naive_prob": 0.2856,
+   "naive_prob": 0.2777,
    "leg_detail": [
     {
      "label": "Nasarawa United to win",
-     "prob": 0.6265,
-     "adds": 0.89
+     "prob": 0.6641,
+     "adds": 0.79
     },
     {
      "label": "Both teams to score: no",
-     "prob": 0.5887,
-     "adds": 0.55
+     "prob": 0.5702,
+     "adds": 0.57
     },
     {
      "label": "Under 3.5 goals",
-     "prob": 0.7744,
-     "adds": 0.34
+     "prob": 0.7333,
+     "adds": 0.44
     }
    ],
-   "correlation_effect": 27.3,
+   "correlation_effect": 29.3,
    "stat_line": "Nasarawa United won in 6 of their 9 home games. Abia Warriors lost in 6 of their 9 away games."
   },
   {
    "id": "t_8670093_bet_builder_builder",
-   "published_at": "2026-12-28T02:29:24+00:00",
+   "published_at": "2026-12-28T13:45:34+00:00",
    "match_id": 8670093,
    "season_id": 17689,
    "competition": "Egypt Premier League",
@@ -214,8 +92,8 @@
     }
    ],
    "line": null,
-   "price": 2.83,
-   "model_prob": 0.3528,
+   "price": 2.86,
+   "model_prob": 0.3498,
    "evidence": "Al Ahly to win + Both teams to score: no + Under 3.5 goals",
    "status": "pending",
    "result": null,
@@ -224,30 +102,30 @@
    "note": null,
    "price_source": "model_fair",
    "role": "builder",
-   "naive_prob": 0.2695,
+   "naive_prob": 0.2667,
    "leg_detail": [
     {
      "label": "Al Ahly to win",
-     "prob": 0.6648,
-     "adds": 0.81
+     "prob": 0.6557,
+     "adds": 0.84
     },
     {
      "label": "Both teams to score: no",
-     "prob": 0.5609,
-     "adds": 0.6
+     "prob": 0.5591,
+     "adds": 0.61
     },
     {
      "label": "Under 3.5 goals",
-     "prob": 0.7226,
-     "adds": 0.45
+     "prob": 0.7275,
+     "adds": 0.44
     }
    ],
-   "correlation_effect": 30.9,
+   "correlation_effect": 31.2,
    "stat_line": "There were under 3.5 goals in 6 of Al Ittihad's 6 away games."
   },
   {
    "id": "t_8585927_bet_builder_builder",
-   "published_at": "2026-12-28T02:29:12+00:00",
+   "published_at": "2026-12-28T13:45:16+00:00",
    "match_id": 8585927,
    "season_id": 17279,
    "competition": "England National League",
@@ -275,8 +153,8 @@
     }
    ],
    "line": null,
-   "price": 2.86,
-   "model_prob": 0.3494,
+   "price": 2.87,
+   "model_prob": 0.349,
    "evidence": "Southend United to win + Over 1.5 goals + Sutton United under 1.5 goals",
    "status": "pending",
    "result": null,
@@ -285,30 +163,30 @@
    "note": null,
    "price_source": "model_fair",
    "role": "builder",
-   "naive_prob": 0.2672,
+   "naive_prob": 0.2673,
    "leg_detail": [
     {
      "label": "Southend United to win",
-     "prob": 0.4975,
-     "adds": 0.74
+     "prob": 0.4985,
+     "adds": 0.73
     },
     {
      "label": "Over 1.5 goals",
-     "prob": 0.7945,
-     "adds": 0.57
+     "prob": 0.7917,
+     "adds": 0.58
     },
     {
      "label": "Sutton United under 1.5 goals",
-     "prob": 0.6758,
+     "prob": 0.6772,
      "adds": 0.43
     }
    ],
-   "correlation_effect": 30.8,
+   "correlation_effect": 30.6,
    "stat_line": "There were over 1.5 goals in 9 of Sutton United's 11 home games. There were over 1.5 goals in 12 of Southend United's 12 away games."
   },
   {
    "id": "t_8663090_bet_builder_builder",
-   "published_at": "2026-12-28T02:29:31+00:00",
+   "published_at": "2026-12-28T13:45:44+00:00",
    "match_id": 8663090,
    "season_id": 17661,
    "competition": "Nigeria Premier League",
@@ -336,8 +214,8 @@
     }
    ],
    "line": null,
-   "price": 2.94,
-   "model_prob": 0.3398,
+   "price": 3.02,
+   "model_prob": 0.3311,
    "evidence": "Ranchers Bees to win + Both teams to score: no + Under 3.5 goals",
    "status": "pending",
    "result": null,
@@ -346,274 +224,30 @@
    "note": null,
    "price_source": "model_fair",
    "role": "builder",
-   "naive_prob": 0.2615,
+   "naive_prob": 0.2521,
    "leg_detail": [
     {
      "label": "Ranchers Bees to win",
-     "prob": 0.6076,
-     "adds": 0.99
+     "prob": 0.6012,
+     "adds": 1.03
     },
     {
      "label": "Both teams to score: no",
-     "prob": 0.5626,
-     "adds": 0.63
+     "prob": 0.5526,
+     "adds": 0.67
     },
     {
      "label": "Under 3.5 goals",
-     "prob": 0.7649,
+     "prob": 0.7588,
      "adds": 0.38
     }
    ],
-   "correlation_effect": 29.9,
+   "correlation_effect": 31.3,
    "stat_line": "There were under 3.5 goals in 7 of Ranchers Bees's 9 home games. There were under 3.5 goals in 5 of Sporting Lagos's 9 away games."
   },
   {
-   "id": "t_8574301_bet_builder_builder",
-   "published_at": "2026-12-28T02:29:17+00:00",
-   "match_id": 8574301,
-   "season_id": 17217,
-   "competition": "Portugal Liga NOS",
-   "tier": 1,
-   "home": "Porto",
-   "away": "CD Nacional",
-   "kickoff": "2026-12-28T20:45:00+00:00",
-   "kickoff_unix": 1798490700,
-   "market": "bet_builder",
-   "selection": [
-    {
-     "market": "1x2",
-     "selection": "home",
-     "line": null
-    },
-    {
-     "market": "btts",
-     "selection": "no",
-     "line": null
-    },
-    {
-     "market": "goals",
-     "selection": "under",
-     "line": 3.5
-    }
-   ],
-   "line": null,
-   "price": 3.13,
-   "model_prob": 0.3195,
-   "evidence": "Porto to win + Both teams to score: no + Under 3.5 goals",
-   "status": "pending",
-   "result": null,
-   "settled_at": null,
-   "profit": null,
-   "note": null,
-   "price_source": "model_fair",
-   "role": "builder",
-   "naive_prob": 0.2428,
-   "leg_detail": [
-    {
-     "label": "Porto to win",
-     "prob": 0.8617,
-     "adds": 0.38
-    },
-    {
-     "label": "Both teams to score: no",
-     "prob": 0.571,
-     "adds": 0.57
-    },
-    {
-     "label": "Under 3.5 goals",
-     "prob": 0.4935,
-     "adds": 1.23
-    }
-   ],
-   "correlation_effect": 31.6,
-   "stat_line": "Porto won in 7 of their 7 home games. CD Nacional lost in 4 of their 7 away games."
-  },
-  {
-   "id": "t_8574445_bet_builder_builder",
-   "published_at": "2026-12-28T02:29:17+00:00",
-   "match_id": 8574445,
-   "season_id": 17217,
-   "competition": "Portugal Liga NOS",
-   "tier": 1,
-   "home": "Gil Vicente",
-   "away": "FC Arouca",
-   "kickoff": "2026-12-28T18:45:00+00:00",
-   "kickoff_unix": 1798483500,
-   "market": "bet_builder",
-   "selection": [
-    {
-     "market": "1x2",
-     "selection": "home",
-     "line": null
-    },
-    {
-     "market": "goals",
-     "selection": "over",
-     "line": 1.5
-    },
-    {
-     "market": "team_total",
-     "selection": "away_under",
-     "line": 1.5
-    }
-   ],
-   "line": null,
-   "price": 3.36,
-   "model_prob": 0.298,
-   "evidence": "Gil Vicente to win + Over 1.5 goals + FC Arouca under 1.5 goals",
-   "status": "pending",
-   "result": null,
-   "settled_at": null,
-   "profit": null,
-   "note": null,
-   "price_source": "model_fair",
-   "role": "builder",
-   "naive_prob": 0.2285,
-   "leg_detail": [
-    {
-     "label": "Gil Vicente to win",
-     "prob": 0.4445,
-     "adds": 1.05
-    },
-    {
-     "label": "Over 1.5 goals",
-     "prob": 0.7194,
-     "adds": 0.9
-    },
-    {
-     "label": "FC Arouca under 1.5 goals",
-     "prob": 0.7147,
-     "adds": 0.38
-    }
-   ],
-   "correlation_effect": 30.4,
-   "stat_line": null
-  },
-  {
-   "id": "t_8662765_bet_builder_builder",
-   "published_at": "2026-12-28T02:29:31+00:00",
-   "match_id": 8662765,
-   "season_id": 17661,
-   "competition": "Nigeria Premier League",
-   "tier": 3,
-   "home": "Enyimba",
-   "away": "Kwara United",
-   "kickoff": "2026-12-28T15:00:00+00:00",
-   "kickoff_unix": 1798470000,
-   "market": "bet_builder",
-   "selection": [
-    {
-     "market": "1x2",
-     "selection": "home",
-     "line": null
-    },
-    {
-     "market": "btts",
-     "selection": "no",
-     "line": null
-    },
-    {
-     "market": "team_total",
-     "selection": "home_under",
-     "line": 2.5
-    }
-   ],
-   "line": null,
-   "price": 3.43,
-   "model_prob": 0.2912,
-   "evidence": "Enyimba to win + Both teams to score: no + Enyimba under 2.5 goals",
-   "status": "pending",
-   "result": null,
-   "settled_at": null,
-   "profit": null,
-   "note": null,
-   "price_source": "model_fair",
-   "role": "builder",
-   "naive_prob": 0.2782,
-   "leg_detail": [
-    {
-     "label": "Enyimba to win",
-     "prob": 0.5486,
-     "adds": 1.54
-    },
-    {
-     "label": "Both teams to score: no",
-     "prob": 0.6156,
-     "adds": 0.78
-    },
-    {
-     "label": "Enyimba under 2.5 goals",
-     "prob": 0.8236,
-     "adds": 0.79
-    }
-   ],
-   "correlation_effect": 4.7,
-   "stat_line": "At least one side failed to score in 6 of Enyimba's 9 home games. At least one side failed to score in 5 of Kwara United's 9 away games."
-  },
-  {
-   "id": "t_8641732_bet_builder_builder",
-   "published_at": "2026-12-28T02:29:27+00:00",
-   "match_id": 8641732,
-   "season_id": 17539,
-   "competition": "Indonesia Liga 1",
-   "tier": 3,
-   "home": "Arema",
-   "away": "Persita",
-   "kickoff": "2026-12-28T08:30:00+00:00",
-   "kickoff_unix": 1798446600,
-   "market": "bet_builder",
-   "selection": [
-    {
-     "market": "1x2",
-     "selection": "away",
-     "line": null
-    },
-    {
-     "market": "goals",
-     "selection": "over",
-     "line": 1.5
-    },
-    {
-     "market": "team_total",
-     "selection": "home_under",
-     "line": 1.5
-    }
-   ],
-   "line": null,
-   "price": 3.49,
-   "model_prob": 0.2868,
-   "evidence": "Persita to win + Over 1.5 goals + Arema under 1.5 goals",
-   "status": "pending",
-   "result": null,
-   "settled_at": null,
-   "profit": null,
-   "note": null,
-   "price_source": "model_fair",
-   "role": "builder",
-   "naive_prob": 0.1994,
-   "leg_detail": [
-    {
-     "label": "Persita to win",
-     "prob": 0.4183,
-     "adds": 1.02
-    },
-    {
-     "label": "Over 1.5 goals",
-     "prob": 0.8334,
-     "adds": 0.61
-    },
-    {
-     "label": "Arema under 1.5 goals",
-     "prob": 0.5719,
-     "adds": 0.69
-    }
-   ],
-   "correlation_effect": 43.8,
-   "stat_line": "There were over 1.5 goals in 7 of Arema's 8 home games. There were over 1.5 goals in 7 of Persita's 8 away games."
-  },
-  {
    "id": "t_8662831_bet_builder_builder",
-   "published_at": "2026-12-28T02:29:31+00:00",
+   "published_at": "2026-12-28T13:45:44+00:00",
    "match_id": 8662831,
    "season_id": 17661,
    "competition": "Nigeria Premier League",
@@ -641,8 +275,8 @@
     }
    ],
    "line": null,
-   "price": 3.5,
-   "model_prob": 0.2857,
+   "price": 3.11,
+   "model_prob": 0.3213,
    "evidence": "Kun Khalifat to win + Over 1.5 goals + Ikorodu City under 1.5 goals",
    "status": "pending",
    "result": null,
@@ -651,99 +285,38 @@
    "note": null,
    "price_source": "model_fair",
    "role": "builder",
-   "naive_prob": 0.2138,
+   "naive_prob": 0.2461,
    "leg_detail": [
     {
      "label": "Kun Khalifat to win",
-     "prob": 0.4223,
-     "adds": 1.14
+     "prob": 0.4695,
+     "adds": 0.89
     },
     {
      "label": "Over 1.5 goals",
-     "prob": 0.7402,
-     "adds": 0.88
+     "prob": 0.7533,
+     "adds": 0.74
     },
     {
      "label": "Ikorodu City under 1.5 goals",
-     "prob": 0.684,
-     "adds": 0.44
+     "prob": 0.6957,
+     "adds": 0.4
     }
    ],
-   "correlation_effect": 33.6,
+   "correlation_effect": 30.6,
    "stat_line": "There were over 1.5 goals in 5 of Kun Khalifat's 9 home games. There were over 1.5 goals in 7 of Ikorodu City's 9 away games."
   },
   {
-   "id": "t_8585916_bet_builder_builder",
-   "published_at": "2026-12-28T02:29:11+00:00",
-   "match_id": 8585916,
-   "season_id": 17279,
-   "competition": "England National League",
+   "id": "t_8574301_bet_builder_builder",
+   "published_at": "2026-12-28T13:45:24+00:00",
+   "match_id": 8574301,
+   "season_id": 17217,
+   "competition": "Portugal Liga NOS",
    "tier": 1,
-   "home": "Woking",
-   "away": "Yeovil Town",
-   "kickoff": "2026-12-28T15:00:00+00:00",
-   "kickoff_unix": 1798470000,
-   "market": "bet_builder",
-   "selection": [
-    {
-     "market": "1x2",
-     "selection": "home",
-     "line": null
-    },
-    {
-     "market": "goals",
-     "selection": "over",
-     "line": 1.5
-    },
-    {
-     "market": "team_total",
-     "selection": "away_under",
-     "line": 1.5
-    }
-   ],
-   "line": null,
-   "price": 3.56,
-   "model_prob": 0.2806,
-   "evidence": "Woking to win + Over 1.5 goals + Yeovil Town under 1.5 goals",
-   "status": "pending",
-   "result": null,
-   "settled_at": null,
-   "profit": null,
-   "note": null,
-   "price_source": "model_fair",
-   "role": "builder",
-   "naive_prob": 0.1916,
-   "leg_detail": [
-    {
-     "label": "Woking to win",
-     "prob": 0.4129,
-     "adds": 1.03
-    },
-    {
-     "label": "Over 1.5 goals",
-     "prob": 0.8453,
-     "adds": 0.59
-    },
-    {
-     "label": "Yeovil Town under 1.5 goals",
-     "prob": 0.549,
-     "adds": 0.76
-    }
-   ],
-   "correlation_effect": 46.5,
-   "stat_line": "There were over 1.5 goals in 9 of Woking's 11 home games. There were over 1.5 goals in 9 of Yeovil Town's 10 away games."
-  },
-  {
-   "id": "t_8740537_bet_builder_builder",
-   "published_at": "2026-12-28T02:29:29+00:00",
-   "match_id": 8740537,
-   "season_id": 17930,
-   "competition": "Jamaica Jamaica National Premier League",
-   "tier": 3,
-   "home": "Tru-Juice",
-   "away": "Molynes United",
-   "kickoff": "2026-12-28T22:05:00+00:00",
-   "kickoff_unix": 1798495500,
+   "home": "Porto",
+   "away": "CD Nacional",
+   "kickoff": "2026-12-28T20:45:00+00:00",
+   "kickoff_unix": 1798490700,
    "market": "bet_builder",
    "selection": [
     {
@@ -763,9 +336,9 @@
     }
    ],
    "line": null,
-   "price": 3.57,
-   "model_prob": 0.2803,
-   "evidence": "Tru-Juice to win + Both teams to score: no + Under 3.5 goals",
+   "price": 3.15,
+   "model_prob": 0.317,
+   "evidence": "Porto to win + Both teams to score: no + Under 3.5 goals",
    "status": "pending",
    "result": null,
    "settled_at": null,
@@ -773,30 +346,213 @@
    "note": null,
    "price_source": "model_fair",
    "role": "builder",
-   "naive_prob": 0.1908,
+   "naive_prob": 0.2407,
    "leg_detail": [
     {
-     "label": "Tru-Juice to win",
-     "prob": 0.6696,
-     "adds": 0.98
+     "label": "Porto to win",
+     "prob": 0.8669,
+     "adds": 0.38
     },
     {
      "label": "Both teams to score: no",
-     "prob": 0.463,
-     "adds": 0.92
+     "prob": 0.572,
+     "adds": 0.57
     },
     {
      "label": "Under 3.5 goals",
-     "prob": 0.6156,
-     "adds": 0.76
+     "prob": 0.4854,
+     "adds": 1.26
     }
    ],
-   "correlation_effect": 46.9,
-   "stat_line": "At least one side failed to score in 5 of Tru-Juice's 6 home games."
+   "correlation_effect": 31.7,
+   "stat_line": "Porto won in 7 of their 7 home games. CD Nacional lost in 4 of their 7 away games."
+  },
+  {
+   "id": "t_8574445_bet_builder_builder",
+   "published_at": "2026-12-28T13:45:25+00:00",
+   "match_id": 8574445,
+   "season_id": 17217,
+   "competition": "Portugal Liga NOS",
+   "tier": 1,
+   "home": "Gil Vicente",
+   "away": "FC Arouca",
+   "kickoff": "2026-12-28T18:45:00+00:00",
+   "kickoff_unix": 1798483500,
+   "market": "bet_builder",
+   "selection": [
+    {
+     "market": "1x2",
+     "selection": "home",
+     "line": null
+    },
+    {
+     "market": "goals",
+     "selection": "over",
+     "line": 1.5
+    },
+    {
+     "market": "team_total",
+     "selection": "away_under",
+     "line": 1.5
+    }
+   ],
+   "line": null,
+   "price": 3.28,
+   "model_prob": 0.3053,
+   "evidence": "Gil Vicente to win + Over 1.5 goals + FC Arouca under 1.5 goals",
+   "status": "pending",
+   "result": null,
+   "settled_at": null,
+   "profit": null,
+   "note": null,
+   "price_source": "model_fair",
+   "role": "builder",
+   "naive_prob": 0.235,
+   "leg_detail": [
+    {
+     "label": "Gil Vicente to win",
+     "prob": 0.4513,
+     "adds": 1.02
+    },
+    {
+     "label": "Over 1.5 goals",
+     "prob": 0.7213,
+     "adds": 0.86
+    },
+    {
+     "label": "FC Arouca under 1.5 goals",
+     "prob": 0.7221,
+     "adds": 0.36
+    }
+   ],
+   "correlation_effect": 29.9,
+   "stat_line": null
+  },
+  {
+   "id": "t_8662765_bet_builder_builder",
+   "published_at": "2026-12-28T13:45:44+00:00",
+   "match_id": 8662765,
+   "season_id": 17661,
+   "competition": "Nigeria Premier League",
+   "tier": 3,
+   "home": "Enyimba",
+   "away": "Kwara United",
+   "kickoff": "2026-12-28T15:00:00+00:00",
+   "kickoff_unix": 1798470000,
+   "market": "bet_builder",
+   "selection": [
+    {
+     "market": "1x2",
+     "selection": "home",
+     "line": null
+    },
+    {
+     "market": "btts",
+     "selection": "no",
+     "line": null
+    },
+    {
+     "market": "team_total",
+     "selection": "home_under",
+     "line": 2.5
+    }
+   ],
+   "line": null,
+   "price": 3.3,
+   "model_prob": 0.3032,
+   "evidence": "Enyimba to win + Both teams to score: no + Enyimba under 2.5 goals",
+   "status": "pending",
+   "result": null,
+   "settled_at": null,
+   "profit": null,
+   "note": null,
+   "price_source": "model_fair",
+   "role": "builder",
+   "naive_prob": 0.2933,
+   "leg_detail": [
+    {
+     "label": "Enyimba to win",
+     "prob": 0.599,
+     "adds": 1.33
+    },
+    {
+     "label": "Both teams to score: no",
+     "prob": 0.6227,
+     "adds": 0.73
+    },
+    {
+     "label": "Enyimba under 2.5 goals",
+     "prob": 0.7864,
+     "adds": 0.91
+    }
+   ],
+   "correlation_effect": 3.4,
+   "stat_line": "At least one side failed to score in 6 of Enyimba's 9 home games. At least one side failed to score in 5 of Kwara United's 9 away games."
+  },
+  {
+   "id": "t_8663189_bet_builder_builder",
+   "published_at": "2026-12-28T13:45:45+00:00",
+   "match_id": 8663189,
+   "season_id": 17661,
+   "competition": "Nigeria Premier League",
+   "tier": 3,
+   "home": "Doma United",
+   "away": "Shooting Stars",
+   "kickoff": "2026-12-28T14:00:00+00:00",
+   "kickoff_unix": 1798466400,
+   "market": "bet_builder",
+   "selection": [
+    {
+     "market": "1x2",
+     "selection": "home",
+     "line": null
+    },
+    {
+     "market": "btts",
+     "selection": "no",
+     "line": null
+    },
+    {
+     "market": "goals",
+     "selection": "under",
+     "line": 3.5
+    }
+   ],
+   "line": null,
+   "price": 3.4,
+   "model_prob": 0.2939,
+   "evidence": "Doma United to win + Both teams to score: no + Under 3.5 goals",
+   "status": "pending",
+   "result": null,
+   "settled_at": null,
+   "profit": null,
+   "note": null,
+   "price_source": "model_fair",
+   "role": "builder",
+   "naive_prob": 0.209,
+   "leg_detail": [
+    {
+     "label": "Doma United to win",
+     "prob": 0.6367,
+     "adds": 1.03
+    },
+    {
+     "label": "Both teams to score: no",
+     "prob": 0.4883,
+     "adds": 0.85
+    },
+    {
+     "label": "Under 3.5 goals",
+     "prob": 0.6723,
+     "adds": 0.61
+    }
+   ],
+   "correlation_effect": 40.6,
+   "stat_line": "There were under 3.5 goals in 7 of Doma United's 9 home games. There were under 3.5 goals in 6 of Shooting Stars's 9 away games."
   },
   {
    "id": "t_8585929_bet_builder_builder",
-   "published_at": "2026-12-28T02:29:12+00:00",
+   "published_at": "2026-12-28T13:45:16+00:00",
    "match_id": 8585929,
    "season_id": 17279,
    "competition": "England National League",
@@ -824,8 +580,8 @@
     }
    ],
    "line": null,
-   "price": 3.62,
-   "model_prob": 0.2765,
+   "price": 3.53,
+   "model_prob": 0.2831,
    "evidence": "Fylde to win + Both teams to score + Over 3.5 goals",
    "status": "pending",
    "result": null,
@@ -834,30 +590,213 @@
    "note": null,
    "price_source": "model_fair",
    "role": "builder",
-   "naive_prob": 0.1978,
+   "naive_prob": 0.2035,
    "leg_detail": [
     {
      "label": "Fylde to win",
-     "prob": 0.6846,
-     "adds": 1.06
+     "prob": 0.7001,
+     "adds": 0.98
     },
     {
      "label": "Both teams to score",
-     "prob": 0.6047,
-     "adds": 0.85
+     "prob": 0.5992,
+     "adds": 0.86
     },
     {
      "label": "Over 3.5 goals",
-     "prob": 0.4779,
-     "adds": 0.92
+     "prob": 0.4851,
+     "adds": 0.87
     }
    ],
-   "correlation_effect": 39.8,
+   "correlation_effect": 39.1,
    "stat_line": "Gateshead lost in 11 of their 12 away games."
   },
   {
+   "id": "t_8574450_bet_builder_builder",
+   "published_at": "2026-12-28T13:45:25+00:00",
+   "match_id": 8574450,
+   "season_id": 17217,
+   "competition": "Portugal Liga NOS",
+   "tier": 1,
+   "home": "CS Marítimo",
+   "away": "Sporting Braga",
+   "kickoff": "2026-12-28T18:00:00+00:00",
+   "kickoff_unix": 1798480800,
+   "market": "bet_builder",
+   "selection": [
+    {
+     "market": "1x2",
+     "selection": "away",
+     "line": null
+    },
+    {
+     "market": "btts",
+     "selection": "no",
+     "line": null
+    },
+    {
+     "market": "goals",
+     "selection": "under",
+     "line": 3.5
+    }
+   ],
+   "line": null,
+   "price": 3.59,
+   "model_prob": 0.2782,
+   "evidence": "Sporting Braga to win + Both teams to score: no + Under 3.5 goals",
+   "status": "pending",
+   "result": null,
+   "settled_at": null,
+   "profit": null,
+   "note": null,
+   "price_source": "model_fair",
+   "role": "builder",
+   "naive_prob": 0.1944,
+   "leg_detail": [
+    {
+     "label": "Sporting Braga to win",
+     "prob": 0.5849,
+     "adds": 1.27
+    },
+    {
+     "label": "Both teams to score: no",
+     "prob": 0.4801,
+     "adds": 0.94
+    },
+    {
+     "label": "Under 3.5 goals",
+     "prob": 0.6923,
+     "adds": 0.52
+    }
+   ],
+   "correlation_effect": 43.1,
+   "stat_line": "There were under 3.5 goals in 6 of CS Marítimo's 7 home games. There were under 3.5 goals in 6 of Sporting Braga's 8 away games."
+  },
+  {
+   "id": "t_8585916_bet_builder_builder",
+   "published_at": "2026-12-28T13:45:15+00:00",
+   "match_id": 8585916,
+   "season_id": 17279,
+   "competition": "England National League",
+   "tier": 1,
+   "home": "Woking",
+   "away": "Yeovil Town",
+   "kickoff": "2026-12-28T15:00:00+00:00",
+   "kickoff_unix": 1798470000,
+   "market": "bet_builder",
+   "selection": [
+    {
+     "market": "1x2",
+     "selection": "home",
+     "line": null
+    },
+    {
+     "market": "goals",
+     "selection": "over",
+     "line": 1.5
+    },
+    {
+     "market": "team_total",
+     "selection": "away_under",
+     "line": 1.5
+    }
+   ],
+   "line": null,
+   "price": 3.64,
+   "model_prob": 0.2747,
+   "evidence": "Woking to win + Over 1.5 goals + Yeovil Town under 1.5 goals",
+   "status": "pending",
+   "result": null,
+   "settled_at": null,
+   "profit": null,
+   "note": null,
+   "price_source": "model_fair",
+   "role": "builder",
+   "naive_prob": 0.1883,
+   "leg_detail": [
+    {
+     "label": "Woking to win",
+     "prob": 0.4035,
+     "adds": 1.1
+    },
+    {
+     "label": "Over 1.5 goals",
+     "prob": 0.8323,
+     "adds": 0.65
+    },
+    {
+     "label": "Yeovil Town under 1.5 goals",
+     "prob": 0.5607,
+     "adds": 0.73
+    }
+   ],
+   "correlation_effect": 45.9,
+   "stat_line": "There were over 1.5 goals in 9 of Woking's 11 home games. There were over 1.5 goals in 9 of Yeovil Town's 10 away games."
+  },
+  {
+   "id": "t_8740537_bet_builder_builder",
+   "published_at": "2026-12-28T13:45:41+00:00",
+   "match_id": 8740537,
+   "season_id": 17930,
+   "competition": "Jamaica Jamaica National Premier League",
+   "tier": 3,
+   "home": "Tru-Juice",
+   "away": "Molynes United",
+   "kickoff": "2026-12-28T22:05:00+00:00",
+   "kickoff_unix": 1798495500,
+   "market": "bet_builder",
+   "selection": [
+    {
+     "market": "1x2",
+     "selection": "home",
+     "line": null
+    },
+    {
+     "market": "btts",
+     "selection": "yes",
+     "line": null
+    },
+    {
+     "market": "goals",
+     "selection": "over",
+     "line": 3.5
+    }
+   ],
+   "line": null,
+   "price": 3.74,
+   "model_prob": 0.2672,
+   "evidence": "Tru-Juice to win + Both teams to score + Over 3.5 goals",
+   "status": "pending",
+   "result": null,
+   "settled_at": null,
+   "profit": null,
+   "note": null,
+   "price_source": "model_fair",
+   "role": "builder",
+   "naive_prob": 0.1866,
+   "leg_detail": [
+    {
+     "label": "Tru-Juice to win",
+     "prob": 0.7076,
+     "adds": 0.99
+    },
+    {
+     "label": "Both teams to score",
+     "prob": 0.5736,
+     "adds": 0.99
+    },
+    {
+     "label": "Over 3.5 goals",
+     "prob": 0.4599,
+     "adds": 0.97
+    }
+   ],
+   "correlation_effect": 43.2,
+   "stat_line": "Tru-Juice won in 4 of their 6 home games."
+  },
+  {
    "id": "t_8586247_bet_builder_builder",
-   "published_at": "2026-12-28T02:29:12+00:00",
+   "published_at": "2026-12-28T13:45:17+00:00",
    "match_id": 8586247,
    "season_id": 17279,
    "competition": "England National League",
@@ -885,8 +824,8 @@
     }
    ],
    "line": null,
-   "price": 3.68,
-   "model_prob": 0.272,
+   "price": 3.78,
+   "model_prob": 0.2643,
    "evidence": "Carlisle United to win + Both teams to score: no + Under 3.5 goals",
    "status": "pending",
    "result": null,
@@ -895,91 +834,30 @@
    "note": null,
    "price_source": "model_fair",
    "role": "builder",
-   "naive_prob": 0.183,
+   "naive_prob": 0.1759,
    "leg_detail": [
     {
      "label": "Carlisle United to win",
-     "prob": 0.6587,
-     "adds": 1.04
+     "prob": 0.6465,
+     "adds": 1.11
     },
     {
      "label": "Both teams to score: no",
-     "prob": 0.4531,
-     "adds": 0.98
+     "prob": 0.4443,
+     "adds": 1.03
     },
     {
      "label": "Under 3.5 goals",
-     "prob": 0.6133,
+     "prob": 0.6124,
      "adds": 0.77
     }
    ],
-   "correlation_effect": 48.6,
+   "correlation_effect": 50.3,
    "stat_line": "There were under 3.5 goals in 8 of Hartlepool United's 12 away games."
   },
   {
-   "id": "t_8641728_bet_builder_builder",
-   "published_at": "2026-12-28T02:29:27+00:00",
-   "match_id": 8641728,
-   "season_id": 17539,
-   "competition": "Indonesia Liga 1",
-   "tier": 3,
-   "home": "Borneo",
-   "away": "Madura United",
-   "kickoff": "2026-12-28T12:00:00+00:00",
-   "kickoff_unix": 1798459200,
-   "market": "bet_builder",
-   "selection": [
-    {
-     "market": "1x2",
-     "selection": "home",
-     "line": null
-    },
-    {
-     "market": "btts",
-     "selection": "no",
-     "line": null
-    },
-    {
-     "market": "goals",
-     "selection": "under",
-     "line": 3.5
-    }
-   ],
-   "line": null,
-   "price": 3.68,
-   "model_prob": 0.2719,
-   "evidence": "Borneo to win + Both teams to score: no + Under 3.5 goals",
-   "status": "pending",
-   "result": null,
-   "settled_at": null,
-   "profit": null,
-   "note": null,
-   "price_source": "model_fair",
-   "role": "builder",
-   "naive_prob": 0.1889,
-   "leg_detail": [
-    {
-     "label": "Borneo to win",
-     "prob": 0.5728,
-     "adds": 1.35
-    },
-    {
-     "label": "Both teams to score: no",
-     "prob": 0.4755,
-     "adds": 0.98
-    },
-    {
-     "label": "Under 3.5 goals",
-     "prob": 0.6937,
-     "adds": 0.51
-    }
-   ],
-   "correlation_effect": 43.9,
-   "stat_line": "There were under 3.5 goals in 5 of Madura United's 7 away games."
-  },
-  {
    "id": "t_8586165_bet_builder_builder",
-   "published_at": "2026-12-28T02:29:12+00:00",
+   "published_at": "2026-12-28T13:45:16+00:00",
    "match_id": 8586165,
    "season_id": 17279,
    "competition": "England National League",
@@ -1007,8 +885,8 @@
     }
    ],
    "line": null,
-   "price": 3.81,
-   "model_prob": 0.2622,
+   "price": 3.84,
+   "model_prob": 0.2606,
    "evidence": "Tamworth to win + Over 1.5 goals + Kidderminster Harriers under 1.5 goals",
    "status": "pending",
    "result": null,
@@ -1017,21 +895,21 @@
    "note": null,
    "price_source": "model_fair",
    "role": "builder",
-   "naive_prob": 0.1846,
+   "naive_prob": 0.1835,
    "leg_detail": [
     {
      "label": "Tamworth to win",
-     "prob": 0.3885,
-     "adds": 1.26
+     "prob": 0.3867,
+     "adds": 1.27
     },
     {
      "label": "Over 1.5 goals",
-     "prob": 0.7878,
-     "adds": 0.84
+     "prob": 0.7859,
+     "adds": 0.86
     },
     {
      "label": "Kidderminster Harriers under 1.5 goals",
-     "prob": 0.6032,
+     "prob": 0.6039,
      "adds": 0.63
     }
    ],
@@ -1039,8 +917,69 @@
    "stat_line": "There were over 1.5 goals in 10 of Tamworth's 11 home games. There were over 1.5 goals in 8 of Kidderminster Harriers's 11 away games."
   },
   {
+   "id": "t_8662836_bet_builder_builder",
+   "published_at": "2026-12-28T13:45:44+00:00",
+   "match_id": 8662836,
+   "season_id": 17661,
+   "competition": "Nigeria Premier League",
+   "tier": 3,
+   "home": "Inter Lagos",
+   "away": "Niger Tornadoes",
+   "kickoff": "2026-12-28T15:00:00+00:00",
+   "kickoff_unix": 1798470000,
+   "market": "bet_builder",
+   "selection": [
+    {
+     "market": "1x2",
+     "selection": "away",
+     "line": null
+    },
+    {
+     "market": "goals",
+     "selection": "over",
+     "line": 1.5
+    },
+    {
+     "market": "team_total",
+     "selection": "home_under",
+     "line": 1.5
+    }
+   ],
+   "line": null,
+   "price": 3.96,
+   "model_prob": 0.2524,
+   "evidence": "Niger Tornadoes to win + Over 1.5 goals + Inter Lagos under 1.5 goals",
+   "status": "pending",
+   "result": null,
+   "settled_at": null,
+   "profit": null,
+   "note": null,
+   "price_source": "model_fair",
+   "role": "builder",
+   "naive_prob": 0.1764,
+   "leg_detail": [
+    {
+     "label": "Niger Tornadoes to win",
+     "prob": 0.3755,
+     "adds": 1.35
+    },
+    {
+     "label": "Over 1.5 goals",
+     "prob": 0.7829,
+     "adds": 0.9
+    },
+    {
+     "label": "Inter Lagos under 1.5 goals",
+     "prob": 0.6002,
+     "adds": 0.64
+    }
+   ],
+   "correlation_effect": 43.0,
+   "stat_line": "There were over 1.5 goals in 8 of Inter Lagos's 9 home games."
+  },
+  {
    "id": "t_8586255_bet_builder_builder",
-   "published_at": "2026-12-28T02:29:12+00:00",
+   "published_at": "2026-12-28T13:45:17+00:00",
    "match_id": 8586255,
    "season_id": 17279,
    "competition": "England National League",
@@ -1068,8 +1007,8 @@
     }
    ],
    "line": null,
-   "price": 3.85,
-   "model_prob": 0.2596,
+   "price": 3.96,
+   "model_prob": 0.2523,
    "evidence": "Barrow to win + Over 1.5 goals + Altrincham under 1.5 goals",
    "status": "pending",
    "result": null,
@@ -1078,213 +1017,30 @@
    "note": null,
    "price_source": "model_fair",
    "role": "builder",
-   "naive_prob": 0.1801,
+   "naive_prob": 0.1718,
    "leg_detail": [
     {
      "label": "Barrow to win",
-     "prob": 0.3861,
-     "adds": 1.24
+     "prob": 0.3756,
+     "adds": 1.29
     },
     {
      "label": "Over 1.5 goals",
-     "prob": 0.8012,
+     "prob": 0.8107,
      "adds": 0.82
     },
     {
      "label": "Altrincham under 1.5 goals",
-     "prob": 0.5821,
-     "adds": 0.68
+     "prob": 0.564,
+     "adds": 0.74
     }
    ],
-   "correlation_effect": 44.2,
+   "correlation_effect": 46.9,
    "stat_line": "There were over 1.5 goals in 9 of Altrincham's 11 home games. There were over 1.5 goals in 10 of Barrow's 12 away games."
   },
   {
-   "id": "t_8663082_bet_builder_builder",
-   "published_at": "2026-12-28T02:29:31+00:00",
-   "match_id": 8663082,
-   "season_id": 17661,
-   "competition": "Nigeria Premier League",
-   "tier": 3,
-   "home": "Plateau United",
-   "away": "Enugu Rangers",
-   "kickoff": "2026-12-28T15:00:00+00:00",
-   "kickoff_unix": 1798470000,
-   "market": "bet_builder",
-   "selection": [
-    {
-     "market": "1x2",
-     "selection": "home",
-     "line": null
-    },
-    {
-     "market": "btts",
-     "selection": "no",
-     "line": null
-    },
-    {
-     "market": "team_total",
-     "selection": "home_under",
-     "line": 2.5
-    }
-   ],
-   "line": null,
-   "price": 3.89,
-   "model_prob": 0.2568,
-   "evidence": "Plateau United to win + Both teams to score: no + Plateau United under 2.5 goals",
-   "status": "pending",
-   "result": null,
-   "settled_at": null,
-   "profit": null,
-   "note": null,
-   "price_source": "model_fair",
-   "role": "builder",
-   "naive_prob": 0.2438,
-   "leg_detail": [
-    {
-     "label": "Plateau United to win",
-     "prob": 0.531,
-     "adds": 1.81
-    },
-    {
-     "label": "Both teams to score: no",
-     "prob": 0.567,
-     "adds": 1.01
-    },
-    {
-     "label": "Plateau United under 2.5 goals",
-     "prob": 0.8095,
-     "adds": 0.98
-    }
-   ],
-   "correlation_effect": 5.4,
-   "stat_line": "Plateau United won in 5 of their 9 home games."
-  },
-  {
-   "id": "t_8670113_bet_builder_builder",
-   "published_at": "2026-12-28T02:29:24+00:00",
-   "match_id": 8670113,
-   "season_id": 17689,
-   "competition": "Egypt Premier League",
-   "tier": 3,
-   "home": "Olympic El Qanah",
-   "away": "Petrojet",
-   "kickoff": "2026-12-28T18:00:00+00:00",
-   "kickoff_unix": 1798480800,
-   "market": "bet_builder",
-   "selection": [
-    {
-     "market": "1x2",
-     "selection": "home",
-     "line": null
-    },
-    {
-     "market": "goals",
-     "selection": "over",
-     "line": 1.5
-    },
-    {
-     "market": "team_total",
-     "selection": "away_under",
-     "line": 1.5
-    }
-   ],
-   "line": null,
-   "price": 4.13,
-   "model_prob": 0.2422,
-   "evidence": "Olympic El Qanah to win + Over 1.5 goals + Petrojet under 1.5 goals",
-   "status": "pending",
-   "result": null,
-   "settled_at": null,
-   "profit": null,
-   "note": null,
-   "price_source": "model_fair",
-   "role": "builder",
-   "naive_prob": 0.1807,
-   "leg_detail": [
-    {
-     "label": "Olympic El Qanah to win",
-     "prob": 0.3761,
-     "adds": 1.54
-    },
-    {
-     "label": "Over 1.5 goals",
-     "prob": 0.694,
-     "adds": 1.25
-    },
-    {
-     "label": "Petrojet under 1.5 goals",
-     "prob": 0.6922,
-     "adds": 0.44
-    }
-   ],
-   "correlation_effect": 34.1,
-   "stat_line": "There were over 1.5 goals in 5 of Olympic El Qanah's 5 home games. There were over 1.5 goals in 6 of Petrojet's 6 away games."
-  },
-  {
-   "id": "t_8585925_bet_builder_builder",
-   "published_at": "2026-12-28T02:29:11+00:00",
-   "match_id": 8585925,
-   "season_id": 17279,
-   "competition": "England National League",
-   "tier": 1,
-   "home": "Worthing",
-   "away": "Aldershot Town",
-   "kickoff": "2026-12-28T15:00:00+00:00",
-   "kickoff_unix": 1798470000,
-   "market": "bet_builder",
-   "selection": [
-    {
-     "market": "1x2",
-     "selection": "home",
-     "line": null
-    },
-    {
-     "market": "btts",
-     "selection": "yes",
-     "line": null
-    },
-    {
-     "market": "goals",
-     "selection": "over",
-     "line": 3.5
-    }
-   ],
-   "line": null,
-   "price": 4.21,
-   "model_prob": 0.2373,
-   "evidence": "Worthing to win + Both teams to score + Over 3.5 goals",
-   "status": "pending",
-   "result": null,
-   "settled_at": null,
-   "profit": null,
-   "note": null,
-   "price_source": "model_fair",
-   "role": "builder",
-   "naive_prob": 0.1676,
-   "leg_detail": [
-    {
-     "label": "Worthing to win",
-     "prob": 0.5818,
-     "adds": 1.68
-    },
-    {
-     "label": "Both teams to score",
-     "prob": 0.6401,
-     "adds": 0.75
-    },
-    {
-     "label": "Over 3.5 goals",
-     "prob": 0.4502,
-     "adds": 1.22
-    }
-   ],
-   "correlation_effect": 41.5,
-   "stat_line": "Both teams scored in 8 of Aldershot Town's 12 away games."
-  },
-  {
    "id": "t_8585928_bet_builder_builder",
-   "published_at": "2026-12-28T02:29:12+00:00",
+   "published_at": "2026-12-28T13:45:16+00:00",
    "match_id": 8585928,
    "season_id": 17279,
    "competition": "England National League",
@@ -1312,8 +1068,8 @@
     }
    ],
    "line": null,
-   "price": 4.23,
-   "model_prob": 0.2365,
+   "price": 4.12,
+   "model_prob": 0.2429,
    "evidence": "Boreham Wood to win + Both teams to score: no + Under 3.5 goals",
    "status": "pending",
    "result": null,
@@ -1322,38 +1078,38 @@
    "note": null,
    "price_source": "model_fair",
    "role": "builder",
-   "naive_prob": 0.1523,
+   "naive_prob": 0.157,
    "leg_detail": [
     {
      "label": "Boreham Wood to win",
-     "prob": 0.5795,
-     "adds": 1.51
+     "prob": 0.6055,
+     "adds": 1.37
     },
     {
      "label": "Both teams to score: no",
-     "prob": 0.4196,
-     "adds": 1.25
+     "prob": 0.422,
+     "adds": 1.19
     },
     {
      "label": "Under 3.5 goals",
-     "prob": 0.6264,
-     "adds": 0.72
+     "prob": 0.6144,
+     "adds": 0.77
     }
    ],
-   "correlation_effect": 55.3,
+   "correlation_effect": 54.7,
    "stat_line": "There were under 3.5 goals in 10 of AFC Hornchurch's 11 home games. There were under 3.5 goals in 7 of Boreham Wood's 11 away games."
   },
   {
-   "id": "t_8718184_bet_builder_builder",
-   "published_at": "2026-12-28T02:29:25+00:00",
-   "match_id": 8718184,
-   "season_id": 17951,
-   "competition": "Ethiopia Premier League",
-   "tier": 3,
-   "home": "Ethiopian Medhin",
-   "away": "Halaba Ketema",
-   "kickoff": "2026-12-28T12:30:00+00:00",
-   "kickoff_unix": 1798461000,
+   "id": "t_8585925_bet_builder_builder",
+   "published_at": "2026-12-28T13:45:15+00:00",
+   "match_id": 8585925,
+   "season_id": 17279,
+   "competition": "England National League",
+   "tier": 1,
+   "home": "Worthing",
+   "away": "Aldershot Town",
+   "kickoff": "2026-12-28T15:00:00+00:00",
+   "kickoff_unix": 1798470000,
    "market": "bet_builder",
    "selection": [
     {
@@ -1363,19 +1119,19 @@
     },
     {
      "market": "btts",
-     "selection": "no",
+     "selection": "yes",
      "line": null
     },
     {
-     "market": "team_total",
-     "selection": "home_under",
-     "line": 2.5
+     "market": "goals",
+     "selection": "over",
+     "line": 3.5
     }
    ],
    "line": null,
-   "price": 4.34,
-   "model_prob": 0.2303,
-   "evidence": "Ethiopian Medhin to win + Both teams to score: no + Ethiopian Medhin under 2.5 goals",
+   "price": 4.14,
+   "model_prob": 0.2416,
+   "evidence": "Worthing to win + Both teams to score + Over 3.5 goals",
    "status": "pending",
    "result": null,
    "settled_at": null,
@@ -1383,30 +1139,91 @@
    "note": null,
    "price_source": "model_fair",
    "role": "builder",
-   "naive_prob": 0.218,
+   "naive_prob": 0.1714,
    "leg_detail": [
     {
-     "label": "Ethiopian Medhin to win",
-     "prob": 0.4252,
-     "adds": 2.46
+     "label": "Worthing to win",
+     "prob": 0.5872,
+     "adds": 1.62
     },
     {
-     "label": "Both teams to score: no",
-     "prob": 0.5833,
-     "adds": 1.11
+     "label": "Both teams to score",
+     "prob": 0.6417,
+     "adds": 0.75
     },
     {
-     "label": "Ethiopian Medhin under 2.5 goals",
-     "prob": 0.8789,
-     "adds": 0.81
+     "label": "Over 3.5 goals",
+     "prob": 0.4548,
+     "adds": 1.18
     }
    ],
-   "correlation_effect": 5.6,
-   "stat_line": "At least one side failed to score in 2 of Ethiopian Medhin's 3 home games."
+   "correlation_effect": 41.0,
+   "stat_line": "Both teams scored in 8 of Aldershot Town's 12 away games."
+  },
+  {
+   "id": "t_8670113_bet_builder_builder",
+   "published_at": "2026-12-28T13:45:35+00:00",
+   "match_id": 8670113,
+   "season_id": 17689,
+   "competition": "Egypt Premier League",
+   "tier": 3,
+   "home": "Olympic El Qanah",
+   "away": "Petrojet",
+   "kickoff": "2026-12-28T18:00:00+00:00",
+   "kickoff_unix": 1798480800,
+   "market": "bet_builder",
+   "selection": [
+    {
+     "market": "1x2",
+     "selection": "home",
+     "line": null
+    },
+    {
+     "market": "goals",
+     "selection": "over",
+     "line": 1.5
+    },
+    {
+     "market": "team_total",
+     "selection": "away_under",
+     "line": 1.5
+    }
+   ],
+   "line": null,
+   "price": 4.19,
+   "model_prob": 0.2386,
+   "evidence": "Olympic El Qanah to win + Over 1.5 goals + Petrojet under 1.5 goals",
+   "status": "pending",
+   "result": null,
+   "settled_at": null,
+   "profit": null,
+   "note": null,
+   "price_source": "model_fair",
+   "role": "builder",
+   "naive_prob": 0.1781,
+   "leg_detail": [
+    {
+     "label": "Olympic El Qanah to win",
+     "prob": 0.3718,
+     "adds": 1.59
+    },
+    {
+     "label": "Over 1.5 goals",
+     "prob": 0.6882,
+     "adds": 1.28
+    },
+    {
+     "label": "Petrojet under 1.5 goals",
+     "prob": 0.6959,
+     "adds": 0.44
+    }
+   ],
+   "correlation_effect": 34.0,
+   "stat_line": "There were over 1.5 goals in 5 of Olympic El Qanah's 5 home games. There were over 1.5 goals in 6 of Petrojet's 6 away games."
   },
   {
    "id": "t_8586201_bet_builder_builder",
-   "published_at": "2026-12-28T02:29:12+00:00",
+   "published_at": "2026-12-28T13:45:17+00:00",
    "match_id": 8586201,
    "season_id": 17279,
    "competition": "England National League",
@@ -1434,8 +1251,8 @@
     }
    ],
    "line": null,
-   "price": 4.37,
-   "model_prob": 0.2289,
+   "price": 4.3,
+   "model_prob": 0.2325,
    "evidence": "Halifax Town to win + Both teams to score + Over 3.5 goals",
    "status": "pending",
    "result": null,
@@ -1444,30 +1261,91 @@
    "note": null,
    "price_source": "model_fair",
    "role": "builder",
-   "naive_prob": 0.1593,
+   "naive_prob": 0.1631,
    "leg_detail": [
     {
      "label": "Halifax Town to win",
-     "prob": 0.5774,
-     "adds": 1.75
+     "prob": 0.5771,
+     "adds": 1.73
     },
     {
      "label": "Both teams to score",
-     "prob": 0.6322,
-     "adds": 0.79
+     "prob": 0.6376,
+     "adds": 0.77
     },
     {
      "label": "Over 3.5 goals",
-     "prob": 0.4366,
-     "adds": 1.3
+     "prob": 0.4432,
+     "adds": 1.26
     }
    ],
-   "correlation_effect": 43.6,
+   "correlation_effect": 42.6,
    "stat_line": "Halifax Town won in 7 of their 11 home games. Scunthorpe United lost in 9 of their 11 away games."
   },
   {
+   "id": "t_8663082_bet_builder_builder",
+   "published_at": "2026-12-28T13:45:44+00:00",
+   "match_id": 8663082,
+   "season_id": 17661,
+   "competition": "Nigeria Premier League",
+   "tier": 3,
+   "home": "Plateau United",
+   "away": "Enugu Rangers",
+   "kickoff": "2026-12-28T15:00:00+00:00",
+   "kickoff_unix": 1798470000,
+   "market": "bet_builder",
+   "selection": [
+    {
+     "market": "1x2",
+     "selection": "home",
+     "line": null
+    },
+    {
+     "market": "btts",
+     "selection": "no",
+     "line": null
+    },
+    {
+     "market": "team_total",
+     "selection": "home_under",
+     "line": 2.5
+    }
+   ],
+   "line": null,
+   "price": 4.34,
+   "model_prob": 0.2304,
+   "evidence": "Plateau United to win + Both teams to score: no + Plateau United under 2.5 goals",
+   "status": "pending",
+   "result": null,
+   "settled_at": null,
+   "profit": null,
+   "note": null,
+   "price_source": "model_fair",
+   "role": "builder",
+   "naive_prob": 0.2176,
+   "leg_detail": [
+    {
+     "label": "Plateau United to win",
+     "prob": 0.493,
+     "adds": 2.18
+    },
+    {
+     "label": "Both teams to score: no",
+     "prob": 0.5385,
+     "adds": 1.22
+    },
+    {
+     "label": "Plateau United under 2.5 goals",
+     "prob": 0.8199,
+     "adds": 1.07
+    }
+   ],
+   "correlation_effect": 5.8,
+   "stat_line": "Plateau United won in 5 of their 9 home games."
+  },
+  {
    "id": "t_8670104_bet_builder_builder",
-   "published_at": "2026-12-28T02:29:24+00:00",
+   "published_at": "2026-12-28T13:45:35+00:00",
    "match_id": 8670104,
    "season_id": 17689,
    "competition": "Egypt Premier League",
@@ -1495,8 +1373,8 @@
     }
    ],
    "line": null,
-   "price": 4.45,
-   "model_prob": 0.2248,
+   "price": 4.46,
+   "model_prob": 0.2241,
    "evidence": "Al Mokawloon to win + Both teams to score: no + Al Mokawloon under 2.5 goals",
    "status": "pending",
    "result": null,
@@ -1505,91 +1383,30 @@
    "note": null,
    "price_source": "model_fair",
    "role": "builder",
-   "naive_prob": 0.2128,
+   "naive_prob": 0.2121,
    "leg_detail": [
     {
      "label": "Al Mokawloon to win",
-     "prob": 0.4259,
-     "adds": 2.52
+     "prob": 0.4189,
+     "adds": 2.56
     },
     {
      "label": "Both teams to score: no",
-     "prob": 0.5718,
-     "adds": 1.17
+     "prob": 0.5761,
+     "adds": 1.16
     },
     {
      "label": "Al Mokawloon under 2.5 goals",
-     "prob": 0.8737,
-     "adds": 0.86
+     "prob": 0.879,
+     "adds": 0.83
     }
    ],
-   "correlation_effect": 5.6,
+   "correlation_effect": 5.7,
    "stat_line": "At least one side failed to score in 4 of Abu Qair Semad's 6 away games."
   },
   {
-   "id": "t_8698455_bet_builder_builder",
-   "published_at": "2026-12-28T02:29:34+00:00",
-   "match_id": 8698455,
-   "season_id": 17837,
-   "competition": "Rwanda Premier League",
-   "tier": 3,
-   "home": "Musanze",
-   "away": "Bugesera",
-   "kickoff": "2026-12-28T13:00:00+00:00",
-   "kickoff_unix": 1798462800,
-   "market": "bet_builder",
-   "selection": [
-    {
-     "market": "1x2",
-     "selection": "home",
-     "line": null
-    },
-    {
-     "market": "btts",
-     "selection": "no",
-     "line": null
-    },
-    {
-     "market": "team_total",
-     "selection": "home_under",
-     "line": 2.5
-    }
-   ],
-   "line": null,
-   "price": 4.71,
-   "model_prob": 0.2124,
-   "evidence": "Musanze to win + Both teams to score: no + Musanze under 2.5 goals",
-   "status": "pending",
-   "result": null,
-   "settled_at": null,
-   "profit": null,
-   "note": null,
-   "price_source": "model_fair",
-   "role": "builder",
-   "naive_prob": 0.1999,
-   "leg_detail": [
-    {
-     "label": "Musanze to win",
-     "prob": 0.3967,
-     "adds": 2.8
-    },
-    {
-     "label": "Both teams to score: no",
-     "prob": 0.5681,
-     "adds": 1.26
-    },
-    {
-     "label": "Musanze under 2.5 goals",
-     "prob": 0.8871,
-     "adds": 0.8
-    }
-   ],
-   "correlation_effect": 6.2,
-   "stat_line": "At least one side failed to score in 5 of Musanze's 6 home games. At least one side failed to score in 5 of Bugesera's 6 away games."
-  },
-  {
    "id": "t_8797072_bet_builder_builder",
-   "published_at": "2026-12-28T02:29:28+00:00",
+   "published_at": "2026-12-28T13:45:39+00:00",
    "match_id": 8797072,
    "season_id": 17955,
    "competition": "Ivory Coast Ligue 1",
@@ -1617,8 +1434,8 @@
     }
    ],
    "line": null,
-   "price": 4.87,
-   "model_prob": 0.2053,
+   "price": 4.86,
+   "model_prob": 0.2058,
    "evidence": "AFAD to win + Both teams to score: no + AFAD under 2.5 goals",
    "status": "pending",
    "result": null,
@@ -1627,22 +1444,22 @@
    "note": null,
    "price_source": "model_fair",
    "role": "builder",
-   "naive_prob": 0.1936,
+   "naive_prob": 0.194,
    "leg_detail": [
     {
      "label": "AFAD to win",
-     "prob": 0.3868,
+     "prob": 0.3856,
      "adds": 2.95
     },
     {
      "label": "Both teams to score: no",
-     "prob": 0.5627,
-     "adds": 1.33
+     "prob": 0.5648,
+     "adds": 1.32
     },
     {
      "label": "AFAD under 2.5 goals",
-     "prob": 0.8893,
-     "adds": 0.83
+     "prob": 0.8907,
+     "adds": 0.82
     }
    ],
    "correlation_effect": 6.1,
@@ -1650,7 +1467,7 @@
   },
   {
    "id": "t_8670130_bet_builder_builder",
-   "published_at": "2026-12-28T02:29:25+00:00",
+   "published_at": "2026-12-28T13:45:36+00:00",
    "match_id": 8670130,
    "season_id": 17689,
    "competition": "Egypt Premier League",
@@ -1678,8 +1495,8 @@
     }
    ],
    "line": null,
-   "price": 4.97,
-   "model_prob": 0.2014,
+   "price": 5.02,
+   "model_prob": 0.1993,
    "evidence": "Ghazl El Mehalla to win + Both teams to score: no + Ghazl El Mehalla under 2.5 goals",
    "status": "pending",
    "result": null,
@@ -1688,148 +1505,26 @@
    "note": null,
    "price_source": "model_fair",
    "role": "builder",
-   "naive_prob": 0.1903,
+   "naive_prob": 0.1884,
    "leg_detail": [
     {
      "label": "Ghazl El Mehalla to win",
-     "prob": 0.3575,
-     "adds": 3.15
+     "prob": 0.3528,
+     "adds": 3.21
     },
     {
      "label": "Both teams to score: no",
-     "prob": 0.5852,
-     "adds": 1.3
+     "prob": 0.5856,
+     "adds": 1.31
     },
     {
      "label": "Ghazl El Mehalla under 2.5 goals",
-     "prob": 0.9098,
+     "prob": 0.9117,
      "adds": 0.73
     }
    ],
    "correlation_effect": 5.8,
    "stat_line": "El Gounah lost in 4 of their 6 home games."
-  },
-  {
-   "id": "t_8662836_bet_builder_builder",
-   "published_at": "2026-12-28T02:29:31+00:00",
-   "match_id": 8662836,
-   "season_id": 17661,
-   "competition": "Nigeria Premier League",
-   "tier": 3,
-   "home": "Inter Lagos",
-   "away": "Niger Tornadoes",
-   "kickoff": "2026-12-28T15:00:00+00:00",
-   "kickoff_unix": 1798470000,
-   "market": "bet_builder",
-   "selection": [
-    {
-     "market": "1x2",
-     "selection": "home",
-     "line": null
-    },
-    {
-     "market": "btts",
-     "selection": "no",
-     "line": null
-    },
-    {
-     "market": "team_total",
-     "selection": "home_under",
-     "line": 2.5
-    }
-   ],
-   "line": null,
-   "price": 5.13,
-   "model_prob": 0.1949,
-   "evidence": "Inter Lagos to win + Both teams to score: no + Inter Lagos under 2.5 goals",
-   "status": "pending",
-   "result": null,
-   "settled_at": null,
-   "profit": null,
-   "note": null,
-   "price_source": "model_fair",
-   "role": "builder",
-   "naive_prob": 0.1835,
-   "leg_detail": [
-    {
-     "label": "Inter Lagos to win",
-     "prob": 0.4102,
-     "adds": 3.0
-    },
-    {
-     "label": "Both teams to score: no",
-     "prob": 0.5203,
-     "adds": 1.55
-    },
-    {
-     "label": "Inter Lagos under 2.5 goals",
-     "prob": 0.8596,
-     "adds": 1.05
-    }
-   ],
-   "correlation_effect": 6.2,
-   "stat_line": "At least one side failed to score in 7 of Niger Tornadoes's 9 away games."
-  },
-  {
-   "id": "t_8700307_bet_builder_builder",
-   "published_at": "2026-12-28T02:29:35+00:00",
-   "match_id": 8700307,
-   "season_id": 17850,
-   "competition": "Uganda Premier League",
-   "tier": 3,
-   "home": "NEC",
-   "away": "Vipers",
-   "kickoff": "2026-12-28T13:00:00+00:00",
-   "kickoff_unix": 1798462800,
-   "market": "bet_builder",
-   "selection": [
-    {
-     "market": "1x2",
-     "selection": "home",
-     "line": null
-    },
-    {
-     "market": "btts",
-     "selection": "no",
-     "line": null
-    },
-    {
-     "market": "team_total",
-     "selection": "home_under",
-     "line": 2.5
-    }
-   ],
-   "line": null,
-   "price": 5.43,
-   "model_prob": 0.1842,
-   "evidence": "NEC to win + Both teams to score: no + NEC under 2.5 goals",
-   "status": "pending",
-   "result": null,
-   "settled_at": null,
-   "profit": null,
-   "note": null,
-   "price_source": "model_fair",
-   "role": "builder",
-   "naive_prob": 0.1745,
-   "leg_detail": [
-    {
-     "label": "NEC to win",
-     "prob": 0.3618,
-     "adds": 3.44
-    },
-    {
-     "label": "Both teams to score: no",
-     "prob": 0.5409,
-     "adds": 1.59
-    },
-    {
-     "label": "NEC under 2.5 goals",
-     "prob": 0.8914,
-     "adds": 0.93
-    }
-   ],
-   "correlation_effect": 5.6,
-   "stat_line": "NEC won in 6 of their 8 home games."
   }
  ]
 }

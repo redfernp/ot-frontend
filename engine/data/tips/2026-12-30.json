@@ -1,0 +1,233 @@
+{
+ "date": "2026-12-30",
+ "tips": [
+  {
+   "id": "t_8609079_1x2_home",
+   "published_at": "2026-12-28T13:45:49+00:00",
+   "match_id": 8609079,
+   "season_id": 17389,
+   "competition": "Tanzania Premier League",
+   "tier": 3,
+   "home": "Singida Big Stars",
+   "away": "Geita Gold",
+   "kickoff": "2026-12-30T13:00:00+00:00",
+   "kickoff_unix": 1798635600,
+   "market": "1x2",
+   "selection": "home",
+   "line": null,
+   "price": 2.25,
+   "model_prob": 0.3931,
+   "edge": -0.0513,
+   "evidence": "Singida Big Stars to win",
+   "status": "pending",
+   "result": null,
+   "settled_at": null,
+   "profit": null,
+   "note": null,
+   "role": "main",
+   "stat_line": "Geita Gold lost in 5 of their 7 away games.",
+   "line_history": {
+    "field": "odds_ft_1",
+    "publication": {
+     "observed_at": "2026-12-28T13:45:49+00:00",
+     "quote": 2.25,
+     "books": 1,
+     "fair_price": 2.5439618644067794
+    },
+    "model_before_anchor": 0.3509042585735768
+   }
+  },
+  {
+   "id": "t_8609079_bet_builder_builder",
+   "published_at": "2026-12-28T13:45:49+00:00",
+   "match_id": 8609079,
+   "season_id": 17389,
+   "competition": "Tanzania Premier League",
+   "tier": 3,
+   "home": "Singida Big Stars",
+   "away": "Geita Gold",
+   "kickoff": "2026-12-30T13:00:00+00:00",
+   "kickoff_unix": 1798635600,
+   "market": "bet_builder",
+   "selection": [
+    {
+     "market": "1x2",
+     "selection": "home",
+     "line": null
+    },
+    {
+     "market": "btts",
+     "selection": "no",
+     "line": null
+    },
+    {
+     "market": "team_total",
+     "selection": "home_under",
+     "line": 2.5
+    }
+   ],
+   "line": null,
+   "price": 5.03,
+   "model_prob": 0.1987,
+   "edge": -0.0001,
+   "evidence": "Singida Big Stars to win + Both teams to score: no + Singida Big Stars under 2.5 goals",
+   "status": "pending",
+   "result": null,
+   "settled_at": null,
+   "profit": null,
+   "note": null,
+   "price_source": "model_fair",
+   "role": "builder",
+   "naive_prob": 0.1869,
+   "leg_detail": [
+    {
+     "label": "Singida Big Stars to win",
+     "prob": 0.3931,
+     "adds": 3.02
+    },
+    {
+     "label": "Both teams to score: no",
+     "prob": 0.5417,
+     "adds": 1.45
+    },
+    {
+     "label": "Singida Big Stars under 2.5 goals",
+     "prob": 0.8779,
+     "adds": 0.91
+    }
+   ],
+   "correlation_effect": 6.3,
+   "stat_line": "At least one side failed to score in 5 of Singida Big Stars's 7 home games. At least one side failed to score in 6 of Geita Gold's 7 away games.",
+   "line_history": {
+    "field": null,
+    "publication": {
+     "observed_at": "2026-12-28T13:45:49+00:00",
+     "quote": null,
+     "books": 0,
+     "FT Result": {
+      "books": 1,
+      "probabilities": [
+       0.3930876535498647,
+       0.3070997293358318,
+       0.29981261711430357
+      ]
+     }
+    }
+   }
+  },
+  {
+   "id": "t_8695329_1x2_away",
+   "published_at": "2026-12-28T13:45:52+00:00",
+   "match_id": 8695329,
+   "season_id": 17818,
+   "competition": "Zambia Super League",
+   "tier": 3,
+   "home": "Mufulira Wanderers",
+   "away": "Red Arrows",
+   "kickoff": "2026-12-30T13:00:00+00:00",
+   "kickoff_unix": 1798635600,
+   "market": "1x2",
+   "selection": "away",
+   "line": null,
+   "price": 2.23,
+   "model_prob": 0.4019,
+   "edge": -0.0465,
+   "evidence": "Red Arrows to win",
+   "status": "pending",
+   "result": null,
+   "settled_at": null,
+   "profit": null,
+   "note": null,
+   "role": "main",
+   "stat_line": "Mufulira Wanderers lost in 3 of their 5 home games.",
+   "line_history": {
+    "field": "odds_ft_2",
+    "publication": {
+     "observed_at": "2026-12-28T13:45:52+00:00",
+     "quote": 2.23,
+     "books": 1,
+     "fair_price": 2.487886245556467
+    },
+    "model_before_anchor": 0.3918330401098054
+   }
+  },
+  {
+   "id": "t_8695329_bet_builder_builder",
+   "published_at": "2026-12-28T13:45:52+00:00",
+   "match_id": 8695329,
+   "season_id": 17818,
+   "competition": "Zambia Super League",
+   "tier": 3,
+   "home": "Mufulira Wanderers",
+   "away": "Red Arrows",
+   "kickoff": "2026-12-30T13:00:00+00:00",
+   "kickoff_unix": 1798635600,
+   "market": "bet_builder",
+   "selection": [
+    {
+     "market": "1x2",
+     "selection": "away",
+     "line": null
+    },
+    {
+     "market": "btts",
+     "selection": "no",
+     "line": null
+    },
+    {
+     "market": "team_total",
+     "selection": "away_under",
+     "line": 2.5
+    }
+   ],
+   "line": null,
+   "price": 4.01,
+   "model_prob": 0.2492,
+   "edge": -0.0002,
+   "evidence": "Red Arrows to win + Both teams to score: no + Red Arrows under 2.5 goals",
+   "status": "pending",
+   "result": null,
+   "settled_at": null,
+   "profit": null,
+   "note": null,
+   "price_source": "model_fair",
+   "role": "builder",
+   "naive_prob": 0.2359,
+   "leg_detail": [
+    {
+     "label": "Red Arrows to win",
+     "prob": 0.4019,
+     "adds": 2.35
+    },
+    {
+     "label": "Both teams to score: no",
+     "prob": 0.6432,
+     "adds": 0.86
+    },
+    {
+     "label": "Red Arrows under 2.5 goals",
+     "prob": 0.9124,
+     "adds": 0.56
+    }
+   ],
+   "correlation_effect": 5.6,
+   "stat_line": "Mufulira Wanderers lost in 3 of their 5 home games.",
+   "line_history": {
+    "field": null,
+    "publication": {
+     "observed_at": "2026-12-28T13:45:52+00:00",
+     "quote": null,
+     "books": 0,
+     "FT Result": {
+      "books": 1,
+      "probabilities": [
+       0.25980963267459495,
+       0.33824272933107646,
+       0.40194763799432853
+      ]
+     }
+    }
+   }
+  }
+ ]
+}
