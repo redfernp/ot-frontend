@@ -31,6 +31,20 @@ export default {
   },
 };
 
+// Days the email goes out late: only football and races from these UK times, so
+// nothing in it has started. The usual picking rules still apply. Set it before
+// drafting; the next day's results use it too. "lead" replaces the usual
+// "Yesterday our picks went X from Y" (use {won} and {of}).
+export const LATE_DAYS = {
+  // Paul, 28 Dec 2026: sending after midday, pick games with a late kick-off.
+  // SendFox readers got no email on 27 Dec (held in review, then cancelled).
+  "2026-12-28": {
+    football: "18:00",
+    racing: "15:00",
+    lead: "No email from us yesterday, sorry about that, but our best bets went {won} from {of}; they&rsquo;re all at the bottom.",
+  },
+};
+
 // Matches never to use in the daily email: postponed, moved, or not confirmed.
 // Keep old ids here, because the next day's email rebuilds the picks to report them.
 export const SKIP_MATCHES = [];

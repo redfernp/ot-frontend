@@ -24,4 +24,13 @@ export default {
     ],
     builder: "t_8557784_bet_builder_builder",
   },
+  "2026-12-28": {
+    banker: "t_8574301_btts_no",
+    acca: [
+      "t_8574450_1x2_away",
+      "t_8574445_double_chance_1X",
+      "t_8574301_btts_no",
+    ],
+    builder: "t_8574301_bet_builder_builder",
+  },
 };
