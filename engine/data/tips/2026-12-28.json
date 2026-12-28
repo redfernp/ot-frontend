@@ -4218,6 +4218,113 @@
      }
     }
    }
+  },
+  {
+   "id": "t_8585927_double_chance_X2",
+   "published_at": "2026-12-28T02:29:12+00:00",
+   "match_id": 8585927,
+   "season_id": 17279,
+   "competition": "England National League",
+   "tier": 1,
+   "home": "Sutton United",
+   "away": "Southend United",
+   "kickoff": "2026-12-28T15:00:00+00:00",
+   "kickoff_unix": 1798470000,
+   "market": "double_chance",
+   "selection": "X2",
+   "line": null,
+   "price": 1.25,
+   "model_prob": 0.7537,
+   "edge": -0.0463,
+   "evidence": "Southend United or draw",
+   "status": "pending",
+   "result": null,
+   "settled_at": null,
+   "profit": null,
+   "note": null,
+   "role": "banker",
+   "stat_line": null,
+   "line_history": {
+    "field": "odds_doublechance_x2",
+    "publication": {
+     "observed_at": "2026-12-28T02:29:12+00:00",
+     "quote": 1.25,
+     "books": 0
+    },
+    "model_before_anchor": 0.6661446091407639
+   }
+  },
+  {
+   "id": "t_8662831_goals_2p5_under",
+   "published_at": "2026-12-28T02:29:31+00:00",
+   "match_id": 8662831,
+   "season_id": 17661,
+   "competition": "Nigeria Premier League",
+   "tier": 3,
+   "home": "Kun Khalifat",
+   "away": "Ikorodu City",
+   "kickoff": "2026-12-28T15:00:00+00:00",
+   "kickoff_unix": 1798470000,
+   "market": "goals",
+   "selection": "under",
+   "line": 2.5,
+   "price": 1.8,
+   "model_prob": 0.5263,
+   "edge": -0.0293,
+   "evidence": "Under 2.5 goals",
+   "status": "pending",
+   "result": null,
+   "settled_at": null,
+   "profit": null,
+   "note": null,
+   "role": "main",
+   "stat_line": "There were under 2.5 goals in 7 of Kun Khalifat's 9 home games.",
+   "line_history": {
+    "field": "odds_ft_under25",
+    "publication": {
+     "observed_at": "2026-12-28T02:29:31+00:00",
+     "quote": 1.8,
+     "books": 1,
+     "fair_price": 1.9000000000000001
+    },
+    "model_before_anchor": 0.47147841511762484
+   }
+  },
+  {
+   "id": "t_8663090_1x2_home",
+   "published_at": "2026-12-28T02:29:31+00:00",
+   "match_id": 8663090,
+   "season_id": 17661,
+   "competition": "Nigeria Premier League",
+   "tier": 3,
+   "home": "Ranchers Bees",
+   "away": "Sporting Lagos",
+   "kickoff": "2026-12-28T15:00:00+00:00",
+   "kickoff_unix": 1798470000,
+   "market": "1x2",
+   "selection": "home",
+   "line": null,
+   "price": 1.5,
+   "model_prob": 0.6076,
+   "edge": -0.0591,
+   "evidence": "Ranchers Bees to win",
+   "status": "pending",
+   "result": null,
+   "settled_at": null,
+   "profit": null,
+   "note": null,
+   "role": "main",
+   "stat_line": "Ranchers Bees won in 6 of their 9 home games.",
+   "line_history": {
+    "field": "odds_ft_1",
+    "publication": {
+     "observed_at": "2026-12-28T02:29:31+00:00",
+     "quote": 1.5,
+     "books": 6,
+     "fair_price": 1.6457702655281319
+    },
+    "model_before_anchor": 0.5345391960469932
+   }
   }
  ]
 }
