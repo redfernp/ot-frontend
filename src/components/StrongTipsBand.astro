@@ -1,20 +1,16 @@
 ---
 // "Today's strongest tips" band: cards linking to the football tips pages
 // (correct score, 1X2, goals, BTTS, acca), each showing today's top pick, our
-// chance and its battery. Correct scores, builders and bankers are our own. Used on the homepage
-// and the football hub.
+// chance and its battery. Used on the homepage and the football hub.
 import Battery from "@/components/Battery.astro";
-import { BATTERY_LINE, chanceText, rateAcca, type Rating } from "@/lib/battery";
+import { BATTERY_LINE, chanceText, type Rating } from "@/lib/battery";
 import { pickBest } from "@/lib/bestTips";
-import { resultAcca } from "@/lib/coreBets";
+import { feedAccas, feedTips, isFeedMarket } from "@/lib/feedTips";
 import { latestBankers, latestBuilders, matchSlug, type Fixture } from "@/lib/engineTips";
 import { londonDateKey, londonTodayIso } from "@/lib/footballHub";
 import { matchTier, topPick } from "@/lib/footballTiers";
-import { hubPicks } from "@/lib/hubPicks";
-import { loadSnapshot } from "@/lib/snapshot";
-import { cmsLinkToPath } from "@/lib/cmsContent";
-import { isCurrent, loadStrongTips, STRONG_TIP_PAGES, type StrongTip, type StrongTipsFile } from "@/lib/strongTips";
-import { rateLink, rateMatch, scoreTips } from "@/lib/tipBattery";
+import { STRONG_TIP_PAGES } from "@/lib/strongTips";
+import { rateMatch, scoreTips } from "@/lib/tipBattery";
 
 type Props = {
   heading?: string;
@@ -26,27 +22,7 @@ type Props = {
 
 const { heading = "Today's Strongest Football Tips", eyebrow = "Backed by our tips model", tone = "dark", matches } = Astro.props;
 
-const data = await loadStrongTips();
 const today = londonTodayIso();
-const current = isCurrent(data) && (!matches || data.date === today) ? data : null;
-
-const snapshot = current ? await loadSnapshot() : null;
-const rate = (tip: Pick<StrongTip, "tipUrl" | "fixture" | "tip">) => rateLink(tip.tipUrl, tip.fixture, tip.tip);
-const hub = matches && current && snapshot ? hubPicks(current, snapshot, londonDateKey, rate) : null;
-// The homepage takes the strongest tip in the plugin's list, whatever the league.
-const strongest = (tips: StrongTip[] = []) => tips.flatMap(tip => {
-  const rating = rate(tip);
-  return rating ? [{ ...tip, rating }] : [];
-}).sort((a, b) => b.rating.strength - a.rating.strength)[0];
-
-// The plugin's accas name a post and a result code for each leg.
-function accaRating(acca: StrongTipsFile["accas"][string]) {
-  return rateAcca(acca.legs.map(leg => {
-    const post = snapshot?.posts.find(p => p.databaseId === leg.post_id);
-    const [home, away] = leg.fixture.split(/\s+v\s+/);
-    return rateLink(post?.redirectTo ?? post?.uri, leg.fixture, leg.pick === "D" ? "Draw" : `${leg.pick === "H" ? home : away} to win`);
-  }));
-}
 const sub = (text: string, rating: Rating | null) => (rating ? `${text} · ${chanceText(rating.chance)}` : text);
 const empty = { pick: null, sub: null, strength: null, tipHref: null };
 
@@ -65,27 +41,25 @@ const regular = STRONG_TIP_PAGES.map((page) => {
     return { ...page, pick: `${best.home} v ${best.away}`, sub: sub(best.evidence, rating), strength: rating.strength, tipHref: null };
   }
   if (page.market === "acca") {
-    const candidate = matches ? hub?.acca : current?.accas?.all;
-    const acca = candidate && resultAcca(candidate) ? candidate : null;
-    const rating = acca ? accaRating(acca) : null;
-    if (!acca || !rating) return { ...page, ...empty };
+    const [acca] = feedAccas(today).accas;
+    if (!acca) return { ...page, ...empty };
     return {
       ...page,
-      pick: `${acca.legs.length}-fold @ ${acca.combinedOdds.toFixed(2)}`,
-      sub: sub(matches ? acca.title : "Today's acca of the day", rating),
-      strength: rating.strength,
+      pick: `${acca.legs.length}-fold @ ${acca.odds!.toFixed(2)}`,
+      sub: sub(acca.name, acca.rating),
+      strength: acca.rating!.strength,
       tipHref: null,
     };
   }
-  const top = matches ? hub?.markets.get(page.market) : strongest(current?.markets?.[page.market]?.tips);
-  if (!top?.rating) return { ...page, ...empty };
+  const [top] = isFeedMarket(page.market) ? pickBest(feedTips(page.market, today), 1) : [];
+  if (!top) return { ...page, ...empty };
   return {
     ...page,
     pick: top.fixture,
-    sub: sub(top.odds ? `${top.tip} @ ${top.odds.toFixed(2)}` : top.tip, top.rating),
-    strength: top.rating.strength,
-    // The fixture opens the full tip post for that match.
-    tipHref: top.tipUrl ? cmsLinkToPath(top.tipUrl) || top.tipUrl : null,
+    sub: sub(`${top.tip} @ ${top.odds!.toFixed(2)}`, top.rating),
+    strength: top.rating!.strength,
+    // The fixture opens the full match page.
+    tipHref: top.href,
   };
 });
 

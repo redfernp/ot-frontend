@@ -6,6 +6,7 @@
 import Battery from "@/components/Battery.astro";
 import { BATTERY_LINE, chanceText } from "@/lib/battery";
 import { scoreTips, BATTERY_FROM } from "@/lib/tipBattery";
+import { dayLabel as longDay, feedTips, FEED_DAY, isFeedMarket } from "@/lib/feedTips";
 import { addDays, londonTodayIso } from "@/lib/footballHub";
 import BaseLayout from "@/layouts/BaseLayout.astro";
 import HubHero from "@/components/HubHero.astro";
@@ -34,16 +35,16 @@ const { market, uri, eyebrow, crumb, unit, lede, count = 10 } = Astro.props;
 
 const snapshot = await loadSnapshot();
 const data = snapshot ? loadBestTipsPage(snapshot, uri) : null;
-// Correct scores come from our own model; WordPress still holds the older days.
-if (data && market === "cs") {
+// The tips come from our own model; WordPress still holds the older days.
+const own = market === "cs" ? { from: BATTERY_FROM, tips: scoreTips }
+  : isFeedMarket(market) ? { from: FEED_DAY, tips: (day: string) => feedTips(market, day) } : null;
+if (data && own) {
   const isoToday = londonTodayIso();
-  const label = (day: string) => new Intl.DateTimeFormat("en-GB", { weekday: "long", day: "numeric", month: "long", year: "numeric", timeZone: "UTC" })
-    .format(new Date(`${day}T12:00:00Z`)).replace(",", "");
-  const recent = [1, 2, 3, 4, 5, 6, 7].map(n => addDays(isoToday, -n)).filter(day => day >= BATTERY_FROM)
-    .map(day => ({ label: label(day), tips: scoreTips(day) })).filter(day => day.tips.length);
-  data.dateLine = `Tips for ${label(isoToday)}.`;
-  data.today = scoreTips(isoToday);
-  data.history = [...recent, ...data.history.filter(day => (dayFromLabel(day.label) ?? "") < BATTERY_FROM)].slice(0, 7);
+  const recent = [1, 2, 3, 4, 5, 6, 7].map(n => addDays(isoToday, -n)).filter(day => day >= own.from)
+    .map(day => ({ label: longDay(day), tips: own.tips(day) })).filter(day => day.tips.length);
+  data.dateLine = `Tips for ${longDay(isoToday)}.`;
+  data.today = own.tips(isoToday);
+  data.history = [...recent, ...data.history.filter(day => (dayFromLabel(day.label) ?? "") < own.from)].slice(0, 7);
 }
 const now = Date.now();
 const started = (t: BestTip) => Boolean(t.kickoff) && new Date(t.kickoff).getTime() <= now;
@@ -97,7 +98,7 @@ const bookie = featuredBookmaker;
 
     <section class="bt-today" aria-labelledby="bt-today-h">
       <header class="bt-head">
-        <h2 id="bt-today-h">{today.length === 1 ? `Our best ${unit.replace(/s$/, "")}` : `Our ${today.length || count} best ${unit}`} for {dayLabel}</h2>
+        <h2 id="bt-today-h">{today.length === 1 ? `Our best ${unit.replace(/s$/, "")}` : `Our ${today.length ? `${today.length} ` : ""}best ${unit}`} for {dayLabel}</h2>
         {updated && <p class="bt-updated">Updated {updated}</p>}
       </header>
 
@@ -130,14 +131,14 @@ const bookie = featuredBookmaker;
           ))}
         </ol>
       ) : (
-        <p class="bt-empty">Today's {unit} are not up yet. They go up each morning, so check back shortly.</p>
+        <p class="bt-empty">We have no {unit} strong enough to publish for today, so we have left the list empty rather than pad it with weaker picks. New tips go up every morning.</p>
       )}
 
       <p class="bt-legend">
         <strong>{BATTERY_LINE}</strong> Five bars means our chance is in the top 20% of all the games
         we have rated for this bet. {market === "cs"
           ? "Exact scores are hard to get right, so even a full battery loses more often than it wins."
-          : <><strong>Stats-backed</strong> tips have the strongest data. Odds were correct when we published and can move, so check the price before you bet.</>} 18+ BeGambleAware.org
+          : "Odds were correct when we published and can move, so check the price before you bet."} 18+ BeGambleAware.org
       </p>
     </section>
 
@@ -149,7 +150,7 @@ const bookie = featuredBookmaker;
             <summary>
               <span class="bt-day-label">{day.label}</span>
               <span class="bt-day-count">
-                {day.settled > 0 ? `${day.won} of ${day.settled} won` : `${day.tips.length} tips`}
+                {day.settled > 0 ? `${day.won} of ${day.settled} won` : `${day.tips.length} ${day.tips.length === 1 ? "tip" : "tips"}`}
               </span>
             </summary>
             <ol class="bt-past">

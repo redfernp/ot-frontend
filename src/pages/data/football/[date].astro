@@ -14,9 +14,9 @@ export function getStaticPaths() {
 }
 
 const { date } = Astro.params as { date: string };
-const posts = await getLeagueTipsForDate(date);
+const rows = await getLeagueTipsForDate(date);
 ---
 
 <div data-fragment data-date={date}>
-  {posts.map((post) => <CouponRow post={post} />)}
+  {rows.map((row) => <CouponRow post={row.post} football={row} />)}
 </div>

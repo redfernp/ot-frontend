@@ -1,9 +1,8 @@
 ---
 // /football-acca-tips/: today's accas as cards (Acca of the Day first, then the
 // UK acca, European competitions and the other countries), the accas we left
-// out today, and the last 7 days in expanders. The accas come from the
-// WordPress page the paul365 plugin writes; this route replaces the plain
-// WordPress render of that page.
+// out today, and the last 7 days in expanders. The accas come from our own
+// match prices (feedTips.ts); WordPress still holds the copy and the older days.
 import Battery from "@/components/Battery.astro";
 import { chanceText } from "@/lib/battery";
 import BaseLayout from "@/layouts/BaseLayout.astro";
@@ -17,15 +16,27 @@ import { breadcrumbNode } from "@/lib/schema";
 import { STRONG_TIP_PAGES } from "@/lib/strongTips";
 import { featuredBookmaker } from "@/lib/bookmakers";
 import { loadAccaPage, orderAccas, legKickoff, type Acca, type AccaLeg } from "@/lib/accaTips";
+import { dayLabel as longDay, feedAccas, FEED_DAY } from "@/lib/feedTips";
+import { addDays, londonTodayIso } from "@/lib/footballHub";
 import { tipResult, dayFromLabel, tipDay, type TipResult } from "@/lib/tipResults";
 
 const uri = "/football-acca-tips/";
 const crumb = "Acca Tips";
 const lede =
-  "Today's football accas, built from our strongest selections. Start with the Acca of the Day, then the UK acca and the European competitions. Every leg is backed by expected goals (xG) and form data, and we only publish an acca when there are enough strong legs.";
+  "Today's football accas, built from our strongest selections. Start with the Acca of the Day, then the UK and Ireland acca and the European acca. Every leg is backed by expected goals (xG) and form data, and we only publish an acca when there are enough strong legs.";
 
 const snapshot = await loadSnapshot();
 const data = snapshot ? loadAccaPage(snapshot, uri) : null;
+if (data) {
+  const isoToday = londonTodayIso();
+  const recent = [1, 2, 3, 4, 5, 6, 7].map(n => addDays(isoToday, -n)).filter(day => day >= FEED_DAY)
+    .map(day => ({ label: longDay(day), accas: feedAccas(day).accas })).filter(day => day.accas.length);
+  const { accas, missing } = feedAccas(isoToday);
+  data.dateLine = `Accas for ${longDay(isoToday)}.`;
+  data.today = accas;
+  data.missing = missing;
+  data.history = [...recent, ...data.history.filter(day => (dayFromLabel(day.label) ?? "") < FEED_DAY)].slice(0, 7);
+}
 // Every leg has to win: one lost leg loses the acca, and it is only won once all legs are won.
 const settle = (acca: Acca, day: string | null) => {
   const legs = acca.legs.map(leg => {

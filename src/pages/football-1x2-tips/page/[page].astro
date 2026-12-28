@@ -13,14 +13,14 @@ export const prerender = true;
 
 export async function getStaticPaths() {
   const today = londonTodayIso();
-  const posts = await getLeagueTipsForDate(today);
-  return Array.from({ length: Math.max(0, pageCount(posts.length) - 1) }, (_, i) => ({
+  const rows = await getLeagueTipsForDate(today);
+  return Array.from({ length: Math.max(0, pageCount(rows.length) - 1) }, (_, i) => ({
     params: { page: String(i + 2) },
-    props: { today, posts },
+    props: { today, rows },
   }));
 }
 
-const { today, posts } = Astro.props;
+const { today, rows } = Astro.props;
 const page = Number(Astro.params.page);
 const dayLabel = formatDayHeading(today);
 ---
@@ -43,7 +43,7 @@ const dayLabel = formatDayHeading(today);
   <h1 class="page-title">Today's Football Betting Tips: Page {page}</h1>
 
   <LeagueTipList
-    posts={posts}
+    rows={rows}
     date={today}
     page={page}
     heading={`Football Betting Predictions for ${dayLabel}`}

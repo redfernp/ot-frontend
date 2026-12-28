@@ -44,7 +44,7 @@ const bottomSeo = rewriteCmsHtml(copy.bottom || "");
 
 const today = londonTodayIso();
 const liveLeagueTips = await getLeagueTipsForDate(today).catch(() => []);
-const leagueTips = liveLeagueTips.length || hasWpGraphQL ? liveLeagueTips : placeholderRelatedTips;
+const leagueTips = liveLeagueTips.length || hasWpGraphQL ? liveLeagueTips : placeholderRelatedTips.map((post) => ({ post, day: today }));
 
 const liveInternational = await getUpcomingInternationals().catch(() => []);
 const internationalPosts = liveInternational.length || hasWpGraphQL
@@ -67,7 +67,7 @@ const schemaNodes = [
     name: heading,
     path: Astro.url.pathname,
     // Exactly the tips visible in the HTML, in page order.
-    posts: [...internationalPosts, ...leagueTips.slice(0, PAGE_SIZE)],
+    posts: [...internationalPosts, ...leagueTips.slice(0, PAGE_SIZE).map((row) => row.post)],
     upcomingOnly: false,
     limit: internationalPosts.length + PAGE_SIZE,
   }),
@@ -116,7 +116,7 @@ const schemaNodes = [
   )}
 
   <LeagueTipList
-    posts={leagueTips}
+    rows={leagueTips}
     date={today}
     heading="Today's Football Betting Predictions"
     headingId="latest-football-heading"

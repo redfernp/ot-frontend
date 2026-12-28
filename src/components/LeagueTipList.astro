@@ -8,12 +8,12 @@
 // and the date rail swaps the whole list via an "ot:datechange" event. Nothing
 // is shipped hidden.
 import CouponRow from "@/components/CouponRow.astro";
-import type { WpPost } from "@/lib/graphql";
+import type { FootballRow } from "@/lib/footballTree";
 import { FRAGMENT_BASE, PAGE_SIZE, formatDayHeading, pageCount, pagePath } from "@/lib/footballHub";
 
 type Props = {
   // Full ranked list for the day; this component slices out the page.
-  posts: WpPost[];
+  rows: FootballRow[];
   date: string;
   page?: number;
   eyebrow?: string;
@@ -21,12 +21,12 @@ type Props = {
   headingId: string;
 };
 
-const { posts, date, page = 1, eyebrow = "All predictions", heading, headingId } = Astro.props;
-const total = posts.length;
+const { rows, date, page = 1, eyebrow = "All predictions", heading, headingId } = Astro.props;
+const total = rows.length;
 const pages = pageCount(total);
 const start = (page - 1) * PAGE_SIZE;
-const pagePosts = posts.slice(start, start + PAGE_SIZE);
-const shownTo = start + pagePosts.length;
+const pageRows = rows.slice(start, start + PAGE_SIZE);
+const shownTo = start + pageRows.length;
 const hasMore = page < pages;
 const unit = (n: number) => `${n} ${n === 1 ? "tip" : "tips"}`;
 ---
@@ -54,11 +54,11 @@ const unit = (n: number) => `${n} ${n === 1 ? "tip" : "tips"}`;
   </div>
 
   <div class="rows" data-rows>
-    {pagePosts.map((post) => <CouponRow post={post} />)}
+    {pageRows.map((row) => <CouponRow post={row.post} football={row} />)}
   </div>
 
   <p class="empty-state" data-empty hidden={total > 0}>
-    No tips for this date yet. New tips go up through the day, so check back soon or pick another date.
+    No tips for this date yet. Tips go up one to two days before kick-off, so pick another date or check back soon.
   </p>
 
   {(hasMore || page > 1) && (

@@ -1,4 +1,6 @@
-import { leagueTier } from "./footballTiers";
+import { matchSlug, statPackFixtures } from "./engineTips";
+import { leagueTier, matchTier } from "./footballTiers";
+import type { FootballRow } from "./footballTree";
 import type { WpPost } from "@/lib/graphql";
 import { TRUE_INTERNATIONAL_SLUGS, getInternationalTips, postToWp } from "@/lib/graphql";
 import { loadSnapshot, postsForCategory } from "@/lib/snapshot";
@@ -85,14 +87,18 @@ function isInternational(post: WpPost): boolean {
 // finished hours ago shouldn't sit at the top at 8pm), then league tier, then
 // kickoff time.
 export function rankTips(posts: WpPost[], now = Date.now()): WpPost[] {
+  return rankRows(posts, (post) => post, leagueTier, now);
+}
+
+function rankRows<T>(rows: T[], getPost: (row: T) => WpPost, getTier: (row: T) => number, now = Date.now()): T[] {
   const finishedBefore = now - 2 * 60 * 60 * 1000;
-  return [...posts].sort((a, b) => {
-    const ta = kickoffMs(a) ?? Number.MAX_SAFE_INTEGER;
-    const tb = kickoffMs(b) ?? Number.MAX_SAFE_INTEGER;
+  return [...rows].sort((a, b) => {
+    const ta = kickoffMs(getPost(a)) ?? Number.MAX_SAFE_INTEGER;
+    const tb = kickoffMs(getPost(b)) ?? Number.MAX_SAFE_INTEGER;
     const doneA = ta < finishedBefore ? 1 : 0;
     const doneB = tb < finishedBefore ? 1 : 0;
     if (doneA !== doneB) return doneA - doneB;
-    const tierDiff = leagueTier(a) - leagueTier(b);
+    const tierDiff = getTier(a) - getTier(b);
     if (tierDiff !== 0) return tierDiff;
     return ta - tb;
   });
@@ -111,18 +117,25 @@ function footballPosts(): Promise<WpPost[]> {
   return allFootballPosts;
 }
 
-// League (non-international) tips for one London match day, ranked. The same
-// list feeds the hub, /football-1x2-tips/page/N/ and the date fragment, so all three
-// always agree on order.
-export async function getLeagueTipsForDate(isoDate: string): Promise<WpPost[]> {
-  const posts = await footballPosts();
+// Every match we priced for one London match day, ranked, plus any WordPress
+// tip for a match we did not price. The same list feeds /football-1x2-tips/,
+// its /page/N/ and the date fragment, so all three always agree on order.
+export async function getLeagueTipsForDate(isoDate: string): Promise<FootballRow[]> {
+  const priced: FootballRow[] = statPackFixtures()
+    .filter((fx) => londonDateKey(new Date(fx.kickoff)) === isoDate)
+    .map((fx) => {
+      const slug = matchSlug(fx);
+      return { fx, day: isoDate, post: { id: slug, slug, uri: `/${slug}/`, title: `${fx.home} v ${fx.away}`, eventStart: fx.kickoff } };
+    });
+  const paired = new Set(((await loadSnapshot())?.posts ?? []).flatMap((post) => (post.redirectTo ? [post.slug] : [])));
   const seen = new Set<string>();
-  const day = posts.filter((post) => {
-    if (seen.has(post.slug)) return false;
+  const written = (await footballPosts()).filter((post) => {
+    if (seen.has(post.slug) || paired.has(post.slug)) return false;
     seen.add(post.slug);
     return postDateKey(post) === isoDate && !isInternational(post);
   });
-  return rankTips(day);
+  const tier = (row: FootballRow) => (row.fx ? matchTier(row.fx) : leagueTier(row.post));
+  return rankRows([...priced, ...written.map((post) => ({ post, day: isoDate }))], (row) => row.post, tier);
 }
 
 // Every upcoming international fixture inside the rail window, soonest first.
