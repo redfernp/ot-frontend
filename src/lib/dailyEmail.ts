@@ -284,6 +284,8 @@ function racingBlock(pick: NonNullable<RacingPick>, late = false): string {
 const POPULAR: [label: string, door: string, page: string][] = [
   ["1X2 Tips", "football", "/football-1x2-tips/"],
   ["Football Tips", "football", "/football/"],
+  ["Banker Bet of the Day", "banker", "/banker-bet-of-the-day/"],
+  ["Bet Builder Tips", "builder", "/bet-builder-tips/"],
   ["Footy Acca Tips", "acca", "/football-acca-tips/"],
   ["Correct Score Tips", "football", "/football-correct-score-tips/"],
   ["BTTS Tips", "goals", "/football-btts-tips/"],
