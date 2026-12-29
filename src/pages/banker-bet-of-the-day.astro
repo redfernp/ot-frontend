@@ -25,6 +25,10 @@ const description =
   "Today's football bankers, the reasons behind each pick and the results of previous selections, including wins and losses.";
 
 const today = latestBankers();
+// Games still to kick off come first; started ones drop to the end.
+const now = Date.now();
+const started = (t: { kickoff: string }) => new Date(t.kickoff).getTime() <= now;
+const bankers = [...(today?.bankers ?? [])].sort((a, b) => Number(started(a)) - Number(started(b)));
 const strength = (t: { match_id: number; evidence: string }) => rateMatch(t.match_id, t.evidence)?.strength;
 const record = bankerRecord();
 const settled = settledBankers(20);
@@ -80,17 +84,17 @@ const faq = {
     </p>
   </section>
 
-  {today && today.bankers.length > 0 ? (
+  {bankers.length > 0 ? (
     <section class="ot-list" aria-labelledby="todays-bankers">
       <h2 id="todays-bankers">Today's bankers</h2>
-      <ol class="ot-bankers">
-        {today.bankers.map((t, i) => (
-          <li class="ot-banker">
+      <ol class="ot-bankers" data-bankers>
+        {bankers.map((t, i) => (
+          <li class:list={["ot-banker", started(t) && "is-started"]} data-ko={t.kickoff}>
             <span class="ot-rank">{i + 1}</span>
             <div class="ot-banker-body">
               <p class="ot-fixture">
                 {t.home} v {t.away}
-                <span class="ot-meta">{t.competition} &middot; {kickoffLabel(t.kickoff)}</span>
+                <span class="ot-meta">{t.competition} &middot; {kickoffLabel(t.kickoff)}<span class="ot-started"> &middot; Started</span></span>
               </p>
               <p class="ot-pick">{t.evidence}</p>
               <p class="ot-nums">
@@ -173,7 +177,27 @@ const faq = {
   </section>
 </BaseLayout>
 
+<script>
+  // Between builds, move games that have kicked off to the end and mark them.
+  function markStarted() {
+    const list = document.querySelector<HTMLOListElement>("[data-bankers]");
+    if (!list) return;
+    for (const li of [...list.querySelectorAll<HTMLLIElement>("li[data-ko]:not(.is-started)")]) {
+      if (Date.parse(li.dataset.ko || "") <= Date.now()) {
+        li.classList.add("is-started");
+        list.appendChild(li);
+      }
+    }
+    list.querySelectorAll(".ot-rank").forEach((rank, i) => { rank.textContent = String(i + 1); });
+  }
+  markStarted();
+  setInterval(markStarted, 60_000);
+</script>
+
 <style>
+  .ot-started { display: none; font-weight: 700; }
+  .is-started .ot-started { display: inline; }
+  .is-started { opacity: 0.65; }
   .ot-hero { background: var(--ot-ink); color: #fff; padding: 2rem 1.25rem; border-radius: 8px; }
   .ot-hero h1 { margin: .5rem 0 .5rem; font-size: clamp(1.9rem, 4vw, 2.6rem); }
   .ot-sub { margin: 0; max-width: 60ch; opacity: .92; }
