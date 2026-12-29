@@ -19,11 +19,11 @@
    "model_prob": 0.4013,
    "edge": -0.0471,
    "evidence": "Arnett Gardens to win",
-   "status": "pending",
-   "result": null,
-   "settled_at": null,
-   "profit": null,
-   "note": null,
+   "status": "settled",
+   "result": "lost",
+   "settled_at": "2026-12-29T11:03:29+00:00",
+   "profit": -1.0,
+   "note": "FT 1-1",
    "role": "main",
    "stat_line": "Arnett Gardens won in 5 of their 7 home games.",
    "line_history": {
@@ -34,7 +34,15 @@
      "books": 1,
      "fair_price": 2.49159756771697
     },
-    "model_before_anchor": 0.5424239957047164
+    "model_before_anchor": 0.5424239957047164,
+    "settlement": {
+     "observed_at": "2026-12-29T11:03:31+00:00",
+     "quote": 1.79,
+     "books": 15,
+     "fair_price": 2.0576085716946895
+    },
+    "quote_clv_pct": 24.581006,
+    "fair_price_clv_pct": 21.091912
    }
   },
   {
@@ -71,11 +79,11 @@
    "model_prob": 0.2615,
    "edge": -0.0003,
    "evidence": "Arnett Gardens to win + Over 1.5 goals + Cavalier under 1.5 goals",
-   "status": "pending",
-   "result": null,
-   "settled_at": null,
+   "status": "settled",
+   "result": "lost",
+   "settled_at": "2026-12-29T11:03:29+00:00",
    "profit": null,
-   "note": null,
+   "note": "FT 1-1",
    "price_source": "model_fair",
    "role": "builder",
    "naive_prob": 0.1928,
@@ -110,6 +118,26 @@
        0.4013489228584741,
        0.2671665964102678,
        0.33148448073125825
+      ]
+     }
+    },
+    "settlement": {
+     "observed_at": "2026-12-29T11:03:31+00:00",
+     "quote": null,
+     "books": 0,
+     "FT Result": {
+      "books": 15,
+      "probabilities": [
+       0.486001085802427,
+       0.2593002141432899,
+       0.254698700054283
+      ]
+     },
+     "Goals Over/Under": {
+      "books": 5,
+      "probabilities": [
+       0.43972384492830585,
+       0.5602761550716941
       ]
      }
     }
@@ -7294,11 +7322,11 @@
    "model_prob": 0.5395,
    "edge": -0.0319,
    "evidence": "Over 2.5 goals",
-   "status": "pending",
-   "result": null,
-   "settled_at": null,
-   "profit": null,
-   "note": null,
+   "status": "settled",
+   "result": "lost",
+   "settled_at": "2026-12-29T11:03:29+00:00",
+   "profit": -1.0,
+   "note": "FT 1-1",
    "role": "main",
    "stat_line": null,
    "line_history": {
@@ -7309,7 +7337,15 @@
      "books": 1,
      "fair_price": 1.8536585365853657
     },
-    "model_before_anchor": 0.47718669051985535
+    "model_before_anchor": 0.47718669051985535,
+    "settlement": {
+     "observed_at": "2026-12-29T11:03:31+00:00",
+     "quote": 1.66,
+     "books": 5,
+     "fair_price": 1.7848341232227487
+    },
+    "quote_clv_pct": 5.421687,
+    "fair_price_clv_pct": 3.856068
    }
   },
   {
@@ -7810,11 +7846,11 @@
    "model_prob": 0.5706,
    "edge": -0.0467,
    "evidence": "Both teams to score",
-   "status": "pending",
-   "result": null,
-   "settled_at": null,
-   "profit": null,
-   "note": null,
+   "status": "settled",
+   "result": "won",
+   "settled_at": "2026-12-29T11:03:29+00:00",
+   "profit": 0.62,
+   "note": "FT 1-1",
    "role": "main",
    "stat_line": null,
    "line_history": {
@@ -7825,7 +7861,15 @@
      "books": 4,
      "fair_price": 1.7261363636363638
     },
-    "model_before_anchor": 0.49583154351354464
+    "model_before_anchor": 0.49583154351354464,
+    "settlement": {
+     "observed_at": "2026-12-29T11:03:31+00:00",
+     "quote": 1.53,
+     "books": 4,
+     "fair_price": 1.6717226435536297
+    },
+    "quote_clv_pct": 5.882353,
+    "fair_price_clv_pct": 3.254949
    }
   },
   {
@@ -8232,11 +8276,11 @@
    "model_prob": 0.7453,
    "edge": -0.0299,
    "evidence": "Arnett Gardens or draw",
-   "status": "pending",
-   "result": null,
-   "settled_at": null,
-   "profit": null,
-   "note": null,
+   "status": "settled",
+   "result": "won",
+   "settled_at": "2026-12-29T11:03:29+00:00",
+   "profit": 0.29,
+   "note": "FT 1-1",
    "role": "banker",
    "stat_line": null,
    "line_history": {
@@ -8246,7 +8290,13 @@
      "quote": 1.29,
      "books": 0
     },
-    "model_before_anchor": 0.827951481908177
+    "model_before_anchor": 0.827951481908177,
+    "settlement": {
+     "observed_at": "2026-12-29T11:03:31+00:00",
+     "quote": 1.29,
+     "books": 0
+    },
+    "quote_clv_pct": 0.0
    }
   },
   {
