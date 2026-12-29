@@ -18,6 +18,7 @@ import { makeRef } from "../../newsletter/ref.js";
 import LISTS from "../../newsletter/sendfox-lists.js";
 import TAG_IDS from "../../newsletter/sendfox-tags.js";
 import { countryCode, isHome } from "../../newsletter/region.js";
+import { keepOneList } from "../../newsletter/one-list.js";
 
 const THANKS = "/thanks-signing-football-tips-newsletter/";
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
@@ -54,7 +55,7 @@ async function readFields(request) {
   return Object.fromEntries(form);
 }
 
-export async function onRequestPost({ request, env }) {
+export async function onRequestPost({ request, env, waitUntil }) {
   let fields;
   try {
     fields = await readFields(request);
@@ -123,6 +124,7 @@ export async function onRequestPost({ request, env }) {
   }
 
   const contact = await response.json().catch(() => ({}));
+  waitUntil(keepOneList(contact.id, uk || !intlList, env));
   const ref = await saveRef(contact.id, env);
   const query = new URLSearchParams();
   if (ref) query.set("r", ref);

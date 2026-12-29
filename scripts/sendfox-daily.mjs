@@ -66,6 +66,24 @@ async function api(method, path, body) {
   return j;
 }
 
+/** Contact ids on both a UK and an international list: they would get two copies. */
+async function onBothLists() {
+  const members = async (lists) => {
+    const ids = new Set();
+    for (const list of lists) {
+      for (let page = 1, last = 1; page <= last; page++) {
+        const d = await api("GET", `/lists/${list}/contacts?page=${page}`);
+        if (!Array.isArray(d.data)) throw new Error(`Could not read the people on list ${list}`);
+        for (const c of d.data) if (!c.unsubscribed_at && !c.list_unsubscribed_at) ids.add(c.id);
+        last = d.last_page ?? 1;
+      }
+    }
+    return ids;
+  };
+  const [uk, intl] = [await members(EDITIONS[0].lists), await members(EDITIONS[1].lists)];
+  return [...uk].filter((id) => intl.has(id));
+}
+
 const titleFor = (d, edition) => `Daily Shortlist ${d} (${edition.toUpperCase()})`;
 const gone = (c) => Boolean(c.sent_at || c.scheduled_at);
 
@@ -113,6 +131,8 @@ if (CHECK) {
     if (e.small) console.log("  SMALLER LEAGUES: confirm every fixture and kick-off before drafting");
     console.log(`  subject: ${e.subject}\n  preview: ${e.preview}\n  ${e.url}`);
   }
+  const both = await onBothLists();
+  console.log(both.length ? `ON BOTH LISTS, would get two copies: contacts ${both.join(", ")}` : "nobody is on both lists");
   for (const c of dayCampaigns) console.log(`${day}: campaign ${c.id} ${c.sent_at ? `sent ${c.sent_at}` : c.scheduled_at ? `scheduled ${c.scheduled_at} UTC` : "draft"}`);
   const last = campaigns.find((c) => c.title?.startsWith("Daily Shortlist ") && c.sent_at && !dayCampaigns.includes(c));
   if (last) {
@@ -129,6 +149,8 @@ if (CHECK) {
   if (day !== today) throw new Error(`Only today's email (${today}) can be sent`);
   const when = at && ukToIso(day, at);
   if (when && new Date(when) <= new Date()) throw new Error(`${at} UK has already passed`);
+  const both = await onBothLists();
+  if (both.length) throw new Error(`On both the UK and international lists, so they would get two copies: contacts ${both.join(", ")}. Take them off one list first`);
   // Check every draft before sending any of them.
   const ready = [];
   for (const id of ids) {
