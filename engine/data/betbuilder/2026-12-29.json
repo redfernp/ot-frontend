@@ -2,16 +2,16 @@
  "date": "2026-12-29",
  "builders": [
   {
-   "id": "t_8565689_bet_builder_builder",
-   "published_at": "2026-12-29T00:49:24+00:00",
-   "match_id": 8565689,
-   "season_id": 17180,
-   "competition": "England EFL League One",
-   "tier": 1,
-   "home": "Barnsley",
-   "away": "Burton Albion",
-   "kickoff": "2026-12-29T19:45:00+00:00",
-   "kickoff_unix": 1798573500,
+   "id": "t_8634800_bet_builder_builder",
+   "published_at": "2026-12-29T13:11:28+00:00",
+   "match_id": 8634800,
+   "season_id": 17519,
+   "competition": "Algeria Ligue 1",
+   "tier": 3,
+   "home": "MC Alger",
+   "away": "JS Saoura",
+   "kickoff": "2026-12-29T19:00:00+00:00",
+   "kickoff_unix": 1798570800,
    "market": "bet_builder",
    "selection": [
     {
@@ -20,81 +20,20 @@
      "line": null
     },
     {
-     "market": "goals",
-     "selection": "over",
-     "line": 1.5
-    },
-    {
-     "market": "team_total",
-     "selection": "away_under",
-     "line": 1.5
-    }
-   ],
-   "line": null,
-   "price": 2.57,
-   "model_prob": 0.3898,
-   "evidence": "Barnsley to win + Over 1.5 goals + Burton Albion under 1.5 goals",
-   "status": "pending",
-   "result": null,
-   "settled_at": null,
-   "profit": null,
-   "note": null,
-   "price_source": "model_fair",
-   "role": "builder",
-   "naive_prob": 0.3024,
-   "leg_detail": [
-    {
-     "label": "Barnsley to win",
-     "prob": 0.5482,
-     "adds": 0.55
-    },
-    {
-     "label": "Over 1.5 goals",
-     "prob": 0.8325,
-     "adds": 0.42
-    },
-    {
-     "label": "Burton Albion under 1.5 goals",
-     "prob": 0.6627,
-     "adds": 0.45
-    }
-   ],
-   "correlation_effect": 28.9,
-   "stat_line": "There were over 1.5 goals in 9 of Barnsley's 10 home games. There were over 1.5 goals in 7 of Burton Albion's 10 away games."
-  },
-  {
-   "id": "t_8566841_bet_builder_builder",
-   "published_at": "2026-12-29T00:49:27+00:00",
-   "match_id": 8566841,
-   "season_id": 17185,
-   "competition": "England EFL League Two",
-   "tier": 1,
-   "home": "Grimsby Town",
-   "away": "Oldham Athletic",
-   "kickoff": "2026-12-29T19:45:00+00:00",
-   "kickoff_unix": 1798573500,
-   "market": "bet_builder",
-   "selection": [
-    {
-     "market": "1x2",
-     "selection": "home",
+     "market": "btts",
+     "selection": "no",
      "line": null
     },
     {
      "market": "goals",
-     "selection": "over",
-     "line": 1.5
-    },
-    {
-     "market": "team_total",
-     "selection": "away_under",
-     "line": 1.5
+     "selection": "under",
+     "line": 3.5
     }
    ],
    "line": null,
-   "price": 2.58,
-   "model_prob": 0.3882,
-   "evidence": "Grimsby Town to win + Over 1.5 goals + Oldham Athletic under 1.5 goals",
+   "price": 2.56,
+   "model_prob": 0.3908,
+   "evidence": "MC Alger to win + Both teams to score: no + Under 3.5 goals",
    "status": "pending",
    "result": null,
    "settled_at": null,
@@ -102,30 +41,30 @@
    "note": null,
    "price_source": "model_fair",
    "role": "builder",
-   "naive_prob": 0.3081,
+   "naive_prob": 0.319,
    "leg_detail": [
     {
-     "label": "Grimsby Town to win",
-     "prob": 0.547,
-     "adds": 0.59
+     "label": "MC Alger to win",
+     "prob": 0.6188,
+     "adds": 0.85
     },
     {
-     "label": "Over 1.5 goals",
-     "prob": 0.7849,
-     "adds": 0.52
+     "label": "Both teams to score: no",
+     "prob": 0.6327,
+     "adds": 0.46
     },
     {
-     "label": "Oldham Athletic under 1.5 goals",
-     "prob": 0.7177,
-     "adds": 0.35
+     "label": "Under 3.5 goals",
+     "prob": 0.8147,
+     "adds": 0.27
     }
    ],
-   "correlation_effect": 26.0,
-   "stat_line": "There were over 1.5 goals in 8 of Grimsby Town's 10 home games. There were over 1.5 goals in 8 of Oldham Athletic's 10 away games."
+   "correlation_effect": 22.5,
+   "stat_line": "At least one side failed to score in 5 of MC Alger's 6 home games. At least one side failed to score in 5 of JS Saoura's 6 away games."
   },
   {
    "id": "t_8586086_bet_builder_builder",
-   "published_at": "2026-12-29T00:49:31+00:00",
+   "published_at": "2026-12-29T13:11:16+00:00",
    "match_id": 8586086,
    "season_id": 17279,
    "competition": "England National League",
@@ -154,7 +93,7 @@
    ],
    "line": null,
    "price": 2.58,
-   "model_prob": 0.3877,
+   "model_prob": 0.3881,
    "evidence": "Forest Green Rovers to win + Over 1.5 goals + Solihull Moors under 1.5 goals",
    "status": "pending",
    "result": null,
@@ -163,97 +102,36 @@
    "note": null,
    "price_source": "model_fair",
    "role": "builder",
-   "naive_prob": 0.2968,
+   "naive_prob": 0.2974,
    "leg_detail": [
     {
      "label": "Forest Green Rovers to win",
-     "prob": 0.5476,
+     "prob": 0.5479,
      "adds": 0.53
     },
     {
      "label": "Over 1.5 goals",
-     "prob": 0.854,
-     "adds": 0.37
+     "prob": 0.8522,
+     "adds": 0.38
     },
     {
      "label": "Solihull Moors under 1.5 goals",
-     "prob": 0.6345,
-     "adds": 0.51
+     "prob": 0.6369,
+     "adds": 0.5
     }
    ],
-   "correlation_effect": 30.7,
+   "correlation_effect": 30.5,
    "stat_line": "There were over 1.5 goals in 12 of Forest Green Rovers's 12 home games. There were over 1.5 goals in 10 of Solihull Moors's 11 away games."
   },
   {
-   "id": "t_8565244_bet_builder_builder",
-   "published_at": "2026-12-29T00:49:23+00:00",
-   "match_id": 8565244,
-   "season_id": 17180,
-   "competition": "England EFL League One",
+   "id": "t_8566841_bet_builder_builder",
+   "published_at": "2026-12-29T13:11:13+00:00",
+   "match_id": 8566841,
+   "season_id": 17185,
+   "competition": "England EFL League Two",
    "tier": 1,
-   "home": "Bromley",
-   "away": "Oxford United",
-   "kickoff": "2026-12-29T19:45:00+00:00",
-   "kickoff_unix": 1798573500,
-   "market": "bet_builder",
-   "selection": [
-    {
-     "market": "1x2",
-     "selection": "away",
-     "line": null
-    },
-    {
-     "market": "goals",
-     "selection": "over",
-     "line": 1.5
-    },
-    {
-     "market": "team_total",
-     "selection": "home_under",
-     "line": 1.5
-    }
-   ],
-   "line": null,
-   "price": 2.59,
-   "model_prob": 0.3864,
-   "evidence": "Oxford United to win + Over 1.5 goals + Bromley under 1.5 goals",
-   "status": "pending",
-   "result": null,
-   "settled_at": null,
-   "profit": null,
-   "note": null,
-   "price_source": "model_fair",
-   "role": "builder",
-   "naive_prob": 0.3052,
-   "leg_detail": [
-    {
-     "label": "Oxford United to win",
-     "prob": 0.542,
-     "adds": 0.6
-    },
-    {
-     "label": "Over 1.5 goals",
-     "prob": 0.7915,
-     "adds": 0.5
-    },
-    {
-     "label": "Bromley under 1.5 goals",
-     "prob": 0.7115,
-     "adds": 0.36
-    }
-   ],
-   "correlation_effect": 26.6,
-   "stat_line": "There were over 1.5 goals in 8 of Bromley's 9 home games. There were over 1.5 goals in 8 of Oxford United's 10 away games."
-  },
-  {
-   "id": "t_8563180_bet_builder_builder",
-   "published_at": "2026-12-29T00:49:38+00:00",
-   "match_id": 8563180,
-   "season_id": 17177,
-   "competition": "Northern Ireland NIFL Premiership",
-   "tier": 1,
-   "home": "Ballymena United",
-   "away": "Bangor",
+   "home": "Grimsby Town",
+   "away": "Oldham Athletic",
    "kickoff": "2026-12-29T19:45:00+00:00",
    "kickoff_unix": 1798573500,
    "market": "bet_builder",
@@ -275,9 +153,9 @@
     }
    ],
    "line": null,
-   "price": 2.66,
-   "model_prob": 0.3752,
-   "evidence": "Ballymena United to win + Over 1.5 goals + Bangor under 1.5 goals",
+   "price": 2.6,
+   "model_prob": 0.3848,
+   "evidence": "Grimsby Town to win + Over 1.5 goals + Oldham Athletic under 1.5 goals",
    "status": "pending",
    "result": null,
    "settled_at": null,
@@ -285,30 +163,91 @@
    "note": null,
    "price_source": "model_fair",
    "role": "builder",
-   "naive_prob": 0.2975,
+   "naive_prob": 0.2988,
    "leg_detail": [
     {
-     "label": "Ballymena United to win",
-     "prob": 0.5335,
-     "adds": 0.64
-    },
-    {
-     "label": "Over 1.5 goals",
-     "prob": 0.767,
+     "label": "Grimsby Town to win",
+     "prob": 0.5402,
      "adds": 0.58
     },
     {
-     "label": "Bangor under 1.5 goals",
-     "prob": 0.7269,
-     "adds": 0.34
+     "label": "Over 1.5 goals",
+     "prob": 0.8215,
+     "adds": 0.45
+    },
+    {
+     "label": "Oldham Athletic under 1.5 goals",
+     "prob": 0.6733,
+     "adds": 0.43
     }
    ],
-   "correlation_effect": 26.1,
-   "stat_line": "There were over 1.5 goals in 7 of Ballymena United's 8 home games. There were over 1.5 goals in 8 of Bangor's 11 away games."
+   "correlation_effect": 28.8,
+   "stat_line": "There were over 1.5 goals in 8 of Grimsby Town's 10 home games. There were over 1.5 goals in 8 of Oldham Athletic's 10 away games."
+  },
+  {
+   "id": "t_8565247_bet_builder_builder",
+   "published_at": "2026-12-29T13:11:11+00:00",
+   "match_id": 8565247,
+   "season_id": 17180,
+   "competition": "England EFL League One",
+   "tier": 1,
+   "home": "Leyton Orient",
+   "away": "Leicester City",
+   "kickoff": "2026-12-29T19:45:00+00:00",
+   "kickoff_unix": 1798573500,
+   "market": "bet_builder",
+   "selection": [
+    {
+     "market": "1x2",
+     "selection": "away",
+     "line": null
+    },
+    {
+     "market": "goals",
+     "selection": "over",
+     "line": 1.5
+    },
+    {
+     "market": "team_total",
+     "selection": "home_under",
+     "line": 1.5
+    }
+   ],
+   "line": null,
+   "price": 2.7,
+   "model_prob": 0.3707,
+   "evidence": "Leicester City to win + Over 1.5 goals + Leyton Orient under 1.5 goals",
+   "status": "pending",
+   "result": null,
+   "settled_at": null,
+   "profit": null,
+   "note": null,
+   "price_source": "model_fair",
+   "role": "builder",
+   "naive_prob": 0.2798,
+   "leg_detail": [
+    {
+     "label": "Leicester City to win",
+     "prob": 0.5241,
+     "adds": 0.6
+    },
+    {
+     "label": "Over 1.5 goals",
+     "prob": 0.8493,
+     "adds": 0.4
+    },
+    {
+     "label": "Leyton Orient under 1.5 goals",
+     "prob": 0.6285,
+     "adds": 0.52
+    }
+   ],
+   "correlation_effect": 32.5,
+   "stat_line": "There were over 1.5 goals in 8 of Leyton Orient's 10 home games. There were over 1.5 goals in 8 of Leicester City's 10 away games."
   },
   {
    "id": "t_8586278_bet_builder_builder",
-   "published_at": "2026-12-29T00:49:31+00:00",
+   "published_at": "2026-12-29T13:11:16+00:00",
    "match_id": 8586278,
    "season_id": 17279,
    "competition": "England National League",
@@ -336,8 +275,8 @@
     }
    ],
    "line": null,
-   "price": 2.67,
-   "model_prob": 0.3744,
+   "price": 2.7,
+   "model_prob": 0.3705,
    "evidence": "Wealdstone to win + Over 1.5 goals + Eastleigh under 1.5 goals",
    "status": "pending",
    "result": null,
@@ -346,21 +285,21 @@
    "note": null,
    "price_source": "model_fair",
    "role": "builder",
-   "naive_prob": 0.2896,
+   "naive_prob": 0.2865,
    "leg_detail": [
     {
      "label": "Wealdstone to win",
-     "prob": 0.5284,
-     "adds": 0.62
+     "prob": 0.5248,
+     "adds": 0.63
     },
     {
      "label": "Over 1.5 goals",
-     "prob": 0.8122,
-     "adds": 0.48
+     "prob": 0.8075,
+     "adds": 0.5
     },
     {
      "label": "Eastleigh under 1.5 goals",
-     "prob": 0.6748,
+     "prob": 0.676,
      "adds": 0.43
     }
    ],
@@ -368,69 +307,8 @@
    "stat_line": "There were over 1.5 goals in 10 of Wealdstone's 11 home games. There were over 1.5 goals in 9 of Eastleigh's 11 away games."
   },
   {
-   "id": "t_8566236_bet_builder_builder",
-   "published_at": "2026-12-29T00:49:19+00:00",
-   "match_id": 8566236,
-   "season_id": 17184,
-   "competition": "England Championship",
-   "tier": 1,
-   "home": "Wrexham",
-   "away": "Blackburn Rovers",
-   "kickoff": "2026-12-29T18:00:00+00:00",
-   "kickoff_unix": 1798567200,
-   "market": "bet_builder",
-   "selection": [
-    {
-     "market": "1x2",
-     "selection": "home",
-     "line": null
-    },
-    {
-     "market": "goals",
-     "selection": "over",
-     "line": 1.5
-    },
-    {
-     "market": "team_total",
-     "selection": "away_under",
-     "line": 1.5
-    }
-   ],
-   "line": null,
-   "price": 2.73,
-   "model_prob": 0.3662,
-   "evidence": "Wrexham to win + Over 1.5 goals + Blackburn Rovers under 1.5 goals",
-   "status": "pending",
-   "result": null,
-   "settled_at": null,
-   "profit": null,
-   "note": null,
-   "price_source": "model_fair",
-   "role": "builder",
-   "naive_prob": 0.2931,
-   "leg_detail": [
-    {
-     "label": "Wrexham to win",
-     "prob": 0.5263,
-     "adds": 0.7
-    },
-    {
-     "label": "Over 1.5 goals",
-     "prob": 0.7312,
-     "adds": 0.66
-    },
-    {
-     "label": "Blackburn Rovers under 1.5 goals",
-     "prob": 0.7616,
-     "adds": 0.28
-    }
-   ],
-   "correlation_effect": 24.9,
-   "stat_line": "There were over 1.5 goals in 10 of Wrexham's 11 home games. There were over 1.5 goals in 8 of Blackburn Rovers's 11 away games."
-  },
-  {
    "id": "t_8567120_bet_builder_builder",
-   "published_at": "2026-12-29T00:49:28+00:00",
+   "published_at": "2026-12-29T13:11:14+00:00",
    "match_id": 8567120,
    "season_id": 17185,
    "competition": "England EFL League Two",
@@ -459,7 +337,7 @@
    ],
    "line": null,
    "price": 2.78,
-   "model_prob": 0.3596,
+   "model_prob": 0.3598,
    "evidence": "Port Vale to win + Over 1.5 goals + Bristol Rovers under 1.5 goals",
    "status": "pending",
    "result": null,
@@ -468,152 +346,30 @@
    "note": null,
    "price_source": "model_fair",
    "role": "builder",
-   "naive_prob": 0.2867,
+   "naive_prob": 0.2874,
    "leg_detail": [
     {
      "label": "Port Vale to win",
-     "prob": 0.5196,
+     "prob": 0.5209,
      "adds": 0.72
     },
     {
      "label": "Over 1.5 goals",
-     "prob": 0.7302,
+     "prob": 0.7266,
      "adds": 0.69
     },
     {
      "label": "Bristol Rovers under 1.5 goals",
-     "prob": 0.7557,
+     "prob": 0.7592,
      "adds": 0.29
     }
    ],
-   "correlation_effect": 25.4,
+   "correlation_effect": 25.2,
    "stat_line": "Port Vale won in 7 of their 10 home games. Bristol Rovers lost in 7 of their 10 away games."
   },
   {
-   "id": "t_8585926_bet_builder_builder",
-   "published_at": "2026-12-29T00:49:31+00:00",
-   "match_id": 8585926,
-   "season_id": 17279,
-   "competition": "England National League",
-   "tier": 1,
-   "home": "Boston United",
-   "away": "Harrogate Town",
-   "kickoff": "2026-12-29T19:45:00+00:00",
-   "kickoff_unix": 1798573500,
-   "market": "bet_builder",
-   "selection": [
-    {
-     "market": "1x2",
-     "selection": "away",
-     "line": null
-    },
-    {
-     "market": "goals",
-     "selection": "over",
-     "line": 1.5
-    },
-    {
-     "market": "team_total",
-     "selection": "home_under",
-     "line": 1.5
-    }
-   ],
-   "line": null,
-   "price": 2.81,
-   "model_prob": 0.3555,
-   "evidence": "Harrogate Town to win + Over 1.5 goals + Boston United under 1.5 goals",
-   "status": "pending",
-   "result": null,
-   "settled_at": null,
-   "profit": null,
-   "note": null,
-   "price_source": "model_fair",
-   "role": "builder",
-   "naive_prob": 0.274,
-   "leg_detail": [
-    {
-     "label": "Harrogate Town to win",
-     "prob": 0.5049,
-     "adds": 0.72
-    },
-    {
-     "label": "Over 1.5 goals",
-     "prob": 0.7901,
-     "adds": 0.56
-    },
-    {
-     "label": "Boston United under 1.5 goals",
-     "prob": 0.6868,
-     "adds": 0.41
-    }
-   ],
-   "correlation_effect": 29.8,
-   "stat_line": "There were over 1.5 goals in 8 of Boston United's 12 home games. There were over 1.5 goals in 9 of Harrogate Town's 11 away games."
-  },
-  {
-   "id": "t_8566520_bet_builder_builder",
-   "published_at": "2026-12-29T00:49:20+00:00",
-   "match_id": 8566520,
-   "season_id": 17184,
-   "competition": "England Championship",
-   "tier": 1,
-   "home": "Birmingham City",
-   "away": "Cardiff City",
-   "kickoff": "2026-12-29T20:00:00+00:00",
-   "kickoff_unix": 1798574400,
-   "market": "bet_builder",
-   "selection": [
-    {
-     "market": "1x2",
-     "selection": "home",
-     "line": null
-    },
-    {
-     "market": "goals",
-     "selection": "over",
-     "line": 1.5
-    },
-    {
-     "market": "team_total",
-     "selection": "away_under",
-     "line": 1.5
-    }
-   ],
-   "line": null,
-   "price": 2.84,
-   "model_prob": 0.3517,
-   "evidence": "Birmingham City to win + Over 1.5 goals + Cardiff City under 1.5 goals",
-   "status": "pending",
-   "result": null,
-   "settled_at": null,
-   "profit": null,
-   "note": null,
-   "price_source": "model_fair",
-   "role": "builder",
-   "naive_prob": 0.2558,
-   "leg_detail": [
-    {
-     "label": "Birmingham City to win",
-     "prob": 0.5098,
-     "adds": 0.62
-    },
-    {
-     "label": "Over 1.5 goals",
-     "prob": 0.8776,
-     "adds": 0.36
-    },
-    {
-     "label": "Cardiff City under 1.5 goals",
-     "prob": 0.5717,
-     "adds": 0.66
-    }
-   ],
-   "correlation_effect": 37.5,
-   "stat_line": "There were over 1.5 goals in 11 of Birmingham City's 11 home games. There were over 1.5 goals in 10 of Cardiff City's 11 away games."
-  },
-  {
    "id": "t_8557971_bet_builder_builder",
-   "published_at": "2026-12-29T00:49:34+00:00",
+   "published_at": "2026-12-29T13:11:18+00:00",
    "match_id": 8557971,
    "season_id": 17146,
    "competition": "England Premier League",
@@ -641,8 +397,8 @@
     }
    ],
    "line": null,
-   "price": 2.86,
-   "model_prob": 0.3502,
+   "price": 2.79,
+   "model_prob": 0.3584,
    "evidence": "Leeds United to win + Over 1.5 goals + Hull City under 1.5 goals",
    "status": "pending",
    "result": null,
@@ -651,36 +407,97 @@
    "note": null,
    "price_source": "model_fair",
    "role": "builder",
-   "naive_prob": 0.2786,
+   "naive_prob": 0.2864,
    "leg_detail": [
     {
      "label": "Leeds United to win",
-     "prob": 0.5101,
-     "adds": 0.77
-    },
-    {
-     "label": "Over 1.5 goals",
-     "prob": 0.7208,
+     "prob": 0.5194,
      "adds": 0.73
     },
     {
+     "label": "Over 1.5 goals",
+     "prob": 0.7236,
+     "adds": 0.7
+    },
+    {
      "label": "Hull City under 1.5 goals",
-     "prob": 0.7579,
-     "adds": 0.29
+     "prob": 0.762,
+     "adds": 0.28
     }
    ],
-   "correlation_effect": 25.7,
+   "correlation_effect": 25.2,
    "stat_line": "There were over 1.5 goals in 8 of Hull City's 9 home games. There were over 1.5 goals in 6 of Leeds United's 9 away games."
   },
   {
-   "id": "t_8567140_bet_builder_builder",
-   "published_at": "2026-12-29T00:49:29+00:00",
-   "match_id": 8567140,
-   "season_id": 17185,
-   "competition": "England EFL League Two",
+   "id": "t_8566236_bet_builder_builder",
+   "published_at": "2026-12-29T13:11:09+00:00",
+   "match_id": 8566236,
+   "season_id": 17184,
+   "competition": "England Championship",
    "tier": 1,
-   "home": "Colchester United",
-   "away": "Crawley Town",
+   "home": "Wrexham",
+   "away": "Blackburn Rovers",
+   "kickoff": "2026-12-29T18:00:00+00:00",
+   "kickoff_unix": 1798567200,
+   "market": "bet_builder",
+   "selection": [
+    {
+     "market": "1x2",
+     "selection": "home",
+     "line": null
+    },
+    {
+     "market": "goals",
+     "selection": "over",
+     "line": 1.5
+    },
+    {
+     "market": "team_total",
+     "selection": "away_under",
+     "line": 1.5
+    }
+   ],
+   "line": null,
+   "price": 2.8,
+   "model_prob": 0.3575,
+   "evidence": "Wrexham to win + Over 1.5 goals + Blackburn Rovers under 1.5 goals",
+   "status": "pending",
+   "result": null,
+   "settled_at": null,
+   "profit": null,
+   "note": null,
+   "price_source": "model_fair",
+   "role": "builder",
+   "naive_prob": 0.2855,
+   "leg_detail": [
+    {
+     "label": "Wrexham to win",
+     "prob": 0.5183,
+     "adds": 0.74
+    },
+    {
+     "label": "Over 1.5 goals",
+     "prob": 0.7229,
+     "adds": 0.7
+    },
+    {
+     "label": "Blackburn Rovers under 1.5 goals",
+     "prob": 0.762,
+     "adds": 0.28
+    }
+   ],
+   "correlation_effect": 25.2,
+   "stat_line": "There were over 1.5 goals in 10 of Wrexham's 11 home games. There were over 1.5 goals in 8 of Blackburn Rovers's 11 away games."
+  },
+  {
+   "id": "t_8563180_bet_builder_builder",
+   "published_at": "2026-12-29T13:11:20+00:00",
+   "match_id": 8563180,
+   "season_id": 17177,
+   "competition": "Northern Ireland NIFL Premiership",
+   "tier": 1,
+   "home": "Ballymena United",
+   "away": "Bangor",
    "kickoff": "2026-12-29T19:45:00+00:00",
    "kickoff_unix": 1798573500,
    "market": "bet_builder",
@@ -702,9 +519,9 @@
     }
    ],
    "line": null,
-   "price": 2.91,
-   "model_prob": 0.344,
-   "evidence": "Colchester United to win + Over 1.5 goals + Crawley Town under 1.5 goals",
+   "price": 2.81,
+   "model_prob": 0.3559,
+   "evidence": "Ballymena United to win + Over 1.5 goals + Bangor under 1.5 goals",
    "status": "pending",
    "result": null,
    "settled_at": null,
@@ -712,36 +529,36 @@
    "note": null,
    "price_source": "model_fair",
    "role": "builder",
-   "naive_prob": 0.2666,
+   "naive_prob": 0.2789,
    "leg_detail": [
     {
-     "label": "Colchester United to win",
-     "prob": 0.4955,
-     "adds": 0.77
+     "label": "Ballymena United to win",
+     "prob": 0.5105,
+     "adds": 0.72
     },
     {
      "label": "Over 1.5 goals",
-     "prob": 0.7641,
-     "adds": 0.65
+     "prob": 0.7611,
+     "adds": 0.63
     },
     {
-     "label": "Crawley Town under 1.5 goals",
-     "prob": 0.7043,
-     "adds": 0.38
+     "label": "Bangor under 1.5 goals",
+     "prob": 0.7178,
+     "adds": 0.35
     }
    ],
-   "correlation_effect": 29.0,
-   "stat_line": "There were over 1.5 goals in 7 of Colchester United's 10 home games. There were over 1.5 goals in 7 of Crawley Town's 9 away games."
+   "correlation_effect": 27.6,
+   "stat_line": "There were over 1.5 goals in 7 of Ballymena United's 8 home games. There were over 1.5 goals in 8 of Bangor's 11 away games."
   },
   {
-   "id": "t_8565247_bet_builder_builder",
-   "published_at": "2026-12-29T00:49:23+00:00",
-   "match_id": 8565247,
-   "season_id": 17180,
-   "competition": "England EFL League One",
+   "id": "t_8585926_bet_builder_builder",
+   "published_at": "2026-12-29T13:11:16+00:00",
+   "match_id": 8585926,
+   "season_id": 17279,
+   "competition": "England National League",
    "tier": 1,
-   "home": "Leyton Orient",
-   "away": "Leicester City",
+   "home": "Boston United",
+   "away": "Harrogate Town",
    "kickoff": "2026-12-29T19:45:00+00:00",
    "kickoff_unix": 1798573500,
    "market": "bet_builder",
@@ -763,9 +580,9 @@
     }
    ],
    "line": null,
-   "price": 2.92,
-   "model_prob": 0.343,
-   "evidence": "Leicester City to win + Over 1.5 goals + Leyton Orient under 1.5 goals",
+   "price": 2.82,
+   "model_prob": 0.3542,
+   "evidence": "Harrogate Town to win + Over 1.5 goals + Boston United under 1.5 goals",
    "status": "pending",
    "result": null,
    "settled_at": null,
@@ -773,91 +590,30 @@
    "note": null,
    "price_source": "model_fair",
    "role": "builder",
-   "naive_prob": 0.2553,
+   "naive_prob": 0.2724,
    "leg_detail": [
     {
-     "label": "Leicester City to win",
-     "prob": 0.4887,
-     "adds": 0.74
+     "label": "Harrogate Town to win",
+     "prob": 0.5032,
+     "adds": 0.72
     },
     {
      "label": "Over 1.5 goals",
-     "prob": 0.8272,
-     "adds": 0.5
-    },
-    {
-     "label": "Leyton Orient under 1.5 goals",
-     "prob": 0.6315,
-     "adds": 0.52
-    }
-   ],
-   "correlation_effect": 34.4,
-   "stat_line": "There were over 1.5 goals in 8 of Leyton Orient's 10 home games. There were over 1.5 goals in 8 of Leicester City's 10 away games."
-  },
-  {
-   "id": "t_8740539_bet_builder_builder",
-   "published_at": "2026-12-29T00:49:56+00:00",
-   "match_id": 8740539,
-   "season_id": 17930,
-   "competition": "Jamaica Jamaica National Premier League",
-   "tier": 3,
-   "home": "Arnett Gardens",
-   "away": "Cavalier",
-   "kickoff": "2026-12-29T01:00:00+00:00",
-   "kickoff_unix": 1798506000,
-   "market": "bet_builder",
-   "selection": [
-    {
-     "market": "1x2",
-     "selection": "home",
-     "line": null
-    },
-    {
-     "market": "goals",
-     "selection": "over",
-     "line": 1.5
-    },
-    {
-     "market": "team_total",
-     "selection": "away_under",
-     "line": 1.5
-    }
-   ],
-   "line": null,
-   "price": 2.93,
-   "model_prob": 0.3411,
-   "evidence": "Arnett Gardens to win + Over 1.5 goals + Cavalier under 1.5 goals",
-   "status": "pending",
-   "result": null,
-   "settled_at": null,
-   "profit": null,
-   "note": null,
-   "price_source": "model_fair",
-   "role": "builder",
-   "naive_prob": 0.2578,
-   "leg_detail": [
-    {
-     "label": "Arnett Gardens to win",
-     "prob": 0.486,
-     "adds": 0.77
-    },
-    {
-     "label": "Over 1.5 goals",
-     "prob": 0.8007,
+     "prob": 0.7917,
      "adds": 0.56
     },
     {
-     "label": "Cavalier under 1.5 goals",
-     "prob": 0.6624,
-     "adds": 0.46
+     "label": "Boston United under 1.5 goals",
+     "prob": 0.6837,
+     "adds": 0.42
     }
    ],
-   "correlation_effect": 32.3,
-   "stat_line": "There were over 1.5 goals in 6 of Arnett Gardens's 7 home games. There were over 1.5 goals in 5 of Cavalier's 7 away games."
+   "correlation_effect": 30.0,
+   "stat_line": "There were over 1.5 goals in 8 of Boston United's 12 home games. There were over 1.5 goals in 9 of Harrogate Town's 11 away games."
   },
   {
    "id": "t_8565371_bet_builder_builder",
-   "published_at": "2026-12-29T00:49:23+00:00",
+   "published_at": "2026-12-29T13:11:11+00:00",
    "match_id": 8565371,
    "season_id": 17180,
    "competition": "England EFL League One",
@@ -885,8 +641,8 @@
     }
    ],
    "line": null,
-   "price": 2.99,
-   "model_prob": 0.3349,
+   "price": 2.84,
+   "model_prob": 0.3526,
    "evidence": "Wycombe Wanderers to win + Over 1.5 goals + Stevenage under 1.5 goals",
    "status": "pending",
    "result": null,
@@ -895,158 +651,36 @@
    "note": null,
    "price_source": "model_fair",
    "role": "builder",
-   "naive_prob": 0.259,
+   "naive_prob": 0.2773,
    "leg_detail": [
     {
      "label": "Wycombe Wanderers to win",
-     "prob": 0.4844,
-     "adds": 0.83
+     "prob": 0.507,
+     "adds": 0.75
     },
     {
      "label": "Over 1.5 goals",
-     "prob": 0.7544,
-     "adds": 0.69
+     "prob": 0.7492,
+     "adds": 0.66
     },
     {
      "label": "Stevenage under 1.5 goals",
-     "prob": 0.7088,
-     "adds": 0.38
+     "prob": 0.7299,
+     "adds": 0.34
     }
    ],
-   "correlation_effect": 29.3,
+   "correlation_effect": 27.2,
    "stat_line": "There were over 1.5 goals in 8 of Wycombe Wanderers's 9 home games."
   },
   {
-   "id": "t_8566843_bet_builder_builder",
-   "published_at": "2026-12-29T00:49:27+00:00",
-   "match_id": 8566843,
-   "season_id": 17185,
-   "competition": "England EFL League Two",
-   "tier": 1,
-   "home": "Rochdale",
-   "away": "Salford City",
-   "kickoff": "2026-12-29T19:45:00+00:00",
-   "kickoff_unix": 1798573500,
-   "market": "bet_builder",
-   "selection": [
-    {
-     "market": "1x2",
-     "selection": "away",
-     "line": null
-    },
-    {
-     "market": "goals",
-     "selection": "over",
-     "line": 1.5
-    },
-    {
-     "market": "team_total",
-     "selection": "home_under",
-     "line": 1.5
-    }
-   ],
-   "line": null,
-   "price": 3.0,
-   "model_prob": 0.3328,
-   "evidence": "Salford City to win + Over 1.5 goals + Rochdale under 1.5 goals",
-   "status": "pending",
-   "result": null,
-   "settled_at": null,
-   "profit": null,
-   "note": null,
-   "price_source": "model_fair",
-   "role": "builder",
-   "naive_prob": 0.2474,
-   "leg_detail": [
-    {
-     "label": "Salford City to win",
-     "prob": 0.4808,
-     "adds": 0.76
-    },
-    {
-     "label": "Over 1.5 goals",
-     "prob": 0.815,
-     "adds": 0.57
-    },
-    {
-     "label": "Rochdale under 1.5 goals",
-     "prob": 0.6313,
-     "adds": 0.53
-    }
-   ],
-   "correlation_effect": 34.5,
-   "stat_line": "There were over 1.5 goals in 7 of Rochdale's 10 home games. There were over 1.5 goals in 9 of Salford City's 10 away games."
-  },
-  {
-   "id": "t_8566569_bet_builder_builder",
-   "published_at": "2026-12-29T00:49:21+00:00",
-   "match_id": 8566569,
+   "id": "t_8566191_bet_builder_builder",
+   "published_at": "2026-12-29T13:11:09+00:00",
+   "match_id": 8566191,
    "season_id": 17184,
    "competition": "England Championship",
    "tier": 1,
-   "home": "West Bromwich Albion",
-   "away": "Preston North End",
-   "kickoff": "2026-12-29T19:45:00+00:00",
-   "kickoff_unix": 1798573500,
-   "market": "bet_builder",
-   "selection": [
-    {
-     "market": "1x2",
-     "selection": "home",
-     "line": null
-    },
-    {
-     "market": "btts",
-     "selection": "no",
-     "line": null
-    },
-    {
-     "market": "goals",
-     "selection": "under",
-     "line": 3.5
-    }
-   ],
-   "line": null,
-   "price": 3.03,
-   "model_prob": 0.3303,
-   "evidence": "West Bromwich Albion to win + Both teams to score: no + Under 3.5 goals",
-   "status": "pending",
-   "result": null,
-   "settled_at": null,
-   "profit": null,
-   "note": null,
-   "price_source": "model_fair",
-   "role": "builder",
-   "naive_prob": 0.2439,
-   "leg_detail": [
-    {
-     "label": "West Bromwich Albion to win",
-     "prob": 0.663,
-     "adds": 0.86
-    },
-    {
-     "label": "Both teams to score: no",
-     "prob": 0.5305,
-     "adds": 0.68
-    },
-    {
-     "label": "Under 3.5 goals",
-     "prob": 0.6933,
-     "adds": 0.52
-    }
-   ],
-   "correlation_effect": 35.4,
-   "stat_line": "There were under 3.5 goals in 9 of West Bromwich Albion's 11 home games. There were under 3.5 goals in 7 of Preston North End's 11 away games."
-  },
-  {
-   "id": "t_8567038_bet_builder_builder",
-   "published_at": "2026-12-29T00:49:28+00:00",
-   "match_id": 8567038,
-   "season_id": 17185,
-   "competition": "England EFL League Two",
-   "tier": 1,
-   "home": "Newport County",
-   "away": "Shrewsbury Town",
+   "home": "Millwall",
+   "away": "Portsmouth",
    "kickoff": "2026-12-29T19:45:00+00:00",
    "kickoff_unix": 1798573500,
    "market": "bet_builder",
@@ -1068,9 +702,9 @@
     }
    ],
    "line": null,
-   "price": 3.09,
-   "model_prob": 0.3237,
-   "evidence": "Newport County to win + Over 1.5 goals + Shrewsbury Town under 1.5 goals",
+   "price": 2.92,
+   "model_prob": 0.3421,
+   "evidence": "Millwall to win + Over 1.5 goals + Portsmouth under 1.5 goals",
    "status": "pending",
    "result": null,
    "settled_at": null,
@@ -1078,30 +712,30 @@
    "note": null,
    "price_source": "model_fair",
    "role": "builder",
-   "naive_prob": 0.2521,
+   "naive_prob": 0.2699,
    "leg_detail": [
     {
-     "label": "Newport County to win",
-     "prob": 0.4769,
-     "adds": 0.89
+     "label": "Millwall to win",
+     "prob": 0.4985,
+     "adds": 0.8
     },
     {
      "label": "Over 1.5 goals",
-     "prob": 0.7277,
-     "adds": 0.79
+     "prob": 0.7264,
+     "adds": 0.74
     },
     {
-     "label": "Shrewsbury Town under 1.5 goals",
-     "prob": 0.7264,
-     "adds": 0.35
+     "label": "Portsmouth under 1.5 goals",
+     "prob": 0.7456,
+     "adds": 0.31
     }
    ],
-   "correlation_effect": 28.4,
-   "stat_line": "There were over 1.5 goals in 8 of Newport County's 10 home games. There were over 1.5 goals in 10 of Shrewsbury Town's 10 away games."
+   "correlation_effect": 26.7,
+   "stat_line": "There were over 1.5 goals in 8 of Millwall's 11 home games."
   },
   {
    "id": "t_8563083_bet_builder_builder",
-   "published_at": "2026-12-29T00:49:37+00:00",
+   "published_at": "2026-12-29T13:11:20+00:00",
    "match_id": 8563083,
    "season_id": 17177,
    "competition": "Northern Ireland NIFL Premiership",
@@ -1129,8 +763,8 @@
     }
    ],
    "line": null,
-   "price": 3.1,
-   "model_prob": 0.323,
+   "price": 2.95,
+   "model_prob": 0.3385,
    "evidence": "Larne to win + Both teams to score: no + Under 3.5 goals",
    "status": "pending",
    "result": null,
@@ -1139,30 +773,457 @@
    "note": null,
    "price_source": "model_fair",
    "role": "builder",
-   "naive_prob": 0.2347,
+   "naive_prob": 0.2507,
    "leg_detail": [
     {
      "label": "Larne to win",
-     "prob": 0.6775,
-     "adds": 0.84
+     "prob": 0.698,
+     "adds": 0.75
     },
     {
      "label": "Both teams to score: no",
-     "prob": 0.518,
-     "adds": 0.71
+     "prob": 0.536,
+     "adds": 0.65
     },
     {
      "label": "Under 3.5 goals",
-     "prob": 0.6686,
-     "adds": 0.58
+     "prob": 0.6701,
+     "adds": 0.57
     }
    ],
-   "correlation_effect": 37.6,
+   "correlation_effect": 35.0,
    "stat_line": "There were under 3.5 goals in 9 of Portadown's 11 home games. There were under 3.5 goals in 7 of Larne's 9 away games."
   },
   {
+   "id": "t_8566843_bet_builder_builder",
+   "published_at": "2026-12-29T13:11:13+00:00",
+   "match_id": 8566843,
+   "season_id": 17185,
+   "competition": "England EFL League Two",
+   "tier": 1,
+   "home": "Rochdale",
+   "away": "Salford City",
+   "kickoff": "2026-12-29T19:45:00+00:00",
+   "kickoff_unix": 1798573500,
+   "market": "bet_builder",
+   "selection": [
+    {
+     "market": "1x2",
+     "selection": "away",
+     "line": null
+    },
+    {
+     "market": "goals",
+     "selection": "over",
+     "line": 1.5
+    },
+    {
+     "market": "team_total",
+     "selection": "home_under",
+     "line": 1.5
+    }
+   ],
+   "line": null,
+   "price": 2.96,
+   "model_prob": 0.3382,
+   "evidence": "Salford City to win + Over 1.5 goals + Rochdale under 1.5 goals",
+   "status": "pending",
+   "result": null,
+   "settled_at": null,
+   "profit": null,
+   "note": null,
+   "price_source": "model_fair",
+   "role": "builder",
+   "naive_prob": 0.2516,
+   "leg_detail": [
+    {
+     "label": "Salford City to win",
+     "prob": 0.4865,
+     "adds": 0.74
+    },
+    {
+     "label": "Over 1.5 goals",
+     "prob": 0.8217,
+     "adds": 0.53
+    },
+    {
+     "label": "Rochdale under 1.5 goals",
+     "prob": 0.6292,
+     "adds": 0.53
+    }
+   ],
+   "correlation_effect": 34.5,
+   "stat_line": "There were over 1.5 goals in 7 of Rochdale's 10 home games. There were over 1.5 goals in 9 of Salford City's 10 away games."
+  },
+  {
+   "id": "t_8565625_bet_builder_builder",
+   "published_at": "2026-12-29T13:11:12+00:00",
+   "match_id": 8565625,
+   "season_id": 17180,
+   "competition": "England EFL League One",
+   "tier": 1,
+   "home": "Blackpool",
+   "away": "Bradford City",
+   "kickoff": "2026-12-29T19:45:00+00:00",
+   "kickoff_unix": 1798573500,
+   "market": "bet_builder",
+   "selection": [
+    {
+     "market": "1x2",
+     "selection": "away",
+     "line": null
+    },
+    {
+     "market": "goals",
+     "selection": "over",
+     "line": 1.5
+    },
+    {
+     "market": "team_total",
+     "selection": "home_under",
+     "line": 1.5
+    }
+   ],
+   "line": null,
+   "price": 2.99,
+   "model_prob": 0.3347,
+   "evidence": "Bradford City to win + Over 1.5 goals + Blackpool under 1.5 goals",
+   "status": "pending",
+   "result": null,
+   "settled_at": null,
+   "profit": null,
+   "note": null,
+   "price_source": "model_fair",
+   "role": "builder",
+   "naive_prob": 0.258,
+   "leg_detail": [
+    {
+     "label": "Bradford City to win",
+     "prob": 0.4846,
+     "adds": 0.82
+    },
+    {
+     "label": "Over 1.5 goals",
+     "prob": 0.7602,
+     "adds": 0.69
+    },
+    {
+     "label": "Blackpool under 1.5 goals",
+     "prob": 0.7004,
+     "adds": 0.39
+    }
+   ],
+   "correlation_effect": 29.7,
+   "stat_line": "There were over 1.5 goals in 9 of Blackpool's 10 home games."
+  },
+  {
+   "id": "t_8566520_bet_builder_builder",
+   "published_at": "2026-12-29T13:11:09+00:00",
+   "match_id": 8566520,
+   "season_id": 17184,
+   "competition": "England Championship",
+   "tier": 1,
+   "home": "Birmingham City",
+   "away": "Cardiff City",
+   "kickoff": "2026-12-29T20:00:00+00:00",
+   "kickoff_unix": 1798574400,
+   "market": "bet_builder",
+   "selection": [
+    {
+     "market": "1x2",
+     "selection": "home",
+     "line": null
+    },
+    {
+     "market": "goals",
+     "selection": "over",
+     "line": 1.5
+    },
+    {
+     "market": "team_total",
+     "selection": "away_under",
+     "line": 1.5
+    }
+   ],
+   "line": null,
+   "price": 2.99,
+   "model_prob": 0.3341,
+   "evidence": "Birmingham City to win + Over 1.5 goals + Cardiff City under 1.5 goals",
+   "status": "pending",
+   "result": null,
+   "settled_at": null,
+   "profit": null,
+   "note": null,
+   "price_source": "model_fair",
+   "role": "builder",
+   "naive_prob": 0.2369,
+   "leg_detail": [
+    {
+     "label": "Birmingham City to win",
+     "prob": 0.4921,
+     "adds": 0.66
+    },
+    {
+     "label": "Over 1.5 goals",
+     "prob": 0.885,
+     "adds": 0.37
+    },
+    {
+     "label": "Cardiff City under 1.5 goals",
+     "prob": 0.544,
+     "adds": 0.75
+    }
+   ],
+   "correlation_effect": 41.0,
+   "stat_line": "There were over 1.5 goals in 11 of Birmingham City's 11 home games. There were over 1.5 goals in 10 of Cardiff City's 11 away games."
+  },
+  {
+   "id": "t_8567140_bet_builder_builder",
+   "published_at": "2026-12-29T13:11:14+00:00",
+   "match_id": 8567140,
+   "season_id": 17185,
+   "competition": "England EFL League Two",
+   "tier": 1,
+   "home": "Colchester United",
+   "away": "Crawley Town",
+   "kickoff": "2026-12-29T19:45:00+00:00",
+   "kickoff_unix": 1798573500,
+   "market": "bet_builder",
+   "selection": [
+    {
+     "market": "1x2",
+     "selection": "home",
+     "line": null
+    },
+    {
+     "market": "goals",
+     "selection": "over",
+     "line": 1.5
+    },
+    {
+     "market": "team_total",
+     "selection": "away_under",
+     "line": 1.5
+    }
+   ],
+   "line": null,
+   "price": 3.04,
+   "model_prob": 0.3286,
+   "evidence": "Colchester United to win + Over 1.5 goals + Crawley Town under 1.5 goals",
+   "status": "pending",
+   "result": null,
+   "settled_at": null,
+   "profit": null,
+   "note": null,
+   "price_source": "model_fair",
+   "role": "builder",
+   "naive_prob": 0.2519,
+   "leg_detail": [
+    {
+     "label": "Colchester United to win",
+     "prob": 0.4753,
+     "adds": 0.86
+    },
+    {
+     "label": "Over 1.5 goals",
+     "prob": 0.7608,
+     "adds": 0.69
+    },
+    {
+     "label": "Crawley Town under 1.5 goals",
+     "prob": 0.6966,
+     "adds": 0.4
+    }
+   ],
+   "correlation_effect": 30.5,
+   "stat_line": "There were over 1.5 goals in 7 of Colchester United's 10 home games. There were over 1.5 goals in 7 of Crawley Town's 9 away games."
+  },
+  {
+   "id": "t_8566284_bet_builder_builder",
+   "published_at": "2026-12-29T13:11:09+00:00",
+   "match_id": 8566284,
+   "season_id": 17184,
+   "competition": "England Championship",
+   "tier": 1,
+   "home": "Swansea City",
+   "away": "Queens Park Rangers",
+   "kickoff": "2026-12-29T19:45:00+00:00",
+   "kickoff_unix": 1798573500,
+   "market": "bet_builder",
+   "selection": [
+    {
+     "market": "1x2",
+     "selection": "home",
+     "line": null
+    },
+    {
+     "market": "goals",
+     "selection": "over",
+     "line": 1.5
+    },
+    {
+     "market": "team_total",
+     "selection": "away_under",
+     "line": 1.5
+    }
+   ],
+   "line": null,
+   "price": 3.05,
+   "model_prob": 0.3278,
+   "evidence": "Swansea City to win + Over 1.5 goals + Queens Park Rangers under 1.5 goals",
+   "status": "pending",
+   "result": null,
+   "settled_at": null,
+   "profit": null,
+   "note": null,
+   "price_source": "model_fair",
+   "role": "builder",
+   "naive_prob": 0.2429,
+   "leg_detail": [
+    {
+     "label": "Swansea City to win",
+     "prob": 0.471,
+     "adds": 0.81
+    },
+    {
+     "label": "Over 1.5 goals",
+     "prob": 0.8114,
+     "adds": 0.57
+    },
+    {
+     "label": "Queens Park Rangers under 1.5 goals",
+     "prob": 0.6355,
+     "adds": 0.52
+    }
+   ],
+   "correlation_effect": 35.0,
+   "stat_line": "There were over 1.5 goals in 8 of Swansea City's 11 home games. There were over 1.5 goals in 8 of Queens Park Rangers's 11 away games."
+  },
+  {
+   "id": "t_8567038_bet_builder_builder",
+   "published_at": "2026-12-29T13:11:14+00:00",
+   "match_id": 8567038,
+   "season_id": 17185,
+   "competition": "England EFL League Two",
+   "tier": 1,
+   "home": "Newport County",
+   "away": "Shrewsbury Town",
+   "kickoff": "2026-12-29T19:45:00+00:00",
+   "kickoff_unix": 1798573500,
+   "market": "bet_builder",
+   "selection": [
+    {
+     "market": "1x2",
+     "selection": "home",
+     "line": null
+    },
+    {
+     "market": "goals",
+     "selection": "over",
+     "line": 1.5
+    },
+    {
+     "market": "team_total",
+     "selection": "away_under",
+     "line": 1.5
+    }
+   ],
+   "line": null,
+   "price": 3.06,
+   "model_prob": 0.3263,
+   "evidence": "Newport County to win + Over 1.5 goals + Shrewsbury Town under 1.5 goals",
+   "status": "pending",
+   "result": null,
+   "settled_at": null,
+   "profit": null,
+   "note": null,
+   "price_source": "model_fair",
+   "role": "builder",
+   "naive_prob": 0.2546,
+   "leg_detail": [
+    {
+     "label": "Newport County to win",
+     "prob": 0.4793,
+     "adds": 0.88
+    },
+    {
+     "label": "Over 1.5 goals",
+     "prob": 0.7272,
+     "adds": 0.78
+    },
+    {
+     "label": "Shrewsbury Town under 1.5 goals",
+     "prob": 0.7304,
+     "adds": 0.34
+    }
+   ],
+   "correlation_effect": 28.2,
+   "stat_line": "There were over 1.5 goals in 8 of Newport County's 10 home games. There were over 1.5 goals in 10 of Shrewsbury Town's 10 away games."
+  },
+  {
+   "id": "t_8566854_bet_builder_builder",
+   "published_at": "2026-12-29T13:11:14+00:00",
+   "match_id": 8566854,
+   "season_id": 17185,
+   "competition": "England EFL League Two",
+   "tier": 1,
+   "home": "Gillingham",
+   "away": "Barnet",
+   "kickoff": "2026-12-29T19:45:00+00:00",
+   "kickoff_unix": 1798573500,
+   "market": "bet_builder",
+   "selection": [
+    {
+     "market": "1x2",
+     "selection": "away",
+     "line": null
+    },
+    {
+     "market": "goals",
+     "selection": "over",
+     "line": 1.5
+    },
+    {
+     "market": "team_total",
+     "selection": "home_under",
+     "line": 1.5
+    }
+   ],
+   "line": null,
+   "price": 3.1,
+   "model_prob": 0.323,
+   "evidence": "Barnet to win + Over 1.5 goals + Gillingham under 1.5 goals",
+   "status": "pending",
+   "result": null,
+   "settled_at": null,
+   "profit": null,
+   "note": null,
+   "price_source": "model_fair",
+   "role": "builder",
+   "naive_prob": 0.2436,
+   "leg_detail": [
+    {
+     "label": "Barnet to win",
+     "prob": 0.4682,
+     "adds": 0.86
+    },
+    {
+     "label": "Over 1.5 goals",
+     "prob": 0.7795,
+     "adds": 0.67
+    },
+    {
+     "label": "Gillingham under 1.5 goals",
+     "prob": 0.6675,
+     "adds": 0.46
+    }
+   ],
+   "correlation_effect": 32.6,
+   "stat_line": "There were over 1.5 goals in 7 of Gillingham's 10 home games. There were over 1.5 goals in 8 of Barnet's 9 away games."
+  },
+  {
    "id": "t_8567043_bet_builder_builder",
-   "published_at": "2026-12-29T00:49:28+00:00",
+   "published_at": "2026-12-29T13:11:14+00:00",
    "match_id": 8567043,
    "season_id": 17185,
    "competition": "England EFL League Two",
@@ -1191,7 +1252,7 @@
    ],
    "line": null,
    "price": 3.12,
-   "model_prob": 0.3208,
+   "model_prob": 0.3205,
    "evidence": "Northampton Town to win + Over 1.5 goals + Cheltenham Town under 1.5 goals",
    "status": "pending",
    "result": null,
@@ -1200,38 +1261,38 @@
    "note": null,
    "price_source": "model_fair",
    "role": "builder",
-   "naive_prob": 0.2444,
+   "naive_prob": 0.2459,
    "leg_detail": [
     {
      "label": "Northampton Town to win",
-     "prob": 0.4663,
-     "adds": 0.89
+     "prob": 0.4678,
+     "adds": 0.9
     },
     {
      "label": "Over 1.5 goals",
-     "prob": 0.7602,
-     "adds": 0.72
+     "prob": 0.7484,
+     "adds": 0.75
     },
     {
      "label": "Cheltenham Town under 1.5 goals",
-     "prob": 0.6895,
-     "adds": 0.41
+     "prob": 0.7025,
+     "adds": 0.39
     }
    ],
-   "correlation_effect": 31.2,
+   "correlation_effect": 30.3,
    "stat_line": "There were over 1.5 goals in 8 of Cheltenham Town's 10 away games."
   },
   {
-   "id": "t_8634800_bet_builder_builder",
-   "published_at": "2026-12-29T00:49:48+00:00",
-   "match_id": 8634800,
-   "season_id": 17519,
-   "competition": "Algeria Ligue 1",
-   "tier": 3,
-   "home": "MC Alger",
-   "away": "JS Saoura",
-   "kickoff": "2026-12-29T19:00:00+00:00",
-   "kickoff_unix": 1798570800,
+   "id": "t_8566569_bet_builder_builder",
+   "published_at": "2026-12-29T13:11:10+00:00",
+   "match_id": 8566569,
+   "season_id": 17184,
+   "competition": "England Championship",
+   "tier": 1,
+   "home": "West Bromwich Albion",
+   "away": "Preston North End",
+   "kickoff": "2026-12-29T19:45:00+00:00",
+   "kickoff_unix": 1798573500,
    "market": "bet_builder",
    "selection": [
     {
@@ -1245,15 +1306,15 @@
      "line": null
     },
     {
-     "market": "team_total",
-     "selection": "home_under",
-     "line": 2.5
+     "market": "goals",
+     "selection": "under",
+     "line": 3.5
     }
    ],
    "line": null,
-   "price": 3.12,
-   "model_prob": 0.3206,
-   "evidence": "MC Alger to win + Both teams to score: no + MC Alger under 2.5 goals",
+   "price": 3.16,
+   "model_prob": 0.3169,
+   "evidence": "West Bromwich Albion to win + Both teams to score: no + Under 3.5 goals",
    "status": "pending",
    "result": null,
    "settled_at": null,
@@ -1261,30 +1322,30 @@
    "note": null,
    "price_source": "model_fair",
    "role": "builder",
-   "naive_prob": 0.313,
+   "naive_prob": 0.229,
    "leg_detail": [
     {
-     "label": "MC Alger to win",
-     "prob": 0.6382,
-     "adds": 1.15
+     "label": "West Bromwich Albion to win",
+     "prob": 0.6663,
+     "adds": 0.88
     },
     {
      "label": "Both teams to score: no",
-     "prob": 0.642,
-     "adds": 0.65
+     "prob": 0.5118,
+     "adds": 0.74
     },
     {
-     "label": "MC Alger under 2.5 goals",
-     "prob": 0.7638,
-     "adds": 0.92
+     "label": "Under 3.5 goals",
+     "prob": 0.6714,
+     "adds": 0.57
     }
    ],
-   "correlation_effect": 2.5,
-   "stat_line": "At least one side failed to score in 5 of MC Alger's 6 home games. At least one side failed to score in 5 of JS Saoura's 6 away games."
+   "correlation_effect": 38.4,
+   "stat_line": "There were under 3.5 goals in 9 of West Bromwich Albion's 11 home games. There were under 3.5 goals in 7 of Preston North End's 11 away games."
   },
   {
    "id": "t_8566986_bet_builder_builder",
-   "published_at": "2026-12-29T00:49:28+00:00",
+   "published_at": "2026-12-29T13:11:14+00:00",
    "match_id": 8566986,
    "season_id": 17185,
    "competition": "England EFL League Two",
@@ -1312,8 +1373,8 @@
     }
    ],
    "line": null,
-   "price": 3.13,
-   "model_prob": 0.3196,
+   "price": 3.16,
+   "model_prob": 0.3163,
    "evidence": "Accrington Stanley to win + Over 1.5 goals + Rotherham United under 1.5 goals",
    "status": "pending",
    "result": null,
@@ -1322,213 +1383,30 @@
    "note": null,
    "price_source": "model_fair",
    "role": "builder",
-   "naive_prob": 0.2442,
+   "naive_prob": 0.2405,
    "leg_detail": [
     {
      "label": "Accrington Stanley to win",
-     "prob": 0.4663,
-     "adds": 0.9
+     "prob": 0.4604,
+     "adds": 0.92
     },
     {
      "label": "Over 1.5 goals",
-     "prob": 0.7542,
+     "prob": 0.7575,
      "adds": 0.74
     },
     {
      "label": "Rotherham United under 1.5 goals",
-     "prob": 0.6944,
-     "adds": 0.41
+     "prob": 0.6896,
+     "adds": 0.42
     }
    ],
-   "correlation_effect": 30.9,
+   "correlation_effect": 31.5,
    "stat_line": "There were over 1.5 goals in 9 of Accrington Stanley's 10 home games. There were over 1.5 goals in 6 of Rotherham United's 10 away games."
   },
   {
-   "id": "t_8565625_bet_builder_builder",
-   "published_at": "2026-12-29T00:49:24+00:00",
-   "match_id": 8565625,
-   "season_id": 17180,
-   "competition": "England EFL League One",
-   "tier": 1,
-   "home": "Blackpool",
-   "away": "Bradford City",
-   "kickoff": "2026-12-29T19:45:00+00:00",
-   "kickoff_unix": 1798573500,
-   "market": "bet_builder",
-   "selection": [
-    {
-     "market": "1x2",
-     "selection": "away",
-     "line": null
-    },
-    {
-     "market": "goals",
-     "selection": "over",
-     "line": 1.5
-    },
-    {
-     "market": "team_total",
-     "selection": "home_under",
-     "line": 1.5
-    }
-   ],
-   "line": null,
-   "price": 3.14,
-   "model_prob": 0.3186,
-   "evidence": "Bradford City to win + Over 1.5 goals + Blackpool under 1.5 goals",
-   "status": "pending",
-   "result": null,
-   "settled_at": null,
-   "profit": null,
-   "note": null,
-   "price_source": "model_fair",
-   "role": "builder",
-   "naive_prob": 0.2444,
-   "leg_detail": [
-    {
-     "label": "Bradford City to win",
-     "prob": 0.4664,
-     "adds": 0.91
-    },
-    {
-     "label": "Over 1.5 goals",
-     "prob": 0.7466,
-     "adds": 0.76
-    },
-    {
-     "label": "Blackpool under 1.5 goals",
-     "prob": 0.7021,
-     "adds": 0.39
-    }
-   ],
-   "correlation_effect": 30.4,
-   "stat_line": "There were over 1.5 goals in 9 of Blackpool's 10 home games."
-  },
-  {
-   "id": "t_8749733_bet_builder_builder",
-   "published_at": "2026-12-29T00:49:55+00:00",
-   "match_id": 8749733,
-   "season_id": 17478,
-   "competition": "Iran Persian Gulf Pro League",
-   "tier": 3,
-   "home": "Mes Shahr-e Babak",
-   "away": "Tractor Sazi",
-   "kickoff": "2026-12-29T12:45:00+00:00",
-   "kickoff_unix": 1798548300,
-   "market": "bet_builder",
-   "selection": [
-    {
-     "market": "1x2",
-     "selection": "away",
-     "line": null
-    },
-    {
-     "market": "btts",
-     "selection": "no",
-     "line": null
-    },
-    {
-     "market": "team_total",
-     "selection": "away_under",
-     "line": 2.5
-    }
-   ],
-   "line": null,
-   "price": 3.15,
-   "model_prob": 0.3171,
-   "evidence": "Tractor Sazi to win + Both teams to score: no + Tractor Sazi under 2.5 goals",
-   "status": "pending",
-   "result": null,
-   "settled_at": null,
-   "profit": null,
-   "note": null,
-   "price_source": "model_fair",
-   "role": "builder",
-   "naive_prob": 0.3191,
-   "leg_detail": [
-    {
-     "label": "Tractor Sazi to win",
-     "prob": 0.7729,
-     "adds": 0.81
-    },
-    {
-     "label": "Both teams to score: no",
-     "prob": 0.666,
-     "adds": 0.62
-    },
-    {
-     "label": "Tractor Sazi under 2.5 goals",
-     "prob": 0.6198,
-     "adds": 1.36
-    }
-   ],
-   "correlation_effect": -0.6,
-   "stat_line": "At least one side failed to score in 8 of Tractor Sazi's 8 away games."
-  },
-  {
-   "id": "t_8566854_bet_builder_builder",
-   "published_at": "2026-12-29T00:49:27+00:00",
-   "match_id": 8566854,
-   "season_id": 17185,
-   "competition": "England EFL League Two",
-   "tier": 1,
-   "home": "Gillingham",
-   "away": "Barnet",
-   "kickoff": "2026-12-29T19:45:00+00:00",
-   "kickoff_unix": 1798573500,
-   "market": "bet_builder",
-   "selection": [
-    {
-     "market": "1x2",
-     "selection": "away",
-     "line": null
-    },
-    {
-     "market": "goals",
-     "selection": "over",
-     "line": 1.5
-    },
-    {
-     "market": "team_total",
-     "selection": "home_under",
-     "line": 1.5
-    }
-   ],
-   "line": null,
-   "price": 3.2,
-   "model_prob": 0.3125,
-   "evidence": "Barnet to win + Over 1.5 goals + Gillingham under 1.5 goals",
-   "status": "pending",
-   "result": null,
-   "settled_at": null,
-   "profit": null,
-   "note": null,
-   "price_source": "model_fair",
-   "role": "builder",
-   "naive_prob": 0.2344,
-   "leg_detail": [
-    {
-     "label": "Barnet to win",
-     "prob": 0.4569,
-     "adds": 0.91
-    },
-    {
-     "label": "Over 1.5 goals",
-     "prob": 0.7741,
-     "adds": 0.72
-    },
-    {
-     "label": "Gillingham under 1.5 goals",
-     "prob": 0.6628,
-     "adds": 0.47
-    }
-   ],
-   "correlation_effect": 33.3,
-   "stat_line": "There were over 1.5 goals in 7 of Gillingham's 10 home games. There were over 1.5 goals in 8 of Barnet's 9 away games."
-  },
-  {
    "id": "t_8565745_bet_builder_builder",
-   "published_at": "2026-12-29T00:49:25+00:00",
+   "published_at": "2026-12-29T13:11:12+00:00",
    "match_id": 8565745,
    "season_id": 17180,
    "competition": "England EFL League One",
@@ -1556,8 +1434,8 @@
     }
    ],
    "line": null,
-   "price": 3.2,
-   "model_prob": 0.3124,
+   "price": 3.17,
+   "model_prob": 0.315,
    "evidence": "Stockport County to win + Over 1.5 goals + Huddersfield Town under 1.5 goals",
    "status": "pending",
    "result": null,
@@ -1566,30 +1444,30 @@
    "note": null,
    "price_source": "model_fair",
    "role": "builder",
-   "naive_prob": 0.2305,
+   "naive_prob": 0.2333,
    "leg_detail": [
     {
      "label": "Stockport County to win",
-     "prob": 0.4503,
+     "prob": 0.4529,
      "adds": 0.92
     },
     {
      "label": "Over 1.5 goals",
-     "prob": 0.7956,
+     "prob": 0.7935,
      "adds": 0.64
     },
     {
      "label": "Huddersfield Town under 1.5 goals",
-     "prob": 0.6433,
-     "adds": 0.51
+     "prob": 0.6492,
+     "adds": 0.5
     }
    ],
-   "correlation_effect": 35.6,
+   "correlation_effect": 35.0,
    "stat_line": "There were over 1.5 goals in 8 of Stockport County's 10 home games. There were over 1.5 goals in 8 of Huddersfield Town's 9 away games."
   },
   {
    "id": "t_8566980_bet_builder_builder",
-   "published_at": "2026-12-29T00:49:27+00:00",
+   "published_at": "2026-12-29T13:11:14+00:00",
    "match_id": 8566980,
    "season_id": 17185,
    "competition": "England EFL League Two",
@@ -1617,8 +1495,8 @@
     }
    ],
    "line": null,
-   "price": 3.22,
-   "model_prob": 0.3107,
+   "price": 3.19,
+   "model_prob": 0.3135,
    "evidence": "York City to win + Over 1.5 goals + Fleetwood Town under 1.5 goals",
    "status": "pending",
    "result": null,
@@ -1627,213 +1505,30 @@
    "note": null,
    "price_source": "model_fair",
    "role": "builder",
-   "naive_prob": 0.2324,
+   "naive_prob": 0.227,
    "leg_detail": [
     {
      "label": "York City to win",
-     "prob": 0.4528,
-     "adds": 0.93
+     "prob": 0.4519,
+     "adds": 0.88
     },
     {
      "label": "Over 1.5 goals",
-     "prob": 0.7753,
-     "adds": 0.72
+     "prob": 0.8218,
+     "adds": 0.57
     },
     {
      "label": "Fleetwood Town under 1.5 goals",
-     "prob": 0.6618,
-     "adds": 0.47
+     "prob": 0.6113,
+     "adds": 0.58
     }
    ],
-   "correlation_effect": 33.7,
+   "correlation_effect": 38.1,
    "stat_line": "There were over 1.5 goals in 9 of York City's 10 home games. There were over 1.5 goals in 6 of Fleetwood Town's 10 away games."
   },
   {
-   "id": "t_8566191_bet_builder_builder",
-   "published_at": "2026-12-29T00:49:19+00:00",
-   "match_id": 8566191,
-   "season_id": 17184,
-   "competition": "England Championship",
-   "tier": 1,
-   "home": "Millwall",
-   "away": "Portsmouth",
-   "kickoff": "2026-12-29T19:45:00+00:00",
-   "kickoff_unix": 1798573500,
-   "market": "bet_builder",
-   "selection": [
-    {
-     "market": "1x2",
-     "selection": "home",
-     "line": null
-    },
-    {
-     "market": "goals",
-     "selection": "over",
-     "line": 1.5
-    },
-    {
-     "market": "team_total",
-     "selection": "away_under",
-     "line": 1.5
-    }
-   ],
-   "line": null,
-   "price": 3.22,
-   "model_prob": 0.3105,
-   "evidence": "Millwall to win + Over 1.5 goals + Portsmouth under 1.5 goals",
-   "status": "pending",
-   "result": null,
-   "settled_at": null,
-   "profit": null,
-   "note": null,
-   "price_source": "model_fair",
-   "role": "builder",
-   "naive_prob": 0.2405,
-   "leg_detail": [
-    {
-     "label": "Millwall to win",
-     "prob": 0.4611,
-     "adds": 0.97
-    },
-    {
-     "label": "Over 1.5 goals",
-     "prob": 0.719,
-     "adds": 0.86
-    },
-    {
-     "label": "Portsmouth under 1.5 goals",
-     "prob": 0.7254,
-     "adds": 0.35
-    }
-   ],
-   "correlation_effect": 29.1,
-   "stat_line": "There were over 1.5 goals in 8 of Millwall's 11 home games."
-  },
-  {
-   "id": "t_8566284_bet_builder_builder",
-   "published_at": "2026-12-29T00:49:20+00:00",
-   "match_id": 8566284,
-   "season_id": 17184,
-   "competition": "England Championship",
-   "tier": 1,
-   "home": "Swansea City",
-   "away": "Queens Park Rangers",
-   "kickoff": "2026-12-29T19:45:00+00:00",
-   "kickoff_unix": 1798573500,
-   "market": "bet_builder",
-   "selection": [
-    {
-     "market": "1x2",
-     "selection": "home",
-     "line": null
-    },
-    {
-     "market": "goals",
-     "selection": "over",
-     "line": 1.5
-    },
-    {
-     "market": "team_total",
-     "selection": "away_under",
-     "line": 1.5
-    }
-   ],
-   "line": null,
-   "price": 3.23,
-   "model_prob": 0.3096,
-   "evidence": "Swansea City to win + Over 1.5 goals + Queens Park Rangers under 1.5 goals",
-   "status": "pending",
-   "result": null,
-   "settled_at": null,
-   "profit": null,
-   "note": null,
-   "price_source": "model_fair",
-   "role": "builder",
-   "naive_prob": 0.2275,
-   "leg_detail": [
-    {
-     "label": "Swansea City to win",
-     "prob": 0.4493,
-     "adds": 0.92
-    },
-    {
-     "label": "Over 1.5 goals",
-     "prob": 0.7978,
-     "adds": 0.66
-    },
-    {
-     "label": "Queens Park Rangers under 1.5 goals",
-     "prob": 0.6347,
-     "adds": 0.53
-    }
-   ],
-   "correlation_effect": 36.1,
-   "stat_line": "There were over 1.5 goals in 8 of Swansea City's 11 home games. There were over 1.5 goals in 8 of Queens Park Rangers's 11 away games."
-  },
-  {
-   "id": "t_8723388_bet_builder_builder",
-   "published_at": "2026-12-29T00:50:06+00:00",
-   "match_id": 8723388,
-   "season_id": 17555,
-   "competition": "UAE Arabian Gulf League",
-   "tier": 3,
-   "home": "Al Sharjah",
-   "away": "Al Nasr",
-   "kickoff": "2026-12-29T12:55:00+00:00",
-   "kickoff_unix": 1798548900,
-   "market": "bet_builder",
-   "selection": [
-    {
-     "market": "1x2",
-     "selection": "home",
-     "line": null
-    },
-    {
-     "market": "goals",
-     "selection": "over",
-     "line": 1.5
-    },
-    {
-     "market": "team_total",
-     "selection": "away_under",
-     "line": 1.5
-    }
-   ],
-   "line": null,
-   "price": 3.23,
-   "model_prob": 0.3092,
-   "evidence": "Al Sharjah to win + Over 1.5 goals + Al Nasr under 1.5 goals",
-   "status": "pending",
-   "result": null,
-   "settled_at": null,
-   "profit": null,
-   "note": null,
-   "price_source": "model_fair",
-   "role": "builder",
-   "naive_prob": 0.2293,
-   "leg_detail": [
-    {
-     "label": "Al Sharjah to win",
-     "prob": 0.4492,
-     "adds": 0.94
-    },
-    {
-     "label": "Over 1.5 goals",
-     "prob": 0.7847,
-     "adds": 0.69
-    },
-    {
-     "label": "Al Nasr under 1.5 goals",
-     "prob": 0.6506,
-     "adds": 0.5
-    }
-   ],
-   "correlation_effect": 34.8,
-   "stat_line": "There were over 1.5 goals in 5 of Al Sharjah's 5 home games. There were over 1.5 goals in 3 of Al Nasr's 4 away games."
-  },
-  {
    "id": "t_8563049_bet_builder_builder",
-   "published_at": "2026-12-29T00:49:37+00:00",
+   "published_at": "2026-12-29T13:11:20+00:00",
    "match_id": 8563049,
    "season_id": 17177,
    "competition": "Northern Ireland NIFL Premiership",
@@ -1871,7 +1566,7 @@
    "note": null,
    "price_source": "model_fair",
    "role": "builder",
-   "naive_prob": 0.2221,
+   "naive_prob": 0.2232,
    "leg_detail": [
     {
      "label": "Cliftonville to win",
@@ -1880,21 +1575,21 @@
     },
     {
      "label": "Over 1.5 goals",
-     "prob": 0.8247,
-     "adds": 0.59
+     "prob": 0.8188,
+     "adds": 0.6
     },
     {
      "label": "Dungannon Swifts under 1.5 goals",
-     "prob": 0.6007,
-     "adds": 0.61
+     "prob": 0.6078,
+     "adds": 0.59
     }
    ],
-   "correlation_effect": 39.0,
+   "correlation_effect": 38.4,
    "stat_line": "There were over 1.5 goals in 9 of Cliftonville's 11 home games. There were over 1.5 goals in 8 of Dungannon Swifts's 11 away games."
   },
   {
    "id": "t_8565691_bet_builder_builder",
-   "published_at": "2026-12-29T00:49:25+00:00",
+   "published_at": "2026-12-29T13:11:12+00:00",
    "match_id": 8565691,
    "season_id": 17180,
    "competition": "England EFL League One",
@@ -1922,8 +1617,8 @@
     }
    ],
    "line": null,
-   "price": 3.26,
-   "model_prob": 0.307,
+   "price": 3.32,
+   "model_prob": 0.301,
    "evidence": "Cambridge United to win + Over 1.5 goals + Doncaster Rovers under 1.5 goals",
    "status": "pending",
    "result": null,
@@ -1932,213 +1627,30 @@
    "note": null,
    "price_source": "model_fair",
    "role": "builder",
-   "naive_prob": 0.2341,
+   "naive_prob": 0.2293,
    "leg_detail": [
     {
      "label": "Cambridge United to win",
-     "prob": 0.4519,
-     "adds": 0.99
+     "prob": 0.4456,
+     "adds": 1.02
     },
     {
      "label": "Over 1.5 goals",
-     "prob": 0.7404,
-     "adds": 0.81
+     "prob": 0.7342,
+     "adds": 0.85
     },
     {
      "label": "Doncaster Rovers under 1.5 goals",
-     "prob": 0.6997,
+     "prob": 0.701,
      "adds": 0.4
     }
    ],
-   "correlation_effect": 31.1,
+   "correlation_effect": 31.3,
    "stat_line": "There were over 1.5 goals in 8 of Cambridge United's 10 home games. There were over 1.5 goals in 8 of Doncaster Rovers's 10 away games."
   },
   {
-   "id": "t_8565251_bet_builder_builder",
-   "published_at": "2026-12-29T00:49:23+00:00",
-   "match_id": 8565251,
-   "season_id": 17180,
-   "competition": "England EFL League One",
-   "tier": 1,
-   "home": "Sheffield Wednesday",
-   "away": "Mansfield Town",
-   "kickoff": "2026-12-29T19:45:00+00:00",
-   "kickoff_unix": 1798573500,
-   "market": "bet_builder",
-   "selection": [
-    {
-     "market": "1x2",
-     "selection": "home",
-     "line": null
-    },
-    {
-     "market": "goals",
-     "selection": "over",
-     "line": 1.5
-    },
-    {
-     "market": "team_total",
-     "selection": "away_under",
-     "line": 1.5
-    }
-   ],
-   "line": null,
-   "price": 3.28,
-   "model_prob": 0.3049,
-   "evidence": "Sheffield Wednesday to win + Over 1.5 goals + Mansfield Town under 1.5 goals",
-   "status": "pending",
-   "result": null,
-   "settled_at": null,
-   "profit": null,
-   "note": null,
-   "price_source": "model_fair",
-   "role": "builder",
-   "naive_prob": 0.2204,
-   "leg_detail": [
-    {
-     "label": "Sheffield Wednesday to win",
-     "prob": 0.4421,
-     "adds": 0.93
-    },
-    {
-     "label": "Over 1.5 goals",
-     "prob": 0.8123,
-     "adds": 0.63
-    },
-    {
-     "label": "Mansfield Town under 1.5 goals",
-     "prob": 0.6139,
-     "adds": 0.58
-    }
-   ],
-   "correlation_effect": 38.3,
-   "stat_line": "There were over 1.5 goals in 7 of Sheffield Wednesday's 10 home games. There were over 1.5 goals in 6 of Mansfield Town's 9 away games."
-  },
-  {
-   "id": "t_8566221_bet_builder_builder",
-   "published_at": "2026-12-29T00:49:19+00:00",
-   "match_id": 8566221,
-   "season_id": 17184,
-   "competition": "England Championship",
-   "tier": 1,
-   "home": "Derby County",
-   "away": "Sheffield United",
-   "kickoff": "2026-12-29T19:45:00+00:00",
-   "kickoff_unix": 1798573500,
-   "market": "bet_builder",
-   "selection": [
-    {
-     "market": "1x2",
-     "selection": "away",
-     "line": null
-    },
-    {
-     "market": "goals",
-     "selection": "over",
-     "line": 1.5
-    },
-    {
-     "market": "team_total",
-     "selection": "home_under",
-     "line": 1.5
-    }
-   ],
-   "line": null,
-   "price": 3.47,
-   "model_prob": 0.2879,
-   "evidence": "Sheffield United to win + Over 1.5 goals + Derby County under 1.5 goals",
-   "status": "pending",
-   "result": null,
-   "settled_at": null,
-   "profit": null,
-   "note": null,
-   "price_source": "model_fair",
-   "role": "builder",
-   "naive_prob": 0.2158,
-   "leg_detail": [
-    {
-     "label": "Sheffield United to win",
-     "prob": 0.4273,
-     "adds": 1.11
-    },
-    {
-     "label": "Over 1.5 goals",
-     "prob": 0.7422,
-     "adds": 0.88
-    },
-    {
-     "label": "Derby County under 1.5 goals",
-     "prob": 0.6805,
-     "adds": 0.44
-    }
-   ],
-   "correlation_effect": 33.4,
-   "stat_line": "There were over 1.5 goals in 8 of Derby County's 11 home games. There were over 1.5 goals in 9 of Sheffield United's 11 away games."
-  },
-  {
-   "id": "t_8700326_bet_builder_builder",
-   "published_at": "2026-12-29T00:50:07+00:00",
-   "match_id": 8700326,
-   "season_id": 17850,
-   "competition": "Uganda Premier League",
-   "tier": 3,
-   "home": "KCCA",
-   "away": "Kitara",
-   "kickoff": "2026-12-29T13:00:00+00:00",
-   "kickoff_unix": 1798549200,
-   "market": "bet_builder",
-   "selection": [
-    {
-     "market": "1x2",
-     "selection": "home",
-     "line": null
-    },
-    {
-     "market": "btts",
-     "selection": "no",
-     "line": null
-    },
-    {
-     "market": "team_total",
-     "selection": "home_under",
-     "line": 2.5
-    }
-   ],
-   "line": null,
-   "price": 3.51,
-   "model_prob": 0.2851,
-   "evidence": "KCCA to win + Both teams to score: no + KCCA under 2.5 goals",
-   "status": "pending",
-   "result": null,
-   "settled_at": null,
-   "profit": null,
-   "note": null,
-   "price_source": "model_fair",
-   "role": "builder",
-   "naive_prob": 0.2722,
-   "leg_detail": [
-    {
-     "label": "KCCA to win",
-     "prob": 0.5331,
-     "adds": 1.62
-    },
-    {
-     "label": "Both teams to score: no",
-     "prob": 0.6135,
-     "adds": 0.8
-    },
-    {
-     "label": "KCCA under 2.5 goals",
-     "prob": 0.8321,
-     "adds": 0.79
-    }
-   ],
-   "correlation_effect": 4.8,
-   "stat_line": "KCCA won in 4 of their 7 home games."
-  },
-  {
    "id": "t_8566239_bet_builder_builder",
-   "published_at": "2026-12-29T00:49:20+00:00",
+   "published_at": "2026-12-29T13:11:09+00:00",
    "match_id": 8566239,
    "season_id": 17184,
    "competition": "England Championship",
@@ -2167,7 +1679,7 @@
    ],
    "line": null,
    "price": 3.51,
-   "model_prob": 0.2848,
+   "model_prob": 0.285,
    "evidence": "Burnley to win + Over 1.5 goals + Lincoln City under 1.5 goals",
    "status": "pending",
    "result": null,
@@ -2176,762 +1688,30 @@
    "note": null,
    "price_source": "model_fair",
    "role": "builder",
-   "naive_prob": 0.2108,
+   "naive_prob": 0.2104,
    "leg_detail": [
     {
      "label": "Burnley to win",
-     "prob": 0.4208,
+     "prob": 0.4202,
      "adds": 1.12
     },
     {
      "label": "Over 1.5 goals",
-     "prob": 0.7551,
-     "adds": 0.85
+     "prob": 0.7591,
+     "adds": 0.84
     },
     {
      "label": "Lincoln City under 1.5 goals",
-     "prob": 0.6635,
-     "adds": 0.48
+     "prob": 0.6596,
+     "adds": 0.49
     }
    ],
-   "correlation_effect": 35.1,
+   "correlation_effect": 35.5,
    "stat_line": "There were over 1.5 goals in 10 of Burnley's 11 home games. There were over 1.5 goals in 7 of Lincoln City's 11 away games."
   },
   {
-   "id": "t_8573884_bet_builder_builder",
-   "published_at": "2026-12-29T00:50:02+00:00",
-   "match_id": 8573884,
-   "season_id": 17215,
-   "competition": "Portugal LigaPro",
-   "tier": 3,
-   "home": "FC Penafiel",
-   "away": "Amarante",
-   "kickoff": "2026-12-29T18:00:00+00:00",
-   "kickoff_unix": 1798567200,
-   "market": "bet_builder",
-   "selection": [
-    {
-     "market": "1x2",
-     "selection": "home",
-     "line": null
-    },
-    {
-     "market": "goals",
-     "selection": "over",
-     "line": 1.5
-    },
-    {
-     "market": "team_total",
-     "selection": "away_under",
-     "line": 1.5
-    }
-   ],
-   "line": null,
-   "price": 3.56,
-   "model_prob": 0.2806,
-   "evidence": "FC Penafiel to win + Over 1.5 goals + Amarante under 1.5 goals",
-   "status": "pending",
-   "result": null,
-   "settled_at": null,
-   "profit": null,
-   "note": null,
-   "price_source": "model_fair",
-   "role": "builder",
-   "naive_prob": 0.2094,
-   "leg_detail": [
-    {
-     "label": "FC Penafiel to win",
-     "prob": 0.4175,
-     "adds": 1.17
-    },
-    {
-     "label": "Over 1.5 goals",
-     "prob": 0.739,
-     "adds": 0.91
-    },
-    {
-     "label": "Amarante under 1.5 goals",
-     "prob": 0.6785,
-     "adds": 0.45
-    }
-   ],
-   "correlation_effect": 34.0,
-   "stat_line": "There were over 1.5 goals in 5 of FC Penafiel's 8 home games. There were over 1.5 goals in 5 of Amarante's 7 away games."
-  },
-  {
-   "id": "t_8565649_bet_builder_builder",
-   "published_at": "2026-12-29T00:49:24+00:00",
-   "match_id": 8565649,
-   "season_id": 17180,
-   "competition": "England EFL League One",
-   "tier": 1,
-   "home": "Plymouth Argyle",
-   "away": "Milton Keynes Dons",
-   "kickoff": "2026-12-29T19:45:00+00:00",
-   "kickoff_unix": 1798573500,
-   "market": "bet_builder",
-   "selection": [
-    {
-     "market": "1x2",
-     "selection": "home",
-     "line": null
-    },
-    {
-     "market": "goals",
-     "selection": "over",
-     "line": 1.5
-    },
-    {
-     "market": "team_total",
-     "selection": "away_under",
-     "line": 1.5
-    }
-   ],
-   "line": null,
-   "price": 3.63,
-   "model_prob": 0.2757,
-   "evidence": "Plymouth Argyle to win + Over 1.5 goals + Milton Keynes Dons under 1.5 goals",
-   "status": "pending",
-   "result": null,
-   "settled_at": null,
-   "profit": null,
-   "note": null,
-   "price_source": "model_fair",
-   "role": "builder",
-   "naive_prob": 0.1942,
-   "leg_detail": [
-    {
-     "label": "Plymouth Argyle to win",
-     "prob": 0.408,
-     "adds": 1.1
-    },
-    {
-     "label": "Over 1.5 goals",
-     "prob": 0.8054,
-     "adds": 0.75
-    },
-    {
-     "label": "Milton Keynes Dons under 1.5 goals",
-     "prob": 0.591,
-     "adds": 0.65
-    }
-   ],
-   "correlation_effect": 42.0,
-   "stat_line": "There were over 1.5 goals in 8 of Plymouth Argyle's 10 home games. There were over 1.5 goals in 8 of Milton Keynes Dons's 10 away games."
-  },
-  {
-   "id": "t_8563196_bet_builder_builder",
-   "published_at": "2026-12-29T00:49:38+00:00",
-   "match_id": 8563196,
-   "season_id": 17177,
-   "competition": "Northern Ireland NIFL Premiership",
-   "tier": 1,
-   "home": "Linfield",
-   "away": "Coleraine",
-   "kickoff": "2026-12-29T19:45:00+00:00",
-   "kickoff_unix": 1798573500,
-   "market": "bet_builder",
-   "selection": [
-    {
-     "market": "1x2",
-     "selection": "home",
-     "line": null
-    },
-    {
-     "market": "goals",
-     "selection": "over",
-     "line": 1.5
-    },
-    {
-     "market": "team_total",
-     "selection": "away_under",
-     "line": 1.5
-    }
-   ],
-   "line": null,
-   "price": 3.69,
-   "model_prob": 0.2707,
-   "evidence": "Linfield to win + Over 1.5 goals + Coleraine under 1.5 goals",
-   "status": "pending",
-   "result": null,
-   "settled_at": null,
-   "profit": null,
-   "note": null,
-   "price_source": "model_fair",
-   "role": "builder",
-   "naive_prob": 0.2051,
-   "leg_detail": [
-    {
-     "label": "Linfield to win",
-     "prob": 0.4141,
-     "adds": 1.24
-    },
-    {
-     "label": "Over 1.5 goals",
-     "prob": 0.7058,
-     "adds": 1.06
-    },
-    {
-     "label": "Coleraine under 1.5 goals",
-     "prob": 0.7018,
-     "adds": 0.41
-    }
-   ],
-   "correlation_effect": 31.9,
-   "stat_line": "There were over 1.5 goals in 8 of Linfield's 11 home games. There were over 1.5 goals in 11 of Coleraine's 11 away games."
-  },
-  {
-   "id": "t_8566528_bet_builder_builder",
-   "published_at": "2026-12-29T00:49:20+00:00",
-   "match_id": 8566528,
-   "season_id": 17184,
-   "competition": "England Championship",
-   "tier": 1,
-   "home": "Bristol City",
-   "away": "Stoke City",
-   "kickoff": "2026-12-29T19:45:00+00:00",
-   "kickoff_unix": 1798573500,
-   "market": "bet_builder",
-   "selection": [
-    {
-     "market": "1x2",
-     "selection": "away",
-     "line": null
-    },
-    {
-     "market": "goals",
-     "selection": "over",
-     "line": 1.5
-    },
-    {
-     "market": "team_total",
-     "selection": "home_under",
-     "line": 1.5
-    }
-   ],
-   "line": null,
-   "price": 3.71,
-   "model_prob": 0.2695,
-   "evidence": "Stoke City to win + Over 1.5 goals + Bristol City under 1.5 goals",
-   "status": "pending",
-   "result": null,
-   "settled_at": null,
-   "profit": null,
-   "note": null,
-   "price_source": "model_fair",
-   "role": "builder",
-   "naive_prob": 0.2014,
-   "leg_detail": [
-    {
-     "label": "Stoke City to win",
-     "prob": 0.4086,
-     "adds": 1.24
-    },
-    {
-     "label": "Over 1.5 goals",
-     "prob": 0.7253,
-     "adds": 1.02
-    },
-    {
-     "label": "Bristol City under 1.5 goals",
-     "prob": 0.6794,
-     "adds": 0.45
-    }
-   ],
-   "correlation_effect": 33.8,
-   "stat_line": "Bristol City lost in 8 of their 11 home games."
-  },
-  {
-   "id": "t_8670111_bet_builder_builder",
-   "published_at": "2026-12-29T00:49:52+00:00",
-   "match_id": 8670111,
-   "season_id": 17689,
-   "competition": "Egypt Premier League",
-   "tier": 3,
-   "home": "Wadi Degla",
-   "away": "Asyut Petroleum",
-   "kickoff": "2026-12-29T15:00:00+00:00",
-   "kickoff_unix": 1798556400,
-   "market": "bet_builder",
-   "selection": [
-    {
-     "market": "1x2",
-     "selection": "home",
-     "line": null
-    },
-    {
-     "market": "btts",
-     "selection": "no",
-     "line": null
-    },
-    {
-     "market": "team_total",
-     "selection": "home_under",
-     "line": 2.5
-    }
-   ],
-   "line": null,
-   "price": 3.71,
-   "model_prob": 0.2694,
-   "evidence": "Wadi Degla to win + Both teams to score: no + Wadi Degla under 2.5 goals",
-   "status": "pending",
-   "result": null,
-   "settled_at": null,
-   "profit": null,
-   "note": null,
-   "price_source": "model_fair",
-   "role": "builder",
-   "naive_prob": 0.2574,
-   "leg_detail": [
-    {
-     "label": "Wadi Degla to win",
-     "prob": 0.5671,
-     "adds": 1.6
-    },
-    {
-     "label": "Both teams to score: no",
-     "prob": 0.5764,
-     "adds": 0.93
-    },
-    {
-     "label": "Wadi Degla under 2.5 goals",
-     "prob": 0.7874,
-     "adds": 1.02
-    }
-   ],
-   "correlation_effect": 4.7,
-   "stat_line": "Asyut Petroleum lost in 3 of their 5 away games."
-  },
-  {
-   "id": "t_8723364_bet_builder_builder",
-   "published_at": "2026-12-29T00:50:05+00:00",
-   "match_id": 8723364,
-   "season_id": 17555,
-   "competition": "UAE Arabian Gulf League",
-   "tier": 3,
-   "home": "Dubai United",
-   "away": "Khor fakkan",
-   "kickoff": "2026-12-29T12:55:00+00:00",
-   "kickoff_unix": 1798548900,
-   "market": "bet_builder",
-   "selection": [
-    {
-     "market": "1x2",
-     "selection": "home",
-     "line": null
-    },
-    {
-     "market": "goals",
-     "selection": "over",
-     "line": 1.5
-    },
-    {
-     "market": "team_total",
-     "selection": "away_under",
-     "line": 1.5
-    }
-   ],
-   "line": null,
-   "price": 3.71,
-   "model_prob": 0.2694,
-   "evidence": "Dubai United to win + Over 1.5 goals + Khor fakkan under 1.5 goals",
-   "status": "pending",
-   "result": null,
-   "settled_at": null,
-   "profit": null,
-   "note": null,
-   "price_source": "model_fair",
-   "role": "builder",
-   "naive_prob": 0.1858,
-   "leg_detail": [
-    {
-     "label": "Dubai United to win",
-     "prob": 0.3963,
-     "adds": 1.16
-    },
-    {
-     "label": "Over 1.5 goals",
-     "prob": 0.8185,
-     "adds": 0.71
-    },
-    {
-     "label": "Khor fakkan under 1.5 goals",
-     "prob": 0.5728,
-     "adds": 0.7
-    }
-   ],
-   "correlation_effect": 45.0,
-   "stat_line": "There were over 1.5 goals in 3 of Dubai United's 4 home games. There were over 1.5 goals in 5 of Khor fakkan's 5 away games."
-  },
-  {
-   "id": "t_8566600_bet_builder_builder",
-   "published_at": "2026-12-29T00:49:21+00:00",
-   "match_id": 8566600,
-   "season_id": 17184,
-   "competition": "England Championship",
-   "tier": 1,
-   "home": "Watford",
-   "away": "Wolverhampton Wanderers",
-   "kickoff": "2026-12-29T19:45:00+00:00",
-   "kickoff_unix": 1798573500,
-   "market": "bet_builder",
-   "selection": [
-    {
-     "market": "1x2",
-     "selection": "away",
-     "line": null
-    },
-    {
-     "market": "btts",
-     "selection": "no",
-     "line": null
-    },
-    {
-     "market": "goals",
-     "selection": "under",
-     "line": 3.5
-    }
-   ],
-   "line": null,
-   "price": 3.71,
-   "model_prob": 0.2693,
-   "evidence": "Wolverhampton Wanderers to win + Both teams to score: no + Under 3.5 goals",
-   "status": "pending",
-   "result": null,
-   "settled_at": null,
-   "profit": null,
-   "note": null,
-   "price_source": "model_fair",
-   "role": "builder",
-   "naive_prob": 0.183,
-   "leg_detail": [
-    {
-     "label": "Wolverhampton Wanderers to win",
-     "prob": 0.6033,
-     "adds": 1.25
-    },
-    {
-     "label": "Both teams to score: no",
-     "prob": 0.4604,
-     "adds": 1.0
-    },
-    {
-     "label": "Under 3.5 goals",
-     "prob": 0.659,
-     "adds": 0.61
-    }
-   ],
-   "correlation_effect": 47.1,
-   "stat_line": "There were under 3.5 goals in 9 of Watford's 11 home games. There were under 3.5 goals in 7 of Wolverhampton Wanderers's 11 away games."
-  },
-  {
-   "id": "t_8723368_bet_builder_builder",
-   "published_at": "2026-12-29T00:50:06+00:00",
-   "match_id": 8723368,
-   "season_id": 17555,
-   "competition": "UAE Arabian Gulf League",
-   "tier": 3,
-   "home": "Al Ain",
-   "away": "Ajman",
-   "kickoff": "2026-12-29T15:45:00+00:00",
-   "kickoff_unix": 1798559100,
-   "market": "bet_builder",
-   "selection": [
-    {
-     "market": "1x2",
-     "selection": "home",
-     "line": null
-    },
-    {
-     "market": "btts",
-     "selection": "no",
-     "line": null
-    },
-    {
-     "market": "goals",
-     "selection": "under",
-     "line": 3.5
-    }
-   ],
-   "line": null,
-   "price": 3.72,
-   "model_prob": 0.2687,
-   "evidence": "Al Ain to win + Both teams to score: no + Under 3.5 goals",
-   "status": "pending",
-   "result": null,
-   "settled_at": null,
-   "profit": null,
-   "note": null,
-   "price_source": "model_fair",
-   "role": "builder",
-   "naive_prob": 0.1784,
-   "leg_detail": [
-    {
-     "label": "Al Ain to win",
-     "prob": 0.7,
-     "adds": 0.92
-    },
-    {
-     "label": "Both teams to score: no",
-     "prob": 0.4468,
-     "adds": 0.98
-    },
-    {
-     "label": "Under 3.5 goals",
-     "prob": 0.5704,
-     "adds": 0.93
-    }
-   ],
-   "correlation_effect": 50.6,
-   "stat_line": "Al Ain won in 4 of their 5 home games."
-  },
-  {
-   "id": "t_8565243_bet_builder_builder",
-   "published_at": "2026-12-29T00:49:23+00:00",
-   "match_id": 8565243,
-   "season_id": 17180,
-   "competition": "England EFL League One",
-   "tier": 1,
-   "home": "AFC Wimbledon",
-   "away": "Luton Town",
-   "kickoff": "2026-12-29T19:45:00+00:00",
-   "kickoff_unix": 1798573500,
-   "market": "bet_builder",
-   "selection": [
-    {
-     "market": "1x2",
-     "selection": "away",
-     "line": null
-    },
-    {
-     "market": "btts",
-     "selection": "no",
-     "line": null
-    },
-    {
-     "market": "goals",
-     "selection": "under",
-     "line": 3.5
-    }
-   ],
-   "line": null,
-   "price": 3.72,
-   "model_prob": 0.2686,
-   "evidence": "Luton Town to win + Both teams to score: no + Under 3.5 goals",
-   "status": "pending",
-   "result": null,
-   "settled_at": null,
-   "profit": null,
-   "note": null,
-   "price_source": "model_fair",
-   "role": "builder",
-   "naive_prob": 0.1804,
-   "leg_detail": [
-    {
-     "label": "Luton Town to win",
-     "prob": 0.6235,
-     "adds": 1.18
-    },
-    {
-     "label": "Both teams to score: no",
-     "prob": 0.4536,
-     "adds": 1.01
-    },
-    {
-     "label": "Under 3.5 goals",
-     "prob": 0.6378,
-     "adds": 0.67
-    }
-   ],
-   "correlation_effect": 48.9,
-   "stat_line": "At least one side failed to score in 8 of AFC Wimbledon's 9 home games."
-  },
-  {
-   "id": "t_8563173_bet_builder_builder",
-   "published_at": "2026-12-29T00:49:38+00:00",
-   "match_id": 8563173,
-   "season_id": 17177,
-   "competition": "Northern Ireland NIFL Premiership",
-   "tier": 1,
-   "home": "Limavady United",
-   "away": "Crusaders",
-   "kickoff": "2026-12-29T19:45:00+00:00",
-   "kickoff_unix": 1798573500,
-   "market": "bet_builder",
-   "selection": [
-    {
-     "market": "1x2",
-     "selection": "home",
-     "line": null
-    },
-    {
-     "market": "goals",
-     "selection": "over",
-     "line": 1.5
-    },
-    {
-     "market": "team_total",
-     "selection": "away_under",
-     "line": 1.5
-    }
-   ],
-   "line": null,
-   "price": 3.72,
-   "model_prob": 0.2686,
-   "evidence": "Limavady United to win + Over 1.5 goals + Crusaders under 1.5 goals",
-   "status": "pending",
-   "result": null,
-   "settled_at": null,
-   "profit": null,
-   "note": null,
-   "price_source": "model_fair",
-   "role": "builder",
-   "naive_prob": 0.1847,
-   "leg_detail": [
-    {
-     "label": "Limavady United to win",
-     "prob": 0.3978,
-     "adds": 1.14
-    },
-    {
-     "label": "Over 1.5 goals",
-     "prob": 0.8217,
-     "adds": 0.72
-    },
-    {
-     "label": "Crusaders under 1.5 goals",
-     "prob": 0.565,
-     "adds": 0.72
-    }
-   ],
-   "correlation_effect": 45.4,
-   "stat_line": "There were over 1.5 goals in 9 of Limavady United's 11 home games. There were over 1.5 goals in 10 of Crusaders's 12 away games."
-  },
-  {
-   "id": "t_8565612_bet_builder_builder",
-   "published_at": "2026-12-29T00:49:24+00:00",
-   "match_id": 8565612,
-   "season_id": 17180,
-   "competition": "England EFL League One",
-   "tier": 1,
-   "home": "Wigan Athletic",
-   "away": "Notts County",
-   "kickoff": "2026-12-29T19:45:00+00:00",
-   "kickoff_unix": 1798573500,
-   "market": "bet_builder",
-   "selection": [
-    {
-     "market": "1x2",
-     "selection": "away",
-     "line": null
-    },
-    {
-     "market": "goals",
-     "selection": "over",
-     "line": 1.5
-    },
-    {
-     "market": "team_total",
-     "selection": "home_under",
-     "line": 1.5
-    }
-   ],
-   "line": null,
-   "price": 3.76,
-   "model_prob": 0.2661,
-   "evidence": "Notts County to win + Over 1.5 goals + Wigan Athletic under 1.5 goals",
-   "status": "pending",
-   "result": null,
-   "settled_at": null,
-   "profit": null,
-   "note": null,
-   "price_source": "model_fair",
-   "role": "builder",
-   "naive_prob": 0.1981,
-   "leg_detail": [
-    {
-     "label": "Notts County to win",
-     "prob": 0.4047,
-     "adds": 1.26
-    },
-    {
-     "label": "Over 1.5 goals",
-     "prob": 0.7269,
-     "adds": 1.03
-    },
-    {
-     "label": "Wigan Athletic under 1.5 goals",
-     "prob": 0.6735,
-     "adds": 0.47
-    }
-   ],
-   "correlation_effect": 34.3,
-   "stat_line": "There were over 1.5 goals in 7 of Wigan Athletic's 10 home games. There were over 1.5 goals in 7 of Notts County's 9 away games."
-  },
-  {
-   "id": "t_8566153_bet_builder_builder",
-   "published_at": "2026-12-29T00:49:19+00:00",
-   "match_id": 8566153,
-   "season_id": 17184,
-   "competition": "England Championship",
-   "tier": 1,
-   "home": "Norwich City",
-   "away": "Charlton Athletic",
-   "kickoff": "2026-12-29T19:45:00+00:00",
-   "kickoff_unix": 1798573500,
-   "market": "bet_builder",
-   "selection": [
-    {
-     "market": "1x2",
-     "selection": "home",
-     "line": null
-    },
-    {
-     "market": "btts",
-     "selection": "no",
-     "line": null
-    },
-    {
-     "market": "goals",
-     "selection": "under",
-     "line": 3.5
-    }
-   ],
-   "line": null,
-   "price": 3.84,
-   "model_prob": 0.2603,
-   "evidence": "Norwich City to win + Both teams to score: no + Under 3.5 goals",
-   "status": "pending",
-   "result": null,
-   "settled_at": null,
-   "profit": null,
-   "note": null,
-   "price_source": "model_fair",
-   "role": "builder",
-   "naive_prob": 0.1724,
-   "leg_detail": [
-    {
-     "label": "Norwich City to win",
-     "prob": 0.6261,
-     "adds": 1.2
-    },
-    {
-     "label": "Both teams to score: no",
-     "prob": 0.4418,
-     "adds": 1.06
-    },
-    {
-     "label": "Under 3.5 goals",
-     "prob": 0.6232,
-     "adds": 0.73
-    }
-   ],
-   "correlation_effect": 51.0,
-   "stat_line": "There were under 3.5 goals in 7 of Norwich City's 11 home games. There were under 3.5 goals in 8 of Charlton Athletic's 11 away games."
-  },
-  {
    "id": "t_8557956_bet_builder_builder",
-   "published_at": "2026-12-29T00:49:33+00:00",
+   "published_at": "2026-12-29T13:11:17+00:00",
    "match_id": 8557956,
    "season_id": 17146,
    "competition": "England Premier League",
@@ -2959,8 +1739,8 @@
     }
    ],
    "line": null,
-   "price": 3.9,
-   "model_prob": 0.2567,
+   "price": 3.54,
+   "model_prob": 0.2826,
    "evidence": "Brighton & Hove Albion to win + Over 1.5 goals + Tottenham Hotspur under 1.5 goals",
    "status": "pending",
    "result": null,
@@ -2969,99 +1749,38 @@
    "note": null,
    "price_source": "model_fair",
    "role": "builder",
-   "naive_prob": 0.1812,
+   "naive_prob": 0.2033,
    "leg_detail": [
     {
      "label": "Brighton & Hove Albion to win",
-     "prob": 0.3803,
-     "adds": 1.33
+     "prob": 0.4116,
+     "adds": 1.13
     },
     {
      "label": "Over 1.5 goals",
-     "prob": 0.7772,
-     "adds": 0.89
+     "prob": 0.7878,
+     "adds": 0.75
     },
     {
      "label": "Tottenham Hotspur under 1.5 goals",
-     "prob": 0.6132,
-     "adds": 0.61
+     "prob": 0.627,
+     "adds": 0.56
     }
    ],
-   "correlation_effect": 41.6,
+   "correlation_effect": 39.0,
    "stat_line": "There were over 1.5 goals in 7 of Tottenham Hotspur's 9 home games. There were over 1.5 goals in 6 of Brighton & Hove Albion's 9 away games."
   },
   {
-   "id": "t_8566225_bet_builder_builder",
-   "published_at": "2026-12-29T00:49:19+00:00",
-   "match_id": 8566225,
+   "id": "t_8566221_bet_builder_builder",
+   "published_at": "2026-12-29T13:11:09+00:00",
+   "match_id": 8566221,
    "season_id": 17184,
    "competition": "England Championship",
    "tier": 1,
-   "home": "Middlesbrough",
-   "away": "Bolton Wanderers",
+   "home": "Derby County",
+   "away": "Sheffield United",
    "kickoff": "2026-12-29T19:45:00+00:00",
    "kickoff_unix": 1798573500,
-   "market": "bet_builder",
-   "selection": [
-    {
-     "market": "1x2",
-     "selection": "home",
-     "line": null
-    },
-    {
-     "market": "btts",
-     "selection": "yes",
-     "line": null
-    },
-    {
-     "market": "team_total",
-     "selection": "away_under",
-     "line": 1.5
-    }
-   ],
-   "line": null,
-   "price": 3.9,
-   "model_prob": 0.2562,
-   "evidence": "Middlesbrough to win + Both teams to score + Bolton Wanderers under 1.5 goals",
-   "status": "pending",
-   "result": null,
-   "settled_at": null,
-   "profit": null,
-   "note": null,
-   "price_source": "model_fair",
-   "role": "builder",
-   "naive_prob": 0.2929,
-   "leg_detail": [
-    {
-     "label": "Middlesbrough to win",
-     "prob": 0.6872,
-     "adds": 0.96
-    },
-    {
-     "label": "Both teams to score",
-     "prob": 0.5742,
-     "adds": 2.22
-    },
-    {
-     "label": "Bolton Wanderers under 1.5 goals",
-     "prob": 0.7423,
-     "adds": 1.05
-    }
-   ],
-   "correlation_effect": -12.5,
-   "stat_line": "Middlesbrough won in 8 of their 11 home games."
-  },
-  {
-   "id": "t_8566599_bet_builder_builder",
-   "published_at": "2026-12-29T00:49:21+00:00",
-   "match_id": 8566599,
-   "season_id": 17184,
-   "competition": "England Championship",
-   "tier": 1,
-   "home": "Southampton",
-   "away": "West Ham United",
-   "kickoff": "2026-12-29T20:15:00+00:00",
-   "kickoff_unix": 1798575300,
    "market": "bet_builder",
    "selection": [
     {
@@ -3081,9 +1800,9 @@
     }
    ],
    "line": null,
-   "price": 3.92,
-   "model_prob": 0.2548,
-   "evidence": "West Ham United to win + Over 1.5 goals + Southampton under 1.5 goals",
+   "price": 3.55,
+   "model_prob": 0.2816,
+   "evidence": "Sheffield United to win + Over 1.5 goals + Derby County under 1.5 goals",
    "status": "pending",
    "result": null,
    "settled_at": null,
@@ -3091,36 +1810,97 @@
    "note": null,
    "price_source": "model_fair",
    "role": "builder",
-   "naive_prob": 0.1693,
+   "naive_prob": 0.2114,
    "leg_detail": [
     {
-     "label": "West Ham United to win",
-     "prob": 0.3801,
-     "adds": 1.22
+     "label": "Sheffield United to win",
+     "prob": 0.4213,
+     "adds": 1.16
     },
     {
      "label": "Over 1.5 goals",
-     "prob": 0.8374,
-     "adds": 0.71
+     "prob": 0.7322,
+     "adds": 0.93
     },
     {
-     "label": "Southampton under 1.5 goals",
-     "prob": 0.5319,
-     "adds": 0.83
+     "label": "Derby County under 1.5 goals",
+     "prob": 0.6854,
+     "adds": 0.44
     }
    ],
-   "correlation_effect": 50.5,
-   "stat_line": "There were over 1.5 goals in 9 of Southampton's 11 home games. There were over 1.5 goals in 9 of West Ham United's 11 away games."
+   "correlation_effect": 33.2,
+   "stat_line": "There were over 1.5 goals in 8 of Derby County's 11 home games. There were over 1.5 goals in 9 of Sheffield United's 11 away games."
   },
   {
-   "id": "t_8566853_bet_builder_builder",
-   "published_at": "2026-12-29T00:49:27+00:00",
-   "match_id": 8566853,
-   "season_id": 17185,
-   "competition": "England EFL League Two",
+   "id": "t_8573884_bet_builder_builder",
+   "published_at": "2026-12-29T13:11:36+00:00",
+   "match_id": 8573884,
+   "season_id": 17215,
+   "competition": "Portugal LigaPro",
+   "tier": 3,
+   "home": "FC Penafiel",
+   "away": "Amarante",
+   "kickoff": "2026-12-29T18:00:00+00:00",
+   "kickoff_unix": 1798567200,
+   "market": "bet_builder",
+   "selection": [
+    {
+     "market": "1x2",
+     "selection": "home",
+     "line": null
+    },
+    {
+     "market": "goals",
+     "selection": "over",
+     "line": 1.5
+    },
+    {
+     "market": "team_total",
+     "selection": "away_under",
+     "line": 1.5
+    }
+   ],
+   "line": null,
+   "price": 3.57,
+   "model_prob": 0.2804,
+   "evidence": "FC Penafiel to win + Over 1.5 goals + Amarante under 1.5 goals",
+   "status": "pending",
+   "result": null,
+   "settled_at": null,
+   "profit": null,
+   "note": null,
+   "price_source": "model_fair",
+   "role": "builder",
+   "naive_prob": 0.2095,
+   "leg_detail": [
+    {
+     "label": "FC Penafiel to win",
+     "prob": 0.4179,
+     "adds": 1.17
+    },
+    {
+     "label": "Over 1.5 goals",
+     "prob": 0.7369,
+     "adds": 0.92
+    },
+    {
+     "label": "Amarante under 1.5 goals",
+     "prob": 0.6804,
+     "adds": 0.45
+    }
+   ],
+   "correlation_effect": 33.8,
+   "stat_line": "There were over 1.5 goals in 5 of FC Penafiel's 8 home games. There were over 1.5 goals in 5 of Amarante's 7 away games."
+  },
+  {
+   "id": "t_8565251_bet_builder_builder",
+   "published_at": "2026-12-29T13:11:11+00:00",
+   "match_id": 8565251,
+   "season_id": 17180,
+   "competition": "England EFL League One",
    "tier": 1,
-   "home": "Crewe Alexandra",
-   "away": "Tranmere Rovers",
+   "home": "Sheffield Wednesday",
+   "away": "Mansfield Town",
    "kickoff": "2026-12-29T19:45:00+00:00",
    "kickoff_unix": 1798573500,
    "market": "bet_builder",
@@ -3142,9 +1922,9 @@
     }
    ],
    "line": null,
-   "price": 4.0,
-   "model_prob": 0.2499,
-   "evidence": "Crewe Alexandra to win + Over 1.5 goals + Tranmere Rovers under 1.5 goals",
+   "price": 3.62,
+   "model_prob": 0.2762,
+   "evidence": "Sheffield Wednesday to win + Over 1.5 goals + Mansfield Town under 1.5 goals",
    "status": "pending",
    "result": null,
    "settled_at": null,
@@ -3152,30 +1932,701 @@
    "note": null,
    "price_source": "model_fair",
    "role": "builder",
-   "naive_prob": 0.1742,
+   "naive_prob": 0.1908,
    "leg_detail": [
     {
-     "label": "Crewe Alexandra to win",
-     "prob": 0.3762,
-     "adds": 1.33
+     "label": "Sheffield Wednesday to win",
+     "prob": 0.4058,
+     "adds": 1.09
     },
     {
      "label": "Over 1.5 goals",
-     "prob": 0.7852,
+     "prob": 0.8261,
+     "adds": 0.67
+    },
+    {
+     "label": "Mansfield Town under 1.5 goals",
+     "prob": 0.5692,
+     "adds": 0.71
+    }
+   ],
+   "correlation_effect": 44.7,
+   "stat_line": "There were over 1.5 goals in 7 of Sheffield Wednesday's 10 home games. There were over 1.5 goals in 6 of Mansfield Town's 9 away games."
+  },
+  {
+   "id": "t_8563196_bet_builder_builder",
+   "published_at": "2026-12-29T13:11:20+00:00",
+   "match_id": 8563196,
+   "season_id": 17177,
+   "competition": "Northern Ireland NIFL Premiership",
+   "tier": 1,
+   "home": "Linfield",
+   "away": "Coleraine",
+   "kickoff": "2026-12-29T19:45:00+00:00",
+   "kickoff_unix": 1798573500,
+   "market": "bet_builder",
+   "selection": [
+    {
+     "market": "1x2",
+     "selection": "home",
+     "line": null
+    },
+    {
+     "market": "goals",
+     "selection": "over",
+     "line": 1.5
+    },
+    {
+     "market": "team_total",
+     "selection": "away_under",
+     "line": 1.5
+    }
+   ],
+   "line": null,
+   "price": 3.65,
+   "model_prob": 0.2739,
+   "evidence": "Linfield to win + Over 1.5 goals + Coleraine under 1.5 goals",
+   "status": "pending",
+   "result": null,
+   "settled_at": null,
+   "profit": null,
+   "note": null,
+   "price_source": "model_fair",
+   "role": "builder",
+   "naive_prob": 0.2073,
+   "leg_detail": [
+    {
+     "label": "Linfield to win",
+     "prob": 0.4171,
+     "adds": 1.21
+    },
+    {
+     "label": "Over 1.5 goals",
+     "prob": 0.7119,
+     "adds": 1.03
+    },
+    {
+     "label": "Coleraine under 1.5 goals",
+     "prob": 0.6981,
+     "adds": 0.42
+    }
+   ],
+   "correlation_effect": 32.1,
+   "stat_line": "There were over 1.5 goals in 8 of Linfield's 11 home games. There were over 1.5 goals in 11 of Coleraine's 11 away games."
+  },
+  {
+   "id": "t_8565243_bet_builder_builder",
+   "published_at": "2026-12-29T13:11:11+00:00",
+   "match_id": 8565243,
+   "season_id": 17180,
+   "competition": "England EFL League One",
+   "tier": 1,
+   "home": "AFC Wimbledon",
+   "away": "Luton Town",
+   "kickoff": "2026-12-29T19:45:00+00:00",
+   "kickoff_unix": 1798573500,
+   "market": "bet_builder",
+   "selection": [
+    {
+     "market": "1x2",
+     "selection": "away",
+     "line": null
+    },
+    {
+     "market": "btts",
+     "selection": "no",
+     "line": null
+    },
+    {
+     "market": "goals",
+     "selection": "under",
+     "line": 3.5
+    }
+   ],
+   "line": null,
+   "price": 3.67,
+   "model_prob": 0.2728,
+   "evidence": "Luton Town to win + Both teams to score: no + Under 3.5 goals",
+   "status": "pending",
+   "result": null,
+   "settled_at": null,
+   "profit": null,
+   "note": null,
+   "price_source": "model_fair",
+   "role": "builder",
+   "naive_prob": 0.1831,
+   "leg_detail": [
+    {
+     "label": "Luton Town to win",
+     "prob": 0.6447,
+     "adds": 1.09
+    },
+    {
+     "label": "Both teams to score: no",
+     "prob": 0.4551,
+     "adds": 0.98
+    },
+    {
+     "label": "Under 3.5 goals",
+     "prob": 0.6242,
+     "adds": 0.71
+    }
+   ],
+   "correlation_effect": 49.0,
+   "stat_line": "At least one side failed to score in 8 of AFC Wimbledon's 9 home games."
+  },
+  {
+   "id": "t_8563173_bet_builder_builder",
+   "published_at": "2026-12-29T13:11:20+00:00",
+   "match_id": 8563173,
+   "season_id": 17177,
+   "competition": "Northern Ireland NIFL Premiership",
+   "tier": 1,
+   "home": "Limavady United",
+   "away": "Crusaders",
+   "kickoff": "2026-12-29T19:45:00+00:00",
+   "kickoff_unix": 1798573500,
+   "market": "bet_builder",
+   "selection": [
+    {
+     "market": "1x2",
+     "selection": "home",
+     "line": null
+    },
+    {
+     "market": "goals",
+     "selection": "over",
+     "line": 1.5
+    },
+    {
+     "market": "team_total",
+     "selection": "away_under",
+     "line": 1.5
+    }
+   ],
+   "line": null,
+   "price": 3.68,
+   "model_prob": 0.2716,
+   "evidence": "Limavady United to win + Over 1.5 goals + Crusaders under 1.5 goals",
+   "status": "pending",
+   "result": null,
+   "settled_at": null,
+   "profit": null,
+   "note": null,
+   "price_source": "model_fair",
+   "role": "builder",
+   "naive_prob": 0.1918,
+   "leg_detail": [
+    {
+     "label": "Limavady United to win",
+     "prob": 0.4015,
+     "adds": 1.16
+    },
+    {
+     "label": "Over 1.5 goals",
+     "prob": 0.7972,
+     "adds": 0.78
+    },
+    {
+     "label": "Crusaders under 1.5 goals",
+     "prob": 0.5992,
+     "adds": 0.63
+    }
+   ],
+   "correlation_effect": 41.6,
+   "stat_line": "There were over 1.5 goals in 9 of Limavady United's 11 home games. There were over 1.5 goals in 10 of Crusaders's 12 away games."
+  },
+  {
+   "id": "t_8670111_bet_builder_builder",
+   "published_at": "2026-12-29T13:11:31+00:00",
+   "match_id": 8670111,
+   "season_id": 17689,
+   "competition": "Egypt Premier League",
+   "tier": 3,
+   "home": "Wadi Degla",
+   "away": "Asyut Petroleum",
+   "kickoff": "2026-12-29T15:00:00+00:00",
+   "kickoff_unix": 1798556400,
+   "market": "bet_builder",
+   "selection": [
+    {
+     "market": "1x2",
+     "selection": "home",
+     "line": null
+    },
+    {
+     "market": "btts",
+     "selection": "no",
+     "line": null
+    },
+    {
+     "market": "team_total",
+     "selection": "home_under",
+     "line": 2.5
+    }
+   ],
+   "line": null,
+   "price": 3.7,
+   "model_prob": 0.27,
+   "evidence": "Wadi Degla to win + Both teams to score: no + Wadi Degla under 2.5 goals",
+   "status": "pending",
+   "result": null,
+   "settled_at": null,
+   "profit": null,
+   "note": null,
+   "price_source": "model_fair",
+   "role": "builder",
+   "naive_prob": 0.258,
+   "leg_detail": [
+    {
+     "label": "Wadi Degla to win",
+     "prob": 0.568,
+     "adds": 1.6
+    },
+    {
+     "label": "Both teams to score: no",
+     "prob": 0.5772,
      "adds": 0.93
     },
     {
-     "label": "Tranmere Rovers under 1.5 goals",
-     "prob": 0.5899,
-     "adds": 0.67
+     "label": "Wadi Degla under 2.5 goals",
+     "prob": 0.7871,
+     "adds": 1.02
     }
    ],
-   "correlation_effect": 43.5,
+   "correlation_effect": 4.6,
+   "stat_line": "Asyut Petroleum lost in 3 of their 5 away games."
+  },
+  {
+   "id": "t_8723368_bet_builder_builder",
+   "published_at": "2026-12-29T13:11:39+00:00",
+   "match_id": 8723368,
+   "season_id": 17555,
+   "competition": "UAE Arabian Gulf League",
+   "tier": 3,
+   "home": "Al Ain",
+   "away": "Ajman",
+   "kickoff": "2026-12-29T15:45:00+00:00",
+   "kickoff_unix": 1798559100,
+   "market": "bet_builder",
+   "selection": [
+    {
+     "market": "1x2",
+     "selection": "home",
+     "line": null
+    },
+    {
+     "market": "btts",
+     "selection": "no",
+     "line": null
+    },
+    {
+     "market": "goals",
+     "selection": "under",
+     "line": 3.5
+    }
+   ],
+   "line": null,
+   "price": 3.74,
+   "model_prob": 0.2671,
+   "evidence": "Al Ain to win + Both teams to score: no + Under 3.5 goals",
+   "status": "pending",
+   "result": null,
+   "settled_at": null,
+   "profit": null,
+   "note": null,
+   "price_source": "model_fair",
+   "role": "builder",
+   "naive_prob": 0.1766,
+   "leg_detail": [
+    {
+     "label": "Al Ain to win",
+     "prob": 0.6986,
+     "adds": 0.93
+    },
+    {
+     "label": "Both teams to score: no",
+     "prob": 0.4445,
+     "adds": 0.99
+    },
+    {
+     "label": "Under 3.5 goals",
+     "prob": 0.5688,
+     "adds": 0.93
+    }
+   ],
+   "correlation_effect": 51.2,
+   "stat_line": "Al Ain won in 4 of their 5 home games."
+  },
+  {
+   "id": "t_8566528_bet_builder_builder",
+   "published_at": "2026-12-29T13:11:10+00:00",
+   "match_id": 8566528,
+   "season_id": 17184,
+   "competition": "England Championship",
+   "tier": 1,
+   "home": "Bristol City",
+   "away": "Stoke City",
+   "kickoff": "2026-12-29T19:45:00+00:00",
+   "kickoff_unix": 1798573500,
+   "market": "bet_builder",
+   "selection": [
+    {
+     "market": "1x2",
+     "selection": "away",
+     "line": null
+    },
+    {
+     "market": "goals",
+     "selection": "over",
+     "line": 1.5
+    },
+    {
+     "market": "team_total",
+     "selection": "home_under",
+     "line": 1.5
+    }
+   ],
+   "line": null,
+   "price": 3.79,
+   "model_prob": 0.2638,
+   "evidence": "Stoke City to win + Over 1.5 goals + Bristol City under 1.5 goals",
+   "status": "pending",
+   "result": null,
+   "settled_at": null,
+   "profit": null,
+   "note": null,
+   "price_source": "model_fair",
+   "role": "builder",
+   "naive_prob": 0.1969,
+   "leg_detail": [
+    {
+     "label": "Stoke City to win",
+     "prob": 0.4023,
+     "adds": 1.29
+    },
+    {
+     "label": "Over 1.5 goals",
+     "prob": 0.7206,
+     "adds": 1.06
+    },
+    {
+     "label": "Bristol City under 1.5 goals",
+     "prob": 0.679,
+     "adds": 0.46
+    }
+   ],
+   "correlation_effect": 34.0,
+   "stat_line": "Bristol City lost in 8 of their 11 home games."
+  },
+  {
+   "id": "t_8566153_bet_builder_builder",
+   "published_at": "2026-12-29T13:11:09+00:00",
+   "match_id": 8566153,
+   "season_id": 17184,
+   "competition": "England Championship",
+   "tier": 1,
+   "home": "Norwich City",
+   "away": "Charlton Athletic",
+   "kickoff": "2026-12-29T19:45:00+00:00",
+   "kickoff_unix": 1798573500,
+   "market": "bet_builder",
+   "selection": [
+    {
+     "market": "1x2",
+     "selection": "home",
+     "line": null
+    },
+    {
+     "market": "btts",
+     "selection": "no",
+     "line": null
+    },
+    {
+     "market": "goals",
+     "selection": "under",
+     "line": 3.5
+    }
+   ],
+   "line": null,
+   "price": 3.8,
+   "model_prob": 0.2634,
+   "evidence": "Norwich City to win + Both teams to score: no + Under 3.5 goals",
+   "status": "pending",
+   "result": null,
+   "settled_at": null,
+   "profit": null,
+   "note": null,
+   "price_source": "model_fair",
+   "role": "builder",
+   "naive_prob": 0.1765,
+   "leg_detail": [
+    {
+     "label": "Norwich City to win",
+     "prob": 0.6097,
+     "adds": 1.25
+    },
+    {
+     "label": "Both teams to score: no",
+     "prob": 0.45,
+     "adds": 1.04
+    },
+    {
+     "label": "Under 3.5 goals",
+     "prob": 0.6435,
+     "adds": 0.66
+    }
+   ],
+   "correlation_effect": 49.2,
+   "stat_line": "There were under 3.5 goals in 7 of Norwich City's 11 home games. There were under 3.5 goals in 8 of Charlton Athletic's 11 away games."
+  },
+  {
+   "id": "t_8565649_bet_builder_builder",
+   "published_at": "2026-12-29T13:11:12+00:00",
+   "match_id": 8565649,
+   "season_id": 17180,
+   "competition": "England EFL League One",
+   "tier": 1,
+   "home": "Plymouth Argyle",
+   "away": "Milton Keynes Dons",
+   "kickoff": "2026-12-29T19:45:00+00:00",
+   "kickoff_unix": 1798573500,
+   "market": "bet_builder",
+   "selection": [
+    {
+     "market": "1x2",
+     "selection": "home",
+     "line": null
+    },
+    {
+     "market": "goals",
+     "selection": "over",
+     "line": 1.5
+    },
+    {
+     "market": "team_total",
+     "selection": "away_under",
+     "line": 1.5
+    }
+   ],
+   "line": null,
+   "price": 3.83,
+   "model_prob": 0.2609,
+   "evidence": "Plymouth Argyle to win + Over 1.5 goals + Milton Keynes Dons under 1.5 goals",
+   "status": "pending",
+   "result": null,
+   "settled_at": null,
+   "profit": null,
+   "note": null,
+   "price_source": "model_fair",
+   "role": "builder",
+   "naive_prob": 0.1809,
+   "leg_detail": [
+    {
+     "label": "Plymouth Argyle to win",
+     "prob": 0.3878,
+     "adds": 1.23
+    },
+    {
+     "label": "Over 1.5 goals",
+     "prob": 0.8032,
+     "adds": 0.81
+    },
+    {
+     "label": "Milton Keynes Dons under 1.5 goals",
+     "prob": 0.5807,
+     "adds": 0.69
+    }
+   ],
+   "correlation_effect": 44.2,
+   "stat_line": "There were over 1.5 goals in 8 of Plymouth Argyle's 10 home games. There were over 1.5 goals in 8 of Milton Keynes Dons's 10 away games."
+  },
+  {
+   "id": "t_8566853_bet_builder_builder",
+   "published_at": "2026-12-29T13:11:13+00:00",
+   "match_id": 8566853,
+   "season_id": 17185,
+   "competition": "England EFL League Two",
+   "tier": 1,
+   "home": "Crewe Alexandra",
+   "away": "Tranmere Rovers",
+   "kickoff": "2026-12-29T19:45:00+00:00",
+   "kickoff_unix": 1798573500,
+   "market": "bet_builder",
+   "selection": [
+    {
+     "market": "1x2",
+     "selection": "away",
+     "line": null
+    },
+    {
+     "market": "goals",
+     "selection": "over",
+     "line": 1.5
+    },
+    {
+     "market": "team_total",
+     "selection": "home_under",
+     "line": 1.5
+    }
+   ],
+   "line": null,
+   "price": 3.84,
+   "model_prob": 0.2604,
+   "evidence": "Tranmere Rovers to win + Over 1.5 goals + Crewe Alexandra under 1.5 goals",
+   "status": "pending",
+   "result": null,
+   "settled_at": null,
+   "profit": null,
+   "note": null,
+   "price_source": "model_fair",
+   "role": "builder",
+   "naive_prob": 0.1812,
+   "leg_detail": [
+    {
+     "label": "Tranmere Rovers to win",
+     "prob": 0.3881,
+     "adds": 1.23
+    },
+    {
+     "label": "Over 1.5 goals",
+     "prob": 0.7993,
+     "adds": 0.83
+    },
+    {
+     "label": "Crewe Alexandra under 1.5 goals",
+     "prob": 0.5842,
+     "adds": 0.68
+    }
+   ],
+   "correlation_effect": 43.7,
    "stat_line": "There were over 1.5 goals in 9 of Crewe Alexandra's 10 home games. There were over 1.5 goals in 7 of Tranmere Rovers's 10 away games."
   },
   {
+   "id": "t_8565612_bet_builder_builder",
+   "published_at": "2026-12-29T13:11:12+00:00",
+   "match_id": 8565612,
+   "season_id": 17180,
+   "competition": "England EFL League One",
+   "tier": 1,
+   "home": "Wigan Athletic",
+   "away": "Notts County",
+   "kickoff": "2026-12-29T19:45:00+00:00",
+   "kickoff_unix": 1798573500,
+   "market": "bet_builder",
+   "selection": [
+    {
+     "market": "1x2",
+     "selection": "away",
+     "line": null
+    },
+    {
+     "market": "goals",
+     "selection": "over",
+     "line": 1.5
+    },
+    {
+     "market": "team_total",
+     "selection": "home_under",
+     "line": 1.5
+    }
+   ],
+   "line": null,
+   "price": 3.87,
+   "model_prob": 0.2586,
+   "evidence": "Notts County to win + Over 1.5 goals + Wigan Athletic under 1.5 goals",
+   "status": "pending",
+   "result": null,
+   "settled_at": null,
+   "profit": null,
+   "note": null,
+   "price_source": "model_fair",
+   "role": "builder",
+   "naive_prob": 0.1913,
+   "leg_detail": [
+    {
+     "label": "Notts County to win",
+     "prob": 0.3935,
+     "adds": 1.34
+    },
+    {
+     "label": "Over 1.5 goals",
+     "prob": 0.7256,
+     "adds": 1.06
+    },
+    {
+     "label": "Wigan Athletic under 1.5 goals",
+     "prob": 0.6702,
+     "adds": 0.48
+    }
+   ],
+   "correlation_effect": 35.2,
+   "stat_line": "There were over 1.5 goals in 7 of Wigan Athletic's 10 home games. There were over 1.5 goals in 7 of Notts County's 9 away games."
+  },
+  {
+   "id": "t_8566225_bet_builder_builder",
+   "published_at": "2026-12-29T13:11:09+00:00",
+   "match_id": 8566225,
+   "season_id": 17184,
+   "competition": "England Championship",
+   "tier": 1,
+   "home": "Middlesbrough",
+   "away": "Bolton Wanderers",
+   "kickoff": "2026-12-29T19:45:00+00:00",
+   "kickoff_unix": 1798573500,
+   "market": "bet_builder",
+   "selection": [
+    {
+     "market": "1x2",
+     "selection": "home",
+     "line": null
+    },
+    {
+     "market": "btts",
+     "selection": "no",
+     "line": null
+    },
+    {
+     "market": "goals",
+     "selection": "under",
+     "line": 3.5
+    }
+   ],
+   "line": null,
+   "price": 3.93,
+   "model_prob": 0.2544,
+   "evidence": "Middlesbrough to win + Both teams to score: no + Under 3.5 goals",
+   "status": "pending",
+   "result": null,
+   "settled_at": null,
+   "profit": null,
+   "note": null,
+   "price_source": "model_fair",
+   "role": "builder",
+   "naive_prob": 0.1646,
+   "leg_detail": [
+    {
+     "label": "Middlesbrough to win",
+     "prob": 0.6697,
+     "adds": 1.07
+    },
+    {
+     "label": "Both teams to score: no",
+     "prob": 0.4281,
+     "adds": 1.09
+    },
+    {
+     "label": "Under 3.5 goals",
+     "prob": 0.5741,
+     "adds": 0.91
+    }
+   ],
+   "correlation_effect": 54.6,
+   "stat_line": "Middlesbrough won in 8 of their 11 home games."
+  },
+  {
    "id": "t_8566976_bet_builder_builder",
-   "published_at": "2026-12-29T00:49:27+00:00",
+   "published_at": "2026-12-29T13:11:14+00:00",
    "match_id": 8566976,
    "season_id": 17185,
    "competition": "England EFL League Two",
@@ -3203,8 +2654,8 @@
     }
    ],
    "line": null,
-   "price": 4.03,
-   "model_prob": 0.2484,
+   "price": 3.97,
+   "model_prob": 0.2521,
    "evidence": "Chesterfield to win + Over 1.5 goals + Walsall under 1.5 goals",
    "status": "pending",
    "result": null,
@@ -3213,30 +2664,274 @@
    "note": null,
    "price_source": "model_fair",
    "role": "builder",
-   "naive_prob": 0.1669,
+   "naive_prob": 0.1674,
    "leg_detail": [
     {
      "label": "Chesterfield to win",
-     "prob": 0.3702,
-     "adds": 1.32
+     "prob": 0.3754,
+     "adds": 1.25
     },
     {
      "label": "Over 1.5 goals",
-     "prob": 0.8184,
-     "adds": 0.8
+     "prob": 0.834,
+     "adds": 0.73
     },
     {
      "label": "Walsall under 1.5 goals",
-     "prob": 0.5509,
-     "adds": 0.78
+     "prob": 0.5347,
+     "adds": 0.83
     }
    ],
-   "correlation_effect": 48.9,
+   "correlation_effect": 50.6,
    "stat_line": "There were over 1.5 goals in 7 of Walsall's 9 home games. There were over 1.5 goals in 8 of Chesterfield's 10 away games."
   },
   {
+   "id": "t_8565244_bet_builder_builder",
+   "published_at": "2026-12-29T13:11:11+00:00",
+   "match_id": 8565244,
+   "season_id": 17180,
+   "competition": "England EFL League One",
+   "tier": 1,
+   "home": "Bromley",
+   "away": "Oxford United",
+   "kickoff": "2026-12-29T19:45:00+00:00",
+   "kickoff_unix": 1798573500,
+   "market": "bet_builder",
+   "selection": [
+    {
+     "market": "1x2",
+     "selection": "away",
+     "line": null
+    },
+    {
+     "market": "btts",
+     "selection": "no",
+     "line": null
+    },
+    {
+     "market": "goals",
+     "selection": "under",
+     "line": 3.5
+    }
+   ],
+   "line": null,
+   "price": 4.01,
+   "model_prob": 0.2497,
+   "evidence": "Oxford United to win + Both teams to score: no + Under 3.5 goals",
+   "status": "pending",
+   "result": null,
+   "settled_at": null,
+   "profit": null,
+   "note": null,
+   "price_source": "model_fair",
+   "role": "builder",
+   "naive_prob": 0.167,
+   "leg_detail": [
+    {
+     "label": "Oxford United to win",
+     "prob": 0.5614,
+     "adds": 1.51
+    },
+    {
+     "label": "Both teams to score: no",
+     "prob": 0.4461,
+     "adds": 1.14
+    },
+    {
+     "label": "Under 3.5 goals",
+     "prob": 0.6668,
+     "adds": 0.58
+    }
+   ],
+   "correlation_effect": 49.5,
+   "stat_line": "There were under 3.5 goals in 7 of Bromley's 9 home games. There were under 3.5 goals in 7 of Oxford United's 10 away games."
+  },
+  {
+   "id": "t_8566599_bet_builder_builder",
+   "published_at": "2026-12-29T13:11:10+00:00",
+   "match_id": 8566599,
+   "season_id": 17184,
+   "competition": "England Championship",
+   "tier": 1,
+   "home": "Southampton",
+   "away": "West Ham United",
+   "kickoff": "2026-12-29T20:15:00+00:00",
+   "kickoff_unix": 1798575300,
+   "market": "bet_builder",
+   "selection": [
+    {
+     "market": "1x2",
+     "selection": "home",
+     "line": null
+    },
+    {
+     "market": "goals",
+     "selection": "over",
+     "line": 1.5
+    },
+    {
+     "market": "team_total",
+     "selection": "away_under",
+     "line": 1.5
+    }
+   ],
+   "line": null,
+   "price": 4.01,
+   "model_prob": 0.2493,
+   "evidence": "Southampton to win + Over 1.5 goals + West Ham United under 1.5 goals",
+   "status": "pending",
+   "result": null,
+   "settled_at": null,
+   "profit": null,
+   "note": null,
+   "price_source": "model_fair",
+   "role": "builder",
+   "naive_prob": 0.1672,
+   "leg_detail": [
+    {
+     "label": "Southampton to win",
+     "prob": 0.3722,
+     "adds": 1.3
+    },
+    {
+     "label": "Over 1.5 goals",
+     "prob": 0.8212,
+     "adds": 0.79
+    },
+    {
+     "label": "West Ham United under 1.5 goals",
+     "prob": 0.547,
+     "adds": 0.79
+    }
+   ],
+   "correlation_effect": 49.1,
+   "stat_line": "Southampton won in 9 of their 11 home games."
+  },
+  {
+   "id": "t_8566600_bet_builder_builder",
+   "published_at": "2026-12-29T13:11:10+00:00",
+   "match_id": 8566600,
+   "season_id": 17184,
+   "competition": "England Championship",
+   "tier": 1,
+   "home": "Watford",
+   "away": "Wolverhampton Wanderers",
+   "kickoff": "2026-12-29T19:45:00+00:00",
+   "kickoff_unix": 1798573500,
+   "market": "bet_builder",
+   "selection": [
+    {
+     "market": "1x2",
+     "selection": "away",
+     "line": null
+    },
+    {
+     "market": "btts",
+     "selection": "no",
+     "line": null
+    },
+    {
+     "market": "goals",
+     "selection": "under",
+     "line": 3.5
+    }
+   ],
+   "line": null,
+   "price": 4.04,
+   "model_prob": 0.2473,
+   "evidence": "Wolverhampton Wanderers to win + Both teams to score: no + Under 3.5 goals",
+   "status": "pending",
+   "result": null,
+   "settled_at": null,
+   "profit": null,
+   "note": null,
+   "price_source": "model_fair",
+   "role": "builder",
+   "naive_prob": 0.164,
+   "leg_detail": [
+    {
+     "label": "Wolverhampton Wanderers to win",
+     "prob": 0.57,
+     "adds": 1.48
+    },
+    {
+     "label": "Both teams to score: no",
+     "prob": 0.4392,
+     "adds": 1.16
+    },
+    {
+     "label": "Under 3.5 goals",
+     "prob": 0.655,
+     "adds": 0.62
+    }
+   ],
+   "correlation_effect": 50.8,
+   "stat_line": "There were under 3.5 goals in 9 of Watford's 11 home games. There were under 3.5 goals in 7 of Wolverhampton Wanderers's 11 away games."
+  },
+  {
+   "id": "t_8565572_bet_builder_builder",
+   "published_at": "2026-12-29T13:11:12+00:00",
+   "match_id": 8565572,
+   "season_id": 17180,
+   "competition": "England EFL League One",
+   "tier": 1,
+   "home": "Reading",
+   "away": "Peterborough United",
+   "kickoff": "2026-12-29T20:00:00+00:00",
+   "kickoff_unix": 1798574400,
+   "market": "bet_builder",
+   "selection": [
+    {
+     "market": "1x2",
+     "selection": "home",
+     "line": null
+    },
+    {
+     "market": "btts",
+     "selection": "no",
+     "line": null
+    },
+    {
+     "market": "goals",
+     "selection": "under",
+     "line": 3.5
+    }
+   ],
+   "line": null,
+   "price": 4.09,
+   "model_prob": 0.2443,
+   "evidence": "Reading to win + Both teams to score: no + Under 3.5 goals",
+   "status": "pending",
+   "result": null,
+   "settled_at": null,
+   "profit": null,
+   "note": null,
+   "price_source": "model_fair",
+   "role": "builder",
+   "naive_prob": 0.158,
+   "leg_detail": [
+    {
+     "label": "Reading to win",
+     "prob": 0.6101,
+     "adds": 1.34
+    },
+    {
+     "label": "Both teams to score: no",
+     "prob": 0.4229,
+     "adds": 1.18
+    },
+    {
+     "label": "Under 3.5 goals",
+     "prob": 0.6124,
+     "adds": 0.78
+    }
+   ],
+   "correlation_effect": 54.6,
+   "stat_line": "There were under 3.5 goals in 7 of Reading's 10 home games. There were under 3.5 goals in 7 of Peterborough United's 10 away games."
+  },
+  {
    "id": "t_8574446_bet_builder_builder",
-   "published_at": "2026-12-29T00:49:40+00:00",
+   "published_at": "2026-12-29T13:11:22+00:00",
    "match_id": 8574446,
    "season_id": 17217,
    "competition": "Portugal Liga NOS",
@@ -3264,8 +2959,8 @@
     }
    ],
    "line": null,
-   "price": 4.03,
-   "model_prob": 0.2481,
+   "price": 4.13,
+   "model_prob": 0.2423,
    "evidence": "Famalicão to win + Over 1.5 goals + Casa Pia under 1.5 goals",
    "status": "pending",
    "result": null,
@@ -3274,30 +2969,30 @@
    "note": null,
    "price_source": "model_fair",
    "role": "builder",
-   "naive_prob": 0.1819,
+   "naive_prob": 0.179,
    "leg_detail": [
     {
      "label": "Famalicão to win",
-     "prob": 0.3795,
-     "adds": 1.44
+     "prob": 0.3755,
+     "adds": 1.51
     },
     {
      "label": "Over 1.5 goals",
-     "prob": 0.7247,
-     "adds": 1.12
+     "prob": 0.709,
+     "adds": 1.21
     },
     {
      "label": "Casa Pia under 1.5 goals",
-     "prob": 0.6614,
-     "adds": 0.5
+     "prob": 0.6725,
+     "adds": 0.48
     }
    ],
-   "correlation_effect": 36.4,
+   "correlation_effect": 35.3,
    "stat_line": "Casa Pia lost in 6 of their 7 home games."
   },
   {
    "id": "t_8558077_bet_builder_builder",
-   "published_at": "2026-12-29T00:49:35+00:00",
+   "published_at": "2026-12-29T13:11:18+00:00",
    "match_id": 8558077,
    "season_id": 17146,
    "competition": "England Premier League",
@@ -3325,8 +3020,8 @@
     }
    ],
    "line": null,
-   "price": 4.05,
-   "model_prob": 0.2467,
+   "price": 4.16,
+   "model_prob": 0.2405,
    "evidence": "Manchester City to win + Both teams to score: no + Under 3.5 goals",
    "status": "pending",
    "result": null,
@@ -3335,274 +3030,30 @@
    "note": null,
    "price_source": "model_fair",
    "role": "builder",
-   "naive_prob": 0.1619,
+   "naive_prob": 0.1552,
    "leg_detail": [
     {
      "label": "Manchester City to win",
-     "prob": 0.5823,
-     "adds": 1.44
+     "prob": 0.5947,
+     "adds": 1.42
     },
     {
      "label": "Both teams to score: no",
-     "prob": 0.4338,
-     "adds": 1.16
+     "prob": 0.4211,
+     "adds": 1.21
     },
     {
      "label": "Under 3.5 goals",
-     "prob": 0.6411,
-     "adds": 0.66
+     "prob": 0.6196,
+     "adds": 0.75
     }
    ],
-   "correlation_effect": 52.4,
+   "correlation_effect": 55.0,
    "stat_line": "There were under 3.5 goals in 5 of Everton's 8 home games. There were under 3.5 goals in 5 of Manchester City's 8 away games."
   },
   {
-   "id": "t_8634893_bet_builder_builder",
-   "published_at": "2026-12-29T00:49:48+00:00",
-   "match_id": 8634893,
-   "season_id": 17519,
-   "competition": "Algeria Ligue 1",
-   "tier": 3,
-   "home": "Temouchent",
-   "away": "USM Alger",
-   "kickoff": "2026-12-29T16:45:00+00:00",
-   "kickoff_unix": 1798562700,
-   "market": "bet_builder",
-   "selection": [
-    {
-     "market": "1x2",
-     "selection": "away",
-     "line": null
-    },
-    {
-     "market": "btts",
-     "selection": "no",
-     "line": null
-    },
-    {
-     "market": "team_total",
-     "selection": "away_under",
-     "line": 2.5
-    }
-   ],
-   "line": null,
-   "price": 4.08,
-   "model_prob": 0.2451,
-   "evidence": "USM Alger to win + Both teams to score: no + USM Alger under 2.5 goals",
-   "status": "pending",
-   "result": null,
-   "settled_at": null,
-   "profit": null,
-   "note": null,
-   "price_source": "model_fair",
-   "role": "builder",
-   "naive_prob": 0.232,
-   "leg_detail": [
-    {
-     "label": "USM Alger to win",
-     "prob": 0.4678,
-     "adds": 2.14
-    },
-    {
-     "label": "Both teams to score: no",
-     "prob": 0.5799,
-     "adds": 1.04
-    },
-    {
-     "label": "USM Alger under 2.5 goals",
-     "prob": 0.8554,
-     "adds": 0.85
-    }
-   ],
-   "correlation_effect": 5.6,
-   "stat_line": "At least one side failed to score in 5 of USM Alger's 6 away games."
-  },
-  {
-   "id": "t_8749713_bet_builder_builder",
-   "published_at": "2026-12-29T00:49:55+00:00",
-   "match_id": 8749713,
-   "season_id": 17478,
-   "competition": "Iran Persian Gulf Pro League",
-   "tier": 3,
-   "home": "Kheybar Khorramabad",
-   "away": "Esteghlal",
-   "kickoff": "2026-12-29T12:00:00+00:00",
-   "kickoff_unix": 1798545600,
-   "market": "bet_builder",
-   "selection": [
-    {
-     "market": "1x2",
-     "selection": "away",
-     "line": null
-    },
-    {
-     "market": "btts",
-     "selection": "no",
-     "line": null
-    },
-    {
-     "market": "team_total",
-     "selection": "away_under",
-     "line": 2.5
-    }
-   ],
-   "line": null,
-   "price": 4.09,
-   "model_prob": 0.2447,
-   "evidence": "Esteghlal to win + Both teams to score: no + Esteghlal under 2.5 goals",
-   "status": "pending",
-   "result": null,
-   "settled_at": null,
-   "profit": null,
-   "note": null,
-   "price_source": "model_fair",
-   "role": "builder",
-   "naive_prob": 0.2316,
-   "leg_detail": [
-    {
-     "label": "Esteghlal to win",
-     "prob": 0.4938,
-     "adds": 2.05
-    },
-    {
-     "label": "Both teams to score: no",
-     "prob": 0.5636,
-     "adds": 1.08
-    },
-    {
-     "label": "Esteghlal under 2.5 goals",
-     "prob": 0.8322,
-     "adds": 0.95
-    }
-   ],
-   "correlation_effect": 5.6,
-   "stat_line": null
-  },
-  {
-   "id": "t_8567078_bet_builder_builder",
-   "published_at": "2026-12-29T00:49:28+00:00",
-   "match_id": 8567078,
-   "season_id": 17185,
-   "competition": "England EFL League Two",
-   "tier": 1,
-   "home": "Swindon Town",
-   "away": "Exeter City",
-   "kickoff": "2026-12-29T19:45:00+00:00",
-   "kickoff_unix": 1798573500,
-   "market": "bet_builder",
-   "selection": [
-    {
-     "market": "1x2",
-     "selection": "home",
-     "line": null
-    },
-    {
-     "market": "goals",
-     "selection": "over",
-     "line": 1.5
-    },
-    {
-     "market": "team_total",
-     "selection": "away_under",
-     "line": 1.5
-    }
-   ],
-   "line": null,
-   "price": 4.2,
-   "model_prob": 0.2382,
-   "evidence": "Swindon Town to win + Over 1.5 goals + Exeter City under 1.5 goals",
-   "status": "pending",
-   "result": null,
-   "settled_at": null,
-   "profit": null,
-   "note": null,
-   "price_source": "model_fair",
-   "role": "builder",
-   "naive_prob": 0.1706,
-   "leg_detail": [
-    {
-     "label": "Swindon Town to win",
-     "prob": 0.3635,
-     "adds": 1.53
-    },
-    {
-     "label": "Over 1.5 goals",
-     "prob": 0.7413,
-     "adds": 1.13
-    },
-    {
-     "label": "Exeter City under 1.5 goals",
-     "prob": 0.6331,
-     "adds": 0.57
-    }
-   ],
-   "correlation_effect": 39.6,
-   "stat_line": "There were over 1.5 goals in 9 of Swindon Town's 10 home games."
-  },
-  {
-   "id": "t_8565572_bet_builder_builder",
-   "published_at": "2026-12-29T00:49:24+00:00",
-   "match_id": 8565572,
-   "season_id": 17180,
-   "competition": "England EFL League One",
-   "tier": 1,
-   "home": "Reading",
-   "away": "Peterborough United",
-   "kickoff": "2026-12-29T20:00:00+00:00",
-   "kickoff_unix": 1798574400,
-   "market": "bet_builder",
-   "selection": [
-    {
-     "market": "1x2",
-     "selection": "home",
-     "line": null
-    },
-    {
-     "market": "btts",
-     "selection": "yes",
-     "line": null
-    },
-    {
-     "market": "team_total",
-     "selection": "away_under",
-     "line": 1.5
-    }
-   ],
-   "line": null,
-   "price": 4.23,
-   "model_prob": 0.2364,
-   "evidence": "Reading to win + Both teams to score + Peterborough United under 1.5 goals",
-   "status": "pending",
-   "result": null,
-   "settled_at": null,
-   "profit": null,
-   "note": null,
-   "price_source": "model_fair",
-   "role": "builder",
-   "naive_prob": 0.2587,
-   "leg_detail": [
-    {
-     "label": "Reading to win",
-     "prob": 0.6174,
-     "adds": 1.22
-    },
-    {
-     "label": "Both teams to score",
-     "prob": 0.5988,
-     "adds": 2.33
-    },
-    {
-     "label": "Peterborough United under 1.5 goals",
-     "prob": 0.6998,
-     "adds": 1.17
-    }
-   ],
-   "correlation_effect": -8.6,
-   "stat_line": "Reading won in 6 of their 10 home games."
-  },
-  {
    "id": "t_8670122_bet_builder_builder",
-   "published_at": "2026-12-29T00:49:52+00:00",
+   "published_at": "2026-12-29T13:11:31+00:00",
    "match_id": 8670122,
    "season_id": 17689,
    "competition": "Egypt Premier League",
@@ -3630,8 +3081,8 @@
     }
    ],
    "line": null,
-   "price": 4.25,
-   "model_prob": 0.2352,
+   "price": 4.22,
+   "model_prob": 0.2368,
    "evidence": "Masr to win + Both teams to score: no + Masr under 2.5 goals",
    "status": "pending",
    "result": null,
@@ -3640,30 +3091,274 @@
    "note": null,
    "price_source": "model_fair",
    "role": "builder",
-   "naive_prob": 0.2224,
+   "naive_prob": 0.2239,
    "leg_detail": [
     {
      "label": "Masr to win",
-     "prob": 0.4058,
+     "prob": 0.4026,
      "adds": 2.48
     },
     {
      "label": "Both teams to score: no",
-     "prob": 0.61,
-     "adds": 1.01
+     "prob": 0.6163,
+     "adds": 0.98
     },
     {
      "label": "Masr under 2.5 goals",
-     "prob": 0.8987,
-     "adds": 0.68
+     "prob": 0.9024,
+     "adds": 0.65
     }
    ],
    "correlation_effect": 5.8,
    "stat_line": "At least one side failed to score in 5 of Smouha SC's 6 away games."
   },
   {
+   "id": "t_8567078_bet_builder_builder",
+   "published_at": "2026-12-29T13:11:14+00:00",
+   "match_id": 8567078,
+   "season_id": 17185,
+   "competition": "England EFL League Two",
+   "tier": 1,
+   "home": "Swindon Town",
+   "away": "Exeter City",
+   "kickoff": "2026-12-29T19:45:00+00:00",
+   "kickoff_unix": 1798573500,
+   "market": "bet_builder",
+   "selection": [
+    {
+     "market": "1x2",
+     "selection": "home",
+     "line": null
+    },
+    {
+     "market": "goals",
+     "selection": "over",
+     "line": 1.5
+    },
+    {
+     "market": "team_total",
+     "selection": "away_under",
+     "line": 1.5
+    }
+   ],
+   "line": null,
+   "price": 4.29,
+   "model_prob": 0.2333,
+   "evidence": "Swindon Town to win + Over 1.5 goals + Exeter City under 1.5 goals",
+   "status": "pending",
+   "result": null,
+   "settled_at": null,
+   "profit": null,
+   "note": null,
+   "price_source": "model_fair",
+   "role": "builder",
+   "naive_prob": 0.1696,
+   "leg_detail": [
+    {
+     "label": "Swindon Town to win",
+     "prob": 0.3618,
+     "adds": 1.59
+    },
+    {
+     "label": "Over 1.5 goals",
+     "prob": 0.7196,
+     "adds": 1.24
+    },
+    {
+     "label": "Exeter City under 1.5 goals",
+     "prob": 0.6516,
+     "adds": 0.54
+    }
+   ],
+   "correlation_effect": 37.6,
+   "stat_line": "There were over 1.5 goals in 9 of Swindon Town's 10 home games."
+  },
+  {
+   "id": "t_8574325_bet_builder_builder",
+   "published_at": "2026-12-29T13:11:21+00:00",
+   "match_id": 8574325,
+   "season_id": 17217,
+   "competition": "Portugal Liga NOS",
+   "tier": 1,
+   "home": "Benfica",
+   "away": "Sporting CP",
+   "kickoff": "2026-12-29T20:45:00+00:00",
+   "kickoff_unix": 1798577100,
+   "market": "bet_builder",
+   "selection": [
+    {
+     "market": "1x2",
+     "selection": "home",
+     "line": null
+    },
+    {
+     "market": "btts",
+     "selection": "no",
+     "line": null
+    },
+    {
+     "market": "goals",
+     "selection": "under",
+     "line": 3.5
+    }
+   ],
+   "line": null,
+   "price": 4.36,
+   "model_prob": 0.2296,
+   "evidence": "Benfica to win + Both teams to score: no + Under 3.5 goals",
+   "status": "pending",
+   "result": null,
+   "settled_at": null,
+   "profit": null,
+   "note": null,
+   "price_source": "model_fair",
+   "role": "builder",
+   "naive_prob": 0.1475,
+   "leg_detail": [
+    {
+     "label": "Benfica to win",
+     "prob": 0.5659,
+     "adds": 1.61
+    },
+    {
+     "label": "Both teams to score: no",
+     "prob": 0.4142,
+     "adds": 1.31
+    },
+    {
+     "label": "Under 3.5 goals",
+     "prob": 0.6293,
+     "adds": 0.73
+    }
+   ],
+   "correlation_effect": 55.7,
+   "stat_line": "Benfica won in 6 of their 7 home games."
+  },
+  {
+   "id": "t_8565689_bet_builder_builder",
+   "published_at": "2026-12-29T13:11:12+00:00",
+   "match_id": 8565689,
+   "season_id": 17180,
+   "competition": "England EFL League One",
+   "tier": 1,
+   "home": "Barnsley",
+   "away": "Burton Albion",
+   "kickoff": "2026-12-29T19:45:00+00:00",
+   "kickoff_unix": 1798573500,
+   "market": "bet_builder",
+   "selection": [
+    {
+     "market": "1x2",
+     "selection": "home",
+     "line": null
+    },
+    {
+     "market": "btts",
+     "selection": "no",
+     "line": null
+    },
+    {
+     "market": "goals",
+     "selection": "under",
+     "line": 3.5
+    }
+   ],
+   "line": null,
+   "price": 4.43,
+   "model_prob": 0.2255,
+   "evidence": "Barnsley to win + Both teams to score: no + Under 3.5 goals",
+   "status": "pending",
+   "result": null,
+   "settled_at": null,
+   "profit": null,
+   "note": null,
+   "price_source": "model_fair",
+   "role": "builder",
+   "naive_prob": 0.1422,
+   "leg_detail": [
+    {
+     "label": "Barnsley to win",
+     "prob": 0.5691,
+     "adds": 1.63
+    },
+    {
+     "label": "Both teams to score: no",
+     "prob": 0.4062,
+     "adds": 1.35
+    },
+    {
+     "label": "Under 3.5 goals",
+     "prob": 0.615,
+     "adds": 0.75
+    }
+   ],
+   "correlation_effect": 58.6,
+   "stat_line": "There were under 3.5 goals in 7 of Barnsley's 10 home games. There were under 3.5 goals in 8 of Burton Albion's 10 away games."
+  },
+  {
+   "id": "t_8634893_bet_builder_builder",
+   "published_at": "2026-12-29T13:11:28+00:00",
+   "match_id": 8634893,
+   "season_id": 17519,
+   "competition": "Algeria Ligue 1",
+   "tier": 3,
+   "home": "Temouchent",
+   "away": "USM Alger",
+   "kickoff": "2026-12-29T16:45:00+00:00",
+   "kickoff_unix": 1798562700,
+   "market": "bet_builder",
+   "selection": [
+    {
+     "market": "1x2",
+     "selection": "away",
+     "line": null
+    },
+    {
+     "market": "btts",
+     "selection": "no",
+     "line": null
+    },
+    {
+     "market": "team_total",
+     "selection": "away_under",
+     "line": 2.5
+    }
+   ],
+   "line": null,
+   "price": 4.49,
+   "model_prob": 0.2228,
+   "evidence": "USM Alger to win + Both teams to score: no + USM Alger under 2.5 goals",
+   "status": "pending",
+   "result": null,
+   "settled_at": null,
+   "profit": null,
+   "note": null,
+   "price_source": "model_fair",
+   "role": "builder",
+   "naive_prob": 0.2103,
+   "leg_detail": [
+    {
+     "label": "USM Alger to win",
+     "prob": 0.4069,
+     "adds": 2.62
+    },
+    {
+     "label": "Both teams to score: no",
+     "prob": 0.5823,
+     "adds": 1.15
+    },
+    {
+     "label": "USM Alger under 2.5 goals",
+     "prob": 0.8878,
+     "adds": 0.77
+    }
+   ],
+   "correlation_effect": 5.9,
+   "stat_line": "At least one side failed to score in 5 of USM Alger's 6 away games."
+  },
+  {
    "id": "t_8670107_bet_builder_builder",
-   "published_at": "2026-12-29T00:49:51+00:00",
+   "published_at": "2026-12-29T13:11:31+00:00",
    "match_id": 8670107,
    "season_id": 17689,
    "competition": "Egypt Premier League",
@@ -3691,8 +3386,8 @@
     }
    ],
    "line": null,
-   "price": 4.42,
-   "model_prob": 0.2261,
+   "price": 4.72,
+   "model_prob": 0.2118,
    "evidence": "Ceramica Cleopatra to win + Both teams to score: no + Ceramica Cleopatra under 2.5 goals",
    "status": "pending",
    "result": null,
@@ -3701,91 +3396,30 @@
    "note": null,
    "price_source": "model_fair",
    "role": "builder",
-   "naive_prob": 0.213,
+   "naive_prob": 0.1997,
    "leg_detail": [
     {
      "label": "Ceramica Cleopatra to win",
-     "prob": 0.4202,
-     "adds": 2.53
+     "prob": 0.405,
+     "adds": 2.77
     },
     {
      "label": "Both teams to score: no",
-     "prob": 0.5764,
-     "adds": 1.15
+     "prob": 0.5605,
+     "adds": 1.29
     },
     {
      "label": "Ceramica Cleopatra under 2.5 goals",
-     "prob": 0.8794,
-     "adds": 0.79
+     "prob": 0.8799,
+     "adds": 0.86
     }
    ],
-   "correlation_effect": 6.1,
+   "correlation_effect": 6.0,
    "stat_line": "At least one side failed to score in 4 of El Geish's 6 home games."
   },
   {
-   "id": "t_8574325_bet_builder_builder",
-   "published_at": "2026-12-29T00:49:39+00:00",
-   "match_id": 8574325,
-   "season_id": 17217,
-   "competition": "Portugal Liga NOS",
-   "tier": 1,
-   "home": "Benfica",
-   "away": "Sporting CP",
-   "kickoff": "2026-12-29T20:45:00+00:00",
-   "kickoff_unix": 1798577100,
-   "market": "bet_builder",
-   "selection": [
-    {
-     "market": "1x2",
-     "selection": "home",
-     "line": null
-    },
-    {
-     "market": "btts",
-     "selection": "yes",
-     "line": null
-    },
-    {
-     "market": "team_total",
-     "selection": "away_under",
-     "line": 1.5
-    }
-   ],
-   "line": null,
-   "price": 4.43,
-   "model_prob": 0.226,
-   "evidence": "Benfica to win + Both teams to score + Sporting CP under 1.5 goals",
-   "status": "pending",
-   "result": null,
-   "settled_at": null,
-   "profit": null,
-   "note": null,
-   "price_source": "model_fair",
-   "role": "builder",
-   "naive_prob": 0.2415,
-   "leg_detail": [
-    {
-     "label": "Benfica to win",
-     "prob": 0.5828,
-     "adds": 1.38
-    },
-    {
-     "label": "Both teams to score",
-     "prob": 0.6088,
-     "adds": 2.4
-    },
-    {
-     "label": "Sporting CP under 1.5 goals",
-     "prob": 0.6806,
-     "adds": 1.24
-    }
-   ],
-   "correlation_effect": -6.4,
-   "stat_line": "Benfica won in 6 of their 7 home games."
-  },
-  {
    "id": "t_8670115_bet_builder_builder",
-   "published_at": "2026-12-29T00:49:52+00:00",
+   "published_at": "2026-12-29T13:11:31+00:00",
    "match_id": 8670115,
    "season_id": 17689,
    "competition": "Egypt Premier League",
@@ -3813,8 +3447,8 @@
     }
    ],
    "line": null,
-   "price": 4.79,
-   "model_prob": 0.2088,
+   "price": 4.82,
+   "model_prob": 0.2074,
    "evidence": "Al Masry to win + Both teams to score: no + Al Masry under 2.5 goals",
    "status": "pending",
    "result": null,
@@ -3823,22 +3457,22 @@
    "note": null,
    "price_source": "model_fair",
    "role": "builder",
-   "naive_prob": 0.1968,
+   "naive_prob": 0.1955,
    "leg_detail": [
     {
      "label": "Al Masry to win",
-     "prob": 0.4025,
-     "adds": 2.83
+     "prob": 0.4005,
+     "adds": 2.86
     },
     {
      "label": "Both teams to score: no",
-     "prob": 0.5559,
-     "adds": 1.32
+     "prob": 0.555,
+     "adds": 1.34
     },
     {
      "label": "Al Masry under 2.5 goals",
-     "prob": 0.8793,
-     "adds": 0.87
+     "prob": 0.8797,
+     "adds": 0.88
     }
    ],
    "correlation_effect": 6.1,
@@ -3846,7 +3480,7 @@
   },
   {
    "id": "t_8609128_bet_builder_builder",
-   "published_at": "2026-12-29T00:50:04+00:00",
+   "published_at": "2026-12-29T13:11:38+00:00",
    "match_id": 8609128,
    "season_id": 17389,
    "competition": "Tanzania Premier League",
@@ -3874,8 +3508,8 @@
     }
    ],
    "line": null,
-   "price": 4.86,
-   "model_prob": 0.2056,
+   "price": 5.45,
+   "model_prob": 0.1834,
    "evidence": "Kagera Sugar to win + Both teams to score: no + Kagera Sugar under 2.5 goals",
    "status": "pending",
    "result": null,
@@ -3884,25 +3518,25 @@
    "note": null,
    "price_source": "model_fair",
    "role": "builder",
-   "naive_prob": 0.1934,
+   "naive_prob": 0.1738,
    "leg_detail": [
     {
      "label": "Kagera Sugar to win",
-     "prob": 0.3997,
-     "adds": 2.89
+     "prob": 0.3614,
+     "adds": 3.46
     },
     {
      "label": "Both teams to score: no",
-     "prob": 0.5507,
-     "adds": 1.36
+     "prob": 0.5397,
+     "adds": 1.61
     },
     {
      "label": "Kagera Sugar under 2.5 goals",
-     "prob": 0.8785,
-     "adds": 0.88
+     "prob": 0.8911,
+     "adds": 0.94
     }
    ],
-   "correlation_effect": 6.3,
+   "correlation_effect": 5.5,
    "stat_line": "Pamba Jiji lost in 5 of their 7 away games."
   }
  ]

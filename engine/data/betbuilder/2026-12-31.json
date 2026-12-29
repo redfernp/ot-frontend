@@ -1,0 +1,127 @@
+{
+ "date": "2026-12-31",
+ "builders": [
+  {
+   "id": "t_8620744_bet_builder_builder",
+   "published_at": "2026-12-29T13:11:26+00:00",
+   "match_id": 8620744,
+   "season_id": 17426,
+   "competition": "Saudi Arabia Professional League",
+   "tier": 2,
+   "home": "Al Ittifaq",
+   "away": "Al Feiha",
+   "kickoff": "2026-12-31T13:10:00+00:00",
+   "kickoff_unix": 1798722600,
+   "market": "bet_builder",
+   "selection": [
+    {
+     "market": "1x2",
+     "selection": "home",
+     "line": null
+    },
+    {
+     "market": "goals",
+     "selection": "over",
+     "line": 1.5
+    },
+    {
+     "market": "team_total",
+     "selection": "away_under",
+     "line": 1.5
+    }
+   ],
+   "line": null,
+   "price": 3.0,
+   "model_prob": 0.333,
+   "evidence": "Al Ittifaq to win + Over 1.5 goals + Al Feiha under 1.5 goals",
+   "status": "pending",
+   "result": null,
+   "settled_at": null,
+   "profit": null,
+   "note": null,
+   "price_source": "model_fair",
+   "role": "builder",
+   "naive_prob": 0.2531,
+   "leg_detail": [
+    {
+     "label": "Al Ittifaq to win",
+     "prob": 0.4806,
+     "adds": 0.81
+    },
+    {
+     "label": "Over 1.5 goals",
+     "prob": 0.7817,
+     "adds": 0.64
+    },
+    {
+     "label": "Al Feiha under 1.5 goals",
+     "prob": 0.6737,
+     "adds": 0.44
+    }
+   ],
+   "correlation_effect": 31.6,
+   "stat_line": "There were over 1.5 goals in 7 of Al Ittifaq's 8 home games. There were over 1.5 goals in 6 of Al Feiha's 8 away games."
+  },
+  {
+   "id": "t_8698560_bet_builder_builder",
+   "published_at": "2026-12-29T13:11:37+00:00",
+   "match_id": 8698560,
+   "season_id": 17837,
+   "competition": "Rwanda Premier League",
+   "tier": 3,
+   "home": "Bugesera",
+   "away": "APR",
+   "kickoff": "2026-12-31T13:00:00+00:00",
+   "kickoff_unix": 1798722000,
+   "market": "bet_builder",
+   "selection": [
+    {
+     "market": "1x2",
+     "selection": "away",
+     "line": null
+    },
+    {
+     "market": "btts",
+     "selection": "no",
+     "line": null
+    },
+    {
+     "market": "team_total",
+     "selection": "away_under",
+     "line": 2.5
+    }
+   ],
+   "line": null,
+   "price": 3.91,
+   "model_prob": 0.2555,
+   "evidence": "APR to win + Both teams to score: no + APR under 2.5 goals",
+   "status": "pending",
+   "result": null,
+   "settled_at": null,
+   "profit": null,
+   "note": null,
+   "price_source": "model_fair",
+   "role": "builder",
+   "naive_prob": 0.2419,
+   "leg_detail": [
+    {
+     "label": "APR to win",
+     "prob": 0.5009,
+     "adds": 1.93
+    },
+    {
+     "label": "Both teams to score: no",
+     "prob": 0.5781,
+     "adds": 0.99
+    },
+    {
+     "label": "APR under 2.5 goals",
+     "prob": 0.8355,
+     "adds": 0.88
+    }
+   ],
+   "correlation_effect": 5.6,
+   "stat_line": "APR won in 5 of their 6 away games."
+  }
+ ]
+}
