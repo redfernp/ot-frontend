@@ -280,6 +280,29 @@ function racingBlock(pick: NonNullable<RacingPick>, late = false): string {
   ].join("\n"));
 }
 
+/** Our most popular tips pages (Paul, 29 Dec 2026: readers asked where they were). */
+const POPULAR: [label: string, door: string, page: string][] = [
+  ["1X2 Tips", "football", "/football-1x2-tips/"],
+  ["Football Tips", "football", "/football/"],
+  ["Footy Acca Tips", "acca", "/football-acca-tips/"],
+  ["Correct Score Tips", "football", "/football-correct-score-tips/"],
+  ["BTTS Tips", "goals", "/football-btts-tips/"],
+  ["Over 2.5 Goals Tips", "goals", "/football-over-2-5-goals-tips/"],
+  ["Over 1.5 Goals Tips", "goals", "/football-over-1-5-goals-tips/"],
+  ["Horse Racing Tips", "racing", "/horse-racing-tips/"],
+];
+
+function popularBlock(): string {
+  const cell = ([label, name, page]: typeof POPULAR[number]) =>
+    `<td width="50%" style="padding:7px 8px 7px 0;font-size:15px;"><a href="${door(name, page)}" style="${LINK}">${label}</a></td>`;
+  const rows = [];
+  for (let i = 0; i < POPULAR.length; i += 2) rows.push(`<tr>${POPULAR.slice(i, i + 2).map(cell).join("")}</tr>`);
+  return card("Our most popular tips pages", [
+    P("Want more than today&rsquo;s shortlist? Our 1X2 page has a prediction for every match we cover, and you can now filter it by UK &amp; Ireland, Europe or Rest of World."),
+    `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">${rows.join("\n")}</table>`,
+  ].join("\n"));
+}
+
 function offerBlock(): string {
   const pick = betfredPick();
   if (!pick) return "";
@@ -287,6 +310,16 @@ function offerBlock(): string {
     P(`<strong>Offer bet:</strong> our pick for ${esc(pick.match)} (${esc(pick.kickoff)}) is priced at evens or bigger, so a £10 bet on it qualifies for £50 in free bets for new customers. <a href="${door("offer")}" style="${LINK}">See the bet and the offer</a>`),
     P(esc(WELCOME_TERMS), SMALL),
   ].join("\n");
+}
+
+/** The runner we emailed that day, or a rebuild from the cards if none was recorded. */
+async function emailedRacing(day: string): Promise<RacingPick> {
+  const sent = (SENT_PICKS as Record<string, { racing?: { time: string; course: string; horse: string } }>)[day]?.racing;
+  if (!sent) return racingPick(day);
+  const race = (await racesOn(day)).find((r) => r.time === sent.time && r.course === sent.course);
+  const runner = race?.cards.find((c) => c.horse === sent.horse);
+  if (!race || !runner) throw new Error(`Emailed runner ${sent.horse} is not on the cards for ${day}`);
+  return { race, runner };
 }
 
 type Result = { line: string; won: boolean | null; score: string | null };
@@ -384,7 +417,7 @@ export async function dailyEmail(day: string, edition: "uk" | "intl"): Promise<D
   const yesterday = addDays(day, -1);
   const { banker, acca, builder, lead, small = false } = footballPicks(day);
   const racing = await racingPick(day);
-  const past = results(yesterday, await racingPick(yesterday));
+  const past = results(yesterday, await emailedRacing(yesterday));
   const settled = past.filter((r) => r.won != null);
   const won = settled.filter((r) => r.won).length;
 
@@ -422,6 +455,7 @@ export async function dailyEmail(day: string, edition: "uk" | "intl"): Promise<D
     builder ? builderBlock(builder, small) : "",
     noFootball,
     racing ? racingBlock(racing, late) : "",
+    popularBlock(),
     // Tips only: no bookmaker offers in the daily email, so readers see it as
     // information, not a sales email (Paul, 23 Dec 2026). offerBlock() is kept for
     // later tests; turn it on here only with Paul's say-so.

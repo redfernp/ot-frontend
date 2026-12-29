@@ -20,7 +20,7 @@ import { loadSnapshot, postsForCategory } from "@/lib/snapshot";
 // -----------------------------------------------------------------------------
 
 export const PAGE_SIZE = 40;
-export const RAIL_DAYS_BEFORE = 1;
+export const RAIL_DAYS_BEFORE = 3; // days with results on the 1X2 list
 export const RAIL_DAYS_AFTER = 6;
 export const FRAGMENT_BASE = "/data/football/";
 

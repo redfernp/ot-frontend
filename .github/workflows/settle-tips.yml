@@ -37,16 +37,12 @@ jobs:
       - name: Fetch results for the market pages
         env:
           FOOTYSTATS_API_KEY: ${{ secrets.FOOTYSTATS_API_KEY }}
-        # Final scores for the last 8 UK days. The BTTS, Over 2.5, Over 1.5,
-        # Correct Score and Acca pages settle the plugin's tips against them.
-        # Every third hour is soon enough for results, and each new score file
-        # means a site rebuild, so the other hours skip it. A manual run always fetches.
-        run: |
-          if [ "$GITHUB_EVENT_NAME" = "workflow_dispatch" ] || [ $(( 10#$(date -u +%H) % 3 )) -eq 0 ]; then
-            python engine/results.py
-          else
-            echo "Results fetch runs every third hour."
-          fi
+        # Final scores for the last 8 UK days. The 1X2, BTTS, Over 2.5, Over 1.5,
+        # Correct Score and Acca pages settle their tips against them.
+        # Every run fetches. It used to be every third hour, but GitHub only
+        # starts about four of the hourly runs a day, so no scores came in from
+        # 15:23 on 27 Dec 2026 to 29 Dec.
+        run: python engine/results.py
       - name: Publish changed data
         shell: bash
         run: |

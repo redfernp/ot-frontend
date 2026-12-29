@@ -3,6 +3,8 @@
 // them from the tips file, which is wrong when a later refresh changed the picks:
 // on 26 Dec 2026 the emailed banker (Harrogate v Halifax) lost, but a refresh
 // after the send swapped in Salford v Grimsby, which won.
+// racing is the runner we emailed: new ratings on 28 Dec moved the top spot from
+// Protektorat (5th) to Rubyball (2nd) after the send.
 export default {
   "2026-12-26": {
     banker: "t_8586148_goals_3p5_under",
@@ -32,5 +34,17 @@ export default {
       "t_8574301_btts_no",
     ],
     builder: "t_8574301_bet_builder_builder",
+    racing: { time: "15:35", course: "Chepstow", horse: "Protektorat" },
+  },
+  "2026-12-29": {
+    banker: "t_8586278_goals_3p5_under",
+    acca: [
+      "t_8565371_double_chance_1X",
+      "t_8566225_1x2_home",
+      "t_8566569_1x2_home",
+      "t_8566520_btts_yes",
+    ],
+    builder: "t_8557971_bet_builder_builder",
+    racing: { time: "14:40", course: "Leopardstown", horse: "Lossiemouth" },
   },
 };

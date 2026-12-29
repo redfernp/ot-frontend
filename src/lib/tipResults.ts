@@ -95,6 +95,14 @@ export function tipResult(day: string, fixture: string, pick: string): TipResult
   return won == null ? null : { outcome: won ? "won" : "lost", score };
 }
 
+/** Won or lost for the match result pick on a game we priced. Matched by id, so no name guessing. */
+export function matchResult(day: string, fx: { match_id: number; home: string; away: string }, pick: string): TipResult | null {
+  const m = matchesOn(day).find(row => row.id === fx.match_id);
+  if (!m || m.status !== "complete" || m.hg == null || m.ag == null) return null;
+  const winner = m.hg > m.ag ? `${fx.home} to win` : m.hg < m.ag ? `${fx.away} to win` : "Draw";
+  return { outcome: pick === winner ? "won" : "lost", score: `${m.hg}-${m.ag}` };
+}
+
 /** "Saturday 19 December 2026" or "Tips for Sunday 20 December 2026." to "2026-12-19". */
 export function dayFromLabel(label: string): string | null {
   const m = label.match(/(\d{1,2}) (January|February|March|April|May|June|July|August|September|October|November|December) (\d{4})/);

@@ -9,6 +9,7 @@
 // is shipped hidden.
 import CouponRow from "@/components/CouponRow.astro";
 import type { FootballRow } from "@/lib/footballTree";
+import { LIST_REGIONS } from "@/lib/footballTiers";
 import { FRAGMENT_BASE, PAGE_SIZE, formatDayHeading, pageCount, pagePath } from "@/lib/footballHub";
 
 type Props = {
@@ -48,14 +49,23 @@ const unit = (n: number) => `${n} ${n === 1 ? "tip" : "tips"}`;
     <p class="league-list-meta" data-total-label>{unit(total)}</p>
   </header>
 
+  {page === 1 && (
+    <div class="filters" role="group" aria-label="Filter tips by region" data-region-filter hidden>
+      <button type="button" data-pick-region="" aria-pressed="true">All <small data-count></small></button>
+      {LIST_REGIONS.map((r) => <button type="button" data-pick-region={r.id} aria-pressed="false">{r.label} <small data-count></small></button>)}
+    </div>
+  )}
+
   <div class="day-head">
-    <span class="day-label" data-day-label>{formatDayHeading(date)}</span>
+    <span class="day-label"><span data-day-label>{formatDayHeading(date)}</span><span class="day-won" data-won-label></span></span>
     {pages > 1 && <span class="day-range" data-range-label>Showing {start + 1} to {shownTo} of {total}</span>}
   </div>
 
   <div class="rows" data-rows>
     {pageRows.map((row) => <CouponRow post={row.post} football={row} />)}
   </div>
+
+  <p class="empty-state" data-empty-region hidden>No tips for this region on this date. Try another date or region.</p>
 
   <p class="empty-state" data-empty hidden={total > 0}>
     No tips for this date yet. Tips go up one to two days before kick-off, so pick another date or check back soon.
@@ -152,7 +162,17 @@ const unit = (n: number) => `${n} ${n === 1 ? "tip" : "tips"}`;
       section.dataset.total = String(total);
       section.querySelector("[data-total-label]").textContent = `${total} ${total === 1 ? "tip" : "tips"}`;
       section.querySelector("[data-day-label]").textContent = formatDay(date);
-      section.querySelector("[data-empty]").hidden = total > 0;
+      // "Today's ..." is only right for the day the page was built with.
+      const title = section.querySelector("h2");
+      title.dataset.built ||= title.textContent;
+      title.textContent = date === builtDate ? title.dataset.built : "Football Betting Predictions";
+      const settled = rows.filter((row) => row.dataset.result);
+      section.querySelector("[data-won-label]").textContent = date < builtDate && settled.length
+        ? `: ${settled.filter((row) => row.dataset.result === "won").length} of ${settled.length} won`
+        : "";
+      const regionOnly = total === 0 && Boolean(state.region) && state.all?.length > 0;
+      section.querySelector("[data-empty]").hidden = total > 0 || regionOnly;
+      section.querySelector("[data-empty-region]").hidden = !regionOnly;
 
       let range = section.querySelector("[data-range-label]");
       if (total > size) {
@@ -200,11 +220,48 @@ const unit = (n: number) => `${n} ${n === 1 ? "tip" : "tips"}`;
           // Rows already on the page, offset by the page they came from.
           offset: (page - 1) * size,
           shown: list.children.length,
+          // Every tip for the day, then the ones in the picked region.
+          all: null,
           rows: null,
+          region: "",
         });
       }
       return states.get(section);
     }
+
+    const inRegion = (rows, region) => (region ? rows.filter((row) => row.dataset.region === region) : rows);
+
+    function setCounts(section, rows) {
+      for (const button of section.querySelectorAll("[data-pick-region]")) {
+        button.querySelector("[data-count]").textContent = `(${inRegion(rows, button.dataset.pickRegion).length})`;
+      }
+    }
+
+    // Start the list again from the first tip in the picked region.
+    function restart(section, state) {
+      const size = Number(section.dataset.pageSize) || 20;
+      const list = section.querySelector("[data-rows]");
+      state.rows = inRegion(state.all, state.region);
+      list.replaceChildren(...state.rows.slice(0, size).map((row) => row.cloneNode(true)));
+      state.offset = 0;
+      state.shown = list.children.length;
+      render(section, { ...state, start: 0 });
+    }
+
+    document.addEventListener("click", async (event) => {
+      const button = event.target.closest("[data-pick-region]");
+      const section = button?.closest("[data-league-list]");
+      if (!section) return;
+      const state = stateFor(section);
+      const date = state.date;
+      state.region = button.dataset.pickRegion;
+      for (const b of section.querySelectorAll("[data-pick-region]")) b.setAttribute("aria-pressed", String(b === button));
+      const all = state.all || (await fetchRows(section.dataset.fragmentBase, date));
+      // A date picked while this loaded has already drawn the list.
+      if (!all?.length || state.date !== date) return;
+      state.all = all;
+      restart(section, state);
+    });
 
     document.addEventListener("click", async (event) => {
       const link = event.target.closest("[data-load-more]");
@@ -216,18 +273,19 @@ const unit = (n: number) => `${n} ${n === 1 ? "tip" : "tips"}`;
       const state = stateFor(section);
       const size = Number(section.dataset.pageSize) || 20;
       const rows = state.rows || (await fetchRows(section.dataset.fragmentBase, state.date));
-      if (!rows) {
+      if (!rows?.length) {
         // Fragment unavailable: fall back to the plain pagination link.
         window.location.href = link.href;
         return;
       }
       state.rows = rows;
+      state.all ||= rows;
 
       const list = section.querySelector("[data-rows]");
       const from = state.offset + state.shown;
       rows.slice(from, from + size).forEach((row) => list.appendChild(row.cloneNode(true)));
       state.shown = list.children.length;
-      render(section, { rows, start: state.offset, shown: state.offset + state.shown, date: state.date });
+      render(section, { ...state, rows, start: state.offset, shown: state.offset + state.shown });
     });
 
     let pageLoad = true;
@@ -247,15 +305,27 @@ const unit = (n: number) => `${n} ${n === 1 ? "tip" : "tips"}`;
         const rows = await fetchRows(section.dataset.fragmentBase, date);
         section.removeAttribute("aria-busy");
         if (keepIfEmpty && !(rows && rows.length)) continue;
-        const size = Number(section.dataset.pageSize) || 20;
-        const list = section.querySelector("[data-rows]");
-        list.replaceChildren(...(rows || []).slice(0, size).map((row) => row.cloneNode(true)));
-
         state.date = date;
-        state.rows = rows || [];
-        state.offset = 0;
-        state.shown = list.children.length;
-        render(section, { rows: state.rows, start: 0, shown: state.shown, date });
+        state.all = rows || [];
+        setCounts(section, state.all);
+        restart(section, state);
+      }
+    });
+
+    // Show the filter once every tip for the day has loaded, so the counts are right.
+    document.addEventListener("DOMContentLoaded", async () => {
+      for (const section of document.querySelectorAll("[data-league-list]")) {
+        const filter = section.querySelector("[data-region-filter]");
+        if (!filter) continue;
+        const state = stateFor(section);
+        const date = state.date;
+        const all = await fetchRows(section.dataset.fragmentBase, date);
+        if (state.date === date) {
+          if (!all?.length) continue;
+          state.all = all;
+          setCounts(section, all);
+        }
+        filter.hidden = false;
       }
     });
   })();
@@ -326,6 +396,13 @@ const unit = (n: number) => `${n} ${n === 1 ? "tip" : "tips"}`;
   }
 
   .rows { display: grid; }
+
+  .filters { border-bottom: 1px solid var(--ot-border); display: flex; flex-wrap: wrap; gap: .5rem; padding: .85rem 1.25rem; }
+  .filters[hidden] { display: none; }
+  .filters button { background: white; border: 1px solid var(--ot-brand-blue); border-radius: 2rem; color: var(--ot-brand-blue); cursor: pointer; font: inherit; font-size: .9rem; font-weight: 700; min-height: 44px; padding: .5rem 1rem; }
+  .filters button[aria-pressed="true"] { background: var(--ot-brand-blue); color: white; }
+  .filters button:focus-visible { outline: 3px solid var(--ot-brand-orange); outline-offset: 3px; }
+  .filters small { font-weight: 400; }
 
   .empty-state {
     color: var(--ot-muted);

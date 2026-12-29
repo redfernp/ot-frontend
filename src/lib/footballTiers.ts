@@ -74,6 +74,33 @@ export function matchRegion(match: Pick<Fixture, "competition" | "country">): Re
   return country === "Europe" || european.has(country.toLowerCase()) ? "europe" : "international";
 }
 
+// The filters on the 1X2 list (Paul, 29 Dec 2026). Same regions, except that
+// national team games in Europe count as Europe and the rest are Rest of World.
+export const LIST_REGIONS = [
+  { id: "uk", label: "UK & Ireland" },
+  { id: "europe", label: "Europe" },
+  { id: "world", label: "Rest of World" },
+] as const;
+export type ListRegion = typeof LIST_REGIONS[number]["id"];
+const europeanNational = /UEFA|WC Qualification Europe/;
+
+export function listRegion(match: Pick<Fixture, "competition" | "country">): ListRegion {
+  const region = matchRegion(match);
+  if (region !== "international") return region;
+  return europeanNational.test(match.competition) ? "europe" : "world";
+}
+
+/** For a WordPress tip with no priced match: the country in its category address. */
+export function postRegion(post: { categories?: { nodes?: { uri?: string | null }[] | null } | null }): ListRegion {
+  for (const { uri } of post.categories?.nodes ?? []) {
+    const slug = uri?.match(/^\/football\/([^/]+)\//)?.[1]?.replace(/-/g, " ");
+    if (!slug) continue;
+    const country = registry.leagues.find(l => l.country.toLowerCase() === slug)?.country;
+    if (country) return listRegion({ competition: "", country });
+  }
+  return "world";
+}
+
 // One group per day, next kickoff first. Games at the same time follow the
 // league priority. todaysMatches keeps the priority order for the top picks.
 export function matchDays(fixtures: Fixture[], today: string, dateKey: (date: Date) => string) {

@@ -1,5 +1,7 @@
 ---
 import type { FootballRow } from "@/lib/footballTree";
+import { listRegion, postRegion } from "@/lib/footballTiers";
+import { matchResult } from "@/lib/tipResults";
 import { leagueChoices } from "@/lib/leagueMarkets";
 import type { WpPost } from "@/lib/graphql";
 import { cleanOdds, extractEventDate, extractTime, findBookmakerLink, summarizeTip } from "@/lib/tips";
@@ -87,10 +89,12 @@ const odds = cleanOdds(summary.odds);
 const fixture = summary.fixture || post.title || "Football tip";
 const eventDateLabel = formatEventDate(football?.day ?? eventDate);
 const choices = football ? leagueChoices(football.fx,pickLabel,odds).slice(0,picker ? 5 : 1) : [];
+const pick1x2 = choices[0]?.pick?.label;
+const result = football?.fx && pick1x2 ? matchResult(football.day, football.fx, pick1x2) : null;
 
 ---
 
-<article class:list={["coupon-row",{"football-row":football}]} data-tip-date={eventDate || undefined}>
+<article class:list={["coupon-row",{"football-row":football}]} data-tip-date={eventDate || undefined} data-region={football ? (football.fx ? listRegion(football.fx) : postRegion(post)) : undefined} data-result={result?.outcome}>
   <a class="row-link" href={href}>
     <span class:list={["event-time", { "is-tbc": !kickoffLabel }]}>
       {eventDateLabel && <span class="event-date">{eventDateLabel}</span>}
@@ -98,6 +102,7 @@ const choices = football ? leagueChoices(football.fx,pickLabel,odds).slice(0,pic
     </span>
     <span class="fixture">
       <strong>{fixture}</strong>
+      {result && <span class:list={["row-result", `is-${result.outcome}`]}>{result.outcome === "won" ? "Won" : "Lost"} {result.score}</span>}
     </span>
 
     {football ? choices.map(({id,pick}) => (
@@ -223,6 +228,10 @@ const choices = football ? leagueChoices(football.fx,pickLabel,odds).slice(0,pic
     color: var(--ot-muted);
     font-size: 0.78rem;
   }
+
+  .row-result { font-size: 0.8rem; font-weight: 800; }
+  .row-result.is-won { color: #1d7a46; }
+  .row-result.is-lost { color: #b3261e; }
 
   .pick {
     display: flex;

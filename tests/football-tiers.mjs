@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { leagueTier, matchDays, matchRegion, matchTier, topPick } from "../src/lib/footballTiers.ts";
+import { leagueTier, listRegion, matchDays, matchRegion, matchTier, postRegion, topPick } from "../src/lib/footballTiers.ts";
 
 const dateKey = d => d.toISOString().slice(0, 10);
 const date = "2026-12-19";
@@ -56,4 +56,17 @@ test("Our best bet never upgrades a specialist, banker or builder", async () => 
   assert.equal(best(), undefined);
   fx.tips.push({ role: "main", market: "double_chance", evidence: "Home or draw", model_prob: .64 });
   assert.equal(best().label, "Home or draw");
+});
+
+test("1X2 list regions", () => {
+  const at = (competition, country) => listRegion({ competition, country });
+  assert.equal(at("England National League", "England"), "uk");
+  assert.equal(at("Portugal Liga NOS", "Portugal"), "europe");
+  assert.equal(at("Egypt Premier League", "Egypt"), "world");
+  assert.equal(at("UEFA Nations League", "International"), "europe");
+  assert.equal(at("Africa Cup of Nations", "International"), "world");
+  const wp = uri => postRegion({ categories: { nodes: [{ uri: "/football/" }, { uri }] } });
+  assert.equal(wp("/football/scotland/scotland-premiership/"), "uk");
+  assert.equal(wp("/football/spain/spain-la-liga/"), "europe");
+  assert.equal(wp("/football/brazil/brazil-serie-a/"), "world");
 });
