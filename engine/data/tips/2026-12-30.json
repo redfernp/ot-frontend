@@ -3995,6 +3995,530 @@
     },
     "model_before_anchor": 0.5617964339919401
    }
+  },
+  {
+   "id": "t_8557780_goals_3p5_under",
+   "published_at": "2026-12-29T22:29:53+00:00",
+   "match_id": 8557780,
+   "season_id": 17146,
+   "competition": "England Premier League",
+   "tier": 1,
+   "home": "Ipswich Town",
+   "away": "Chelsea",
+   "kickoff": "2026-12-30T20:15:00+00:00",
+   "kickoff_unix": 1798661700,
+   "market": "goals",
+   "selection": "under",
+   "line": 3.5,
+   "price": 1.5,
+   "model_prob": 0.6365,
+   "edge": -0.0302,
+   "evidence": "Under 3.5 goals",
+   "status": "pending",
+   "result": null,
+   "settled_at": null,
+   "profit": null,
+   "note": null,
+   "role": "main",
+   "stat_line": "There were under 3.5 goals in 7 of Ipswich Town's 8 home games.",
+   "line_history": {
+    "field": "odds_ft_under35",
+    "publication": {
+     "observed_at": "2026-12-29T22:29:53+00:00",
+     "quote": 1.5,
+     "books": 4,
+     "fair_price": 1.5962301587301588
+    },
+    "model_before_anchor": 0.5439788580894853
+   }
+  },
+  {
+   "id": "t_8784560_double_chance_X2",
+   "published_at": "2026-12-29T22:30:19+00:00",
+   "match_id": 8784560,
+   "season_id": 17890,
+   "competition": "Morocco Botola Pro",
+   "tier": 3,
+   "home": "Difaâ El Jadida",
+   "away": "Maghreb Fès",
+   "kickoff": "2026-12-30T20:00:00+00:00",
+   "kickoff_unix": 1798660800,
+   "market": "double_chance",
+   "selection": "X2",
+   "line": null,
+   "price": 1.25,
+   "model_prob": 0.7522,
+   "edge": -0.0478,
+   "evidence": "Maghreb Fès or draw",
+   "status": "pending",
+   "result": null,
+   "settled_at": null,
+   "profit": null,
+   "note": null,
+   "role": "banker",
+   "stat_line": null,
+   "line_history": {
+    "field": "odds_doublechance_x2",
+    "publication": {
+     "observed_at": "2026-12-29T22:30:19+00:00",
+     "quote": 1.25,
+     "books": 0
+    },
+    "model_before_anchor": 0.6821359607790327
+   }
+  },
+  {
+   "id": "t_8609110_goals_2p5_under",
+   "published_at": "2026-12-29T22:30:25+00:00",
+   "match_id": 8609110,
+   "season_id": 17389,
+   "competition": "Tanzania Premier League",
+   "tier": 3,
+   "home": "Young Africans",
+   "away": "Azam",
+   "kickoff": "2026-12-30T16:00:00+00:00",
+   "kickoff_unix": 1798646400,
+   "market": "goals",
+   "selection": "under",
+   "line": 2.5,
+   "price": 1.75,
+   "model_prob": 0.5395,
+   "edge": -0.0319,
+   "evidence": "Under 2.5 goals",
+   "status": "pending",
+   "result": null,
+   "settled_at": null,
+   "profit": null,
+   "note": null,
+   "role": "main",
+   "stat_line": "There were under 2.5 goals in 3 of Azam's 5 away games.",
+   "line_history": {
+    "field": "odds_ft_under25",
+    "publication": {
+     "observed_at": "2026-12-29T22:30:25+00:00",
+     "quote": 1.75,
+     "books": 0
+    },
+    "model_before_anchor": 0.34923988738833683
+   }
+  },
+  {
+   "id": "t_8609110_bet_builder_builder",
+   "published_at": "2026-12-29T22:30:25+00:00",
+   "match_id": 8609110,
+   "season_id": 17389,
+   "competition": "Tanzania Premier League",
+   "tier": 3,
+   "home": "Young Africans",
+   "away": "Azam",
+   "kickoff": "2026-12-30T16:00:00+00:00",
+   "kickoff_unix": 1798646400,
+   "market": "bet_builder",
+   "selection": [
+    {
+     "market": "1x2",
+     "selection": "home",
+     "line": null
+    },
+    {
+     "market": "goals",
+     "selection": "over",
+     "line": 1.5
+    },
+    {
+     "market": "team_total",
+     "selection": "away_under",
+     "line": 1.5
+    }
+   ],
+   "line": null,
+   "price": 3.49,
+   "model_prob": 0.2867,
+   "edge": 0.0002,
+   "evidence": "Young Africans to win + Over 1.5 goals + Azam under 1.5 goals",
+   "status": "pending",
+   "result": null,
+   "settled_at": null,
+   "profit": null,
+   "note": null,
+   "price_source": "model_fair",
+   "role": "builder",
+   "naive_prob": 0.2182,
+   "leg_detail": [
+    {
+     "label": "Young Africans to win",
+     "prob": 0.435,
+     "adds": 1.09
+    },
+    {
+     "label": "Over 1.5 goals",
+     "prob": 0.7204,
+     "adds": 0.96
+    },
+    {
+     "label": "Azam under 1.5 goals",
+     "prob": 0.6965,
+     "adds": 0.41
+    }
+   ],
+   "correlation_effect": 31.4,
+   "stat_line": "Young Africans won in 6 of their 6 home games.",
+   "line_history": {
+    "field": null,
+    "publication": {
+     "observed_at": "2026-12-29T22:30:25+00:00",
+     "quote": null,
+     "books": 0,
+     "FT Result": {
+      "books": 1,
+      "probabilities": [
+       0.4349561668099963,
+       0.2736654301813654,
+       0.2913784030086383
+      ]
+     }
+    }
+   }
+  },
+  {
+   "id": "t_8700303_1x2_home",
+   "published_at": "2026-12-29T22:30:26+00:00",
+   "match_id": 8700303,
+   "season_id": 17850,
+   "competition": "Uganda Premier League",
+   "tier": 3,
+   "home": "Entebbe UPPC",
+   "away": "SC Villa",
+   "kickoff": "2026-12-30T17:00:00+00:00",
+   "kickoff_unix": 1798650000,
+   "market": "1x2",
+   "selection": "home",
+   "line": null,
+   "price": 2.25,
+   "model_prob": 0.3989,
+   "edge": -0.0455,
+   "evidence": "Entebbe UPPC to win",
+   "status": "pending",
+   "result": null,
+   "settled_at": null,
+   "profit": null,
+   "note": null,
+   "role": "main",
+   "stat_line": null,
+   "line_history": {
+    "field": "odds_ft_1",
+    "publication": {
+     "observed_at": "2026-12-29T22:30:26+00:00",
+     "quote": 2.25,
+     "books": 1,
+     "fair_price": 2.506696428571429
+    },
+    "model_before_anchor": 0.3664018649584783
+   }
+  },
+  {
+   "id": "t_8700303_bet_builder_builder",
+   "published_at": "2026-12-29T22:30:26+00:00",
+   "match_id": 8700303,
+   "season_id": 17850,
+   "competition": "Uganda Premier League",
+   "tier": 3,
+   "home": "Entebbe UPPC",
+   "away": "SC Villa",
+   "kickoff": "2026-12-30T17:00:00+00:00",
+   "kickoff_unix": 1798650000,
+   "market": "bet_builder",
+   "selection": [
+    {
+     "market": "1x2",
+     "selection": "home",
+     "line": null
+    },
+    {
+     "market": "btts",
+     "selection": "no",
+     "line": null
+    },
+    {
+     "market": "team_total",
+     "selection": "home_under",
+     "line": 2.5
+    }
+   ],
+   "line": null,
+   "price": 4.72,
+   "model_prob": 0.212,
+   "edge": 0.0001,
+   "evidence": "Entebbe UPPC to win + Both teams to score: no + Entebbe UPPC under 2.5 goals",
+   "status": "pending",
+   "result": null,
+   "settled_at": null,
+   "profit": null,
+   "note": null,
+   "price_source": "model_fair",
+   "role": "builder",
+   "naive_prob": 0.1998,
+   "leg_detail": [
+    {
+     "label": "Entebbe UPPC to win",
+     "prob": 0.3989,
+     "adds": 2.8
+    },
+    {
+     "label": "Both teams to score: no",
+     "prob": 0.5659,
+     "adds": 1.27
+    },
+    {
+     "label": "Entebbe UPPC under 2.5 goals",
+     "prob": 0.8851,
+     "adds": 0.82
+    }
+   ],
+   "correlation_effect": 6.1,
+   "stat_line": "At least one side failed to score in 5 of Entebbe UPPC's 7 home games.",
+   "line_history": {
+    "field": null,
+    "publication": {
+     "observed_at": "2026-12-29T22:30:26+00:00",
+     "quote": null,
+     "books": 0,
+     "FT Result": {
+      "books": 1,
+      "probabilities": [
+       0.3989314336598397,
+       0.3205699020480855,
+       0.2804986642920748
+      ]
+     },
+     "Goals Over/Under": {
+      "books": 1,
+      "probabilities": [
+       0.645320197044335,
+       0.35467980295566504
+      ]
+     }
+    }
+   }
+  },
+  {
+   "id": "t_8695425_1x2_home",
+   "published_at": "2026-12-29T22:30:28+00:00",
+   "match_id": 8695425,
+   "season_id": 17818,
+   "competition": "Zambia Super League",
+   "tier": 3,
+   "home": "Green Buffaloes",
+   "away": "Kabwe Warriors",
+   "kickoff": "2026-12-30T13:00:00+00:00",
+   "kickoff_unix": 1798635600,
+   "market": "1x2",
+   "selection": "home",
+   "line": null,
+   "price": 2.3,
+   "model_prob": 0.3883,
+   "edge": -0.0465,
+   "evidence": "Green Buffaloes to win",
+   "status": "pending",
+   "result": null,
+   "settled_at": null,
+   "profit": null,
+   "note": null,
+   "role": "main",
+   "stat_line": null,
+   "line_history": {
+    "field": "odds_ft_1",
+    "publication": {
+     "observed_at": "2026-12-29T22:30:28+00:00",
+     "quote": 2.3,
+     "books": 1,
+     "fair_price": 2.5755269320843093
+    },
+    "model_before_anchor": 0.4249950044491043
+   }
+  },
+  {
+   "id": "t_8695425_bet_builder_builder",
+   "published_at": "2026-12-29T22:30:28+00:00",
+   "match_id": 8695425,
+   "season_id": 17818,
+   "competition": "Zambia Super League",
+   "tier": 3,
+   "home": "Green Buffaloes",
+   "away": "Kabwe Warriors",
+   "kickoff": "2026-12-30T13:00:00+00:00",
+   "kickoff_unix": 1798635600,
+   "market": "bet_builder",
+   "selection": [
+    {
+     "market": "1x2",
+     "selection": "home",
+     "line": null
+    },
+    {
+     "market": "btts",
+     "selection": "no",
+     "line": null
+    },
+    {
+     "market": "team_total",
+     "selection": "home_under",
+     "line": 2.5
+    }
+   ],
+   "line": null,
+   "price": 5.41,
+   "model_prob": 0.1849,
+   "edge": 0.0001,
+   "evidence": "Green Buffaloes to win + Both teams to score: no + Green Buffaloes under 2.5 goals",
+   "status": "pending",
+   "result": null,
+   "settled_at": null,
+   "profit": null,
+   "note": null,
+   "price_source": "model_fair",
+   "role": "builder",
+   "naive_prob": 0.175,
+   "leg_detail": [
+    {
+     "label": "Green Buffaloes to win",
+     "prob": 0.3883,
+     "adds": 3.29
+    },
+    {
+     "label": "Both teams to score: no",
+     "prob": 0.5184,
+     "adds": 1.66
+    },
+    {
+     "label": "Green Buffaloes under 2.5 goals",
+     "prob": 0.8696,
+     "adds": 1.07
+    }
+   ],
+   "correlation_effect": 5.6,
+   "stat_line": "At least one side failed to score in 4 of Green Buffaloes's 6 home games. At least one side failed to score in 4 of Kabwe Warriors's 6 away games.",
+   "line_history": {
+    "field": null,
+    "publication": {
+     "observed_at": "2026-12-29T22:30:28+00:00",
+     "quote": null,
+     "books": 0,
+     "FT Result": {
+      "books": 1,
+      "probabilities": [
+       0.3882700613775858,
+       0.31893612184587405,
+       0.2927938167765401
+      ]
+     }
+    }
+   }
+  },
+  {
+   "id": "t_8695427_goals_2p5_under",
+   "published_at": "2026-12-29T22:30:28+00:00",
+   "match_id": 8695427,
+   "season_id": 17818,
+   "competition": "Zambia Super League",
+   "tier": 3,
+   "home": "Makeni All Stars",
+   "away": "Trident",
+   "kickoff": "2026-12-30T13:00:00+00:00",
+   "kickoff_unix": 1798635600,
+   "market": "goals",
+   "selection": "under",
+   "line": 2.5,
+   "price": 1.61,
+   "model_prob": 0.5829,
+   "edge": -0.0382,
+   "evidence": "Under 2.5 goals",
+   "status": "pending",
+   "result": null,
+   "settled_at": null,
+   "profit": null,
+   "note": null,
+   "role": "main",
+   "stat_line": null,
+   "line_history": {
+    "field": "odds_ft_under25",
+    "publication": {
+     "observed_at": "2026-12-29T22:30:28+00:00",
+     "quote": 1.61,
+     "books": 0
+    },
+    "model_before_anchor": 0.3719978862658834
+   }
+  },
+  {
+   "id": "t_8695427_bet_builder_builder",
+   "published_at": "2026-12-29T22:30:28+00:00",
+   "match_id": 8695427,
+   "season_id": 17818,
+   "competition": "Zambia Super League",
+   "tier": 3,
+   "home": "Makeni All Stars",
+   "away": "Trident",
+   "kickoff": "2026-12-30T13:00:00+00:00",
+   "kickoff_unix": 1798635600,
+   "market": "bet_builder",
+   "selection": [
+    {
+     "market": "1x2",
+     "selection": "away",
+     "line": null
+    },
+    {
+     "market": "goals",
+     "selection": "over",
+     "line": 1.5
+    },
+    {
+     "market": "team_total",
+     "selection": "home_under",
+     "line": 1.5
+    }
+   ],
+   "line": null,
+   "price": 3.59,
+   "model_prob": 0.2785,
+   "edge": -0.0001,
+   "evidence": "Trident to win + Over 1.5 goals + Makeni All Stars under 1.5 goals",
+   "status": "pending",
+   "result": null,
+   "settled_at": null,
+   "profit": null,
+   "note": null,
+   "price_source": "model_fair",
+   "role": "builder",
+   "naive_prob": 0.2148,
+   "leg_detail": [
+    {
+     "label": "Trident to win",
+     "prob": 0.4297,
+     "adds": 1.18
+    },
+    {
+     "label": "Over 1.5 goals",
+     "prob": 0.6871,
+     "adds": 1.08
+    },
+    {
+     "label": "Makeni All Stars under 1.5 goals",
+     "prob": 0.7275,
+     "adds": 0.36
+    }
+   ],
+   "correlation_effect": 29.7,
+   "stat_line": "Makeni All Stars lost in 5 of their 7 home games.",
+   "line_history": {
+    "field": null,
+    "publication": {
+     "observed_at": "2026-12-29T22:30:28+00:00",
+     "quote": null,
+     "books": 0
+    }
+   }
   }
  ]
 }
