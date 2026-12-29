@@ -90,7 +90,7 @@ const KEEP_UPPER = /\b(1x2|btts|uk|uefa|fa|efl|mls)\b/gi;
 function toTitleCase(value: string): string {
   return value
     .toLowerCase()
-    .replace(/\b\w/g, (c) => c.toUpperCase())
+    .replace(/(?<!['\u2019])\b\w/g, (c) => c.toUpperCase())
     .replace(KEEP_UPPER, (word) => word.toUpperCase());
 }
 
