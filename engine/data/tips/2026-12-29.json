@@ -6161,11 +6161,11 @@
    "model_prob": 0.6222,
    "edge": -0.0401,
    "evidence": "Over 1.5 goals",
-   "status": "pending",
-   "result": null,
-   "settled_at": null,
-   "profit": null,
-   "note": null,
+   "status": "settled",
+   "result": "won",
+   "settled_at": "2026-12-29T18:51:58+00:00",
+   "profit": 0.51,
+   "note": "FT 1-1",
    "role": "main",
    "stat_line": "There were over 1.5 goals in 4 of Ceramica Cleopatra's 5 away games.",
    "line_history": {
@@ -6176,7 +6176,15 @@
      "books": 2,
      "fair_price": 1.6489361702127656
     },
-    "model_before_anchor": 0.632977447127846
+    "model_before_anchor": 0.632977447127846,
+    "settlement": {
+     "observed_at": "2026-12-29T18:51:59+00:00",
+     "quote": 1.5,
+     "books": 3,
+     "fair_price": 1.6518624641833808
+    },
+    "quote_clv_pct": 0.666667,
+    "fair_price_clv_pct": -0.177151
    }
   },
   {
@@ -6213,11 +6221,11 @@
    "model_prob": 0.2307,
    "edge": -0.0002,
    "evidence": "Ceramica Cleopatra to win + Both teams to score: no + Ceramica Cleopatra under 2.5 goals",
-   "status": "pending",
-   "result": null,
-   "settled_at": null,
+   "status": "settled",
+   "result": "lost",
+   "settled_at": "2026-12-29T18:51:58+00:00",
    "profit": null,
-   "note": null,
+   "note": "FT 1-1",
    "price_source": "model_fair",
    "role": "builder",
    "naive_prob": 0.2175,
@@ -6261,6 +6269,26 @@
        0.34237492465340563
       ]
      }
+    },
+    "settlement": {
+     "observed_at": "2026-12-29T18:51:59+00:00",
+     "quote": null,
+     "books": 0,
+     "FT Result": {
+      "books": 16,
+      "probabilities": [
+       0.27309787312399675,
+       0.32190866083821024,
+       0.40499346603779296
+      ]
+     },
+     "Goals Over/Under": {
+      "books": 4,
+      "probabilities": [
+       0.6397013067828252,
+       0.3602986932171748
+      ]
+     }
     }
    }
   },
@@ -6282,11 +6310,11 @@
    "model_prob": 0.5958,
    "edge": -0.0411,
    "evidence": "Under 2.5 goals",
-   "status": "pending",
-   "result": null,
-   "settled_at": null,
-   "profit": null,
-   "note": null,
+   "status": "settled",
+   "result": "won",
+   "settled_at": "2026-12-29T18:51:58+00:00",
+   "profit": 0.57,
+   "note": "FT 1-1",
    "role": "main",
    "stat_line": "There were under 2.5 goals in 6 of Wadi Degla's 6 home games. There were under 2.5 goals in 3 of Asyut Petroleum's 5 away games.",
    "line_history": {
@@ -6297,7 +6325,15 @@
      "books": 4,
      "fair_price": 1.6785329018338728
     },
-    "model_before_anchor": 0.6434134106120766
+    "model_before_anchor": 0.6434134106120766,
+    "settlement": {
+     "observed_at": "2026-12-29T18:51:59+00:00",
+     "quote": 1.57,
+     "books": 5,
+     "fair_price": 1.6912280701754385
+    },
+    "quote_clv_pct": 0.0,
+    "fair_price_clv_pct": -0.750648
    }
   },
   {
@@ -6334,11 +6370,11 @@
    "model_prob": 0.2647,
    "edge": 0.0001,
    "evidence": "Wadi Degla to win + Both teams to score: no + Wadi Degla under 2.5 goals",
-   "status": "pending",
-   "result": null,
-   "settled_at": null,
+   "status": "settled",
+   "result": "lost",
+   "settled_at": "2026-12-29T18:51:58+00:00",
    "profit": null,
-   "note": null,
+   "note": "FT 1-1",
    "price_source": "model_fair",
    "role": "builder",
    "naive_prob": 0.2522,
@@ -6380,6 +6416,26 @@
       "probabilities": [
        0.595758354755784,
        0.40424164524421596
+      ]
+     }
+    },
+    "settlement": {
+     "observed_at": "2026-12-29T18:51:59+00:00",
+     "quote": null,
+     "books": 0,
+     "FT Result": {
+      "books": 16,
+      "probabilities": [
+       0.5679748925230493,
+       0.2704139343237877,
+       0.16161117315316287
+      ]
+     },
+     "Goals Over/Under": {
+      "books": 5,
+      "probabilities": [
+       0.5912863070539419,
+       0.408713692946058
       ]
      }
     }
@@ -6645,11 +6701,11 @@
    "model_prob": 0.5901,
    "edge": -0.0593,
    "evidence": "Both teams to score: no",
-   "status": "pending",
-   "result": null,
-   "settled_at": null,
-   "profit": null,
-   "note": null,
+   "status": "settled",
+   "result": "lost",
+   "settled_at": "2026-12-29T18:51:58+00:00",
+   "profit": -1.0,
+   "note": "FT 2-1",
    "role": "main",
    "stat_line": null,
    "line_history": {
@@ -6660,7 +6716,15 @@
      "books": 1,
      "fair_price": 1.68141592920354
     },
-    "model_before_anchor": 0.5359714627734
+    "model_before_anchor": 0.5359714627734,
+    "settlement": {
+     "observed_at": "2026-12-29T18:52:00+00:00",
+     "quote": 1.62,
+     "books": 1,
+     "fair_price": 1.7570093457943925
+    },
+    "quote_clv_pct": -4.938272,
+    "fair_price_clv_pct": -4.302391
    }
   },
   {
@@ -6697,11 +6761,11 @@
    "model_prob": 0.2631,
    "edge": -0.0001,
    "evidence": "Esteghlal to win + Both teams to score: no + Esteghlal under 2.5 goals",
-   "status": "pending",
-   "result": null,
-   "settled_at": null,
+   "status": "settled",
+   "result": "lost",
+   "settled_at": "2026-12-29T18:51:58+00:00",
    "profit": null,
-   "note": null,
+   "note": "FT 2-1",
    "price_source": "model_fair",
    "role": "builder",
    "naive_prob": 0.2494,
@@ -6745,6 +6809,26 @@
        0.36363636363636365
       ]
      }
+    },
+    "settlement": {
+     "observed_at": "2026-12-29T18:52:00+00:00",
+     "quote": null,
+     "books": 0,
+     "FT Result": {
+      "books": 8,
+      "probabilities": [
+       0.2050351916124586,
+       0.30335265180455306,
+       0.4916121565829884
+      ]
+     },
+     "Goals Over/Under": {
+      "books": 1,
+      "probabilities": [
+       0.6149870801033592,
+       0.3850129198966408
+      ]
+     }
     }
    }
   },
@@ -6766,11 +6850,11 @@
    "model_prob": 0.5027,
    "edge": -0.0468,
    "evidence": "Over 2.5 goals",
-   "status": "pending",
-   "result": null,
-   "settled_at": null,
-   "profit": null,
-   "note": null,
+   "status": "settled",
+   "result": "lost",
+   "settled_at": "2026-12-29T18:51:58+00:00",
+   "profit": -1.0,
+   "note": "FT 0-1",
    "role": "main",
    "stat_line": null,
    "line_history": {
@@ -6780,7 +6864,14 @@
      "quote": 1.82,
      "books": 0
     },
-    "model_before_anchor": 0.3054646744971294
+    "model_before_anchor": 0.3054646744971294,
+    "settlement": {
+     "observed_at": "2026-12-29T18:52:00+00:00",
+     "quote": 1.84,
+     "books": 2,
+     "fair_price": 2.0580110497237567
+    },
+    "quote_clv_pct": -1.086957
    }
   },
   {
@@ -6817,11 +6908,11 @@
    "model_prob": 0.3139,
    "edge": 0.0004,
    "evidence": "Tractor Sazi to win + Both teams to score: no + Tractor Sazi under 2.5 goals",
-   "status": "pending",
-   "result": null,
-   "settled_at": null,
+   "status": "settled",
+   "result": "won",
+   "settled_at": "2026-12-29T18:51:58+00:00",
    "profit": null,
-   "note": null,
+   "note": "FT 0-1",
    "price_source": "model_fair",
    "role": "builder",
    "naive_prob": 0.315,
@@ -6858,6 +6949,26 @@
        0.7698900157120412
       ]
      }
+    },
+    "settlement": {
+     "observed_at": "2026-12-29T18:52:00+00:00",
+     "quote": null,
+     "books": 0,
+     "FT Result": {
+      "books": 10,
+      "probabilities": [
+       0.07867804682627608,
+       0.19461492990013407,
+       0.7267070232735898
+      ]
+     },
+     "Goals Over/Under": {
+      "books": 2,
+      "probabilities": [
+       0.5140939597315437,
+       0.4859060402684564
+      ]
+     }
     }
    }
   },
@@ -6879,11 +6990,11 @@
    "model_prob": 0.6591,
    "edge": -0.0552,
    "evidence": "Both teams to score: no",
-   "status": "pending",
-   "result": null,
-   "settled_at": null,
-   "profit": null,
-   "note": null,
+   "status": "settled",
+   "result": "won",
+   "settled_at": "2026-12-29T18:51:58+00:00",
+   "profit": 0.4,
+   "note": "FT 0-1",
    "role": "banker",
    "stat_line": "At least one side failed to score in 8 of Tractor Sazi's 8 away games.",
    "line_history": {
@@ -6894,7 +7005,15 @@
      "books": 1,
      "fair_price": 1.5303030303030303
     },
-    "model_before_anchor": 0.6452620998490131
+    "model_before_anchor": 0.6452620998490131,
+    "settlement": {
+     "observed_at": "2026-12-29T18:52:00+00:00",
+     "quote": 1.34,
+     "books": 2,
+     "fair_price": 1.6231884057971016
+    },
+    "quote_clv_pct": 4.477612,
+    "fair_price_clv_pct": -5.722403
    }
   },
   {
@@ -7287,11 +7406,11 @@
    "model_prob": 0.5,
    "edge": -0.0464,
    "evidence": "Under 2.5 goals",
-   "status": "pending",
-   "result": null,
-   "settled_at": null,
-   "profit": null,
-   "note": null,
+   "status": "settled",
+   "result": "won",
+   "settled_at": "2026-12-29T18:51:58+00:00",
+   "profit": 0.83,
+   "note": "FT 0-1",
    "role": "main",
    "stat_line": "There were under 2.5 goals in 5 of Mes Shahr-e Babak's 8 home games. There were under 2.5 goals in 8 of Tractor Sazi's 8 away games.",
    "line_history": {
@@ -7301,7 +7420,14 @@
      "quote": 1.83,
      "books": 0
     },
-    "model_before_anchor": 0.6945020290019839
+    "model_before_anchor": 0.6945020290019839,
+    "settlement": {
+     "observed_at": "2026-12-29T18:52:00+00:00",
+     "quote": 1.83,
+     "books": 2,
+     "fair_price": 1.9451697127937333
+    },
+    "quote_clv_pct": 0.0
    }
   },
   {
@@ -7366,11 +7492,11 @@
    "model_prob": 0.3792,
    "edge": -0.05,
    "evidence": "Kagera Sugar to win",
-   "status": "pending",
-   "result": null,
-   "settled_at": null,
-   "profit": null,
-   "note": null,
+   "status": "settled",
+   "result": "lost",
+   "settled_at": "2026-12-29T18:51:58+00:00",
+   "profit": -1.0,
+   "note": "FT 0-0",
    "role": "main",
    "stat_line": "Pamba Jiji lost in 5 of their 7 away games.",
    "line_history": {
@@ -7381,7 +7507,15 @@
      "books": 1,
      "fair_price": 2.637103235747303
     },
-    "model_before_anchor": 0.34858930646079744
+    "model_before_anchor": 0.34858930646079744,
+    "settlement": {
+     "observed_at": "2026-12-29T18:51:59+00:00",
+     "quote": 2.28,
+     "books": 11,
+     "fair_price": 2.767188367945582
+    },
+    "quote_clv_pct": 2.192982,
+    "fair_price_clv_pct": -4.700986
    }
   },
   {
@@ -7418,11 +7552,11 @@
    "model_prob": 0.2476,
    "edge": 0.0001,
    "evidence": "Kagera Sugar to win + Over 1.5 goals + Pamba Jiji under 1.5 goals",
-   "status": "pending",
-   "result": null,
-   "settled_at": null,
+   "status": "settled",
+   "result": "lost",
+   "settled_at": "2026-12-29T18:51:58+00:00",
    "profit": null,
-   "note": null,
+   "note": "FT 0-0",
    "price_source": "model_fair",
    "role": "builder",
    "naive_prob": 0.1831,
@@ -7459,6 +7593,26 @@
        0.3212891766190666
       ]
      }
+    },
+    "settlement": {
+     "observed_at": "2026-12-29T18:51:59+00:00",
+     "quote": null,
+     "books": 0,
+     "FT Result": {
+      "books": 11,
+      "probabilities": [
+       0.3613776393337548,
+       0.3273627881014053,
+       0.3112595725648398
+      ]
+     },
+     "Goals Over/Under": {
+      "books": 1,
+      "probabilities": [
+       0.625,
+       0.375
+      ]
+     }
     }
    }
   },
@@ -7480,11 +7634,11 @@
    "model_prob": 0.4624,
    "edge": -0.0584,
    "evidence": "KCCA to win",
-   "status": "pending",
-   "result": null,
-   "settled_at": null,
-   "profit": null,
-   "note": null,
+   "status": "settled",
+   "result": "lost",
+   "settled_at": "2026-12-29T18:51:58+00:00",
+   "profit": -1.0,
+   "note": "FT 0-0",
    "role": "main",
    "stat_line": "KCCA won in 4 of their 7 home games.",
    "line_history": {
@@ -7495,7 +7649,15 @@
      "books": 1,
      "fair_price": 2.1628474576271186
     },
-    "model_before_anchor": 0.4907181566969819
+    "model_before_anchor": 0.4907181566969819,
+    "settlement": {
+     "observed_at": "2026-12-29T18:51:59+00:00",
+     "quote": 1.63,
+     "books": 8,
+     "fair_price": 1.851812180844439
+    },
+    "quote_clv_pct": 17.791411,
+    "fair_price_clv_pct": 16.796265
    }
   },
   {
@@ -7532,11 +7694,11 @@
    "model_prob": 0.2477,
    "edge": 0.0002,
    "evidence": "KCCA to win + Both teams to score: no + KCCA under 2.5 goals",
-   "status": "pending",
-   "result": null,
-   "settled_at": null,
+   "status": "settled",
+   "result": "lost",
+   "settled_at": "2026-12-29T18:51:58+00:00",
    "profit": null,
-   "note": null,
+   "note": "FT 0-0",
    "price_source": "model_fair",
    "role": "builder",
    "naive_prob": 0.2338,
@@ -7571,6 +7733,26 @@
        0.46235345746348194,
        0.3009215723152153,
        0.23672497022130273
+      ]
+     }
+    },
+    "settlement": {
+     "observed_at": "2026-12-29T18:51:59+00:00",
+     "quote": null,
+     "books": 0,
+     "FT Result": {
+      "books": 8,
+      "probabilities": [
+       0.540011568313582,
+       0.2753976047313506,
+       0.1845908269550674
+      ]
+     },
+     "Goals Over/Under": {
+      "books": 1,
+      "probabilities": [
+       0.5994897959183673,
+       0.4005102040816326
       ]
      }
     }
@@ -7890,11 +8072,11 @@
    "model_prob": 0.625,
    "edge": -0.0417,
    "evidence": "Under 2.5 goals",
-   "status": "pending",
-   "result": null,
-   "settled_at": null,
-   "profit": null,
-   "note": null,
+   "status": "settled",
+   "result": "won",
+   "settled_at": "2026-12-29T18:51:58+00:00",
+   "profit": 0.5,
+   "note": "FT 0-0",
    "role": "main",
    "stat_line": "There were under 2.5 goals in 7 of Kagera Sugar's 8 home games. There were under 2.5 goals in 4 of Pamba Jiji's 7 away games.",
    "line_history": {
@@ -7905,7 +8087,15 @@
      "books": 1,
      "fair_price": 1.6
     },
-    "model_before_anchor": 0.5606869106575559
+    "model_before_anchor": 0.5606869106575559,
+    "settlement": {
+     "observed_at": "2026-12-29T18:51:59+00:00",
+     "quote": 1.5,
+     "books": 1,
+     "fair_price": 1.6
+    },
+    "quote_clv_pct": 0.0,
+    "fair_price_clv_pct": 0.0
    }
   },
   {
@@ -8317,11 +8507,11 @@
    "model_prob": 0.6213,
    "edge": -0.0454,
    "evidence": "Both teams to score",
-   "status": "pending",
-   "result": null,
-   "settled_at": null,
-   "profit": null,
-   "note": null,
+   "status": "settled",
+   "result": "lost",
+   "settled_at": "2026-12-29T18:51:58+00:00",
+   "profit": -1.0,
+   "note": "FT 0-1",
    "role": "main",
    "stat_line": "Both teams scored in 3 of Dubai United's 4 home games. Both teams scored in 4 of Khor fakkan's 5 away games.",
    "line_history": {
@@ -8332,7 +8522,15 @@
      "books": 4,
      "fair_price": 1.6060913705583755
     },
-    "model_before_anchor": 0.6661103171327196
+    "model_before_anchor": 0.6661103171327196,
+    "settlement": {
+     "observed_at": "2026-12-29T18:51:59+00:00",
+     "quote": 1.47,
+     "books": 5,
+     "fair_price": 1.5980629539951572
+    },
+    "quote_clv_pct": 2.040816,
+    "fair_price_clv_pct": 0.502384
    }
   },
   {
@@ -8369,11 +8567,11 @@
    "model_prob": 0.2694,
    "edge": -0.0001,
    "evidence": "Dubai United to win + Over 1.5 goals + Khor fakkan under 1.5 goals",
-   "status": "pending",
-   "result": null,
-   "settled_at": null,
+   "status": "settled",
+   "result": "lost",
+   "settled_at": "2026-12-29T18:51:58+00:00",
    "profit": null,
-   "note": null,
+   "note": "FT 0-1",
    "price_source": "model_fair",
    "role": "builder",
    "naive_prob": 0.1858,
@@ -8417,6 +8615,26 @@
        0.5858716785482825
       ]
      }
+    },
+    "settlement": {
+     "observed_at": "2026-12-29T18:51:59+00:00",
+     "quote": null,
+     "books": 0,
+     "FT Result": {
+      "books": 16,
+      "probabilities": [
+       0.37998035296522387,
+       0.26537755087407383,
+       0.35464209616070236
+      ]
+     },
+     "Goals Over/Under": {
+      "books": 4,
+      "probabilities": [
+       0.4163955757970072,
+       0.5836044242029929
+      ]
+     }
     }
    }
   },
@@ -8438,11 +8656,11 @@
    "model_prob": 0.5704,
    "edge": -0.0875,
    "evidence": "Under 3.5 goals",
-   "status": "pending",
-   "result": null,
-   "settled_at": null,
-   "profit": null,
-   "note": null,
+   "status": "settled",
+   "result": "won",
+   "settled_at": "2026-12-29T18:51:58+00:00",
+   "profit": 0.52,
+   "note": "FT 3-0",
    "role": "main",
    "stat_line": "There were under 3.5 goals in 3 of Al Ain's 5 home games.",
    "line_history": {
@@ -8453,7 +8671,15 @@
      "books": 4,
      "fair_price": 1.8098159509202456
     },
-    "model_before_anchor": 0.4766782445190175
+    "model_before_anchor": 0.4766782445190175,
+    "settlement": {
+     "observed_at": "2026-12-29T18:52:00+00:00",
+     "quote": 1.53,
+     "books": 4,
+     "fair_price": 1.8144963144963142
+    },
+    "quote_clv_pct": -0.653595,
+    "fair_price_clv_pct": -0.257943
    }
   },
   {
@@ -8490,11 +8716,11 @@
    "model_prob": 0.2687,
    "edge": -0.0001,
    "evidence": "Al Ain to win + Both teams to score: no + Under 3.5 goals",
-   "status": "pending",
-   "result": null,
-   "settled_at": null,
+   "status": "settled",
+   "result": "won",
+   "settled_at": "2026-12-29T18:51:58+00:00",
    "profit": null,
-   "note": null,
+   "note": "FT 3-0",
    "price_source": "model_fair",
    "role": "builder",
    "naive_prob": 0.1784,
@@ -8538,6 +8764,26 @@
        0.6495983935742972
       ]
      }
+    },
+    "settlement": {
+     "observed_at": "2026-12-29T18:52:00+00:00",
+     "quote": null,
+     "books": 0,
+     "FT Result": {
+      "books": 16,
+      "probabilities": [
+       0.6985545962158874,
+       0.17624832076087224,
+       0.12519708302324026
+      ]
+     },
+     "Goals Over/Under": {
+      "books": 5,
+      "probabilities": [
+       0.349,
+       0.6509999999999999
+      ]
+     }
     }
    }
   },
@@ -8559,11 +8805,11 @@
    "model_prob": 0.5757,
    "edge": -0.0416,
    "evidence": "Both teams to score",
-   "status": "pending",
-   "result": null,
-   "settled_at": null,
-   "profit": null,
-   "note": null,
+   "status": "settled",
+   "result": "lost",
+   "settled_at": "2026-12-29T18:51:58+00:00",
+   "profit": -1.0,
+   "note": "FT 4-0",
    "role": "main",
    "stat_line": "Both teams scored in 3 of Al Sharjah's 5 home games. Both teams scored in 3 of Al Nasr's 4 away games.",
    "line_history": {
@@ -8574,7 +8820,15 @@
      "books": 5,
      "fair_price": 1.7549668874172186
     },
-    "model_before_anchor": 0.4900516094612183
+    "model_before_anchor": 0.4900516094612183,
+    "settlement": {
+     "observed_at": "2026-12-29T18:52:00+00:00",
+     "quote": 1.55,
+     "books": 5,
+     "fair_price": 1.8476286579212915
+    },
+    "quote_clv_pct": 4.516129,
+    "fair_price_clv_pct": -5.015173
    }
   },
   {
@@ -8611,11 +8865,11 @@
    "model_prob": 0.3092,
    "edge": -0.0004,
    "evidence": "Al Sharjah to win + Over 1.5 goals + Al Nasr under 1.5 goals",
-   "status": "pending",
-   "result": null,
-   "settled_at": null,
+   "status": "settled",
+   "result": "won",
+   "settled_at": "2026-12-29T18:51:58+00:00",
    "profit": null,
-   "note": null,
+   "note": "FT 4-0",
    "price_source": "model_fair",
    "role": "builder",
    "naive_prob": 0.2293,
@@ -8657,6 +8911,26 @@
       "probabilities": [
        0.4613304488912925,
        0.5386695511087074
+      ]
+     }
+    },
+    "settlement": {
+     "observed_at": "2026-12-29T18:52:00+00:00",
+     "quote": null,
+     "books": 0,
+     "FT Result": {
+      "books": 16,
+      "probabilities": [
+       0.47358042097536096,
+       0.269844118453452,
+       0.2565754605711871
+      ]
+     },
+     "Goals Over/Under": {
+      "books": 6,
+      "probabilities": [
+       0.4961728950923007,
+       0.5038271049076991
       ]
      }
     }
