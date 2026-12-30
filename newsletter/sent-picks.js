@@ -47,4 +47,15 @@ export default {
     builder: "t_8557971_bet_builder_builder",
     racing: { time: "14:40", course: "Leopardstown", horse: "Lossiemouth" },
   },
+  "2026-12-30": {
+    banker: "t_8557963_goals_3p5_under",
+    acca: [
+      "t_8558064_double_chance_12",
+      "t_8557963_goals_3p5_under",
+      "t_8557781_1x2_away",
+      "t_8557985_btts_yes",
+    ],
+    builder: "t_8557991_bet_builder_builder",
+    racing: { time: "13:30", course: "Taunton", horse: "Ignore The Door" },
+  },
 };
