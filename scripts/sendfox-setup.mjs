@@ -34,7 +34,7 @@ if (previewAt >= 0) {
   fs.mkdirSync(dir, { recursive: true });
   for (const seq of SEQUENCES) {
     seq.emails.forEach((email, i) => {
-      const name = `${seq.title.split(" ")[0].toLowerCase()}-${i + 1}.html`;
+      const name = `${seq.title.toLowerCase().replace(" sequence", "").replaceAll(" ", "-")}-${i + 1}.html`;
       const html = emailHtml(email, seq).replace("<body", `<body data-subject="${email.subject}"`)
         .replace('<table role="presentation" width="100%"', `<p style="font:13px Arial;color:#5a6478;margin:0 4px 10px;">Subject: <b>${email.subject}</b><br>Preview: ${email.preview}<br>Sends ${i === 0 ? `${email.delayHours}h after the trigger` : "24h after the previous email"}</p><table role="presentation" width="100%"`);
       fs.writeFileSync(path.join(dir, name), html);
@@ -136,10 +136,10 @@ const existing = new Set((await all("/automations")).map((a) => a.title));
 for (const seq of SEQUENCES) {
   if (seq.paused) { console.log(`Automation "${seq.title}" is paused, skipped`); continue; }
   if (existing.has(seq.title)) { console.log(`Automation "${seq.title}" exists, skipped`); continue; }
-  const trigger = seq.trigger === "list"
-    ? { trigger_type: "apply_list", trigger_list_id: LIST_ID }
+  const trigger = seq.trigger.startsWith("list")
+    ? { trigger_type: "apply_list", trigger_list_id: seq.trigger === "list:international" ? intlId : LIST_ID }
     : { trigger_type: "apply_tag", trigger_contact_tag_id: tags.get(seq.trigger.slice(4)) };
-  if (seq.trigger !== "list" && !trigger.trigger_contact_tag_id && APPLY) throw new Error(`No tag for ${seq.trigger}`);
+  if (seq.trigger.startsWith("tag:") && !trigger.trigger_contact_tag_id && APPLY) throw new Error(`No tag for ${seq.trigger}`);
   const auto = await act(`create automation "${seq.title}" (${seq.trigger}, off) with ${seq.emails.length} emails`,
     () => api("POST", "/automations", { title: seq.title, ...trigger, active: false }));
   if (!auto) continue;

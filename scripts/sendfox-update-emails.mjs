@@ -16,7 +16,7 @@ for (const seq of SEQUENCES) {
   const items = full.automation_items.filter((i) => i.type === "email").sort((x, y) => x.send_order - y.send_order);
   for (const [n, email] of seq.emails.entries()) {
     const item = items[n]; if (!item) { console.log(`  missing email ${n + 1}`); continue; }
-    await api("PATCH", `/automation-emails/${item.id}`, { subject: email.subject, preview_text: email.preview, html: emailHtml(email) });
+    await api("PATCH", `/automation-emails/${item.id}`, { subject: email.subject, preview_text: email.preview, html: emailHtml(email, seq) });
     console.log(`  updated ${seq.title} ${n + 1}: ${email.subject}`);
   }
 }

@@ -23,6 +23,7 @@
 //
 // Markup in `body`: one paragraph per array item. Inside a paragraph:
 //   [[door|link text]]   tracked link      **bold**
+//   [[door:/page/|text]] tracked link to another page on this site
 //   lines starting "- "  bullet list      lines starting "1. " numbered list
 //   ">> door|Button text" a button         "Key terms: ..." small grey line
 // `tipsOnly: true` on a sequence drops "and bookmaker offers" from the footer.
@@ -119,6 +120,53 @@ export const welcome = {
         "- **Start with the [[banker|banker]].** It's our strongest pick of the day.\n- **Read the reason, not just the pick.** If you don't agree with it, leave it alone.\n- **Set a budget first.** No bet is a sure thing, and some days the best bet is no bet.",
         "You can check how we're doing any time on [[record|Our Record]], wins and losses.",
         "See you in the morning.",
+        "OddsTips Team",
+      ],
+    },
+  ],
+};
+
+// International signups (everyone outside the UK and Ireland). Three emails in
+// two days, because Paul removes people who haven't opened anything within four
+// days of signing up. Tips only. Copy approved by Paul, 30 December 2026.
+export const welcomeIntl = {
+  title: "Welcome sequence international",
+  trigger: "list:international",
+  tipsOnly: true,
+  emails: [
+    {
+      delayHours: 0,
+      subject: "You're in. Here's how this works",
+      preview: "Today's strongest picks are ready for you now",
+      body: [
+        "Hi,",
+        "Thanks for joining OddsTips. Each morning there's something worth sending, you'll get our best bets of the day. Short, and straight to the picks.",
+        "Don't wait for the first one: today's strongest picks are on our [[banker|Banker Bet of the Day]] page.",
+        "One quick favour: if this email went to spam or promotions, move it to your main inbox so you don't miss tomorrow's tips.",
+        "Tomorrow: the tipster who never had a loser.",
+        "OddsTips Team",
+      ],
+    },
+    {
+      delayHours: 24,
+      subject: "The tipster with no losers",
+      preview: "If a tipster never shows a loser, ask why",
+      body: [
+        ...welcome.emails[1].body.slice(0, -2),
+        "Tomorrow: where to find tips for leagues all over the world.",
+        "OddsTips Team",
+      ],
+    },
+    {
+      delayHours: 24,
+      subject: "Tips from your part of the world",
+      preview: "Which league do you follow most?",
+      body: [
+        "Hi,",
+        "Most people only look at the big English games. We cover far more than that:",
+        "- **[[football:/football-1x2-tips/|1X2 tips]]:** tap Europe or Rest of World to see just those matches.\n- **[[banker|Banker Bet of the Day]]:** our strongest picks.\n- **[[acca|The acca]]:** built from the day's picks.",
+        "Which league do you follow most? Reply and tell us. We read every one.",
+        "We only keep sending to people who open our emails, so look out for the next one.",
         "OddsTips Team",
       ],
     },
@@ -234,18 +282,18 @@ export const reengage = {
   ],
 };
 
-export const SEQUENCES = [welcome, betfred, reengage];
+export const SEQUENCES = [welcome, welcomeIntl, betfred, reengage];
 
 // ---- HTML ---------------------------------------------------------------
 
 const esc = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
-const doorUrl = (door) => `${SITE}/e/${door}/?r={{contact.fields.ref}}`;
+const doorUrl = (door, page) => `${SITE}/e/${door}/?r={{contact.fields.ref}}${page ? `&amp;p=${page}` : ""}`;
 const LINK = "color:#092c74;font-weight:700;";
 
 function inline(text) {
   return esc(text)
     .replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>")
-    .replace(/\[\[([a-z-]+)\|(.+?)\]\]/g, (_, door, label) => `<a href="${doorUrl(door)}" style="${LINK}">${label}</a>`);
+    .replace(/\[\[([a-z-]+)(?::(\/[a-z0-9/-]+\/))?\|(.+?)\]\]/g, (_, door, page, label) => `<a href="${doorUrl(door, page)}" style="${LINK}">${label}</a>`);
 }
 
 function block(text) {
