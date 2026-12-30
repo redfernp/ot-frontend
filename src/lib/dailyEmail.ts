@@ -276,7 +276,7 @@ function racingBlock(pick: NonNullable<RacingPick>, late = false): string {
   return card(late ? "Top Rated pick from the later races" : "Top Rated NAP of the day", [
     `<p style="margin:0 0 4px;font-size:19px;font-weight:800;">${esc(runner.horse)}</p>`,
     P(`${esc(race.time)} ${esc(courseName(race.course))}${race.going ? ` &middot; ${esc(GOING[race.going] ?? race.going)}` : ""}${price ? ` &middot; ${price}` : ""}`, SMALL),
-    P(`Our highest-rated runner ${late ? "in this afternoon&rsquo;s later races" : "on today&rsquo;s cards"}${chance ? `: we give it ${chance} on form, connections and conditions` : ""}. <a href="${href}" style="${LINK}">See the race</a>`, "margin:0;"),
+    P(`Our best bet ${late ? "in this afternoon&rsquo;s later races" : "on today&rsquo;s cards"}${chance ? `: we give it ${chance} on form, connections and conditions` : ""}. <a href="${href}" style="${LINK}">See the race</a>`, "margin:0;"),
   ].join("\n"));
 }
 

@@ -12,6 +12,8 @@
 //
 // Set TISSUE_API_URL to point a local build at a local Hub (wrangler dev).
 
+import { chooseNap } from "./nap";
+
 export type Runner = {
   rank: number;
   cloth: string | null;
@@ -110,9 +112,13 @@ function nudgeForecast(raceId: string, r: Runner): Runner {
 /** Course name without the "(AW)" surface tag. */
 export const courseName = (name: string) => name.replace(/\s*\((AW|aw)\)\s*$/, "");
 
+/** Forecast prices before the nudge below, for choosing the NAP. Never shown on a page. */
+const trueForecast = new Map<string, number>();
+
 /** Strip everything that points at where the data comes from. */
 function clean(raw: Race & { race?: unknown }): Race {
   const { race: _name, ...rest } = raw; // race names are never used (copyright)
+  for (const r of raw.cards) if (r.forecast) trueForecast.set(`${raw.race_id}|${r.horse}`, r.forecast);
   return {
     ...rest,
     course: courseName(raw.course),
@@ -162,20 +168,9 @@ export async function tomorrowDay() {
   return { date, races: await racesOn(date) };
 }
 
-/** Top Rated NAP: the runner with our shortest tissue price across these races,
- *  i.e. the highest win chance we give any horse that day. Void races and
- *  non-runners are left out. */
+/** Top Rated NAP across these races; how it is chosen is in nap.ts (private). */
 export function topRatedNap(races: Race[]): { race: Race; runner: Runner } | null {
-  let best: { race: Race; runner: Runner } | null = null;
-  const chanceOf = (r: Runner) => (r.tissue ? 100 / r.tissue : r.chance ?? 0);
-  for (const race of races) {
-    if (isVoid(race)) continue;
-    for (const runner of race.cards) {
-      if (runner.finish === "NR" || (!runner.tissue && runner.chance == null)) continue;
-      if (!best || chanceOf(runner) > chanceOf(best.runner)) best = { race, runner };
-    }
-  }
-  return best;
+  return chooseNap<Runner, Race>(races, (race, runner) => trueForecast.get(`${race.race_id}|${runner.horse}`) ?? null);
 }
 
 /** The last `count` settled days before `date`, newest first, with their races. */

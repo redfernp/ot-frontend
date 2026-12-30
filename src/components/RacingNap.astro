@@ -1,5 +1,5 @@
 ---
-// The Top Rated NAP box: our shortest tissue price across a day's races.
+// The Top Rated NAP box (chosen in src/lib/nap.ts).
 // Copy keeps the workings private (no weights, no method).
 import { topRatedNap, courseName, raceAnchor, GOING, type Race } from "@/lib/racing";
 
@@ -19,7 +19,7 @@ const going = nap?.race.going ? GOING[nap.race.going] ?? nap.race.going : null;
       {nap.runner.tissueFrac && <> &middot; our price <b>{nap.runner.tissueFrac}</b></>}
       {nap.runner.chance != null && <> &middot; a {Math.round(nap.runner.chance)}% chance</>}
     </p>
-    <p class="nap-note">Our highest-rated runner across every race on the card. No bet is a certainty.</p>
+    <p class="nap-note">Our best bet across every race on the card. No bet is a certainty.</p>
   </aside>
 )}
 

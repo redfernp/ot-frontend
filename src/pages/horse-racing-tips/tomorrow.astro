@@ -20,7 +20,7 @@ const path = "/horse-racing-tips/tomorrow/";
 const canonical = `${publicSiteOrigin()}${path}`;
 const title = "Horse Racing Tips Tomorrow | Free Tips for Every Race";
 const description =
-  "Free horse racing tips for tomorrow: our tissue price for every runner in every UK and Irish race, plus tomorrow's Top Rated NAP. Cards go up the evening before.";
+  "Free horse racing tips for tomorrow: our tissue price for every runner in every UK and Irish race. Cards go up the evening before, and the Top Rated NAP follows on the morning.";
 
 const day = await tomorrowDay();
 const runners = day.races.reduce((n, r) => n + r.cards.length, 0);
@@ -43,7 +43,7 @@ const faqs = [
   },
   {
     q: "What is the Top Rated NAP?",
-    a: "Our NAP is the single horse we rate most likely to win across every race on the card: the runner with the shortest of all our tissue prices that day. No bet is a certainty, and the NAP can lose like any other horse.",
+    a: "Our NAP is our single best bet across every race on the card. We name it on the morning of racing, once most non-runners are known. No bet is a certainty, and the NAP can lose like any other horse.",
   },
   {
     q: "Where can I see how your tips did?",
