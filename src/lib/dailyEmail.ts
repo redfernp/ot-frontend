@@ -29,7 +29,7 @@ import { fileURLToPath } from "node:url";
 import { coreBet } from "./coreBets";
 import { matchSlug, statPackFixtures, type EngineTip } from "./engineTips";
 import { betfredPick } from "./betfredPick";
-import { LADDER, fracValue, racesOn, topRatedNap, courseName, raceAnchor, GOING, type Race, type Runner } from "./racing";
+import { LADDER, fracValue, racesOn, allNaps, napOn, courseName, raceAnchor, GOING, type Race, type Runner } from "./racing";
 import { emailShell, masthead, SITE, WELCOME_TERMS } from "../../newsletter/sequences.mjs";
 import SPECIAL_DAYS, { LATE_DAYS, SKIP_MATCHES } from "../../newsletter/special-days.js";
 import SENT_PICKS from "../../newsletter/sent-picks.js";
@@ -150,10 +150,11 @@ export function footballPicks(day: string): FootballPicks {
   return { ...firstOf(picksFrom(three.filter((t) => AFRICAN_LEAGUES.has(t.competition))), picksFrom(three)), small: true };
 }
 
-/** Top Rated NAP of the day (see topRatedNap in racing.ts). */
+/** Top Rated NAP of the day (locked in Tissue Hub, see napOn in racing.ts). */
 export async function racingPick(day: string): Promise<RacingPick> {
   const late = lateDay(day);
-  return topRatedNap((await racesOn(day)).filter((r) => !late || r.time >= late.racing));
+  const nap = await napOn(day);
+  return nap && late && nap.race.time < late.racing ? null : nap;
 }
 
 // ---------------------------------------------------------------- wording
@@ -268,15 +269,15 @@ function builderBlock(t: Tip, small = false): string {
   ].join("\n"));
 }
 
-function racingBlock(pick: NonNullable<RacingPick>, late = false): string {
+function racingBlock(pick: NonNullable<RacingPick>): string {
   const { race, runner } = pick;
   const href = `${door("racing", "/horse-racing-tips/")}#${raceAnchor(race)}`;
   const price = runner.tissueFrac ? `our price ${esc(runner.tissueFrac)}` : "";
   const chance = runner.chance != null ? `a ${Math.round(runner.chance)}% chance` : "";
-  return card(late ? "Top Rated pick from the later races" : "Top Rated NAP of the day", [
+  return card("Top Rated NAP of the day", [
     `<p style="margin:0 0 4px;font-size:19px;font-weight:800;">${esc(runner.horse)}</p>`,
     P(`${esc(race.time)} ${esc(courseName(race.course))}${race.going ? ` &middot; ${esc(GOING[race.going] ?? race.going)}` : ""}${price ? ` &middot; ${price}` : ""}`, SMALL),
-    P(`Our best bet ${late ? "in this afternoon&rsquo;s later races" : "on today&rsquo;s cards"}${chance ? `: we give it ${chance} on form, connections and conditions` : ""}. <a href="${href}" style="${LINK}">See the race</a>`, "margin:0;"),
+    P(`Our best bet on today&rsquo;s cards${chance ? `: we give it ${chance} on form, connections and conditions` : ""}. <a href="${href}" style="${LINK}">See the race</a>`, "margin:0;"),
   ].join("\n"));
 }
 
@@ -320,6 +321,10 @@ async function emailedRacing(day: string): Promise<RacingPick> {
   if (!sent) return racingPick(day);
   const race = (await racesOn(day)).find((r) => r.time === sent.time && r.course === sent.course);
   const runner = race?.cards.find((c) => c.horse === sent.horse);
+  // A horse withdrawn after we sent is dropped from the results sheet: report it as a non-runner.
+  if (!runner && (await allNaps()).some((n) => n.date === day && n.horse === sent.horse && n.finish === "Void")) {
+    return { race: { ...sent } as unknown as Race, runner: { horse: sent.horse, finish: "Void" } as Runner };
+  }
   if (!race || !runner) throw new Error(`Emailed runner ${sent.horse} is not on the cards for ${day}`);
   return { race, runner };
 }
@@ -365,7 +370,7 @@ function results(day: string, racing: RacingPick): Result[] {
     out.push({
       line: `${lateDay(day) ? "Top Rated" : "NAP"}: ${racing.runner.horse}, ${racing.race.time} ${courseName(racing.race.course)}`,
       won: f == null || f === "Void" ? null : f === "1",
-      score: f && f !== "1" && f !== "Void" ? `finished ${f}` : null,
+      score: f === "Void" ? "non-runner or void" : f && f !== "1" ? `finished ${f}` : null,
     });
   }
   return out;
@@ -430,7 +435,7 @@ export async function dailyEmail(day: string, edition: "uk" | "intl"): Promise<D
     : banker
     ? `Today's banker: ${betLine(banker)}`
     : racing ? `Today's Top Rated NAP runs at ${racing.race.time} ${courseName(racing.race.course)}` : "Today's picks from OddsTips";
-  const extras = [acca.length ? "the acca" : "", builder ? "a bet builder" : "", racing && banker ? (late ? "a Top Rated runner" : "our Top Rated NAP") : ""].filter(Boolean);
+  const extras = [acca.length ? "the acca" : "", builder ? "a bet builder" : "", racing && banker ? "our Top Rated NAP" : ""].filter(Boolean);
   const plus = special ? special.preview : extras.length ? `Plus ${extras.join(", ").replace(/, ([^,]*)$/, " and $1")}.` : "";
   const preview = settled.length
     ? `Yesterday: ${won} of ${settled.length} won. ${plus}`.trim()
@@ -456,7 +461,7 @@ export async function dailyEmail(day: string, edition: "uk" | "intl"): Promise<D
     acca.length ? accaBlock(acca) : "",
     builder ? builderBlock(builder, small) : "",
     noFootball,
-    racing ? racingBlock(racing, late) : "",
+    racing ? racingBlock(racing) : "",
     popularBlock(),
     // Tips only: no bookmaker offers in the daily email, so readers see it as
     // information, not a sales email (Paul, 23 Dec 2026). offerBlock() is kept for

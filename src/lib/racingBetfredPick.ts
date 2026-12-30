@@ -16,7 +16,7 @@
 // are up) and a small script shows whichever is next: today's until its first
 // race is off, then tomorrow's.
 import {
-  racesOn, ukToday, ukTomorrow, topRatedNap, topRated, isVoid, courseName, raceAnchor,
+  racesOn, ukToday, ukTomorrow, napOn, topRated, isVoid, courseName, raceAnchor,
   type Race, type Runner,
 } from "@/lib/racing";
 import { frac } from "@/lib/dailyEmail";
@@ -58,8 +58,7 @@ function leg(race: Race, runner: Runner, nap: boolean, tomorrow: boolean): Racin
   };
 }
 
-export function pickFor(date: string, races: Race[], tomorrow = false): RacingPick | null {
-  const nap = topRatedNap(races);
+export function pickFor(date: string, races: Race[], nap: { race: Race; runner: Runner } | null, tomorrow = false): RacingPick | null {
   if (!nap || !nap.runner.tissue || !runs(nap.runner)) return null;
   const napPrice = nap.runner.tissue;
 
@@ -101,5 +100,6 @@ export async function racingBetfredPicks(): Promise<RacingPick[]> {
   const today = ukToday();
   const tomorrow = ukTomorrow();
   const [a, b] = await Promise.all([racesOn(today), racesOn(tomorrow)]);
-  return [pickFor(today, a), pickFor(tomorrow, b, true)].filter((p): p is RacingPick => Boolean(p));
+  const [napToday, napTomorrow] = await Promise.all([napOn(today, a), napOn(tomorrow, b)]);
+  return [pickFor(today, a, napToday), pickFor(tomorrow, b, napTomorrow, true)].filter((p): p is RacingPick => Boolean(p));
 }

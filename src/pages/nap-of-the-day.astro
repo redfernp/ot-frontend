@@ -1,0 +1,313 @@
+---
+// NAP of the Day. Targets "nap of the day" (about 7,700 UK searches a month, KD 28)
+// and "naps table" / "racing naps today" (Ahrefs, Dec 2026).
+//
+// The NAP is picked and locked in Tissue Hub each race-day morning, and the
+// results below are the NAPs we really published, from 26 Dec 2026. Never add
+// back-tested picks here: this is a public record. How the NAP is chosen is
+// private, race names are never shown, and "value" is a banned word.
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import JsonLd from "@/components/JsonLd.astro";
+import NewsletterBox from "@/components/NewsletterBox.astro";
+import RacingDayNav from "@/components/RacingDayNav.astro";
+import { publicSiteOrigin } from "@/lib/cmsContent";
+import { absoluteUrl, breadcrumbNode } from "@/lib/schema";
+import { renderOfferLadder } from "@/lib/offerLadder";
+import { napRecord, outcome } from "@/lib/finish";
+import { allNaps, napOn, racesOn, ukToday, longDate, raceAnchor, GOING, RACE_TYPE } from "@/lib/racing";
+
+const path = "/nap-of-the-day/";
+const canonical = `${publicSiteOrigin()}${path}`;
+const title = "NAP of the Day Today | Our Best Horse Racing Bet";
+const description =
+  "Our free horse racing NAP of the day: one horse from today's UK and Irish cards, with our price and how it rates. Every past NAP is listed, winners and losers.";
+
+const date = ukToday();
+const [naps, races] = await Promise.all([allNaps(), racesOn(date)]);
+const today = naps.find((n) => n.date === date) ?? null;
+const pick = await napOn(date, races);
+const withdrawn = Boolean(today && !pick);
+const past = naps.filter((n) => n.date < date);
+const record = napRecord(naps);
+const first = naps.at(-1);
+
+const months = [...new Set(past.map((n) => n.date.slice(0, 7)))].map((m) => ({
+  label: new Date(`${m}-15T12:00:00Z`).toLocaleDateString("en-GB", { month: "long", year: "numeric", timeZone: "UTC" }),
+  naps: past.filter((n) => n.date.startsWith(m)),
+}));
+const dayLabel = (iso: string) =>
+  new Date(`${iso}T12:00:00Z`).toLocaleDateString("en-GB", { weekday: "short", day: "numeric", month: "short", timeZone: "UTC" });
+
+const raceLine = pick && [
+  RACE_TYPE[pick.race.type ?? ""], pick.race.class ? `Class ${pick.race.class}` : "",
+  GOING[pick.race.going ?? ""], `${pick.race.cards.length} runners`,
+].filter(Boolean).join(" · ");
+const scores = pick ? [
+  { label: "Recent form", n: pick.runner.power.form ?? 0 },
+  { label: "Connections", n: pick.runner.power.connections ?? 0 },
+  { label: "Today's conditions", n: pick.runner.power.conditions ?? 0 },
+] : [];
+
+const crumbs = [
+  { label: "Home", href: "/" },
+  { label: "Horse Racing Tips", href: "/horse-racing-tips/" },
+  { label: "NAP of the Day" },
+];
+
+const faqs = [
+  {
+    q: "What does NAP mean in horse racing?",
+    a: "A NAP is a tipster's best bet of the day. The word comes from the card game Napoleon, or Nap for short, where a player who calls \"nap\" is backing their hand to win every trick.",
+  },
+  {
+    q: "What time is the NAP of the day published?",
+    a: "On the morning of racing, once that day's racecards are in and most non-runners are known. There is no NAP on days with no UK or Irish racing.",
+  },
+  {
+    q: "Does the NAP change during the day?",
+    a: "No. Once our NAP is up, it stays our NAP and goes on the results list below, win or lose. If the horse is withdrawn we mark it as a non-runner and don't name another.",
+  },
+  {
+    q: "What happens to my bet if the NAP is a non-runner?",
+    a: "Bookmakers normally refund a single on a horse that is withdrawn, unless you took an ante-post price. In a double or an accumulator, that leg is usually taken out and the bet carries on without it. Check your bookmaker's rules.",
+  },
+  {
+    q: "Is a NAP a certain winner?",
+    a: "No. A NAP is an opinion, and good ones lose often. That is why we list every result.",
+  },
+];
+const faqNode = {
+  "@type": "FAQPage",
+  "@id": `${absoluteUrl(path)}#faq`,
+  mainEntity: faqs.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
+};
+---
+
+<BaseLayout title={title} description={description} canonical={canonical}>
+  <JsonLd nodes={[breadcrumbNode(crumbs, path), faqNode]} />
+
+  <section class="ot-hero">
+    <nav class="ot-crumbs" aria-label="Breadcrumb">
+      {crumbs.map((c, i) => (
+        <span>
+          {c.href ? <a href={c.href}>{c.label}</a> : <span>{c.label}</span>}
+          {i < crumbs.length - 1 && <span aria-hidden="true"> / </span>}
+        </span>
+      ))}
+    </nav>
+    <h1>NAP of the Day</h1>
+    <p class="ot-sub">
+      One horse from today's UK and Irish racing: our best bet of the day. We name it each morning
+      and list every result below, winners and losers.
+    </p>
+    <RacingDayNav current="nap" />
+  </section>
+
+  <section class="ot-block" aria-labelledby="todays-nap">
+    <h2 id="todays-nap">Today's NAP: {longDate(date)}</h2>
+    {pick && today ? (
+      <div class="nap-card" data-off={`${date} ${pick.race.time}`}>
+        <div class="nap-main">
+          <p class="nap-horse">{pick.runner.horse}</p>
+          <p class="nap-race"><b>{pick.race.time} {pick.race.course}</b><span>{raceLine}</span></p>
+          {(pick.runner.jockey || pick.runner.trainer) && (
+            <p class="nap-conn">
+              {pick.runner.jockey && <>Jockey: {pick.runner.jockey}</>}
+              {pick.runner.jockey && pick.runner.trainer && <br />}
+              {pick.runner.trainer && <>Trainer: {pick.runner.trainer}</>}
+            </p>
+          )}
+          <p class="nap-off" hidden>This race has been run. The result goes on the list below the next morning.</p>
+        </div>
+        <dl class="nap-prices">
+          <div><dt>Our price</dt><dd>{today.price}</dd></div>
+          {today.forecast && <div><dt>Forecast</dt><dd>{today.forecast}</dd></div>}
+          {pick.runner.chance != null && <div><dt>Our chance</dt><dd>{Math.round(pick.runner.chance)}%</dd></div>}
+        </dl>
+        <ul class="nap-scores" aria-label="How it rates">
+          {scores.map((s) => (
+            <li>
+              <span>{s.label}</span>
+              <span class="nap-bars" role="img" aria-label={`${s.n} out of 5`}>
+                {[1, 2, 3, 4, 5].map((i) => <i class={i <= s.n ? "on" : ""} />)}
+              </span>
+            </li>
+          ))}
+        </ul>
+        <p class="nap-more"><a href={`/horse-racing-tips/#${raceAnchor(pick.race)}`}>See the full {pick.race.time} {pick.race.course} racecard</a></p>
+      </div>
+    ) : withdrawn && today ? (
+      <p class="ot-notice">
+        Our NAP today was <b>{today.horse}</b> in the {today.time} at {today.course}, but it is no longer running.
+        We don't name another. Our ratings for every race are on <a href="/horse-racing-tips/">today's horse racing tips</a>.
+      </p>
+    ) : (
+      <p class="ot-notice">
+        Today's NAP is not out yet. We name it on the morning of racing, once the day's cards are in, and there
+        is none on days with no UK or Irish racing. Meanwhile, see <a href="/horse-racing-tips/">our horse racing tips</a>.
+      </p>
+    )}
+    <p class="ot-note">
+      Our price is the price we think the horse should be. Forecast is the starting price expected on the morning.
+      Bookmakers' prices move, so check yours before you bet.
+    </p>
+  </section>
+
+  <section class="ot-block" aria-labelledby="results">
+    <h2 id="results">Our NAP results</h2>
+    {past.length > 0 && first ? (
+      <>
+        <p>
+          Every NAP we have published since {longDate(first.date)}. So far
+          {" "}<b>{record.won} of {record.settled} won</b>{record.placed > record.won && <>, and {record.placed - record.won} more placed</>}.
+          {record.settled < 30 && " That is still a short run, so don't read too much into it."}
+        </p>
+        {months.map((m, i) => {
+          const r = napRecord(m.naps);
+          return (
+            <details class="ot-day" open={i === 0}>
+              <summary><span class="ot-day-date">{m.label}</span><span class="ot-day-rec">{r.won} of {r.settled} won</span></summary>
+              <div class="ot-scroll">
+                <table class="ot-table">
+                  <thead>
+                    <tr><th scope="col">Date</th><th scope="col">Race</th><th scope="col">NAP</th><th scope="col" class="r">Our price</th><th scope="col" class="r">Forecast</th><th scope="col">Result</th></tr>
+                  </thead>
+                  <tbody>
+                    {m.naps.map((n) => {
+                      const o = outcome(n.finish, n.places);
+                      return (
+                        <tr class:list={[o.kind]}>
+                          <td>{dayLabel(n.date)}</td>
+                          <td>{n.time} {n.course}</td>
+                          <td><b>{n.horse}</b></td>
+                          <td class="r">{n.price}</td>
+                          <td class="r">{n.forecast}</td>
+                          <td class="res">{o.label}</td>
+                        </tr>
+                      );
+                    })}
+                  </tbody>
+                </table>
+              </div>
+            </details>
+          );
+        })}
+        <p class="ot-note">Placed means in the each-way places for that race. Non-runners and void races are left out of the count.</p>
+      </>
+    ) : (
+      <p>Results go here the morning after each race.</p>
+    )}
+  </section>
+
+  <NewsletterBox location="nap_page" title="Get the NAP in your inbox each morning" text="Our racing NAP, plus the football banker, the acca and a bet builder. Free." />
+
+  <section class="ot-block" aria-labelledby="how">
+    <h2 id="how">How we choose our NAP</h2>
+    <p>
+      We rate every runner in every UK and Irish race on recent form, connections (the jockey, trainer and owner)
+      and how today's race suits it. That gives each horse a chance of winning and a price. The NAP is the one bet
+      we'd pick from the whole day. You can see how all the others rate on <a href="/horse-racing-tips/">today's horse racing tips</a>.
+    </p>
+    <h3>NAP or banker?</h3>
+    <p>
+      People use both words for a tipster's strongest pick. We keep NAP for the horses, and call our strongest
+      football pick the <a href="/banker-bet-of-the-day/">banker bet of the day</a>.
+    </p>
+  </section>
+
+  <section class="ot-block" aria-labelledby="faq">
+    <h2 id="faq">NAP of the day questions</h2>
+    {faqs.map((f) => (
+      <>
+        <h3>{f.q}</h3>
+        <p>{f.a}</p>
+      </>
+    ))}
+  </section>
+
+  <Fragment set:html={renderOfferLadder({ heading: "Today's top betting offers for the racing", location: "nap_page" })} />
+
+  <p class="ot-note">
+    18+. Our NAP is an opinion, not a guarantee. Please bet only what you can afford to lose.
+    See <a href="/safer-gambling/">safer gambling</a>.
+  </p>
+</BaseLayout>
+
+<script>
+  // Between builds, say so once the race is off (times are UK).
+  const card = document.querySelector<HTMLElement>("[data-off]");
+  const check = () => {
+    const uk = new Intl.DateTimeFormat("sv-SE", { timeZone: "Europe/London", dateStyle: "short", timeStyle: "short" }).format(new Date());
+    if (card && uk > (card.dataset.off || "")) card.querySelector<HTMLElement>(".nap-off")!.hidden = false;
+  };
+  check();
+  setInterval(check, 60_000);
+</script>
+
+<style>
+  .ot-hero { background: var(--ot-ink); color: #fff; padding: 2rem 1.25rem; border-radius: 8px; }
+  .ot-hero h1 { margin: .5rem 0 .5rem; font-size: clamp(1.9rem, 4vw, 2.6rem); }
+  .ot-sub { margin: 0; max-width: 62ch; opacity: .92; }
+  .ot-crumbs { font-size: .8rem; opacity: .8; }
+  .ot-crumbs a { color: #fff; }
+  .ot-notice { margin: 0 0 1rem; padding: .75rem 1rem; border-radius: 8px; background: var(--ot-brand-orange-soft, #fff3e6); }
+  .ot-block { margin: 1.5rem 0 2rem; }
+  .ot-block h2 { margin: 0 0 .75rem; }
+  .ot-block h3 { margin: 1.1rem 0 .3rem; font-size: 1.02rem; }
+  .ot-block p { margin: 0 0 .6rem; max-width: 72ch; }
+  .ot-note { font-size: .82rem; color: var(--ot-muted); }
+
+  .nap-card { display: grid; grid-template-columns: 1fr auto; gap: 1rem 2rem; align-items: start; margin: 0 0 .8rem; padding: 1.25rem; border: 2px solid #d8ad55; border-radius: 10px; background: #fffaf0; }
+  .nap-card p { margin: 0; }
+  .nap-card .nap-horse { font-size: clamp(1.7rem, 5vw, 2.3rem); font-weight: 800; line-height: 1.1; color: var(--ot-ink); }
+  .nap-card .nap-race { margin-top: .5rem; }
+  .nap-race b { display: block; font-size: 1.1rem; }
+  .nap-race span, .nap-conn { font-size: .9rem; color: var(--ot-muted); }
+  .nap-card .nap-conn { margin-top: .4rem; }
+  .nap-card .nap-off { margin-top: .6rem; font-weight: 700; font-size: .9rem; }
+  .nap-prices { display: flex; gap: .6rem; margin: 0; }
+  .nap-prices div { min-width: 5.2rem; padding: .6rem .7rem; text-align: center; border-radius: 8px; background: #fff; border: 1px solid #ead6a8; }
+  .nap-prices dt { font-size: .75rem; color: var(--ot-muted); }
+  .nap-prices dd { margin: .1rem 0 0; font-size: 1.35rem; font-weight: 800; color: var(--ot-ink); }
+  .nap-scores { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: .5rem 2rem; margin: 0; padding: .8rem 0 0; list-style: none; border-top: 1px solid #ead6a8; font-size: .9rem; }
+  .nap-scores li { display: flex; align-items: center; gap: .6rem; }
+  .nap-bars { display: inline-flex; gap: 2px; align-items: flex-end; height: 16px; }
+  .nap-bars i { width: 5px; border-radius: 1px; background: #dcd3bd; }
+  .nap-bars i:nth-child(1) { height: 5px } .nap-bars i:nth-child(2) { height: 8px } .nap-bars i:nth-child(3) { height: 11px }
+  .nap-bars i:nth-child(4) { height: 13px } .nap-bars i:nth-child(5) { height: 16px }
+  .nap-bars i.on { background: var(--ot-green); }
+  .nap-more { grid-column: 1 / -1; }
+  .nap-more a { font-weight: 700; }
+
+  .ot-day { background: var(--ot-surface); border: 1px solid var(--ot-border); border-radius: 8px; margin-bottom: .6rem; overflow: hidden; }
+  .ot-day summary { cursor: pointer; padding: .75rem 1rem; display: flex; flex-wrap: wrap; gap: .25rem 1rem; align-items: baseline; }
+  .ot-day summary:focus-visible { outline: 2px solid var(--ot-green); outline-offset: -2px; }
+  .ot-day-date { font-weight: 800; }
+  .ot-day-rec { color: var(--ot-muted); font-size: .9rem; }
+  .ot-scroll { overflow-x: auto; }
+  .ot-table { width: 100%; border-collapse: collapse; font-size: .9rem; font-variant-numeric: tabular-nums; }
+  .ot-table th, .ot-table td { text-align: left; padding: .5rem .75rem; border-top: 1px solid var(--ot-border); white-space: nowrap; }
+  .ot-table th { font-size: .75rem; color: var(--ot-muted); }
+  .ot-table .r { text-align: right; }
+  .ot-table tr.won td { background: color-mix(in srgb, var(--ot-green) 10%, transparent); }
+  .ot-table tr.won .res { color: var(--ot-green); font-weight: 800; }
+
+  @media (max-width: 640px) {
+    .nap-card { grid-template-columns: 1fr; padding: 1rem; }
+    .nap-prices div { flex: 1; min-width: 0; }
+    .nap-scores { flex-direction: column; }
+    .nap-scores li { justify-content: space-between; }
+    .ot-table thead { display: none; }
+    .ot-table tr { display: grid; grid-template-columns: 1fr auto; gap: .1rem .75rem; padding: .6rem 1rem; border-top: 1px solid var(--ot-border); }
+    .ot-table td, .ot-table .r { padding: 0; border: 0; text-align: left; white-space: normal; background: none; }
+    .ot-table tr.won { background: color-mix(in srgb, var(--ot-green) 10%, transparent); }
+    .ot-table tr.won td { background: none; }
+    .ot-table td:nth-child(1), .ot-table td:nth-child(2) { font-size: .82rem; color: var(--ot-muted); }
+    .ot-table td:nth-child(3) { order: -1; }
+    .ot-table td:nth-child(6) { order: -1; text-align: right; }
+    .ot-table td:nth-child(4)::before { content: "Our price "; color: var(--ot-muted); }
+    .ot-table td:nth-child(5)::before { content: "Forecast "; color: var(--ot-muted); }
+    .ot-table td:nth-child(4), .ot-table td:nth-child(5) { font-size: .82rem; }
+    .ot-table td:nth-child(2), .ot-table td.r:nth-child(5) { text-align: right; }
+  }
+</style>

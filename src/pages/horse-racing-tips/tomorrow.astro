@@ -11,7 +11,6 @@ import BaseLayout from "@/layouts/BaseLayout.astro";
 import JsonLd from "@/components/JsonLd.astro";
 import RaceCards from "@/components/RaceCards.astro";
 import RacingDayNav from "@/components/RacingDayNav.astro";
-import RacingNap from "@/components/RacingNap.astro";
 import { publicSiteOrigin } from "@/lib/cmsContent";
 import { absoluteUrl, breadcrumbNode } from "@/lib/schema";
 import { tomorrowDay, longDate } from "@/lib/racing";
@@ -97,9 +96,8 @@ const faqNode = {
     </section>
   ) : (
     <section class="ot-block" aria-labelledby="racecards">
-      <RacingNap races={day.races} label="Tomorrow's Top Rated NAP" />
       <h2 id="racecards">Racecards for {longDate(day.date)}</h2>
-      <p>Racing at {courses.join(", ").replace(/, ([^,]*)$/, " and $1")}. Non-runners are announced on the morning of racing, so check the cards again on the day.</p>
+      <p>Racing at {courses.join(", ").replace(/, ([^,]*)$/, " and $1")}. Non-runners are announced on the morning of racing, so check the cards again on the day. Our <a href="/nap-of-the-day/">NAP of the day</a> is named that morning too.</p>
       <RaceCards races={day.races} />
     </section>
   )}

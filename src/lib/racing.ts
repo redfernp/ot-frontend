@@ -12,8 +12,6 @@
 //
 // Set TISSUE_API_URL to point a local build at a local Hub (wrangler dev).
 
-import { chooseNap } from "./nap";
-
 export type Runner = {
   rank: number;
   cloth: string | null;
@@ -94,7 +92,7 @@ function hash(s: string) {
 }
 
 /** Move about two in five forecast prices one tick up or down the ladder, the same way on every build. */
-function nudgeForecast(raceId: string, r: Runner): Runner {
+function nudgeForecast<R extends Pick<Runner, "horse" | "forecast" | "forecastFrac">>(raceId: string, r: R): R {
   if (!r.forecastFrac) return r;
   const v = fracValue(r.forecastFrac);
   if (!Number.isFinite(v)) return r;
@@ -112,13 +110,9 @@ function nudgeForecast(raceId: string, r: Runner): Runner {
 /** Course name without the "(AW)" surface tag. */
 export const courseName = (name: string) => name.replace(/\s*\((AW|aw)\)\s*$/, "");
 
-/** Forecast prices before the nudge below, for choosing the NAP. Never shown on a page. */
-const trueForecast = new Map<string, number>();
-
 /** Strip everything that points at where the data comes from. */
 function clean(raw: Race & { race?: unknown }): Race {
   const { race: _name, ...rest } = raw; // race names are never used (copyright)
-  for (const r of raw.cards) if (r.forecast) trueForecast.set(`${raw.race_id}|${r.horse}`, r.forecast);
   return {
     ...rest,
     course: courseName(raw.course),
@@ -168,9 +162,50 @@ export async function tomorrowDay() {
   return { date, races: await racesOn(date) };
 }
 
-/** Top Rated NAP across these races; how it is chosen is in nap.ts (private). */
-export function topRatedNap(races: Race[]): { race: Race; runner: Runner } | null {
-  return chooseNap<Runner, Race>(races, (race, runner) => trueForecast.get(`${race.race_id}|${runner.horse}`) ?? null);
+// ---------- Top Rated NAP ----------
+// Tissue Hub picks one NAP a day from the sheet uploaded that morning and locks
+// it, so every page and the email show the same horse and the record is what we
+// really published. How it is chosen is private and lives in the Hub only.
+
+export type Nap = {
+  date: string;
+  race_id: string;
+  time: string;
+  course: string;
+  horse: string;
+  jockey: string | null;
+  trainer: string | null;
+  price: string;            // our price when it was locked
+  forecast: string | null;  // forecast price, as the racecards show it
+  places: number | null;
+  finish: string | null;    // null = not in yet, "Void" = non-runner or void race
+};
+
+type NapFeed = { picks: Array<{
+  date: string; race_id: string; time: string; course: string; horse: string; jockey: string | null; trainer: string | null;
+  tissue_frac: string; forecast: number | null; forecast_frac: string | null; ew_places: number | null; finish: string | null;
+}> };
+
+/** Every NAP up to today, newest first. */
+export async function allNaps(): Promise<Nap[]> {
+  const d = await getJson<NapFeed>("/v1/oddstips/nap?days=400", { picks: [] });
+  return (d.picks ?? []).map((p) => ({
+    date: p.date, race_id: p.race_id, time: p.time, course: courseName(p.course), horse: p.horse,
+    jockey: p.jockey, trainer: p.trainer, price: p.tissue_frac,
+    forecast: nudgeForecast(p.race_id, { horse: p.horse, forecast: p.forecast, forecastFrac: p.forecast_frac }).forecastFrac,
+    places: p.ew_places, finish: p.finish,
+  }));
+}
+
+/** That day's NAP on its racecard, or null: none picked yet, or it is now a non-runner. */
+export async function napOn(date: string, races?: Race[]): Promise<{ race: Race; runner: Runner } | null> {
+  const nap = (await allNaps()).find((n) => n.date === date);
+  if (!nap || nap.finish === "Void") return null;
+  for (const race of races ?? await racesOn(date)) {
+    const runner = race.cards.find((r) => r.horse === nap.horse);
+    if (runner && runner.finish !== "NR") return { race, runner };
+  }
+  return null;
 }
 
 /** The last `count` settled days before `date`, newest first, with their races. */
