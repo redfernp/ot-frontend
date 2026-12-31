@@ -7,7 +7,8 @@
 //   node --env-file=../.sendfox.env scripts/sendfox-daily.mjs --send 123,124    send those drafts now
 //   node --env-file=../.sendfox.env scripts/sendfox-daily.mjs --send 123,124 --at 08:00   or later today, UK time
 //
-// Options: --day 2026-12-26, --edition uk|intl (one edition only).
+// Options: --day 2026-12-26, --edition uk|intl (one edition only),
+// --subject "..." for a subject Paul chose himself: give it when drafting and again with --send.
 //
 // --send goes to real subscribers: only use it on drafts Paul has approved.
 // It refuses drafts for another day, with the wrong lists, or already sent, and
@@ -27,6 +28,7 @@ const arg = (name) => {
 };
 const day = arg("day") || new Date().toLocaleDateString("en-CA", { timeZone: "Europe/London" });
 const at = arg("at");
+const ownSubject = arg("subject");
 const CHECK = process.argv.includes("--check");
 const SEND = process.argv.includes("--send");
 if (at && !SEND) throw new Error("--at only works with --send");
@@ -40,6 +42,7 @@ function ukToIso(date, time) {
   return new Date(guess.getTime() - offset * 3600000).toISOString();
 }
 
+const words = (html) => html.replace(/<style[\s\S]*?<\/style>/gi, "").replace(/<[^>]*>/g, " ").replace(/\s+/g, " ").trim();
 const pick = (html, re) => html.match(re)?.[1]?.replace(/&quot;/g, '"').replace(/&amp;/g, "&") ?? "";
 
 const EDITIONS = [
@@ -164,7 +167,13 @@ if (CHECK) {
     if (have !== [...ed.lists].sort().join()) throw new Error(`Campaign ${id} is addressed to lists ${have || "none"}, expected ${ed.lists}`);
     const now = await readEmail(ed.edition);
     if (!now.sendable) throw new Error(`The site now says there is nothing to send for ${ed.edition}`);
-    if (now.subject !== c.subject) throw new Error(`The picks changed since the draft (now "${now.subject}"). Make a new draft and check it again`);
+    if (c.subject !== (ownSubject || now.subject)) {
+      throw new Error(ownSubject
+        ? `Campaign ${id} has the subject "${c.subject}", not "${ownSubject}"`
+        : `The picks changed since the draft (now "${now.subject}"). Make a new draft and check it again`);
+    }
+    // With his own subject, the subject can't show a changed pick: compare the whole email instead.
+    if (ownSubject && words(c.html ?? "") !== words(now.html)) throw new Error(`Campaign ${id} no longer matches the site's email. Make a new draft and check it again`);
     ready.push({ id, edition: ed.edition });
   }
   for (const { id, edition } of ready) {
@@ -180,7 +189,8 @@ if (CHECK) {
       console.log(`${edition}: already sent or scheduled as campaign ${out.id}. Skipped.`);
       continue;
     }
-    const { html, subject, preview, sendable } = await readEmail(edition);
+    const { html, subject: siteSubject, preview, sendable } = await readEmail(edition);
+    const subject = ownSubject || siteSubject;
     if (!sendable) {
       console.log(`${edition}: nothing worth sending on ${day} (no football, no racing). Skipped.`);
       continue;
