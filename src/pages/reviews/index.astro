@@ -5,7 +5,9 @@ import { bookmakers } from "@/lib/bookmakers";
 import { publicSiteOrigin } from "@/lib/cmsContent";
 
 // List in descending rating order so the strongest reviews land at the top.
-const sortedReviews = Object.values(bookmakers).sort((a, b) => b.rating - a.rating);
+// Betway is held last until they reply to Paul (31 Dec 2026), whatever its rating.
+const heldLast = (slug: string) => Number(slug === "betway");
+const sortedReviews = Object.values(bookmakers).sort((a, b) => heldLast(a.slug) - heldLast(b.slug) || b.rating - a.rating);
 
 const canonical = `${publicSiteOrigin()}/reviews/`;
 ---

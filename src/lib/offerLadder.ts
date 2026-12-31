@@ -6,11 +6,12 @@
 // LADDER_ORDER sets the ranking. Betfred is pinned at #1; reorder the rest by hand.
 // Pricedup is held at #4 until their partner fee is paid (Paul, 1 Dec 2026): do not move it
 // up on clicks. Once paid it goes to #3 for a week, then reorder by clicks as usual.
+// Betway is held last until they reply to Paul (31 Dec 2026): do not move it up on clicks.
 // Every offer shows its full terms (UK ad rules: significant terms must be visible).
 import { bookmakers } from "@/lib/bookmakers";
 
 const PINNED_FIRST = "betfred";
-export const LADDER_ORDER = ["betfred", "betway", "quinnbet", "pricedup", "spreadex", "betwright", "netbet", "10bet"];
+export const LADDER_ORDER = ["betfred", "quinnbet", "spreadex", "pricedup", "betwright", "netbet", "10bet", "betway"];
 
 // Logo files and the colour of the box behind each one. The box colour matches the logo
 // artwork itself (not the brand colour) so there is no visible frame or colour seam.
