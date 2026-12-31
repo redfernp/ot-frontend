@@ -19,11 +19,11 @@
    "model_prob": 0.5661,
    "edge": -0.0512,
    "evidence": "Both teams to score",
-   "status": "pending",
-   "result": null,
-   "settled_at": null,
-   "profit": null,
-   "note": null,
+   "status": "settled",
+   "result": "won",
+   "settled_at": "2026-12-31T18:48:33+00:00",
+   "profit": 0.62,
+   "note": "FT 2-1",
    "role": "main",
    "stat_line": "Both teams scored in 6 of Al Ittifaq's 8 home games.",
    "line_history": {
@@ -34,7 +34,15 @@
      "books": 3,
      "fair_price": 1.7647975077881621
     },
-    "model_before_anchor": 0.5589428647281258
+    "model_before_anchor": 0.5589428647281258,
+    "settlement": {
+     "observed_at": "2026-12-31T18:48:35+00:00",
+     "quote": 1.53,
+     "books": 5,
+     "fair_price": 1.6811846689895469
+    },
+    "quote_clv_pct": 5.882353,
+    "fair_price_clv_pct": 4.973448
    }
   },
   {
@@ -71,11 +79,11 @@
    "model_prob": 0.333,
    "edge": -0.0003,
    "evidence": "Al Ittifaq to win + Over 1.5 goals + Al Feiha under 1.5 goals",
-   "status": "pending",
-   "result": null,
-   "settled_at": null,
+   "status": "settled",
+   "result": "won",
+   "settled_at": "2026-12-31T18:48:33+00:00",
    "profit": null,
-   "note": null,
+   "note": "FT 2-1",
    "price_source": "model_fair",
    "role": "builder",
    "naive_prob": 0.2531,
@@ -119,6 +127,26 @@
        0.537598944591029
       ]
      }
+    },
+    "settlement": {
+     "observed_at": "2026-12-31T18:48:35+00:00",
+     "quote": null,
+     "books": 0,
+     "FT Result": {
+      "books": 16,
+      "probabilities": [
+       0.48017797508049725,
+       0.2584474980485756,
+       0.26137452687092716
+      ]
+     },
+     "Goals Over/Under": {
+      "books": 5,
+      "probabilities": [
+       0.4316996871741397,
+       0.5683003128258604
+      ]
+     }
     }
    }
   },
@@ -140,11 +168,11 @@
    "model_prob": 0.625,
    "edge": -0.0417,
    "evidence": "Under 2.5 goals",
-   "status": "pending",
-   "result": null,
-   "settled_at": null,
-   "profit": null,
-   "note": null,
+   "status": "settled",
+   "result": "lost",
+   "settled_at": "2026-12-31T18:48:33+00:00",
+   "profit": -1.0,
+   "note": "FT 0-3",
    "role": "main",
    "stat_line": "There were under 2.5 goals in 5 of Bugesera's 7 home games.",
    "line_history": {
@@ -155,7 +183,15 @@
      "books": 1,
      "fair_price": 1.6
     },
-    "model_before_anchor": 0.457695254344812
+    "model_before_anchor": 0.457695254344812,
+    "settlement": {
+     "observed_at": "2026-12-31T18:48:35+00:00",
+     "quote": 1.98,
+     "books": 2,
+     "fair_price": 1.958791208791209
+    },
+    "quote_clv_pct": -24.242424,
+    "fair_price_clv_pct": -18.316971
    }
   },
   {
@@ -192,11 +228,11 @@
    "model_prob": 0.2555,
    "edge": -0.0003,
    "evidence": "APR to win + Both teams to score: no + APR under 2.5 goals",
-   "status": "pending",
-   "result": null,
-   "settled_at": null,
+   "status": "settled",
+   "result": "lost",
+   "settled_at": "2026-12-31T18:48:33+00:00",
    "profit": null,
-   "note": null,
+   "note": "FT 0-3",
    "price_source": "model_fair",
    "role": "builder",
    "naive_prob": 0.2419,
@@ -240,6 +276,26 @@
        0.375
       ]
      }
+    },
+    "settlement": {
+     "observed_at": "2026-12-31T18:48:35+00:00",
+     "quote": null,
+     "books": 0,
+     "FT Result": {
+      "books": 10,
+      "probabilities": [
+       0.15450281197460602,
+       0.24231406235003597,
+       0.603183125675358
+      ]
+     },
+     "Goals Over/Under": {
+      "books": 2,
+      "probabilities": [
+       0.5105189340813464,
+       0.4894810659186536
+      ]
+     }
     }
    }
   },
@@ -261,11 +317,11 @@
    "model_prob": 0.5009,
    "edge": -0.1015,
    "evidence": "APR to win",
-   "status": "pending",
-   "result": null,
-   "settled_at": null,
-   "profit": null,
-   "note": null,
+   "status": "settled",
+   "result": "won",
+   "settled_at": "2026-12-31T18:48:33+00:00",
+   "profit": 0.66,
+   "note": "FT 0-3",
    "role": "banker",
    "stat_line": "APR won in 5 of their 6 away games.",
    "line_history": {
@@ -276,7 +332,15 @@
      "books": 7,
      "fair_price": 1.9962823071729927
     },
-    "model_before_anchor": 0.5062982195825347
+    "model_before_anchor": 0.5062982195825347,
+    "settlement": {
+     "observed_at": "2026-12-31T18:48:35+00:00",
+     "quote": 1.5,
+     "books": 10,
+     "fair_price": 1.6578713121000248
+    },
+    "quote_clv_pct": 10.666667,
+    "fair_price_clv_pct": 20.41238
    }
   },
   {
@@ -297,11 +361,11 @@
    "model_prob": 0.5934,
    "edge": -0.0355,
    "evidence": "Both teams to score",
-   "status": "pending",
-   "result": null,
-   "settled_at": null,
-   "profit": null,
-   "note": null,
+   "status": "settled",
+   "result": "won",
+   "settled_at": "2026-12-31T18:48:33+00:00",
+   "profit": 0.59,
+   "note": "FT 1-3",
    "role": "main",
    "stat_line": "Both teams scored in 5 of Al Kholood's 7 home games. Both teams scored in 6 of Al Hazm's 8 away games.",
    "line_history": {
@@ -312,7 +376,15 @@
      "books": 3,
      "fair_price": 1.7228915662650603
     },
-    "model_before_anchor": 0.6891335280866601
+    "model_before_anchor": 0.6891335280866601,
+    "settlement": {
+     "observed_at": "2026-12-31T18:48:34+00:00",
+     "quote": 1.57,
+     "books": 5,
+     "fair_price": 1.6820960698689957
+    },
+    "quote_clv_pct": 1.273885,
+    "fair_price_clv_pct": 2.425277
    }
   },
   {
@@ -349,11 +421,11 @@
    "model_prob": 0.316,
    "edge": -0.0005,
    "evidence": "Al Kholood to win + Over 1.5 goals + Al Hazm under 1.5 goals",
-   "status": "pending",
-   "result": null,
-   "settled_at": null,
+   "status": "settled",
+   "result": "lost",
+   "settled_at": "2026-12-31T18:48:33+00:00",
    "profit": null,
-   "note": null,
+   "note": "FT 1-3",
    "price_source": "model_fair",
    "role": "builder",
    "naive_prob": 0.2331,
@@ -395,6 +467,26 @@
       "probabilities": [
        0.4380327868852459,
        0.5619672131147542
+      ]
+     }
+    },
+    "settlement": {
+     "observed_at": "2026-12-31T18:48:34+00:00",
+     "quote": null,
+     "books": 0,
+     "FT Result": {
+      "books": 16,
+      "probabilities": [
+       0.44579430456852076,
+       0.2623954009971435,
+       0.29181029443433565
+      ]
+     },
+     "Goals Over/Under": {
+      "books": 5,
+      "probabilities": [
+       0.4434460887949261,
+       0.556553911205074
       ]
      }
     }
@@ -1047,11 +1139,11 @@
    "model_prob": 0.3312,
    "edge": 0.0001,
    "evidence": "Simba to win + Both teams to score: no + Simba under 2.5 goals",
-   "status": "pending",
-   "result": null,
-   "settled_at": null,
+   "status": "settled",
+   "result": "won",
+   "settled_at": "2026-12-31T18:48:33+00:00",
    "profit": null,
-   "note": null,
+   "note": "FT 0-2",
    "price_source": "model_fair",
    "role": "builder",
    "naive_prob": 0.3249,
@@ -1088,6 +1180,26 @@
        0.6672226855713094
       ]
      }
+    },
+    "settlement": {
+     "observed_at": "2026-12-31T18:48:34+00:00",
+     "quote": null,
+     "books": 0,
+     "FT Result": {
+      "books": 13,
+      "probabilities": [
+       0.060413818393150374,
+       0.17704351613702682,
+       0.7625426654698227
+      ]
+     },
+     "Goals Over/Under": {
+      "books": 3,
+      "probabilities": [
+       0.5083025830258302,
+       0.4916974169741697
+      ]
+     }
     }
    }
   },
@@ -1109,11 +1221,11 @@
    "model_prob": 0.6672,
    "edge": -0.0847,
    "evidence": "Simba to win",
-   "status": "pending",
-   "result": null,
-   "settled_at": null,
-   "profit": null,
-   "note": null,
+   "status": "settled",
+   "result": "won",
+   "settled_at": "2026-12-31T18:48:33+00:00",
+   "profit": 0.33,
+   "note": "FT 0-2",
    "role": "banker",
    "stat_line": "Simba won in 6 of their 7 away games.",
    "line_history": {
@@ -1124,7 +1236,15 @@
      "books": 1,
      "fair_price": 1.49875
     },
-    "model_before_anchor": 0.4918298748395783
+    "model_before_anchor": 0.4918298748395783,
+    "settlement": {
+     "observed_at": "2026-12-31T18:48:34+00:00",
+     "quote": 1.2,
+     "books": 13,
+     "fair_price": 1.3114020307098142
+    },
+    "quote_clv_pct": 10.833333,
+    "fair_price_clv_pct": 14.286082
    }
   },
   {
@@ -1145,11 +1265,11 @@
    "model_prob": 0.7424,
    "edge": -0.0576,
    "evidence": "Either team to win",
-   "status": "pending",
-   "result": null,
-   "settled_at": null,
-   "profit": null,
-   "note": null,
+   "status": "settled",
+   "result": "won",
+   "settled_at": "2026-12-31T18:48:33+00:00",
+   "profit": 0.25,
+   "note": "FT 2-1",
    "role": "banker",
    "stat_line": null,
    "line_history": {
@@ -1159,7 +1279,13 @@
      "quote": 1.25,
      "books": 0
     },
-    "model_before_anchor": 0.717520634597344
+    "model_before_anchor": 0.717520634597344,
+    "settlement": {
+     "observed_at": "2026-12-31T18:48:35+00:00",
+     "quote": 1.19,
+     "books": 0
+    },
+    "quote_clv_pct": 5.042017
    }
   },
   {
@@ -1180,11 +1306,11 @@
    "model_prob": 0.5132,
    "edge": -0.0273,
    "evidence": "Under 2.5 goals",
-   "status": "pending",
-   "result": null,
-   "settled_at": null,
-   "profit": null,
-   "note": null,
+   "status": "settled",
+   "result": "won",
+   "settled_at": "2026-12-31T18:48:33+00:00",
+   "profit": 0.85,
+   "note": "FT 0-2",
    "role": "main",
    "stat_line": "There were under 2.5 goals in 6 of Polisi Morogoro's 7 home games. There were under 2.5 goals in 4 of Simba's 7 away games.",
    "line_history": {
@@ -1194,7 +1320,14 @@
      "quote": 1.85,
      "books": 0
     },
-    "model_before_anchor": 0.5983382745396577
+    "model_before_anchor": 0.5983382745396577,
+    "settlement": {
+     "observed_at": "2026-12-31T18:48:34+00:00",
+     "quote": 1.71,
+     "books": 3,
+     "fair_price": 1.9673321234119785
+    },
+    "quote_clv_pct": 8.187135
    }
   },
   {
@@ -1588,11 +1721,11 @@
    "model_prob": 0.7413,
    "edge": -0.0587,
    "evidence": "Either team to win",
-   "status": "pending",
-   "result": null,
-   "settled_at": null,
-   "profit": null,
-   "note": null,
+   "status": "settled",
+   "result": "won",
+   "settled_at": "2026-12-31T18:48:33+00:00",
+   "profit": 0.25,
+   "note": "FT 1-3",
    "role": "banker",
    "stat_line": null,
    "line_history": {
@@ -1602,7 +1735,13 @@
      "quote": 1.25,
      "books": 0
     },
-    "model_before_anchor": 0.7725995714984536
+    "model_before_anchor": 0.7725995714984536,
+    "settlement": {
+     "observed_at": "2026-12-31T18:48:34+00:00",
+     "quote": 1.25,
+     "books": 0
+    },
+    "quote_clv_pct": 0.0
    }
   },
   {
@@ -1730,11 +1869,11 @@
    "model_prob": 0.6617,
    "edge": -0.0736,
    "evidence": "Both teams to score: no",
-   "status": "pending",
-   "result": null,
-   "settled_at": null,
-   "profit": null,
-   "note": null,
+   "status": "settled",
+   "result": "won",
+   "settled_at": "2026-12-31T18:48:33+00:00",
+   "profit": 0.36,
+   "note": "FT 0-2",
    "role": "banker",
    "stat_line": "At least one side failed to score in 4 of Polisi Morogoro's 7 home games.",
    "line_history": {
@@ -1745,7 +1884,15 @@
      "books": 4,
      "fair_price": 1.4377610693400165
     },
-    "model_before_anchor": 0.5531627279764662
+    "model_before_anchor": 0.5531627279764662,
+    "settlement": {
+     "observed_at": "2026-12-31T18:48:34+00:00",
+     "quote": 1.36,
+     "books": 4,
+     "fair_price": 1.4377610693400165
+    },
+    "quote_clv_pct": 0.0,
+    "fair_price_clv_pct": 0.0
    }
   }
  ]
