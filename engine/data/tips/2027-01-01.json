@@ -4456,6 +4456,235 @@
      }
     }
    }
+  },
+  {
+   "id": "t_8566597_goals_3p5_under",
+   "published_at": "2026-12-31T03:12:40+00:00",
+   "match_id": 8566597,
+   "season_id": 17184,
+   "competition": "England Championship",
+   "tier": 1,
+   "home": "Middlesbrough",
+   "away": "Preston North End",
+   "kickoff": "2027-01-01T15:00:00+00:00",
+   "kickoff_unix": 1798815600,
+   "market": "goals",
+   "selection": "under",
+   "line": 3.5,
+   "price": 1.67,
+   "model_prob": 0.578,
+   "edge": -0.0208,
+   "evidence": "Under 3.5 goals",
+   "status": "pending",
+   "result": null,
+   "settled_at": null,
+   "profit": null,
+   "note": null,
+   "role": "main",
+   "stat_line": "There were under 3.5 goals in 7 of Middlesbrough's 12 home games. There were under 3.5 goals in 7 of Preston North End's 12 away games.",
+   "line_history": {
+    "field": "odds_ft_under35",
+    "publication": {
+     "observed_at": "2026-12-31T03:12:40+00:00",
+     "quote": 1.67,
+     "books": 4,
+     "fair_price": 1.7540229885057472
+    },
+    "model_before_anchor": 0.6722064644149022
+   }
+  },
+  {
+   "id": "t_8566597_1x2_home",
+   "published_at": "2026-12-31T03:12:40+00:00",
+   "match_id": 8566597,
+   "season_id": 17184,
+   "competition": "England Championship",
+   "tier": 1,
+   "home": "Middlesbrough",
+   "away": "Preston North End",
+   "kickoff": "2027-01-01T15:00:00+00:00",
+   "kickoff_unix": 1798815600,
+   "market": "1x2",
+   "selection": "home",
+   "line": null,
+   "price": 1.25,
+   "model_prob": 0.7364,
+   "edge": -0.0636,
+   "evidence": "Middlesbrough to win",
+   "status": "pending",
+   "result": null,
+   "settled_at": null,
+   "profit": null,
+   "note": null,
+   "role": "banker",
+   "stat_line": "Middlesbrough won in 9 of their 12 home games.",
+   "line_history": {
+    "field": "odds_ft_1",
+    "publication": {
+     "observed_at": "2026-12-31T03:12:40+00:00",
+     "quote": 1.25,
+     "books": 14,
+     "fair_price": 1.357946654366439
+    },
+    "model_before_anchor": 0.612523913427693
+   }
+  },
+  {
+   "id": "t_8567003_goals_2p5_under",
+   "published_at": "2026-12-31T03:12:48+00:00",
+   "match_id": 8567003,
+   "season_id": 17185,
+   "competition": "England EFL League Two",
+   "tier": 1,
+   "home": "Colchester United",
+   "away": "Rotherham United",
+   "kickoff": "2027-01-01T15:00:00+00:00",
+   "kickoff_unix": 1798815600,
+   "market": "goals",
+   "selection": "under",
+   "line": 2.5,
+   "price": 1.76,
+   "model_prob": 0.53,
+   "edge": -0.0382,
+   "evidence": "Under 2.5 goals",
+   "status": "pending",
+   "result": null,
+   "settled_at": null,
+   "profit": null,
+   "note": null,
+   "role": "main",
+   "stat_line": "There were under 2.5 goals in 6 of Colchester United's 11 home games.",
+   "line_history": {
+    "field": "odds_ft_under25",
+    "publication": {
+     "observed_at": "2026-12-31T03:12:48+00:00",
+     "quote": 1.76,
+     "books": 3,
+     "fair_price": 1.886855241264559
+    },
+    "model_before_anchor": 0.46111881470628835
+   }
+  },
+  {
+   "id": "t_8609038_1x2_home",
+   "published_at": "2026-12-31T03:13:25+00:00",
+   "match_id": 8609038,
+   "season_id": 17389,
+   "competition": "Tanzania Premier League",
+   "tier": 3,
+   "home": "Coastal Union",
+   "away": "Mbeya City",
+   "kickoff": "2027-01-01T13:00:00+00:00",
+   "kickoff_unix": 1798808400,
+   "market": "1x2",
+   "selection": "home",
+   "line": null,
+   "price": 2.2,
+   "model_prob": 0.4078,
+   "edge": -0.0467,
+   "evidence": "Coastal Union to win",
+   "status": "pending",
+   "result": null,
+   "settled_at": null,
+   "profit": null,
+   "note": null,
+   "role": "main",
+   "stat_line": null,
+   "line_history": {
+    "field": "odds_ft_1",
+    "publication": {
+     "observed_at": "2026-12-31T03:13:25+00:00",
+     "quote": 2.2,
+     "books": 1,
+     "fair_price": 2.4523809523809526
+    },
+    "model_before_anchor": 0.3614474915298307
+   }
+  },
+  {
+   "id": "t_8609038_bet_builder_builder",
+   "published_at": "2026-12-31T03:13:25+00:00",
+   "match_id": 8609038,
+   "season_id": 17389,
+   "competition": "Tanzania Premier League",
+   "tier": 3,
+   "home": "Coastal Union",
+   "away": "Mbeya City",
+   "kickoff": "2027-01-01T13:00:00+00:00",
+   "kickoff_unix": 1798808400,
+   "market": "bet_builder",
+   "selection": [
+    {
+     "market": "1x2",
+     "selection": "home",
+     "line": null
+    },
+    {
+     "market": "btts",
+     "selection": "no",
+     "line": null
+    },
+    {
+     "market": "team_total",
+     "selection": "home_under",
+     "line": 2.5
+    }
+   ],
+   "line": null,
+   "price": 4.63,
+   "model_prob": 0.2162,
+   "edge": 0.0002,
+   "evidence": "Coastal Union to win + Both teams to score: no + Coastal Union under 2.5 goals",
+   "status": "pending",
+   "result": null,
+   "settled_at": null,
+   "profit": null,
+   "note": null,
+   "price_source": "model_fair",
+   "role": "builder",
+   "naive_prob": 0.2038,
+   "leg_detail": [
+    {
+     "label": "Coastal Union to win",
+     "prob": 0.4078,
+     "adds": 2.7
+    },
+    {
+     "label": "Both teams to score: no",
+     "prob": 0.5671,
+     "adds": 1.24
+    },
+    {
+     "label": "Coastal Union under 2.5 goals",
+     "prob": 0.8814,
+     "adds": 0.83
+    }
+   ],
+   "correlation_effect": 6.1,
+   "stat_line": "At least one side failed to score in 6 of Coastal Union's 8 home games. At least one side failed to score in 5 of Mbeya City's 6 away games.",
+   "line_history": {
+    "field": null,
+    "publication": {
+     "observed_at": "2026-12-31T03:13:25+00:00",
+     "quote": null,
+     "books": 0,
+     "FT Result": {
+      "books": 1,
+      "probabilities": [
+       0.4077669902912621,
+       0.3203883495145631,
+       0.27184466019417475
+      ]
+     },
+     "Goals Over/Under": {
+      "books": 1,
+      "probabilities": [
+       0.645320197044335,
+       0.35467980295566504
+      ]
+     }
+    }
+   }
   }
  ]
 }
