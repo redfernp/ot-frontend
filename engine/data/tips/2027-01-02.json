@@ -1,0 +1,579 @@
+{
+ "date": "2027-01-02",
+ "tips": [
+  {
+   "id": "t_8558000_btts_yes",
+   "published_at": "2026-12-31T12:46:44+00:00",
+   "match_id": 8558000,
+   "season_id": 17146,
+   "competition": "England Premier League",
+   "tier": 1,
+   "home": "Brighton & Hove Albion",
+   "away": "Manchester United",
+   "kickoff": "2027-01-02T12:30:00+00:00",
+   "kickoff_unix": 1798893000,
+   "market": "btts",
+   "selection": "yes",
+   "line": null,
+   "price": 1.5,
+   "model_prob": 0.6307,
+   "edge": -0.036,
+   "evidence": "Both teams to score",
+   "status": "pending",
+   "result": null,
+   "settled_at": null,
+   "profit": null,
+   "note": null,
+   "role": "main",
+   "stat_line": "Both teams scored in 6 of Manchester United's 9 away games.",
+   "line_history": {
+    "field": "odds_btts_yes",
+    "publication": {
+     "observed_at": "2026-12-31T12:46:43+00:00",
+     "quote": 1.5,
+     "books": 5,
+     "fair_price": 1.6001609010458568
+    },
+    "model_before_anchor": 0.49221707049196445
+   }
+  },
+  {
+   "id": "t_8558000_bet_builder_builder",
+   "published_at": "2026-12-31T12:46:44+00:00",
+   "match_id": 8558000,
+   "season_id": 17146,
+   "competition": "England Premier League",
+   "tier": 1,
+   "home": "Brighton & Hove Albion",
+   "away": "Manchester United",
+   "kickoff": "2027-01-02T12:30:00+00:00",
+   "kickoff_unix": 1798893000,
+   "market": "bet_builder",
+   "selection": [
+    {
+     "market": "1x2",
+     "selection": "home",
+     "line": null
+    },
+    {
+     "market": "goals",
+     "selection": "over",
+     "line": 1.5
+    },
+    {
+     "market": "team_total",
+     "selection": "away_under",
+     "line": 1.5
+    }
+   ],
+   "line": null,
+   "price": 2.69,
+   "model_prob": 0.3713,
+   "edge": -0.0004,
+   "evidence": "Brighton & Hove Albion to win + Over 1.5 goals + Manchester United under 1.5 goals",
+   "status": "pending",
+   "result": null,
+   "settled_at": null,
+   "profit": null,
+   "note": null,
+   "price_source": "model_fair",
+   "role": "builder",
+   "naive_prob": 0.2813,
+   "leg_detail": [
+    {
+     "label": "Brighton & Hove Albion to win",
+     "prob": 0.5268,
+     "adds": 0.6
+    },
+    {
+     "label": "Over 1.5 goals",
+     "prob": 0.8443,
+     "adds": 0.42
+    },
+    {
+     "label": "Manchester United under 1.5 goals",
+     "prob": 0.6324,
+     "adds": 0.51
+    }
+   ],
+   "correlation_effect": 32.0,
+   "stat_line": "There were over 1.5 goals in 7 of Brighton & Hove Albion's 8 home games. There were over 1.5 goals in 9 of Manchester United's 9 away games.",
+   "line_history": {
+    "field": null,
+    "publication": {
+     "observed_at": "2026-12-31T12:46:43+00:00",
+     "quote": null,
+     "books": 0,
+     "FT Result": {
+      "books": 15,
+      "probabilities": [
+       0.5268250473760642,
+       0.23390301971440175,
+       0.23927193290953397
+      ]
+     },
+     "Goals Over/Under": {
+      "books": 3,
+      "probabilities": [
+       0.36764705882352944,
+       0.6323529411764707
+      ]
+     }
+    }
+   }
+  },
+  {
+   "id": "t_8558000_1x2_home",
+   "published_at": "2026-12-31T12:46:44+00:00",
+   "match_id": 8558000,
+   "season_id": 17146,
+   "competition": "England Premier League",
+   "tier": 1,
+   "home": "Brighton & Hove Albion",
+   "away": "Manchester United",
+   "kickoff": "2027-01-02T12:30:00+00:00",
+   "kickoff_unix": 1798893000,
+   "market": "1x2",
+   "selection": "home",
+   "line": null,
+   "price": 1.75,
+   "model_prob": 0.5268,
+   "edge": -0.0446,
+   "evidence": "Brighton & Hove Albion to win",
+   "status": "pending",
+   "result": null,
+   "settled_at": null,
+   "profit": null,
+   "note": null,
+   "role": "banker",
+   "stat_line": "Brighton & Hove Albion won in 6 of their 8 home games. Manchester United lost in 6 of their 9 away games.",
+   "line_history": {
+    "field": "odds_ft_1",
+    "publication": {
+     "observed_at": "2026-12-31T12:46:43+00:00",
+     "quote": 1.75,
+     "books": 15,
+     "fair_price": 1.8981633560907152
+    },
+    "model_before_anchor": 0.7376675183034898
+   }
+  },
+  {
+   "id": "t_8544997_goals_2p5_under",
+   "published_at": "2026-12-31T12:46:46+00:00",
+   "match_id": 8544997,
+   "season_id": 17084,
+   "competition": "Italy Serie A",
+   "tier": 1,
+   "home": "Cagliari",
+   "away": "Genoa",
+   "kickoff": "2027-01-02T11:30:00+00:00",
+   "kickoff_unix": 1798889400,
+   "market": "goals",
+   "selection": "under",
+   "line": 2.5,
+   "price": 1.53,
+   "model_prob": 0.619,
+   "edge": -0.0346,
+   "evidence": "Under 2.5 goals",
+   "status": "pending",
+   "result": null,
+   "settled_at": null,
+   "profit": null,
+   "note": null,
+   "role": "main",
+   "stat_line": "There were under 2.5 goals in 7 of Cagliari's 7 home games.",
+   "line_history": {
+    "field": "odds_ft_under25",
+    "publication": {
+     "observed_at": "2026-12-31T12:46:46+00:00",
+     "quote": 1.53,
+     "books": 5,
+     "fair_price": 1.6153846153846154
+    },
+    "model_before_anchor": 0.704009232742634
+   }
+  },
+  {
+   "id": "t_8544997_bet_builder_builder",
+   "published_at": "2026-12-31T12:46:46+00:00",
+   "match_id": 8544997,
+   "season_id": 17084,
+   "competition": "Italy Serie A",
+   "tier": 1,
+   "home": "Cagliari",
+   "away": "Genoa",
+   "kickoff": "2027-01-02T11:30:00+00:00",
+   "kickoff_unix": 1798889400,
+   "market": "bet_builder",
+   "selection": [
+    {
+     "market": "1x2",
+     "selection": "home",
+     "line": null
+    },
+    {
+     "market": "btts",
+     "selection": "no",
+     "line": null
+    },
+    {
+     "market": "team_total",
+     "selection": "home_under",
+     "line": 2.5
+    }
+   ],
+   "line": null,
+   "price": 5.61,
+   "model_prob": 0.1781,
+   "edge": -0.0002,
+   "evidence": "Cagliari to win + Both teams to score: no + Cagliari under 2.5 goals",
+   "status": "pending",
+   "result": null,
+   "settled_at": null,
+   "profit": null,
+   "note": null,
+   "price_source": "model_fair",
+   "role": "builder",
+   "naive_prob": 0.1684,
+   "leg_detail": [
+    {
+     "label": "Cagliari to win",
+     "prob": 0.3481,
+     "adds": 3.63
+    },
+    {
+     "label": "Both teams to score: no",
+     "prob": 0.5396,
+     "adds": 1.66
+    },
+    {
+     "label": "Cagliari under 2.5 goals",
+     "prob": 0.8968,
+     "adds": 0.91
+    }
+   ],
+   "correlation_effect": 5.7,
+   "stat_line": "At least one side failed to score in 6 of Cagliari's 7 home games. At least one side failed to score in 5 of Genoa's 7 away games.",
+   "line_history": {
+    "field": null,
+    "publication": {
+     "observed_at": "2026-12-31T12:46:46+00:00",
+     "quote": null,
+     "books": 0,
+     "FT Result": {
+      "books": 14,
+      "probabilities": [
+       0.34807477935624226,
+       0.31490892774413204,
+       0.3370162928996258
+      ]
+     },
+     "Goals Over/Under": {
+      "books": 5,
+      "probabilities": [
+       0.6190476190476191,
+       0.380952380952381
+      ]
+     }
+    }
+   }
+  },
+  {
+   "id": "t_8544997_btts_no",
+   "published_at": "2026-12-31T12:46:46+00:00",
+   "match_id": 8544997,
+   "season_id": 17084,
+   "competition": "Italy Serie A",
+   "tier": 1,
+   "home": "Cagliari",
+   "away": "Genoa",
+   "kickoff": "2027-01-02T11:30:00+00:00",
+   "kickoff_unix": 1798889400,
+   "market": "btts",
+   "selection": "no",
+   "line": null,
+   "price": 1.8,
+   "model_prob": 0.5396,
+   "edge": -0.016,
+   "evidence": "Both teams to score: no",
+   "status": "pending",
+   "result": null,
+   "settled_at": null,
+   "profit": null,
+   "note": null,
+   "role": "banker",
+   "stat_line": "At least one side failed to score in 6 of Cagliari's 7 home games. At least one side failed to score in 5 of Genoa's 7 away games.",
+   "line_history": {
+    "field": "odds_btts_no",
+    "publication": {
+     "observed_at": "2026-12-31T12:46:46+00:00",
+     "quote": 1.8,
+     "books": 5,
+     "fair_price": 1.8878787878787877
+    },
+    "model_before_anchor": 0.6537386367388842
+   }
+  },
+  {
+   "id": "t_8558420_btts_yes",
+   "published_at": "2026-12-31T12:46:48+00:00",
+   "match_id": 8558420,
+   "season_id": 17148,
+   "competition": "Scotland Premiership",
+   "tier": 1,
+   "home": "Dundee",
+   "away": "Dundee United",
+   "kickoff": "2027-01-02T12:30:00+00:00",
+   "kickoff_unix": 1798893000,
+   "market": "btts",
+   "selection": "yes",
+   "line": null,
+   "price": 1.5,
+   "model_prob": 0.6042,
+   "edge": -0.0625,
+   "evidence": "Both teams to score",
+   "status": "pending",
+   "result": null,
+   "settled_at": null,
+   "profit": null,
+   "note": null,
+   "role": "main",
+   "stat_line": "Both teams scored in 7 of Dundee's 10 home games.",
+   "line_history": {
+    "field": "odds_btts_yes",
+    "publication": {
+     "observed_at": "2026-12-31T12:46:48+00:00",
+     "quote": 1.5,
+     "books": 5,
+     "fair_price": 1.6395641240569994
+    },
+    "model_before_anchor": 0.5629198326782104
+   }
+  },
+  {
+   "id": "t_8558420_bet_builder_builder",
+   "published_at": "2026-12-31T12:46:48+00:00",
+   "match_id": 8558420,
+   "season_id": 17148,
+   "competition": "Scotland Premiership",
+   "tier": 1,
+   "home": "Dundee",
+   "away": "Dundee United",
+   "kickoff": "2027-01-02T12:30:00+00:00",
+   "kickoff_unix": 1798893000,
+   "market": "bet_builder",
+   "selection": [
+    {
+     "market": "1x2",
+     "selection": "away",
+     "line": null
+    },
+    {
+     "market": "goals",
+     "selection": "over",
+     "line": 1.5
+    },
+    {
+     "market": "team_total",
+     "selection": "home_under",
+     "line": 1.5
+    }
+   ],
+   "line": null,
+   "price": 3.61,
+   "model_prob": 0.2772,
+   "edge": 0.0002,
+   "evidence": "Dundee United to win + Over 1.5 goals + Dundee under 1.5 goals",
+   "status": "pending",
+   "result": null,
+   "settled_at": null,
+   "profit": null,
+   "note": null,
+   "price_source": "model_fair",
+   "role": "builder",
+   "naive_prob": 0.196,
+   "leg_detail": [
+    {
+     "label": "Dundee United to win",
+     "prob": 0.4116,
+     "adds": 1.08
+    },
+    {
+     "label": "Over 1.5 goals",
+     "prob": 0.8039,
+     "adds": 0.76
+    },
+    {
+     "label": "Dundee under 1.5 goals",
+     "prob": 0.5923,
+     "adds": 0.65
+    }
+   ],
+   "correlation_effect": 41.5,
+   "stat_line": "There were over 1.5 goals in 9 of Dundee's 10 home games. There were over 1.5 goals in 9 of Dundee United's 10 away games.",
+   "line_history": {
+    "field": null,
+    "publication": {
+     "observed_at": "2026-12-31T12:46:48+00:00",
+     "quote": null,
+     "books": 0,
+     "FT Result": {
+      "books": 11,
+      "probabilities": [
+       0.3323681533041156,
+       0.2560200579684758,
+       0.4116117887274086
+      ]
+     },
+     "Goals Over/Under": {
+      "books": 5,
+      "probabilities": [
+       0.4283480979676914,
+       0.5716519020323085
+      ]
+     }
+    }
+   }
+  },
+  {
+   "id": "t_8558420_double_chance_12",
+   "published_at": "2026-12-31T12:46:48+00:00",
+   "match_id": 8558420,
+   "season_id": 17148,
+   "competition": "Scotland Premiership",
+   "tier": 1,
+   "home": "Dundee",
+   "away": "Dundee United",
+   "kickoff": "2027-01-02T12:30:00+00:00",
+   "kickoff_unix": 1798893000,
+   "market": "double_chance",
+   "selection": "12",
+   "line": null,
+   "price": 1.26,
+   "model_prob": 0.744,
+   "edge": -0.0497,
+   "evidence": "Either team to win",
+   "status": "pending",
+   "result": null,
+   "settled_at": null,
+   "profit": null,
+   "note": null,
+   "role": "banker",
+   "stat_line": null,
+   "line_history": {
+    "field": "odds_doublechance_12",
+    "publication": {
+     "observed_at": "2026-12-31T12:46:48+00:00",
+     "quote": 1.26,
+     "books": 0
+    },
+    "model_before_anchor": 0.7627166475937801
+   }
+  },
+  {
+   "id": "t_8718310_1x2_draw",
+   "published_at": "2026-12-31T12:46:58+00:00",
+   "match_id": 8718310,
+   "season_id": 17951,
+   "competition": "Ethiopia Premier League",
+   "tier": 3,
+   "home": "Ethiopia Nigd Bank",
+   "away": "Sheger Ketema",
+   "kickoff": "2027-01-02T12:30:00+00:00",
+   "kickoff_unix": 1798893000,
+   "market": "1x2",
+   "selection": "draw",
+   "line": null,
+   "price": 2.63,
+   "model_prob": 0.3412,
+   "edge": -0.039,
+   "evidence": "Draw",
+   "status": "pending",
+   "result": null,
+   "settled_at": null,
+   "profit": null,
+   "note": null,
+   "role": "main",
+   "stat_line": null,
+   "line_history": {
+    "field": "odds_ft_x",
+    "publication": {
+     "observed_at": "2026-12-31T12:46:58+00:00",
+     "quote": 2.63,
+     "books": 1,
+     "fair_price": 2.9304377104377104
+    },
+    "model_before_anchor": 0.41421624499318643
+   }
+  },
+  {
+   "id": "t_8718310_bet_builder_builder",
+   "published_at": "2026-12-31T12:46:58+00:00",
+   "match_id": 8718310,
+   "season_id": 17951,
+   "competition": "Ethiopia Premier League",
+   "tier": 3,
+   "home": "Ethiopia Nigd Bank",
+   "away": "Sheger Ketema",
+   "kickoff": "2027-01-02T12:30:00+00:00",
+   "kickoff_unix": 1798893000,
+   "market": "bet_builder",
+   "selection": [
+    {
+     "market": "1x2",
+     "selection": "home",
+     "line": null
+    },
+    {
+     "market": "team_total",
+     "selection": "home_under",
+     "line": 2.5
+    }
+   ],
+   "line": null,
+   "price": 3.48,
+   "model_prob": 0.2873,
+   "edge": -0.0001,
+   "evidence": "Ethiopia Nigd Bank to win + Ethiopia Nigd Bank under 2.5 goals",
+   "status": "pending",
+   "result": null,
+   "settled_at": null,
+   "profit": null,
+   "note": null,
+   "price_source": "model_fair",
+   "role": "builder",
+   "naive_prob": 0.3168,
+   "leg_detail": [
+    {
+     "label": "Ethiopia Nigd Bank to win",
+     "prob": 0.3324,
+     "adds": 2.43
+    },
+    {
+     "label": "Ethiopia Nigd Bank under 2.5 goals",
+     "prob": 0.9531,
+     "adds": 0.47
+    }
+   ],
+   "correlation_effect": -9.3,
+   "stat_line": null,
+   "line_history": {
+    "field": null,
+    "publication": {
+     "observed_at": "2026-12-31T12:46:58+00:00",
+     "quote": null,
+     "books": 0,
+     "FT Result": {
+      "books": 1,
+      "probabilities": [
+       0.3323988326401176,
+       0.3412459498586759,
+       0.3263552175012064
+      ]
+     }
+    }
+   }
+  }
+ ]
+}

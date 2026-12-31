@@ -4685,6 +4685,271 @@
      }
     }
    }
+  },
+  {
+   "id": "t_8566151_goals_2p5_under",
+   "published_at": "2026-12-31T12:46:33+00:00",
+   "match_id": 8566151,
+   "season_id": 17184,
+   "competition": "England Championship",
+   "tier": 1,
+   "home": "Wrexham",
+   "away": "Bolton Wanderers",
+   "kickoff": "2027-01-01T15:00:00+00:00",
+   "kickoff_unix": 1798815600,
+   "market": "goals",
+   "selection": "under",
+   "line": 2.5,
+   "price": 1.81,
+   "model_prob": 0.5199,
+   "edge": -0.0326,
+   "evidence": "Under 2.5 goals",
+   "status": "pending",
+   "result": null,
+   "settled_at": null,
+   "profit": null,
+   "note": null,
+   "role": "main",
+   "stat_line": "There were under 2.5 goals in 7 of Wrexham's 12 home games.",
+   "line_history": {
+    "field": "odds_ft_under25",
+    "publication": {
+     "observed_at": "2026-12-31T12:46:33+00:00",
+     "quote": 1.81,
+     "books": 6,
+     "fair_price": 1.9235993208828521
+    },
+    "model_before_anchor": 0.4859645434481553
+   }
+  },
+  {
+   "id": "t_8566382_goals_2p5_under",
+   "published_at": "2026-12-31T12:46:35+00:00",
+   "match_id": 8566382,
+   "season_id": 17184,
+   "competition": "England Championship",
+   "tier": 1,
+   "home": "Birmingham City",
+   "away": "Portsmouth",
+   "kickoff": "2027-01-01T15:00:00+00:00",
+   "kickoff_unix": 1798815600,
+   "market": "goals",
+   "selection": "under",
+   "line": 2.5,
+   "price": 1.8,
+   "model_prob": 0.5284,
+   "edge": -0.0272,
+   "evidence": "Under 2.5 goals",
+   "status": "pending",
+   "result": null,
+   "settled_at": null,
+   "profit": null,
+   "note": null,
+   "role": "main",
+   "stat_line": "There were under 2.5 goals in 9 of Portsmouth's 12 away games.",
+   "line_history": {
+    "field": "odds_ft_under25",
+    "publication": {
+     "observed_at": "2026-12-31T12:46:35+00:00",
+     "quote": 1.8,
+     "books": 5,
+     "fair_price": 1.892462311557789
+    },
+    "model_before_anchor": 0.47946354672299013
+   }
+  },
+  {
+   "id": "t_8718266_goals_1p5_over",
+   "published_at": "2026-12-31T12:46:57+00:00",
+   "match_id": 8718266,
+   "season_id": 17951,
+   "competition": "Ethiopia Premier League",
+   "tier": 3,
+   "home": "Mekelakeya",
+   "away": "Adama Kenema",
+   "kickoff": "2027-01-01T12:30:00+00:00",
+   "kickoff_unix": 1798806600,
+   "market": "goals",
+   "selection": "over",
+   "line": 1.5,
+   "price": 1.55,
+   "model_prob": 0.6231,
+   "edge": -0.0221,
+   "evidence": "Over 1.5 goals",
+   "status": "pending",
+   "result": null,
+   "settled_at": null,
+   "profit": null,
+   "note": null,
+   "role": "main",
+   "stat_line": "There were over 1.5 goals in 3 of Mekelakeya's 4 home games.",
+   "line_history": {
+    "field": "odds_ft_over15",
+    "publication": {
+     "observed_at": "2026-12-31T12:46:57+00:00",
+     "quote": 1.55,
+     "books": 2,
+     "fair_price": 1.7011235955056179
+    },
+    "model_before_anchor": 0.5526343863019867
+   }
+  },
+  {
+   "id": "t_8718266_bet_builder_builder",
+   "published_at": "2026-12-31T12:46:57+00:00",
+   "match_id": 8718266,
+   "season_id": 17951,
+   "competition": "Ethiopia Premier League",
+   "tier": 3,
+   "home": "Mekelakeya",
+   "away": "Adama Kenema",
+   "kickoff": "2027-01-01T12:30:00+00:00",
+   "kickoff_unix": 1798806600,
+   "market": "bet_builder",
+   "selection": [
+    {
+     "market": "1x2",
+     "selection": "home",
+     "line": null
+    },
+    {
+     "market": "btts",
+     "selection": "no",
+     "line": null
+    },
+    {
+     "market": "team_total",
+     "selection": "home_under",
+     "line": 2.5
+    }
+   ],
+   "line": null,
+   "price": 4.61,
+   "model_prob": 0.2167,
+   "edge": -0.0002,
+   "evidence": "Mekelakeya to win + Both teams to score: no + Mekelakeya under 2.5 goals",
+   "status": "pending",
+   "result": null,
+   "settled_at": null,
+   "profit": null,
+   "note": null,
+   "price_source": "model_fair",
+   "role": "builder",
+   "naive_prob": 0.2044,
+   "leg_detail": [
+    {
+     "label": "Mekelakeya to win",
+     "prob": 0.3967,
+     "adds": 2.74
+    },
+    {
+     "label": "Both teams to score: no",
+     "prob": 0.5782,
+     "adds": 1.2
+    },
+    {
+     "label": "Mekelakeya under 2.5 goals",
+     "prob": 0.891,
+     "adds": 0.77
+    }
+   ],
+   "correlation_effect": 6.0,
+   "stat_line": "At least one side failed to score in 3 of Adama Kenema's 4 away games.",
+   "line_history": {
+    "field": null,
+    "publication": {
+     "observed_at": "2026-12-31T12:46:57+00:00",
+     "quote": null,
+     "books": 0,
+     "FT Result": {
+      "books": 6,
+      "probabilities": [
+       0.3966817955133635,
+       0.32590553784491527,
+       0.2774126666417211
+      ]
+     },
+     "Goals Over/Under": {
+      "books": 3,
+      "probabilities": [
+       0.6601626016260164,
+       0.33983739837398375
+      ]
+     }
+    }
+   }
+  },
+  {
+   "id": "t_8718386_goals_1p5_over",
+   "published_at": "2026-12-31T12:46:58+00:00",
+   "match_id": 8718386,
+   "season_id": 17951,
+   "competition": "Ethiopia Premier League",
+   "tier": 3,
+   "home": "Halaba Ketema",
+   "away": "Awassa Kenema",
+   "kickoff": "2027-01-01T13:00:00+00:00",
+   "kickoff_unix": 1798808400,
+   "market": "goals",
+   "selection": "over",
+   "line": 1.5,
+   "price": 1.51,
+   "model_prob": 0.6429,
+   "edge": -0.0194,
+   "evidence": "Over 1.5 goals",
+   "status": "pending",
+   "result": null,
+   "settled_at": null,
+   "profit": null,
+   "note": null,
+   "role": "main",
+   "stat_line": "There were over 1.5 goals in 3 of Halaba Ketema's 4 home games. There were over 1.5 goals in 3 of Awassa Kenema's 3 away games.",
+   "line_history": {
+    "field": "odds_ft_over15",
+    "publication": {
+     "observed_at": "2026-12-31T12:46:58+00:00",
+     "quote": 1.51,
+     "books": 2,
+     "fair_price": 1.658008658008658
+    },
+    "model_before_anchor": 0.678920963133827
+   }
+  },
+  {
+   "id": "t_8609038_goals_1p5_over",
+   "published_at": "2026-12-31T12:47:05+00:00",
+   "match_id": 8609038,
+   "season_id": 17389,
+   "competition": "Tanzania Premier League",
+   "tier": 3,
+   "home": "Coastal Union",
+   "away": "Mbeya City",
+   "kickoff": "2027-01-01T13:00:00+00:00",
+   "kickoff_unix": 1798808400,
+   "market": "goals",
+   "selection": "over",
+   "line": 1.5,
+   "price": 1.51,
+   "model_prob": 0.6393,
+   "edge": -0.023,
+   "evidence": "Over 1.5 goals",
+   "status": "pending",
+   "result": null,
+   "settled_at": null,
+   "profit": null,
+   "note": null,
+   "role": "main",
+   "stat_line": "There were over 1.5 goals in 4 of Mbeya City's 6 away games.",
+   "line_history": {
+    "field": "odds_ft_over15",
+    "publication": {
+     "observed_at": "2026-12-31T12:47:05+00:00",
+     "quote": 1.51,
+     "books": 1,
+     "fair_price": 1.648068669527897
+    },
+    "model_before_anchor": 0.6695442656342675
+   }
   }
  ]
 }
