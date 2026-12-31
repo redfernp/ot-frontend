@@ -1395,11 +1395,11 @@
    "model_prob": 0.74,
    "edge": 0.1782,
    "evidence": "Waterhouse to win",
-   "status": "pending",
-   "result": null,
-   "settled_at": null,
-   "profit": null,
-   "note": null,
+   "status": "settled",
+   "result": "won",
+   "settled_at": "2026-12-31T02:45:48+00:00",
+   "profit": 0.78,
+   "note": "FT 6-1",
    "role": "main",
    "stat_line": "Waterhouse won in 5 of their 7 home games.",
    "line_history": {
@@ -1410,7 +1410,15 @@
      "books": 11,
      "fair_price": 1.3513570514100561
     },
-    "model_before_anchor": 0.7072822919588563
+    "model_before_anchor": 0.7072822919588563,
+    "settlement": {
+     "observed_at": "2026-12-31T02:45:52+00:00",
+     "quote": 1.78,
+     "books": 13,
+     "fair_price": 1.45633794889114
+    },
+    "quote_clv_pct": 0.0,
+    "fair_price_clv_pct": -7.208553
    }
   },
   {
@@ -1447,11 +1455,11 @@
    "model_prob": 0.3267,
    "edge": -0.0001,
    "evidence": "Waterhouse to win + Both teams to score: no + Under 3.5 goals",
-   "status": "pending",
-   "result": null,
-   "settled_at": null,
+   "status": "settled",
+   "result": "lost",
+   "settled_at": "2026-12-31T02:45:48+00:00",
    "profit": null,
-   "note": null,
+   "note": "FT 6-1",
    "price_source": "model_fair",
    "role": "builder",
    "naive_prob": 0.238,
@@ -1495,6 +1503,26 @@
        0.6076923076923076
       ]
      }
+    },
+    "settlement": {
+     "observed_at": "2026-12-31T02:45:52+00:00",
+     "quote": null,
+     "books": 0,
+     "FT Result": {
+      "books": 13,
+      "probabilities": [
+       0.6866538091391513,
+       0.18238106464965814,
+       0.1309651262111907
+      ]
+     },
+     "Goals Over/Under": {
+      "books": 1,
+      "probabilities": [
+       0.3119266055045871,
+       0.6880733944954128
+      ]
+     }
     }
    }
   },
@@ -1516,11 +1544,11 @@
    "model_prob": 0.6077,
    "edge": -0.0459,
    "evidence": "Over 2.5 goals",
-   "status": "pending",
-   "result": null,
-   "settled_at": null,
-   "profit": null,
-   "note": null,
+   "status": "settled",
+   "result": "won",
+   "settled_at": "2026-12-31T02:45:48+00:00",
+   "profit": 0.53,
+   "note": "FT 6-1",
    "role": "banker",
    "stat_line": null,
    "line_history": {
@@ -1531,7 +1559,15 @@
      "books": 1,
      "fair_price": 1.6455696202531647
     },
-    "model_before_anchor": 0.4784187823143105
+    "model_before_anchor": 0.4784187823143105,
+    "settlement": {
+     "observed_at": "2026-12-31T02:45:52+00:00",
+     "quote": 1.53,
+     "books": 1,
+     "fair_price": 1.4533333333333334
+    },
+    "quote_clv_pct": 0.0,
+    "fair_price_clv_pct": 13.227267
    }
   }
  ]
