@@ -58,4 +58,14 @@ export default {
     builder: "t_8557991_bet_builder_builder",
     racing: { time: "13:30", course: "Taunton", horse: "Ignore The Door" },
   },
+  "2026-12-31": {
+    banker: "t_8620659_goals_3p5_under",
+    acca: [
+      "t_8620744_double_chance_12",
+      "t_8620571_double_chance_12",
+      "t_8620659_goals_3p5_under",
+    ],
+    builder: "t_8620744_bet_builder_builder",
+    racing: { time: "14:06", course: "Punchestown", horse: "Thedevilscoachman" },
+  },
 };
