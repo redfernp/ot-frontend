@@ -1,3 +1,6 @@
+import { categoryRedirects, dropRemovedLinks } from "./footballRoutes.mjs";
+import plan from "../../scripts/football-categories.json";
+import removed from "../../scripts/removed-football-categories.json";
 import { footballDestination } from "./footballLinks";
 import { BEST_BETS_HUB } from "@/lib/strongTips";
 import { affiliateLinks } from "@/lib/affiliateLinks";
@@ -167,10 +170,14 @@ function rewriteCmsLinksInHtml(html: string) {
 //
 // Apply this everywhere WP HTML is rendered via <... set:html={...} />, i.e.
 // GenericPage, TipPostPage's lede/relatedReading, and category SEO copy.
+const removedFootball = new Set<string>(removed.paths);
+const goneFootball = new Set<string>([...removedFootball,
+  ...Object.entries(categoryRedirects(plan)).filter(([, to]) => removedFootball.has(to as string)).map(([from]) => from)]);
+
 export function rewriteCmsHtml(html = "") {
   return rewriteLegacyBookmakerCopy(
     rewriteAffiliateLinksInHtml(
-      rewriteCmsLinksInHtml(rewriteCmsAssetUrls(html)),
+      dropRemovedLinks(rewriteCmsLinksInHtml(rewriteCmsAssetUrls(html)), goneFootball),
     ),
   );
 }

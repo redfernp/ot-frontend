@@ -1,5 +1,6 @@
 let goneSetPromise = null;
 let pairPromise;
+let footballPromise;
 
 async function loadPairs(env, origin) {
   const response = await env.ASSETS.fetch(new URL("/_gone/football-pairs.json",origin));
@@ -35,6 +36,17 @@ export async function onRequest(context) {
       return new Response(null,{status:503,headers:{"retry-after":"60"}});
     }
   }
+  // Removed football categories have their own small list, so league pages
+  // never wait for the full tombstone file.
+  if (path.startsWith("/football/")) {
+    footballPromise ??= loadRemovedFootball(env, url.origin);
+    try {
+      return (await footballPromise).has(path) ? gone(request) : context.next();
+    } catch {
+      footballPromise = null;
+      return context.next();
+    }
+  }
   const slug = oneSegmentSlug(url.pathname);
   const goneSet = await loadGoneSet(env, url.origin);
 
@@ -42,6 +54,16 @@ export async function onRequest(context) {
     return context.next();
   }
 
+  return gone(request);
+}
+
+async function loadRemovedFootball(env, origin) {
+  const response = await env.ASSETS.fetch(new URL("/_gone/football-categories.json", origin));
+  if (!response.ok) throw Error("Removed football list unavailable");
+  return new Set((await response.json()).paths);
+}
+
+function gone(request) {
   return new Response(request.method === "HEAD" ? null : "Gone", {
     status: 410,
     headers: {

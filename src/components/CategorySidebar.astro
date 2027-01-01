@@ -2,6 +2,7 @@
 import { getMenu } from "@/lib/graphql";
 import { cmsLinkToPath } from "@/lib/cmsContent";
 import { featuredBookmaker } from "@/lib/bookmakers";
+import removedFootball from "../../scripts/removed-football-categories.json";
 
 type Props = {
   showPopularLeagues?: boolean;
@@ -33,7 +34,7 @@ function menuToLinks(menu: Awaited<ReturnType<typeof getMenu>>): SidebarLink[] {
       label: (item.label ?? "").trim(),
       path: cmsLinkToPath(item.url) ?? "",
     }))
-    .filter((link) => link.label && link.path);
+    .filter((link) => link.label && link.path && !removedFootball.paths.includes(link.path));
 }
 
 const popularLeaguesLinks = menuToLinks(popularLeaguesMenu);

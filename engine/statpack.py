@@ -60,7 +60,7 @@ def _domestic_season_ids():
         name = lg["name"]
         if name.startswith(("Europe ", "International ")):
             continue
-        if any(w in name for w in ("Cup", "Trophy", "Play-offs")):
+        if any(w in name for w in ("Cup", "Trophy", "Play-offs", "Copa del Rey", "Coppa Italia", "Pokal")):
             continue
         out.append((lg["current_season_id"], name))
     return out
