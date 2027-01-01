@@ -1,0 +1,188 @@
+{
+ "date": "2027-01-03",
+ "builders": [
+  {
+   "id": "t_8736778_bet_builder_builder",
+   "published_at": "2027-01-01T03:22:51+00:00",
+   "match_id": 8736778,
+   "season_id": 18011,
+   "competition": "Cameroon Elite One",
+   "tier": 3,
+   "home": "Aigle Royal de Moungo",
+   "away": "Colombe",
+   "kickoff": "2027-01-03T00:00:00+00:00",
+   "kickoff_unix": 1798934400,
+   "market": "bet_builder",
+   "selection": [
+    {
+     "market": "1x2",
+     "selection": "away",
+     "line": null
+    },
+    {
+     "market": "btts",
+     "selection": "no",
+     "line": null
+    },
+    {
+     "market": "goals",
+     "selection": "under",
+     "line": 3.5
+    }
+   ],
+   "line": null,
+   "price": 3.14,
+   "model_prob": 0.3185,
+   "evidence": "Colombe to win + Both teams to score: no + Under 3.5 goals",
+   "status": "pending",
+   "result": null,
+   "settled_at": null,
+   "profit": null,
+   "note": null,
+   "price_source": "model_fair",
+   "role": "builder",
+   "naive_prob": 0.2325,
+   "leg_detail": [
+    {
+     "label": "Colombe to win",
+     "prob": 0.733,
+     "adds": 0.69
+    },
+    {
+     "label": "Both teams to score: no",
+     "prob": 0.5153,
+     "adds": 0.7
+    },
+    {
+     "label": "Under 3.5 goals",
+     "prob": 0.6156,
+     "adds": 0.79
+    }
+   ],
+   "correlation_effect": 37.0,
+   "stat_line": "There were under 3.5 goals in 4 of Aigle Royal de Moungo's 5 home games. There were under 3.5 goals in 3 of Colombe's 4 away games."
+  },
+  {
+   "id": "t_8736835_bet_builder_builder",
+   "published_at": "2027-01-01T03:22:51+00:00",
+   "match_id": 8736835,
+   "season_id": 18011,
+   "competition": "Cameroon Elite One",
+   "tier": 3,
+   "home": "Panthère",
+   "away": "Aigle Royal Menoua",
+   "kickoff": "2027-01-03T00:00:00+00:00",
+   "kickoff_unix": 1798934400,
+   "market": "bet_builder",
+   "selection": [
+    {
+     "market": "1x2",
+     "selection": "home",
+     "line": null
+    },
+    {
+     "market": "btts",
+     "selection": "yes",
+     "line": null
+    },
+    {
+     "market": "goals",
+     "selection": "over",
+     "line": 3.5
+    }
+   ],
+   "line": null,
+   "price": 3.71,
+   "model_prob": 0.2692,
+   "evidence": "Panthère to win + Both teams to score + Over 3.5 goals",
+   "status": "pending",
+   "result": null,
+   "settled_at": null,
+   "profit": null,
+   "note": null,
+   "price_source": "model_fair",
+   "role": "builder",
+   "naive_prob": 0.1958,
+   "leg_detail": [
+    {
+     "label": "Panthère to win",
+     "prob": 0.6131,
+     "adds": 1.32
+    },
+    {
+     "label": "Both teams to score",
+     "prob": 0.6586,
+     "adds": 0.72
+    },
+    {
+     "label": "Over 3.5 goals",
+     "prob": 0.485,
+     "adds": 0.96
+    }
+   ],
+   "correlation_effect": 37.5,
+   "stat_line": "Both teams scored in 6 of Panthère's 6 home games. Both teams scored in 4 of Aigle Royal Menoua's 5 away games."
+  },
+  {
+   "id": "t_8736791_bet_builder_builder",
+   "published_at": "2027-01-01T03:22:51+00:00",
+   "match_id": 8736791,
+   "season_id": 18011,
+   "competition": "Cameroon Elite One",
+   "tier": 3,
+   "home": "Canon de Yaoundé",
+   "away": "PWD",
+   "kickoff": "2027-01-03T00:00:00+00:00",
+   "kickoff_unix": 1798934400,
+   "market": "bet_builder",
+   "selection": [
+    {
+     "market": "1x2",
+     "selection": "home",
+     "line": null
+    },
+    {
+     "market": "btts",
+     "selection": "no",
+     "line": null
+    },
+    {
+     "market": "team_total",
+     "selection": "home_under",
+     "line": 2.5
+    }
+   ],
+   "line": null,
+   "price": 5.1,
+   "model_prob": 0.196,
+   "evidence": "Canon de Yaoundé to win + Both teams to score: no + Canon de Yaoundé under 2.5 goals",
+   "status": "pending",
+   "result": null,
+   "settled_at": null,
+   "profit": null,
+   "note": null,
+   "price_source": "model_fair",
+   "role": "builder",
+   "naive_prob": 0.1836,
+   "leg_detail": [
+    {
+     "label": "Canon de Yaoundé to win",
+     "prob": 0.3894,
+     "adds": 3.08
+    },
+    {
+     "label": "Both teams to score: no",
+     "prob": 0.537,
+     "adds": 1.48
+    },
+    {
+     "label": "Canon de Yaoundé under 2.5 goals",
+     "prob": 0.8778,
+     "adds": 0.9
+    }
+   ],
+   "correlation_effect": 6.8,
+   "stat_line": "At least one side failed to score in 4 of Canon de Yaoundé's 4 home games."
+  }
+ ]
+}

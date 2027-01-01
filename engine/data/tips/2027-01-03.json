@@ -1,0 +1,354 @@
+{
+ "date": "2027-01-03",
+ "tips": [
+  {
+   "id": "t_8736778_goals_2p5_over",
+   "published_at": "2027-01-01T03:22:51+00:00",
+   "match_id": 8736778,
+   "season_id": 18011,
+   "competition": "Cameroon Elite One",
+   "tier": 3,
+   "home": "Aigle Royal de Moungo",
+   "away": "Colombe",
+   "kickoff": "2027-01-03T00:00:00+00:00",
+   "kickoff_unix": 1798934400,
+   "market": "goals",
+   "selection": "over",
+   "line": 2.5,
+   "price": 1.53,
+   "model_prob": 0.6077,
+   "edge": -0.0459,
+   "evidence": "Over 2.5 goals",
+   "status": "pending",
+   "result": null,
+   "settled_at": null,
+   "profit": null,
+   "note": null,
+   "role": "main",
+   "stat_line": null,
+   "line_history": {
+    "field": "odds_ft_over25",
+    "publication": {
+     "observed_at": "2027-01-01T03:22:51+00:00",
+     "quote": 1.53,
+     "books": 1,
+     "fair_price": 1.6455696202531647
+    },
+    "model_before_anchor": 0.4497661239705492
+   }
+  },
+  {
+   "id": "t_8736778_bet_builder_builder",
+   "published_at": "2027-01-01T03:22:51+00:00",
+   "match_id": 8736778,
+   "season_id": 18011,
+   "competition": "Cameroon Elite One",
+   "tier": 3,
+   "home": "Aigle Royal de Moungo",
+   "away": "Colombe",
+   "kickoff": "2027-01-03T00:00:00+00:00",
+   "kickoff_unix": 1798934400,
+   "market": "bet_builder",
+   "selection": [
+    {
+     "market": "1x2",
+     "selection": "away",
+     "line": null
+    },
+    {
+     "market": "btts",
+     "selection": "no",
+     "line": null
+    },
+    {
+     "market": "goals",
+     "selection": "under",
+     "line": 3.5
+    }
+   ],
+   "line": null,
+   "price": 3.14,
+   "model_prob": 0.3185,
+   "edge": 0.0,
+   "evidence": "Colombe to win + Both teams to score: no + Under 3.5 goals",
+   "status": "pending",
+   "result": null,
+   "settled_at": null,
+   "profit": null,
+   "note": null,
+   "price_source": "model_fair",
+   "role": "builder",
+   "naive_prob": 0.2325,
+   "leg_detail": [
+    {
+     "label": "Colombe to win",
+     "prob": 0.733,
+     "adds": 0.69
+    },
+    {
+     "label": "Both teams to score: no",
+     "prob": 0.5153,
+     "adds": 0.7
+    },
+    {
+     "label": "Under 3.5 goals",
+     "prob": 0.6156,
+     "adds": 0.79
+    }
+   ],
+   "correlation_effect": 37.0,
+   "stat_line": "There were under 3.5 goals in 4 of Aigle Royal de Moungo's 5 home games. There were under 3.5 goals in 3 of Colombe's 4 away games.",
+   "line_history": {
+    "field": null,
+    "publication": {
+     "observed_at": "2027-01-01T03:22:51+00:00",
+     "quote": null,
+     "books": 0,
+     "FT Result": {
+      "books": 3,
+      "probabilities": [
+       0.08425944354700597,
+       0.1827519012066819,
+       0.7329886552463122
+      ]
+     },
+     "Goals Over/Under": {
+      "books": 1,
+      "probabilities": [
+       0.39230769230769225,
+       0.6076923076923076
+      ]
+     }
+    }
+   }
+  },
+  {
+   "id": "t_8736791_1x2_home",
+   "published_at": "2027-01-01T03:22:51+00:00",
+   "match_id": 8736791,
+   "season_id": 18011,
+   "competition": "Cameroon Elite One",
+   "tier": 3,
+   "home": "Canon de Yaoundé",
+   "away": "PWD",
+   "kickoff": "2027-01-03T00:00:00+00:00",
+   "kickoff_unix": 1798934400,
+   "market": "1x2",
+   "selection": "home",
+   "line": null,
+   "price": 2.25,
+   "model_prob": 0.3894,
+   "edge": -0.055,
+   "evidence": "Canon de Yaoundé to win",
+   "status": "pending",
+   "result": null,
+   "settled_at": null,
+   "profit": null,
+   "note": null,
+   "role": "main",
+   "stat_line": "PWD lost in 5 of their 6 away games.",
+   "line_history": {
+    "field": "odds_ft_1",
+    "publication": {
+     "observed_at": "2027-01-01T03:22:51+00:00",
+     "quote": 2.25,
+     "books": 1,
+     "fair_price": 2.5681818181818183
+    },
+    "model_before_anchor": 0.4365082490916923
+   }
+  },
+  {
+   "id": "t_8736791_bet_builder_builder",
+   "published_at": "2027-01-01T03:22:51+00:00",
+   "match_id": 8736791,
+   "season_id": 18011,
+   "competition": "Cameroon Elite One",
+   "tier": 3,
+   "home": "Canon de Yaoundé",
+   "away": "PWD",
+   "kickoff": "2027-01-03T00:00:00+00:00",
+   "kickoff_unix": 1798934400,
+   "market": "bet_builder",
+   "selection": [
+    {
+     "market": "1x2",
+     "selection": "home",
+     "line": null
+    },
+    {
+     "market": "btts",
+     "selection": "no",
+     "line": null
+    },
+    {
+     "market": "team_total",
+     "selection": "home_under",
+     "line": 2.5
+    }
+   ],
+   "line": null,
+   "price": 5.1,
+   "model_prob": 0.196,
+   "edge": -0.0001,
+   "evidence": "Canon de Yaoundé to win + Both teams to score: no + Canon de Yaoundé under 2.5 goals",
+   "status": "pending",
+   "result": null,
+   "settled_at": null,
+   "profit": null,
+   "note": null,
+   "price_source": "model_fair",
+   "role": "builder",
+   "naive_prob": 0.1836,
+   "leg_detail": [
+    {
+     "label": "Canon de Yaoundé to win",
+     "prob": 0.3894,
+     "adds": 3.08
+    },
+    {
+     "label": "Both teams to score: no",
+     "prob": 0.537,
+     "adds": 1.48
+    },
+    {
+     "label": "Canon de Yaoundé under 2.5 goals",
+     "prob": 0.8778,
+     "adds": 0.9
+    }
+   ],
+   "correlation_effect": 6.8,
+   "stat_line": "At least one side failed to score in 4 of Canon de Yaoundé's 4 home games.",
+   "line_history": {
+    "field": null,
+    "publication": {
+     "observed_at": "2027-01-01T03:22:51+00:00",
+     "quote": null,
+     "books": 0,
+     "FT Result": {
+      "books": 1,
+      "probabilities": [
+       0.3893805309734513,
+       0.29203539823008845,
+       0.3185840707964602
+      ]
+     }
+    }
+   }
+  },
+  {
+   "id": "t_8736835_bet_builder_builder",
+   "published_at": "2027-01-01T03:22:51+00:00",
+   "match_id": 8736835,
+   "season_id": 18011,
+   "competition": "Cameroon Elite One",
+   "tier": 3,
+   "home": "Panthère",
+   "away": "Aigle Royal Menoua",
+   "kickoff": "2027-01-03T00:00:00+00:00",
+   "kickoff_unix": 1798934400,
+   "market": "bet_builder",
+   "selection": [
+    {
+     "market": "1x2",
+     "selection": "home",
+     "line": null
+    },
+    {
+     "market": "btts",
+     "selection": "yes",
+     "line": null
+    },
+    {
+     "market": "goals",
+     "selection": "over",
+     "line": 3.5
+    }
+   ],
+   "line": null,
+   "price": 3.71,
+   "model_prob": 0.2692,
+   "edge": -0.0003,
+   "evidence": "Panthère to win + Both teams to score + Over 3.5 goals",
+   "status": "pending",
+   "result": null,
+   "settled_at": null,
+   "profit": null,
+   "note": null,
+   "price_source": "model_fair",
+   "role": "builder",
+   "naive_prob": 0.1958,
+   "leg_detail": [
+    {
+     "label": "Panthère to win",
+     "prob": 0.6131,
+     "adds": 1.32
+    },
+    {
+     "label": "Both teams to score",
+     "prob": 0.6586,
+     "adds": 0.72
+    },
+    {
+     "label": "Over 3.5 goals",
+     "prob": 0.485,
+     "adds": 0.96
+    }
+   ],
+   "correlation_effect": 37.5,
+   "stat_line": "Both teams scored in 6 of Panthère's 6 home games. Both teams scored in 4 of Aigle Royal Menoua's 5 away games.",
+   "line_history": {
+    "field": null,
+    "publication": {
+     "observed_at": "2027-01-01T03:22:51+00:00",
+     "quote": null,
+     "books": 0,
+     "FT Result": {
+      "books": 1,
+      "probabilities": [
+       0.6131023838106671,
+       0.22637626479163098,
+       0.16052135139770193
+      ]
+     }
+    }
+   }
+  },
+  {
+   "id": "t_8736835_1x2_home",
+   "published_at": "2027-01-01T03:22:51+00:00",
+   "match_id": 8736835,
+   "season_id": 18011,
+   "competition": "Cameroon Elite One",
+   "tier": 3,
+   "home": "Panthère",
+   "away": "Aigle Royal Menoua",
+   "kickoff": "2027-01-03T00:00:00+00:00",
+   "kickoff_unix": 1798934400,
+   "market": "1x2",
+   "selection": "home",
+   "line": null,
+   "price": 1.44,
+   "model_prob": 0.6131,
+   "edge": -0.0813,
+   "evidence": "Panthère to win",
+   "status": "pending",
+   "result": null,
+   "settled_at": null,
+   "profit": null,
+   "note": null,
+   "role": "banker",
+   "stat_line": "Panthère won in 4 of their 6 home games.",
+   "line_history": {
+    "field": "odds_ft_1",
+    "publication": {
+     "observed_at": "2027-01-01T03:22:51+00:00",
+     "quote": 1.44,
+     "books": 1,
+     "fair_price": 1.6310489510489512
+    },
+    "model_before_anchor": 0.4894972674341732
+   }
+  }
+ ]
+}
