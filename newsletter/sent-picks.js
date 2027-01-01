@@ -68,4 +68,15 @@ export default {
     builder: "t_8620744_bet_builder_builder",
     racing: { time: "14:06", course: "Punchestown", horse: "Thedevilscoachman" },
   },
+  "2027-01-01": {
+    banker: "t_8566232_goals_3p5_under",
+    acca: [
+      "t_8567074_double_chance_1X",
+      "t_8566597_1x2_home",
+      "t_8566175_btts_yes",
+      "t_8566232_goals_3p5_under",
+    ],
+    builder: "t_8558075_bet_builder_builder",
+    racing: { time: "14:25", course: "Southwell", horse: "Hitched" },
+  },
 };
