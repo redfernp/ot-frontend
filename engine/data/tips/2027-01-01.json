@@ -660,11 +660,11 @@
    "model_prob": 0.5558,
    "edge": -0.0503,
    "evidence": "Both teams to score",
-   "status": "pending",
-   "result": null,
-   "settled_at": null,
-   "profit": null,
-   "note": null,
+   "status": "settled",
+   "result": "lost",
+   "settled_at": "2027-01-01T17:28:07+00:00",
+   "profit": -1.0,
+   "note": "FT 2-0",
    "role": "main",
    "stat_line": "Both teams scored in 7 of Wolverhampton Wanderers's 12 away games.",
    "line_history": {
@@ -675,7 +675,15 @@
      "books": 5,
      "fair_price": 1.777986829727187
     },
-    "model_before_anchor": 0.5321186208855697
+    "model_before_anchor": 0.5321186208855697,
+    "settlement": {
+     "observed_at": "2027-01-01T17:28:08+00:00",
+     "quote": 1.67,
+     "books": 5,
+     "fair_price": 1.7777777777777777
+    },
+    "quote_clv_pct": -1.197605,
+    "fair_price_clv_pct": 0.011759
    }
   },
   {
@@ -712,11 +720,11 @@
    "model_prob": 0.3223,
    "edge": -0.0003,
    "evidence": "Wolverhampton Wanderers to win + Over 1.5 goals + Millwall under 1.5 goals",
-   "status": "pending",
-   "result": null,
-   "settled_at": null,
+   "status": "settled",
+   "result": "lost",
+   "settled_at": "2027-01-01T17:28:07+00:00",
    "profit": null,
-   "note": null,
+   "note": "FT 2-0",
    "price_source": "model_fair",
    "role": "builder",
    "naive_prob": 0.2445,
@@ -758,6 +766,26 @@
       "probabilities": [
        0.4782838983050847,
        0.5217161016949151
+      ]
+     }
+    },
+    "settlement": {
+     "observed_at": "2027-01-01T17:28:08+00:00",
+     "quote": null,
+     "books": 0,
+     "FT Result": {
+      "books": 16,
+      "probabilities": [
+       0.2802128009628691,
+       0.2766965672545327,
+       0.4430906317825983
+      ]
+     },
+     "Goals Over/Under": {
+      "books": 6,
+      "probabilities": [
+       0.4868995633187773,
+       0.5131004366812226
       ]
      }
     }
@@ -3998,11 +4026,11 @@
    "model_prob": 0.5534,
    "edge": -0.0454,
    "evidence": "Both teams to score",
-   "status": "pending",
-   "result": null,
-   "settled_at": null,
-   "profit": null,
-   "note": null,
+   "status": "settled",
+   "result": "lost",
+   "settled_at": "2027-01-01T17:28:07+00:00",
+   "profit": -1.0,
+   "note": "FT 2-0",
    "role": "main",
    "stat_line": "Both teams scored in 5 of Al Fateh's 8 away games.",
    "line_history": {
@@ -4013,7 +4041,15 @@
      "books": 4,
      "fair_price": 1.7900355871886116
     },
-    "model_before_anchor": 0.3787871560099939
+    "model_before_anchor": 0.3787871560099939,
+    "settlement": {
+     "observed_at": "2027-01-01T17:28:09+00:00",
+     "quote": 1.67,
+     "books": 5,
+     "fair_price": 1.7694470477975635
+    },
+    "quote_clv_pct": 0.0,
+    "fair_price_clv_pct": 1.163558
    }
   },
   {
@@ -4050,11 +4086,11 @@
    "model_prob": 0.2632,
    "edge": 0.0,
    "evidence": "Abha to win + Over 1.5 goals + Al Fateh under 1.5 goals",
-   "status": "pending",
-   "result": null,
-   "settled_at": null,
+   "status": "settled",
+   "result": "won",
+   "settled_at": "2027-01-01T17:28:07+00:00",
    "profit": null,
-   "note": null,
+   "note": "FT 2-0",
    "price_source": "model_fair",
    "role": "builder",
    "naive_prob": 0.1907,
@@ -4096,6 +4132,26 @@
       "probabilities": [
        0.49635520212060963,
        0.5036447978793903
+      ]
+     }
+    },
+    "settlement": {
+     "observed_at": "2027-01-01T17:28:09+00:00",
+     "quote": null,
+     "books": 0,
+     "FT Result": {
+      "books": 16,
+      "probabilities": [
+       0.4566189013946221,
+       0.267567589619534,
+       0.27581350898584384
+      ]
+     },
+     "Goals Over/Under": {
+      "books": 4,
+      "probabilities": [
+       0.4727755644090305,
+       0.5272244355909694
       ]
      }
     }
@@ -4240,11 +4296,11 @@
    "model_prob": 0.6134,
    "edge": -0.0402,
    "evidence": "Both teams to score",
-   "status": "pending",
-   "result": null,
-   "settled_at": null,
-   "profit": null,
-   "note": null,
+   "status": "settled",
+   "result": "won",
+   "settled_at": "2027-01-01T17:28:07+00:00",
+   "profit": 0.53,
+   "note": "FT 2-2",
    "role": "main",
    "stat_line": "Both teams scored in 5 of Al Ahli's 8 away games.",
    "line_history": {
@@ -4255,7 +4311,15 @@
      "books": 4,
      "fair_price": 1.6134282807731433
     },
-    "model_before_anchor": 0.5809079731535034
+    "model_before_anchor": 0.5809079731535034,
+    "settlement": {
+     "observed_at": "2027-01-01T17:28:09+00:00",
+     "quote": 1.57,
+     "books": 5,
+     "fair_price": 1.6994680851063828
+    },
+    "quote_clv_pct": -2.547771,
+    "fair_price_clv_pct": -5.062749
    }
   },
   {
@@ -4292,11 +4356,11 @@
    "model_prob": 0.3438,
    "edge": 0.0002,
    "evidence": "Al Ahli to win + Over 1.5 goals + Neom SC under 1.5 goals",
-   "status": "pending",
-   "result": null,
-   "settled_at": null,
+   "status": "settled",
+   "result": "lost",
+   "settled_at": "2027-01-01T17:28:07+00:00",
    "profit": null,
-   "note": null,
+   "note": "FT 2-2",
    "price_source": "model_fair",
    "role": "builder",
    "naive_prob": 0.2567,
@@ -4340,6 +4404,26 @@
        0.5984654731457799
       ]
      }
+    },
+    "settlement": {
+     "observed_at": "2027-01-01T17:28:09+00:00",
+     "quote": null,
+     "books": 0,
+     "FT Result": {
+      "books": 16,
+      "probabilities": [
+       0.30925756404478427,
+       0.2677950568188961,
+       0.42294737913631963
+      ]
+     },
+     "Goals Over/Under": {
+      "books": 5,
+      "probabilities": [
+       0.4544491525423729,
+       0.5455508474576272
+      ]
+     }
     }
    }
   },
@@ -4361,11 +4445,11 @@
    "model_prob": 0.4255,
    "edge": -0.0507,
    "evidence": "Awassa Kenema to win",
-   "status": "pending",
-   "result": null,
-   "settled_at": null,
-   "profit": null,
-   "note": null,
+   "status": "settled",
+   "result": "lost",
+   "settled_at": "2027-01-01T17:28:07+00:00",
+   "profit": -1.0,
+   "note": "FT 1-1",
    "role": "main",
    "stat_line": null,
    "line_history": {
@@ -4376,7 +4460,15 @@
      "books": 1,
      "fair_price": 2.35
     },
-    "model_before_anchor": 0.35152510810109844
+    "model_before_anchor": 0.35152510810109844,
+    "settlement": {
+     "observed_at": "2027-01-01T17:28:10+00:00",
+     "quote": 2.41,
+     "books": 15,
+     "fair_price": 2.732490614808544
+    },
+    "quote_clv_pct": -12.863071,
+    "fair_price_clv_pct": -13.997875
    }
   },
   {
@@ -4413,11 +4505,11 @@
    "model_prob": 0.2098,
    "edge": 0.0002,
    "evidence": "Awassa Kenema to win + Both teams to score: no + Awassa Kenema under 2.5 goals",
-   "status": "pending",
-   "result": null,
-   "settled_at": null,
+   "status": "settled",
+   "result": "lost",
+   "settled_at": "2027-01-01T17:28:07+00:00",
    "profit": null,
-   "note": null,
+   "note": "FT 1-1",
    "price_source": "model_fair",
    "role": "builder",
    "naive_prob": 0.1981,
@@ -4452,6 +4544,26 @@
        0.2553191489361702,
        0.3191489361702128,
        0.42553191489361697
+      ]
+     }
+    },
+    "settlement": {
+     "observed_at": "2027-01-01T17:28:10+00:00",
+     "quote": null,
+     "books": 0,
+     "FT Result": {
+      "books": 15,
+      "probabilities": [
+       0.2877678558990958,
+       0.34626565382987845,
+       0.3659664902710257
+      ]
+     },
+     "Goals Over/Under": {
+      "books": 5,
+      "probabilities": [
+       0.7204995693367787,
+       0.2795004306632214
       ]
      }
     }
@@ -4583,11 +4695,11 @@
    "model_prob": 0.4078,
    "edge": -0.0467,
    "evidence": "Coastal Union to win",
-   "status": "pending",
-   "result": null,
-   "settled_at": null,
-   "profit": null,
-   "note": null,
+   "status": "settled",
+   "result": "won",
+   "settled_at": "2027-01-01T17:28:07+00:00",
+   "profit": 1.2,
+   "note": "FT 2-0",
    "role": "main",
    "stat_line": null,
    "line_history": {
@@ -4598,7 +4710,15 @@
      "books": 1,
      "fair_price": 2.4523809523809526
     },
-    "model_before_anchor": 0.3614474915298307
+    "model_before_anchor": 0.3614474915298307,
+    "settlement": {
+     "observed_at": "2027-01-01T17:28:09+00:00",
+     "quote": 2.35,
+     "books": 12,
+     "fair_price": 2.5727479117646674
+    },
+    "quote_clv_pct": -6.382979,
+    "fair_price_clv_pct": -4.678537
    }
   },
   {
@@ -4635,11 +4755,11 @@
    "model_prob": 0.2162,
    "edge": 0.0002,
    "evidence": "Coastal Union to win + Both teams to score: no + Coastal Union under 2.5 goals",
-   "status": "pending",
-   "result": null,
-   "settled_at": null,
+   "status": "settled",
+   "result": "won",
+   "settled_at": "2027-01-01T17:28:07+00:00",
    "profit": null,
-   "note": null,
+   "note": "FT 2-0",
    "price_source": "model_fair",
    "role": "builder",
    "naive_prob": 0.2038,
@@ -4681,6 +4801,26 @@
       "probabilities": [
        0.645320197044335,
        0.35467980295566504
+      ]
+     }
+    },
+    "settlement": {
+     "observed_at": "2027-01-01T17:28:09+00:00",
+     "quote": null,
+     "books": 0,
+     "FT Result": {
+      "books": 12,
+      "probabilities": [
+       0.3886894613448903,
+       0.31883869233200307,
+       0.2924718463231066
+      ]
+     },
+     "Goals Over/Under": {
+      "books": 3,
+      "probabilities": [
+       0.6117021276595744,
+       0.38829787234042556
       ]
      }
     }
@@ -4776,11 +4916,11 @@
    "model_prob": 0.6231,
    "edge": -0.0221,
    "evidence": "Over 1.5 goals",
-   "status": "pending",
-   "result": null,
-   "settled_at": null,
-   "profit": null,
-   "note": null,
+   "status": "settled",
+   "result": "won",
+   "settled_at": "2027-01-01T17:28:07+00:00",
+   "profit": 0.55,
+   "note": "FT 2-0",
    "role": "main",
    "stat_line": "There were over 1.5 goals in 3 of Mekelakeya's 4 home games.",
    "line_history": {
@@ -4791,7 +4931,15 @@
      "books": 2,
      "fair_price": 1.7011235955056179
     },
-    "model_before_anchor": 0.5526343863019867
+    "model_before_anchor": 0.5526343863019867,
+    "settlement": {
+     "observed_at": "2027-01-01T17:28:10+00:00",
+     "quote": 1.73,
+     "books": 4,
+     "fair_price": 1.8802017654476673
+    },
+    "quote_clv_pct": -10.404624,
+    "fair_price_clv_pct": -9.524412
    }
   },
   {
@@ -4828,11 +4976,11 @@
    "model_prob": 0.2167,
    "edge": -0.0002,
    "evidence": "Mekelakeya to win + Both teams to score: no + Mekelakeya under 2.5 goals",
-   "status": "pending",
-   "result": null,
-   "settled_at": null,
+   "status": "settled",
+   "result": "won",
+   "settled_at": "2027-01-01T17:28:07+00:00",
    "profit": null,
-   "note": null,
+   "note": "FT 2-0",
    "price_source": "model_fair",
    "role": "builder",
    "naive_prob": 0.2044,
@@ -4876,6 +5024,26 @@
        0.33983739837398375
       ]
      }
+    },
+    "settlement": {
+     "observed_at": "2027-01-01T17:28:10+00:00",
+     "quote": null,
+     "books": 0,
+     "FT Result": {
+      "books": 12,
+      "probabilities": [
+       0.37967611908634463,
+       0.35121278551729007,
+       0.2691110953963652
+      ]
+     },
+     "Goals Over/Under": {
+      "books": 5,
+      "probabilities": [
+       0.7098353360035603,
+       0.2901646639964397
+      ]
+     }
     }
    }
   },
@@ -4897,11 +5065,11 @@
    "model_prob": 0.6429,
    "edge": -0.0194,
    "evidence": "Over 1.5 goals",
-   "status": "pending",
-   "result": null,
-   "settled_at": null,
-   "profit": null,
-   "note": null,
+   "status": "settled",
+   "result": "won",
+   "settled_at": "2027-01-01T17:28:07+00:00",
+   "profit": 0.51,
+   "note": "FT 1-1",
    "role": "main",
    "stat_line": "There were over 1.5 goals in 3 of Halaba Ketema's 4 home games. There were over 1.5 goals in 3 of Awassa Kenema's 3 away games.",
    "line_history": {
@@ -4912,7 +5080,15 @@
      "books": 2,
      "fair_price": 1.658008658008658
     },
-    "model_before_anchor": 0.678920963133827
+    "model_before_anchor": 0.678920963133827,
+    "settlement": {
+     "observed_at": "2027-01-01T17:28:10+00:00",
+     "quote": 1.71,
+     "books": 4,
+     "fair_price": 1.896333754740834
+    },
+    "quote_clv_pct": -11.695906,
+    "fair_price_clv_pct": -12.567677
    }
   },
   {
@@ -4933,11 +5109,11 @@
    "model_prob": 0.6393,
    "edge": -0.023,
    "evidence": "Over 1.5 goals",
-   "status": "pending",
-   "result": null,
-   "settled_at": null,
-   "profit": null,
-   "note": null,
+   "status": "settled",
+   "result": "won",
+   "settled_at": "2027-01-01T17:28:07+00:00",
+   "profit": 0.51,
+   "note": "FT 2-0",
    "role": "main",
    "stat_line": "There were over 1.5 goals in 4 of Mbeya City's 6 away games.",
    "line_history": {
@@ -4948,7 +5124,15 @@
      "books": 1,
      "fair_price": 1.648068669527897
     },
-    "model_before_anchor": 0.6695442656342675
+    "model_before_anchor": 0.6695442656342675,
+    "settlement": {
+     "observed_at": "2027-01-01T17:28:09+00:00",
+     "quote": 1.4,
+     "books": 2,
+     "fair_price": 1.615217391304348
+    },
+    "quote_clv_pct": 7.857143,
+    "fair_price_clv_pct": 2.033861
    }
   },
   {
