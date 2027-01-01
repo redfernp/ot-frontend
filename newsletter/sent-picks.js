@@ -1,4 +1,6 @@
 // The picks we actually emailed, by day, as tip ids from engine/data/tips.
+// From 2 Jan 2027 the build reads them from the sent email itself (sent-from-sendfox.js),
+// so a day only needs an entry here to correct it.
 // The next day's "Yesterday's picks" reports these. Without an entry it rebuilds
 // them from the tips file, which is wrong when a later refresh changed the picks:
 // on 26 Dec 2026 the emailed banker (Harrogate v Halifax) lost, but a refresh

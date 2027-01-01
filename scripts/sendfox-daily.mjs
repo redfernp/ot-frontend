@@ -10,6 +10,8 @@
 // Options: --day 2026-12-26, --edition uk|intl (one edition only),
 // --subject "..." for a subject Paul chose himself: give it when drafting and again with --send.
 //
+// --results-ok: only when Paul has checked "Yesterday's picks" after a RESULTS NOT CONFIRMED message.
+//
 // --send goes to real subscribers: only use it on drafts Paul has approved.
 // It refuses drafts for another day, with the wrong lists, or already sent, and
 // a day that has gone out can't be drafted or sent again.
@@ -31,6 +33,8 @@ const at = arg("at");
 const ownSubject = arg("subject");
 const CHECK = process.argv.includes("--check");
 const SEND = process.argv.includes("--send");
+const RESULTS_OK = process.argv.includes("--results-ok");
+const UNSURE = "RESULTS NOT CONFIRMED: the site could not tell which picks went out yesterday, so \"Yesterday's picks\" may be wrong. Ask Paul";
 if (at && !SEND) throw new Error("--at only works with --send");
 if (at && !/^([01]\d|2[0-3]):[0-5]\d$/.test(at)) throw new Error("--at needs a UK time like 08:00");
 
@@ -114,6 +118,7 @@ async function readEmail(edition) {
     preview: pick(html, /<meta name="ot-preview" content="([^"]*)"/),
     sendable: pick(html, /<meta name="ot-sendable" content="([^"]*)"/) === "true",
     small: pick(html, /<meta name="ot-small" content="([^"]*)"/) === "true",
+    unsure: pick(html, /<meta name="ot-unsure" content="([^"]*)"/) === "true",
   };
 }
 
@@ -132,6 +137,7 @@ if (CHECK) {
     for (const id of lists) people += Number((await api("GET", `/contacts?count_only=true&filter[in_list_ids][]=${id}`)).count ?? 0);
     console.log(`${edition}: ${e.sendable ? "ready" : "NOTHING TO SEND (no football, no racing)"}, ${people} on the list${lists.length > 1 ? "s" : ""}`);
     if (e.small) console.log("  SMALLER LEAGUES: confirm every fixture and kick-off before drafting");
+    if (e.unsure) console.log(`  ${UNSURE}`);
     console.log(`  subject: ${e.subject}\n  preview: ${e.preview}\n  ${e.url}`);
   }
   const both = await onBothLists();
@@ -166,6 +172,7 @@ if (CHECK) {
     const have = (c.lists ?? []).map((l) => l.id).sort().join();
     if (have !== [...ed.lists].sort().join()) throw new Error(`Campaign ${id} is addressed to lists ${have || "none"}, expected ${ed.lists}`);
     const now = await readEmail(ed.edition);
+    if (now.unsure && !RESULTS_OK) throw new Error(UNSURE);
     if (!now.sendable) throw new Error(`The site now says there is nothing to send for ${ed.edition}`);
     if (c.subject !== (ownSubject || now.subject)) {
       throw new Error(ownSubject
@@ -189,7 +196,8 @@ if (CHECK) {
       console.log(`${edition}: already sent or scheduled as campaign ${out.id}. Skipped.`);
       continue;
     }
-    const { html, subject: siteSubject, preview, sendable } = await readEmail(edition);
+    const { html, subject: siteSubject, preview, sendable, unsure } = await readEmail(edition);
+    if (unsure && !RESULTS_OK) throw new Error(UNSURE);
     const subject = ownSubject || siteSubject;
     if (!sendable) {
       console.log(`${edition}: nothing worth sending on ${day} (no football, no racing). Skipped.`);

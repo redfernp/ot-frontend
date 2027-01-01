@@ -33,6 +33,7 @@ import { LADDER, fracValue, racesOn, allNaps, napOn, courseName, raceAnchor, GOI
 import { emailShell, masthead, SITE, WELCOME_TERMS } from "../../newsletter/sequences.mjs";
 import SPECIAL_DAYS, { LATE_DAYS, SKIP_MATCHES } from "../../newsletter/special-days.js";
 import SENT_PICKS from "../../newsletter/sent-picks.js";
+import { pickCode, racingCode, sendfoxCampaigns, sentOn } from "../../newsletter/sent-from-sendfox.js";
 import registry from "../../engine/data/leagues.json" with { type: "json" };
 
 type SpecialDay = { lead: number; matches: number[]; leadLabel: string; subject: string; preview: string; intro: string };
@@ -196,9 +197,11 @@ export function betLine(t: Tip): string {
 const esc = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 
 /** Tracked link: tags the reader with the door, then opens `page` on our site. */
-function door(name: string, page?: string): string {
+function door(name: string, page?: string, code?: string): string {
   const p = page ? `&amp;p=${page}` : "";
-  return `${SITE}/e/${name}/?r={{contact.fields.ref}}${p}`;
+  // k says which pick this is, so tomorrow's results can be read from the sent email.
+  const k = code ? `&amp;k=${code}` : "";
+  return `${SITE}/e/${name}/?r={{contact.fields.ref}}${p}${k}`;
 }
 
 function matchPage(t: Tip): string | undefined {
@@ -229,7 +232,7 @@ function leadBlock(t: Tip, label: string): string {
     `<p style="margin:0 0 4px;font-size:19px;font-weight:800;line-height:1.3;">${esc(betLine(t))}</p>`,
     P(`${meta(t)} ${zone(t.kickoff_unix)} &middot; around ${t.price.toFixed(2)} (${frac(t.price)}) this morning`, SMALL),
     t.stat_line ? P(esc(t.stat_line)) : "",
-    P(`<a href="${door("banker", matchPage(t))}" style="${LINK}">See our full match preview</a>`, "margin:0;"),
+    P(`<a href="${door("banker", matchPage(t), pickCode("lead", t.id))}" style="${LINK}">See our full match preview</a>`, "margin:0;"),
   ].join("\n"));
 }
 
@@ -240,7 +243,7 @@ function bankerBlock(t: Tip, small = false, late = false): string {
     `<p style="margin:0 0 4px;font-size:19px;font-weight:800;line-height:1.3;">${esc(betLine(t))}</p>`,
     P(`${meta(t)}${small ? ` ${zone(t.kickoff_unix)}` : ""} &middot; around ${small ? `${t.price.toFixed(2)} (${frac(t.price)})` : frac(t.price)} this morning`, SMALL),
     t.stat_line ? P(esc(t.stat_line)) : "",
-    P(`${late ? "Our strongest pick tonight at 2/5 or bigger" : "Our most confident pick today"}, though no bet is a certainty. <a href="${door("banker", page)}" style="${LINK}">See the stats behind it</a>`, "margin:0;"),
+    P(`${late ? "Our strongest pick tonight at 2/5 or bigger" : "Our most confident pick today"}, though no bet is a certainty. <a href="${door("banker", page, pickCode("banker", t.id))}" style="${LINK}">See the stats behind it</a>`, "margin:0;"),
   ].join("\n"));
 }
 
@@ -249,7 +252,7 @@ function accaBlock(legs: Tip[]): string {
   const rows = legs.map((t) => {
     const page = matchPage(t);
     const name = esc(betLine(t));
-    return `<li style="margin:0 0 6px;">${page ? `<a href="${door("acca", page)}" style="${LINK}">${name}</a>` : name} <span style="${SMALL}">${ukTime(t.kickoff_unix)}</span></li>`;
+    return `<li style="margin:0 0 6px;"><a href="${door("acca", page, pickCode("acca", t.id))}" style="${LINK}">${name}</a> <span style="${SMALL}">${ukTime(t.kickoff_unix)}</span></li>`;
   }).join("");
   return card(`Our ${legs.length}-fold acca`, [
     `<ul style="margin:0 0 10px;padding-left:20px;">${rows}</ul>`,
@@ -265,13 +268,13 @@ function builderBlock(t: Tip, small = false): string {
     `<p style="margin:0 0 4px;font-size:17px;font-weight:800;">${esc(t.home)} v ${esc(t.away)}</p>`,
     P(`${meta(t)}${small ? ` ${zone(t.kickoff_unix)}` : ""}`, SMALL),
     `<ul style="margin:0 0 10px;padding-left:20px;">${legs}</ul>`,
-    P(`We price it around ${small ? `${t.price.toFixed(2)} (${frac(t.price)})` : frac(t.price)}; check the price before you bet. <a href="${door("builder", page)}" style="${LINK}">Why these legs go together</a>`, "margin:0;"),
+    P(`We price it around ${small ? `${t.price.toFixed(2)} (${frac(t.price)})` : frac(t.price)}; check the price before you bet. <a href="${door("builder", page, pickCode("builder", t.id))}" style="${LINK}">Why these legs go together</a>`, "margin:0;"),
   ].join("\n"));
 }
 
 function racingBlock(pick: NonNullable<RacingPick>): string {
   const { race, runner } = pick;
-  const href = `${door("racing", "/horse-racing-tips/")}#${raceAnchor(race)}`;
+  const href = `${door("racing", "/horse-racing-tips/", racingCode({ time: race.time, course: race.course, horse: runner.horse }))}#${raceAnchor(race)}`;
   const price = runner.tissueFrac ? `our price ${esc(runner.tissueFrac)}` : "";
   const chance = runner.chance != null ? `a ${Math.round(runner.chance)}% chance` : "";
   return card("Top Rated NAP of the day", [
@@ -315,10 +318,24 @@ function offerBlock(): string {
   ].join("\n");
 }
 
-/** The runner we emailed that day, or a rebuild from the cards if none was recorded. */
-async function emailedRacing(day: string): Promise<RacingPick> {
-  const sent = (SENT_PICKS as Record<string, { racing?: { time: string; course: string; horse: string } }>)[day]?.racing;
-  if (!sent) return racingPick(day);
+type SentPicks = { lead?: string; banker?: string; acca?: string[]; builder?: string; racing?: { time: string; course: string; horse: string } };
+
+/** What we emailed that day: sent-picks.js if it has the day, else the email SendFox sent. */
+async function sentPicks(day: string): Promise<{ picks: SentPicks | null; /** An email went out but its picks are unknown. */ unsure: boolean }> {
+  const campaigns = await sendfoxCampaigns(); // read even when recorded, so the build log shows whether it works
+  const recorded = (SENT_PICKS as Record<string, SentPicks>)[day];
+  if (recorded) return { picks: recorded, unsure: false };
+  if (!campaigns) return { picks: null, unsure: true };
+  const { sent, picks } = sentOn(campaigns, day);
+  return { picks: picks as SentPicks | null, unsure: sent && !picks };
+}
+
+/** The runner we emailed that day, or a rebuild from the cards if we have no record of an email. */
+async function emailedRacing(day: string, picks: SentPicks | null): Promise<RacingPick> {
+  if (!picks) return racingPick(day);
+  const sent = picks.racing;
+  // Days recorded before racing was kept fall back to the cards; an email read from SendFox had no racing.
+  if (!sent) return (SENT_PICKS as Record<string, SentPicks>)[day] ? racingPick(day) : null;
   const race = (await racesOn(day)).find((r) => r.time === sent.time && r.course === sent.course);
   const runner = race?.cards.find((c) => c.horse === sent.horse);
   // A horse withdrawn after we sent is dropped from the results sheet: report it as a non-runner.
@@ -333,8 +350,7 @@ type Result = { line: string; won: boolean | null; score: string | null };
 
 /** The picks we emailed that day, or a rebuild from the tips file if none were
  *  recorded. A recorded tip that has gone missing stops the email being built. */
-function emailedPicks(day: string): FootballPicks {
-  const sent = (SENT_PICKS as Record<string, { banker?: string; acca?: string[]; builder?: string; lead?: string }>)[day];
+function emailedPicks(day: string, sent: SentPicks | null): FootballPicks {
   if (!sent) return footballPicks(day);
   const tips = new Map(tipsOn(day).map((t) => [t.id, t]));
   const get = (id: string): Tip => {
@@ -350,8 +366,8 @@ function emailedPicks(day: string): FootballPicks {
   };
 }
 
-function results(day: string, racing: RacingPick): Result[] {
-  const { banker, acca, builder, lead } = emailedPicks(day);
+function results(day: string, racing: RacingPick, sent: SentPicks | null): Result[] {
+  const { banker, acca, builder, lead } = emailedPicks(day, sent);
   const out: Result[] = [];
   const seen = new Set<string>();
   const add = (t: Tip | null, label: string) => {
@@ -412,6 +428,8 @@ export type DailyEmail = {
   sendable: boolean;
   /** Football from Tier 3: confirm every fixture before sending. */
   small: boolean;
+  /** We could not confirm which picks went out yesterday: check the results before sending. */
+  unsure: boolean;
 };
 
 const addDays = (day: string, n: number) => {
@@ -424,7 +442,17 @@ export async function dailyEmail(day: string, edition: "uk" | "intl"): Promise<D
   const yesterday = addDays(day, -1);
   const { banker, acca, builder, lead, small = false } = footballPicks(day);
   const racing = await racingPick(day);
-  const past = results(yesterday, await emailedRacing(yesterday));
+  const emailed = await sentPicks(yesterday);
+  let unsure = emailed.unsure;
+  let past: Result[];
+  try {
+    past = results(yesterday, await emailedRacing(yesterday, emailed.picks), emailed.picks);
+  } catch (err) {
+    // A pick we sent is missing from our data. Keep the site building, but the send script stops on this.
+    console.warn(`[daily email] ${yesterday}: ${(err as Error).message}`);
+    unsure = true;
+    past = results(yesterday, await racingPick(yesterday), null);
+  }
   const settled = past.filter((r) => r.won != null);
   const won = settled.filter((r) => r.won).length;
 
@@ -493,5 +521,6 @@ export async function dailyEmail(day: string, edition: "uk" | "intl"): Promise<D
     }),
     sendable: Boolean(lead || banker || builder || racing),
     small: small && Boolean(lead || banker || builder),
+    unsure,
   };
 }
