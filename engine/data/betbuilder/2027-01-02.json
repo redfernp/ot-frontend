@@ -3,7 +3,7 @@
  "builders": [
   {
    "id": "t_8570533_bet_builder_builder",
-   "published_at": "2027-01-01T13:16:46+00:00",
+   "published_at": "2027-01-01T22:29:51+00:00",
    "match_id": 8570533,
    "season_id": 17199,
    "competition": "Spain La Liga",
@@ -64,7 +64,7 @@
   },
   {
    "id": "t_8586295_bet_builder_builder",
-   "published_at": "2027-01-01T13:16:28+00:00",
+   "published_at": "2027-01-01T22:29:29+00:00",
    "match_id": 8586295,
    "season_id": 17279,
    "competition": "England National League",
@@ -125,7 +125,7 @@
   },
   {
    "id": "t_8586237_bet_builder_builder",
-   "published_at": "2027-01-01T13:16:27+00:00",
+   "published_at": "2027-01-01T22:29:29+00:00",
    "match_id": 8586237,
    "season_id": 17279,
    "competition": "England National League",
@@ -186,7 +186,7 @@
   },
   {
    "id": "t_8558153_bet_builder_builder",
-   "published_at": "2027-01-01T13:16:54+00:00",
+   "published_at": "2027-01-01T22:30:00+00:00",
    "match_id": 8558153,
    "season_id": 17147,
    "competition": "Scotland League One",
@@ -247,7 +247,7 @@
   },
   {
    "id": "t_8544984_bet_builder_builder",
-   "published_at": "2027-01-01T13:16:35+00:00",
+   "published_at": "2027-01-01T22:29:39+00:00",
    "match_id": 8544984,
    "season_id": 17084,
    "competition": "Italy Serie A",
@@ -307,8 +307,69 @@
    "stat_line": "There were over 1.5 goals in 6 of Monza's 7 home games. There were over 1.5 goals in 7 of AC Milan's 8 away games."
   },
   {
+   "id": "t_8736822_bet_builder_builder",
+   "published_at": "2027-01-01T22:30:11+00:00",
+   "match_id": 8736822,
+   "season_id": 18011,
+   "competition": "Cameroon Elite One",
+   "tier": 3,
+   "home": "Unisport Bafang",
+   "away": "Stade Renard",
+   "kickoff": "2027-01-02T18:00:00+00:00",
+   "kickoff_unix": 1798912800,
+   "market": "bet_builder",
+   "selection": [
+    {
+     "market": "1x2",
+     "selection": "home",
+     "line": null
+    },
+    {
+     "market": "btts",
+     "selection": "no",
+     "line": null
+    },
+    {
+     "market": "team_total",
+     "selection": "home_under",
+     "line": 2.5
+    }
+   ],
+   "line": null,
+   "price": 2.69,
+   "model_prob": 0.3711,
+   "evidence": "Unisport Bafang to win + Both teams to score: no + Unisport Bafang under 2.5 goals",
+   "status": "pending",
+   "result": null,
+   "settled_at": null,
+   "profit": null,
+   "note": null,
+   "price_source": "model_fair",
+   "role": "builder",
+   "naive_prob": 0.3645,
+   "leg_detail": [
+    {
+     "label": "Unisport Bafang to win",
+     "prob": 0.6068,
+     "adds": 1.09
+    },
+    {
+     "label": "Both teams to score: no",
+     "prob": 0.7174,
+     "adds": 0.45
+    },
+    {
+     "label": "Unisport Bafang under 2.5 goals",
+     "prob": 0.8373,
+     "adds": 0.55
+    }
+   ],
+   "correlation_effect": 1.8,
+   "stat_line": "At least one side failed to score in 4 of Stade Renard's 6 away games."
+  },
+  {
    "id": "t_8557605_bet_builder_builder",
-   "published_at": "2027-01-01T13:16:42+00:00",
+   "published_at": "2027-01-01T22:29:46+00:00",
    "match_id": 8557605,
    "season_id": 17144,
    "competition": "Scotland Championship",
@@ -369,7 +430,7 @@
   },
   {
    "id": "t_8509289_bet_builder_builder",
-   "published_at": "2027-01-01T13:17:11+00:00",
+   "published_at": "2027-01-01T22:30:19+00:00",
    "match_id": 8509289,
    "season_id": 16937,
    "competition": "Malawi Super League",
@@ -430,7 +491,7 @@
   },
   {
    "id": "t_8563179_bet_builder_builder",
-   "published_at": "2027-01-01T13:16:38+00:00",
+   "published_at": "2027-01-01T22:29:42+00:00",
    "match_id": 8563179,
    "season_id": 17177,
    "competition": "Northern Ireland NIFL Premiership",
@@ -491,7 +552,7 @@
   },
   {
    "id": "t_8558000_bet_builder_builder",
-   "published_at": "2027-01-01T13:16:30+00:00",
+   "published_at": "2027-01-01T22:29:31+00:00",
    "match_id": 8558000,
    "season_id": 17146,
    "competition": "England Premier League",
@@ -552,7 +613,7 @@
   },
   {
    "id": "t_8723393_bet_builder_builder",
-   "published_at": "2027-01-01T13:17:20+00:00",
+   "published_at": "2027-01-01T22:30:32+00:00",
    "match_id": 8723393,
    "season_id": 17555,
    "competition": "UAE Arabian Gulf League",
@@ -613,7 +674,7 @@
   },
   {
    "id": "t_8584258_bet_builder_builder",
-   "published_at": "2027-01-01T13:16:58+00:00",
+   "published_at": "2027-01-01T22:30:04+00:00",
    "match_id": 8584258,
    "season_id": 17269,
    "competition": "Spain Segunda División",
@@ -674,7 +735,7 @@
   },
   {
    "id": "t_8558006_bet_builder_builder",
-   "published_at": "2027-01-01T13:16:30+00:00",
+   "published_at": "2027-01-01T22:29:32+00:00",
    "match_id": 8558006,
    "season_id": 17146,
    "competition": "England Premier League",
@@ -735,7 +796,7 @@
   },
   {
    "id": "t_8585921_bet_builder_builder",
-   "published_at": "2027-01-01T13:16:26+00:00",
+   "published_at": "2027-01-01T22:29:28+00:00",
    "match_id": 8585921,
    "season_id": 17279,
    "competition": "England National League",
@@ -796,7 +857,7 @@
   },
   {
    "id": "t_8548549_bet_builder_builder",
-   "published_at": "2027-01-01T13:16:33+00:00",
+   "published_at": "2027-01-01T22:29:35+00:00",
    "match_id": 8548549,
    "season_id": 17102,
    "competition": "France Ligue 1",
@@ -857,7 +918,7 @@
   },
   {
    "id": "t_8586234_bet_builder_builder",
-   "published_at": "2027-01-01T13:16:27+00:00",
+   "published_at": "2027-01-01T22:29:29+00:00",
    "match_id": 8586234,
    "season_id": 17279,
    "competition": "England National League",
@@ -918,7 +979,7 @@
   },
   {
    "id": "t_8558108_bet_builder_builder",
-   "published_at": "2027-01-01T13:16:31+00:00",
+   "published_at": "2027-01-01T22:29:33+00:00",
    "match_id": 8558108,
    "season_id": 17146,
    "competition": "England Premier League",
@@ -979,7 +1040,7 @@
   },
   {
    "id": "t_8565248_bet_builder_builder",
-   "published_at": "2027-01-01T13:16:17+00:00",
+   "published_at": "2027-01-01T22:29:22+00:00",
    "match_id": 8565248,
    "season_id": 17180,
    "competition": "England EFL League One",
@@ -1040,7 +1101,7 @@
   },
   {
    "id": "t_8544994_bet_builder_builder",
-   "published_at": "2027-01-01T13:16:36+00:00",
+   "published_at": "2027-01-01T22:29:39+00:00",
    "match_id": 8544994,
    "season_id": 17084,
    "competition": "Italy Serie A",
@@ -1101,7 +1162,7 @@
   },
   {
    "id": "t_8545217_bet_builder_builder",
-   "published_at": "2027-01-01T13:16:36+00:00",
+   "published_at": "2027-01-01T22:29:40+00:00",
    "match_id": 8545217,
    "season_id": 17084,
    "competition": "Italy Serie A",
@@ -1162,7 +1223,7 @@
   },
   {
    "id": "t_8574365_bet_builder_builder",
-   "published_at": "2027-01-01T13:16:40+00:00",
+   "published_at": "2027-01-01T22:29:44+00:00",
    "match_id": 8574365,
    "season_id": 17217,
    "competition": "Portugal Liga NOS",
@@ -1223,7 +1284,7 @@
   },
   {
    "id": "t_8548558_bet_builder_builder",
-   "published_at": "2027-01-01T13:16:33+00:00",
+   "published_at": "2027-01-01T22:29:36+00:00",
    "match_id": 8548558,
    "season_id": 17102,
    "competition": "France Ligue 1",
@@ -1284,7 +1345,7 @@
   },
   {
    "id": "t_8551404_bet_builder_builder",
-   "published_at": "2027-01-01T13:16:50+00:00",
+   "published_at": "2027-01-01T22:29:55+00:00",
    "match_id": 8551404,
    "season_id": 17117,
    "competition": "France Ligue 2",
@@ -1344,8 +1405,69 @@
    "stat_line": "There were over 1.5 goals in 5 of Montpellier's 7 home games. There were over 1.5 goals in 5 of Guingamp's 7 away games."
   },
   {
+   "id": "t_8736778_bet_builder_builder",
+   "published_at": "2027-01-01T22:30:11+00:00",
+   "match_id": 8736778,
+   "season_id": 18011,
+   "competition": "Cameroon Elite One",
+   "tier": 3,
+   "home": "Aigle Royal de Moungo",
+   "away": "Colombe",
+   "kickoff": "2027-01-02T14:30:00+00:00",
+   "kickoff_unix": 1798900200,
+   "market": "bet_builder",
+   "selection": [
+    {
+     "market": "1x2",
+     "selection": "away",
+     "line": null
+    },
+    {
+     "market": "btts",
+     "selection": "no",
+     "line": null
+    },
+    {
+     "market": "goals",
+     "selection": "under",
+     "line": 3.5
+    }
+   ],
+   "line": null,
+   "price": 3.1,
+   "model_prob": 0.3222,
+   "evidence": "Colombe to win + Both teams to score: no + Under 3.5 goals",
+   "status": "pending",
+   "result": null,
+   "settled_at": null,
+   "profit": null,
+   "note": null,
+   "price_source": "model_fair",
+   "role": "builder",
+   "naive_prob": 0.2364,
+   "leg_detail": [
+    {
+     "label": "Colombe to win",
+     "prob": 0.7379,
+     "adds": 0.67
+    },
+    {
+     "label": "Both teams to score: no",
+     "prob": 0.5203,
+     "adds": 0.69
+    },
+    {
+     "label": "Under 3.5 goals",
+     "prob": 0.6156,
+     "adds": 0.78
+    }
+   ],
+   "correlation_effect": 36.3,
+   "stat_line": "There were under 3.5 goals in 4 of Aigle Royal de Moungo's 5 home games. There were under 3.5 goals in 3 of Colombe's 4 away games."
+  },
+  {
    "id": "t_8558419_bet_builder_builder",
-   "published_at": "2027-01-01T13:16:43+00:00",
+   "published_at": "2027-01-01T22:29:48+00:00",
    "match_id": 8558419,
    "season_id": 17148,
    "competition": "Scotland Premiership",
@@ -1406,7 +1528,7 @@
   },
   {
    "id": "t_8563216_bet_builder_builder",
-   "published_at": "2027-01-01T13:16:38+00:00",
+   "published_at": "2027-01-01T22:29:42+00:00",
    "match_id": 8563216,
    "season_id": 17177,
    "competition": "Northern Ireland NIFL Premiership",
@@ -1467,7 +1589,7 @@
   },
   {
    "id": "t_8620742_bet_builder_builder",
-   "published_at": "2027-01-01T13:16:52+00:00",
+   "published_at": "2027-01-01T22:29:58+00:00",
    "match_id": 8620742,
    "season_id": 17426,
    "competition": "Saudi Arabia Professional League",
@@ -1528,7 +1650,7 @@
   },
   {
    "id": "t_8620719_bet_builder_builder",
-   "published_at": "2027-01-01T13:16:52+00:00",
+   "published_at": "2027-01-01T22:29:58+00:00",
    "match_id": 8620719,
    "season_id": 17426,
    "competition": "Saudi Arabia Professional League",
@@ -1589,7 +1711,7 @@
   },
   {
    "id": "t_8548560_bet_builder_builder",
-   "published_at": "2027-01-01T13:16:33+00:00",
+   "published_at": "2027-01-01T22:29:36+00:00",
    "match_id": 8548560,
    "season_id": 17102,
    "competition": "France Ligue 1",
@@ -1650,7 +1772,7 @@
   },
   {
    "id": "t_8563150_bet_builder_builder",
-   "published_at": "2027-01-01T13:16:38+00:00",
+   "published_at": "2027-01-01T22:29:42+00:00",
    "match_id": 8563150,
    "season_id": 17177,
    "competition": "Northern Ireland NIFL Premiership",
@@ -1711,7 +1833,7 @@
   },
   {
    "id": "t_8563087_bet_builder_builder",
-   "published_at": "2027-01-01T13:16:37+00:00",
+   "published_at": "2027-01-01T22:29:41+00:00",
    "match_id": 8563087,
    "season_id": 17177,
    "competition": "Northern Ireland NIFL Premiership",
@@ -1772,7 +1894,7 @@
   },
   {
    "id": "t_8620660_bet_builder_builder",
-   "published_at": "2027-01-01T13:16:52+00:00",
+   "published_at": "2027-01-01T22:29:58+00:00",
    "match_id": 8620660,
    "season_id": 17426,
    "competition": "Saudi Arabia Professional League",
@@ -1833,7 +1955,7 @@
   },
   {
    "id": "t_8570314_bet_builder_builder",
-   "published_at": "2027-01-01T13:16:45+00:00",
+   "published_at": "2027-01-01T22:29:50+00:00",
    "match_id": 8570314,
    "season_id": 17199,
    "competition": "Spain La Liga",
@@ -1894,7 +2016,7 @@
   },
   {
    "id": "t_8628598_bet_builder_builder",
-   "published_at": "2027-01-01T13:17:19+00:00",
+   "published_at": "2027-01-01T22:30:30+00:00",
    "match_id": 8628598,
    "season_id": 17480,
    "competition": "Tunisia Ligue 1",
@@ -1955,7 +2077,7 @@
   },
   {
    "id": "t_8509260_bet_builder_builder",
-   "published_at": "2027-01-01T13:17:10+00:00",
+   "published_at": "2027-01-01T22:30:19+00:00",
    "match_id": 8509260,
    "season_id": 16937,
    "competition": "Malawi Super League",
@@ -2016,7 +2138,7 @@
   },
   {
    "id": "t_8586277_bet_builder_builder",
-   "published_at": "2027-01-01T13:16:28+00:00",
+   "published_at": "2027-01-01T22:29:29+00:00",
    "match_id": 8586277,
    "season_id": 17279,
    "competition": "England National League",
@@ -2077,7 +2199,7 @@
   },
   {
    "id": "t_8557519_bet_builder_builder",
-   "published_at": "2027-01-01T13:16:41+00:00",
+   "published_at": "2027-01-01T22:29:46+00:00",
    "match_id": 8557519,
    "season_id": 17144,
    "competition": "Scotland Championship",
@@ -2138,7 +2260,7 @@
   },
   {
    "id": "t_8557011_bet_builder_builder",
-   "published_at": "2027-01-01T13:16:56+00:00",
+   "published_at": "2027-01-01T22:30:02+00:00",
    "match_id": 8557011,
    "season_id": 17140,
    "competition": "Scotland League Two",
@@ -2199,7 +2321,7 @@
   },
   {
    "id": "t_8628555_bet_builder_builder",
-   "published_at": "2027-01-01T13:17:18+00:00",
+   "published_at": "2027-01-01T22:30:29+00:00",
    "match_id": 8628555,
    "season_id": 17480,
    "competition": "Tunisia Ligue 1",
@@ -2260,7 +2382,7 @@
   },
   {
    "id": "t_8586249_bet_builder_builder",
-   "published_at": "2027-01-01T13:16:28+00:00",
+   "published_at": "2027-01-01T22:29:29+00:00",
    "match_id": 8586249,
    "season_id": 17279,
    "competition": "England National League",
@@ -2321,7 +2443,7 @@
   },
   {
    "id": "t_8585923_bet_builder_builder",
-   "published_at": "2027-01-01T13:16:26+00:00",
+   "published_at": "2027-01-01T22:29:28+00:00",
    "match_id": 8585923,
    "season_id": 17279,
    "competition": "England National League",
@@ -2382,7 +2504,7 @@
   },
   {
    "id": "t_8565635_bet_builder_builder",
-   "published_at": "2027-01-01T13:16:18+00:00",
+   "published_at": "2027-01-01T22:29:22+00:00",
    "match_id": 8565635,
    "season_id": 17180,
    "competition": "England EFL League One",
@@ -2443,7 +2565,7 @@
   },
   {
    "id": "t_8557476_bet_builder_builder",
-   "published_at": "2027-01-01T13:16:41+00:00",
+   "published_at": "2027-01-01T22:29:46+00:00",
    "match_id": 8557476,
    "season_id": 17144,
    "competition": "Scotland Championship",
@@ -2504,7 +2626,7 @@
   },
   {
    "id": "t_8556977_bet_builder_builder",
-   "published_at": "2027-01-01T13:16:56+00:00",
+   "published_at": "2027-01-01T22:30:02+00:00",
    "match_id": 8556977,
    "season_id": 17140,
    "competition": "Scotland League Two",
@@ -2565,7 +2687,7 @@
   },
   {
    "id": "t_8565250_bet_builder_builder",
-   "published_at": "2027-01-01T13:16:17+00:00",
+   "published_at": "2027-01-01T22:29:22+00:00",
    "match_id": 8565250,
    "season_id": 17180,
    "competition": "England EFL League One",
@@ -2626,7 +2748,7 @@
   },
   {
    "id": "t_8551483_bet_builder_builder",
-   "published_at": "2027-01-01T13:16:50+00:00",
+   "published_at": "2027-01-01T22:29:55+00:00",
    "match_id": 8551483,
    "season_id": 17117,
    "competition": "France Ligue 2",
@@ -2687,7 +2809,7 @@
   },
   {
    "id": "t_8586133_bet_builder_builder",
-   "published_at": "2027-01-01T13:16:27+00:00",
+   "published_at": "2027-01-01T22:29:28+00:00",
    "match_id": 8586133,
    "season_id": 17279,
    "competition": "England National League",
@@ -2748,7 +2870,7 @@
   },
   {
    "id": "t_8557968_bet_builder_builder",
-   "published_at": "2027-01-01T13:16:30+00:00",
+   "published_at": "2027-01-01T22:29:31+00:00",
    "match_id": 8557968,
    "season_id": 17146,
    "competition": "England Premier League",
@@ -2809,7 +2931,7 @@
   },
   {
    "id": "t_8558411_bet_builder_builder",
-   "published_at": "2027-01-01T13:16:43+00:00",
+   "published_at": "2027-01-01T22:29:48+00:00",
    "match_id": 8558411,
    "season_id": 17148,
    "competition": "Scotland Premiership",
@@ -2870,7 +2992,7 @@
   },
   {
    "id": "t_8557775_bet_builder_builder",
-   "published_at": "2027-01-01T13:16:29+00:00",
+   "published_at": "2027-01-01T22:29:31+00:00",
    "match_id": 8557775,
    "season_id": 17146,
    "competition": "England Premier League",
@@ -2931,7 +3053,7 @@
   },
   {
    "id": "t_8556989_bet_builder_builder",
-   "published_at": "2027-01-01T13:16:56+00:00",
+   "published_at": "2027-01-01T22:30:02+00:00",
    "match_id": 8556989,
    "season_id": 17140,
    "competition": "Scotland League Two",
@@ -2992,7 +3114,7 @@
   },
   {
    "id": "t_8558420_bet_builder_builder",
-   "published_at": "2027-01-01T13:16:43+00:00",
+   "published_at": "2027-01-01T22:29:48+00:00",
    "match_id": 8558420,
    "season_id": 17148,
    "competition": "Scotland Premiership",
@@ -3053,7 +3175,7 @@
   },
   {
    "id": "t_8558193_bet_builder_builder",
-   "published_at": "2027-01-01T13:16:54+00:00",
+   "published_at": "2027-01-01T22:30:00+00:00",
    "match_id": 8558193,
    "season_id": 17147,
    "competition": "Scotland League One",
@@ -3114,7 +3236,7 @@
   },
   {
    "id": "t_8509286_bet_builder_builder",
-   "published_at": "2027-01-01T13:17:10+00:00",
+   "published_at": "2027-01-01T22:30:19+00:00",
    "match_id": 8509286,
    "season_id": 16937,
    "competition": "Malawi Super League",
@@ -3175,7 +3297,7 @@
   },
   {
    "id": "t_8802853_bet_builder_builder",
-   "published_at": "2027-01-01T13:17:13+00:00",
+   "published_at": "2027-01-01T22:30:22+00:00",
    "match_id": 8802853,
    "season_id": 17890,
    "competition": "Morocco Botola Pro",
@@ -3236,7 +3358,7 @@
   },
   {
    "id": "t_8545195_bet_builder_builder",
-   "published_at": "2027-01-01T13:16:36+00:00",
+   "published_at": "2027-01-01T22:29:40+00:00",
    "match_id": 8545195,
    "season_id": 17084,
    "competition": "Italy Serie A",
@@ -3297,7 +3419,7 @@
   },
   {
    "id": "t_8557471_bet_builder_builder",
-   "published_at": "2027-01-01T13:16:41+00:00",
+   "published_at": "2027-01-01T22:29:46+00:00",
    "match_id": 8557471,
    "season_id": 17144,
    "competition": "Scotland Championship",
@@ -3358,7 +3480,7 @@
   },
   {
    "id": "t_8558443_bet_builder_builder",
-   "published_at": "2027-01-01T13:16:43+00:00",
+   "published_at": "2027-01-01T22:29:48+00:00",
    "match_id": 8558443,
    "season_id": 17148,
    "competition": "Scotland Premiership",
@@ -3419,7 +3541,7 @@
   },
   {
    "id": "t_8557050_bet_builder_builder",
-   "published_at": "2027-01-01T13:16:56+00:00",
+   "published_at": "2027-01-01T22:30:02+00:00",
    "match_id": 8557050,
    "season_id": 17140,
    "competition": "Scotland League Two",
@@ -3480,7 +3602,7 @@
   },
   {
    "id": "t_8723412_bet_builder_builder",
-   "published_at": "2027-01-01T13:17:21+00:00",
+   "published_at": "2027-01-01T22:30:32+00:00",
    "match_id": 8723412,
    "season_id": 17555,
    "competition": "UAE Arabian Gulf League",
@@ -3541,7 +3663,7 @@
   },
   {
    "id": "t_8567093_bet_builder_builder",
-   "published_at": "2027-01-01T13:16:23+00:00",
+   "published_at": "2027-01-01T22:29:24+00:00",
    "match_id": 8567093,
    "season_id": 17185,
    "competition": "England EFL League Two",
@@ -3602,7 +3724,7 @@
   },
   {
    "id": "t_8558163_bet_builder_builder",
-   "published_at": "2027-01-01T13:16:54+00:00",
+   "published_at": "2027-01-01T22:30:00+00:00",
    "match_id": 8558163,
    "season_id": 17147,
    "competition": "Scotland League One",
@@ -3663,7 +3785,7 @@
   },
   {
    "id": "t_8548710_bet_builder_builder",
-   "published_at": "2027-01-01T13:16:33+00:00",
+   "published_at": "2027-01-01T22:29:36+00:00",
    "match_id": 8548710,
    "season_id": 17102,
    "competition": "France Ligue 1",
@@ -3724,7 +3846,7 @@
   },
   {
    "id": "t_8563090_bet_builder_builder",
-   "published_at": "2027-01-01T13:16:38+00:00",
+   "published_at": "2027-01-01T22:29:42+00:00",
    "match_id": 8563090,
    "season_id": 17177,
    "competition": "Northern Ireland NIFL Premiership",
@@ -3785,7 +3907,7 @@
   },
   {
    "id": "t_8558188_bet_builder_builder",
-   "published_at": "2027-01-01T13:16:54+00:00",
+   "published_at": "2027-01-01T22:30:00+00:00",
    "match_id": 8558188,
    "season_id": 17147,
    "competition": "Scotland League One",
@@ -3846,7 +3968,7 @@
   },
   {
    "id": "t_8557604_bet_builder_builder",
-   "published_at": "2027-01-01T13:16:41+00:00",
+   "published_at": "2027-01-01T22:29:46+00:00",
    "match_id": 8557604,
    "season_id": 17144,
    "competition": "Scotland Championship",
@@ -3907,7 +4029,7 @@
   },
   {
    "id": "t_8563206_bet_builder_builder",
-   "published_at": "2027-01-01T13:16:38+00:00",
+   "published_at": "2027-01-01T22:29:42+00:00",
    "match_id": 8563206,
    "season_id": 17177,
    "competition": "Northern Ireland NIFL Premiership",
@@ -3968,7 +4090,7 @@
   },
   {
    "id": "t_8557028_bet_builder_builder",
-   "published_at": "2027-01-01T13:16:56+00:00",
+   "published_at": "2027-01-01T22:30:02+00:00",
    "match_id": 8557028,
    "season_id": 17140,
    "competition": "Scotland League Two",
@@ -4029,7 +4151,7 @@
   },
   {
    "id": "t_8695346_bet_builder_builder",
-   "published_at": "2027-01-01T13:17:23+00:00",
+   "published_at": "2027-01-01T22:30:35+00:00",
    "match_id": 8695346,
    "season_id": 17818,
    "competition": "Zambia Super League",
@@ -4090,7 +4212,7 @@
   },
   {
    "id": "t_8586097_bet_builder_builder",
-   "published_at": "2027-01-01T13:16:27+00:00",
+   "published_at": "2027-01-01T22:29:28+00:00",
    "match_id": 8586097,
    "season_id": 17279,
    "competition": "England National League",
@@ -4151,7 +4273,7 @@
   },
   {
    "id": "t_8548557_bet_builder_builder",
-   "published_at": "2027-01-01T13:16:33+00:00",
+   "published_at": "2027-01-01T22:29:35+00:00",
    "match_id": 8548557,
    "season_id": 17102,
    "competition": "France Ligue 1",
@@ -4212,7 +4334,7 @@
   },
   {
    "id": "t_8558165_bet_builder_builder",
-   "published_at": "2027-01-01T13:16:54+00:00",
+   "published_at": "2027-01-01T22:30:00+00:00",
    "match_id": 8558165,
    "season_id": 17147,
    "competition": "Scotland League One",
@@ -4273,7 +4395,7 @@
   },
   {
    "id": "t_8551476_bet_builder_builder",
-   "published_at": "2027-01-01T13:16:50+00:00",
+   "published_at": "2027-01-01T22:29:55+00:00",
    "match_id": 8551476,
    "season_id": 17117,
    "competition": "France Ligue 2",
@@ -4334,7 +4456,7 @@
   },
   {
    "id": "t_8609075_bet_builder_builder",
-   "published_at": "2027-01-01T13:17:16+00:00",
+   "published_at": "2027-01-01T22:30:27+00:00",
    "match_id": 8609075,
    "season_id": 17389,
    "competition": "Tanzania Premier League",
@@ -4395,7 +4517,7 @@
   },
   {
    "id": "t_8584534_bet_builder_builder",
-   "published_at": "2027-01-01T13:16:59+00:00",
+   "published_at": "2027-01-01T22:30:06+00:00",
    "match_id": 8584534,
    "season_id": 17269,
    "competition": "Spain Segunda División",
@@ -4456,7 +4578,7 @@
   },
   {
    "id": "t_8551377_bet_builder_builder",
-   "published_at": "2027-01-01T13:16:49+00:00",
+   "published_at": "2027-01-01T22:29:54+00:00",
    "match_id": 8551377,
    "season_id": 17117,
    "competition": "France Ligue 2",
@@ -4517,7 +4639,7 @@
   },
   {
    "id": "t_8551384_bet_builder_builder",
-   "published_at": "2027-01-01T13:16:49+00:00",
+   "published_at": "2027-01-01T22:29:55+00:00",
    "match_id": 8551384,
    "season_id": 17117,
    "competition": "France Ligue 2",
@@ -4578,7 +4700,7 @@
   },
   {
    "id": "t_8695289_bet_builder_builder",
-   "published_at": "2027-01-01T13:17:23+00:00",
+   "published_at": "2027-01-01T22:30:35+00:00",
    "match_id": 8695289,
    "season_id": 17818,
    "competition": "Zambia Super League",
@@ -4639,7 +4761,7 @@
   },
   {
    "id": "t_8585841_bet_builder_builder",
-   "published_at": "2027-01-01T13:16:26+00:00",
+   "published_at": "2027-01-01T22:29:27+00:00",
    "match_id": 8585841,
    "season_id": 17279,
    "competition": "England National League",
@@ -4700,7 +4822,7 @@
   },
   {
    "id": "t_8586232_bet_builder_builder",
-   "published_at": "2027-01-01T13:16:27+00:00",
+   "published_at": "2027-01-01T22:29:28+00:00",
    "match_id": 8586232,
    "season_id": 17279,
    "competition": "England National League",
@@ -4761,7 +4883,7 @@
   },
   {
    "id": "t_8551378_bet_builder_builder",
-   "published_at": "2027-01-01T13:16:49+00:00",
+   "published_at": "2027-01-01T22:29:55+00:00",
    "match_id": 8551378,
    "season_id": 17117,
    "competition": "France Ligue 2",
@@ -4822,7 +4944,7 @@
   },
   {
    "id": "t_8802847_bet_builder_builder",
-   "published_at": "2027-01-01T13:17:12+00:00",
+   "published_at": "2027-01-01T22:30:21+00:00",
    "match_id": 8802847,
    "season_id": 17890,
    "competition": "Morocco Botola Pro",
@@ -4882,8 +5004,69 @@
    "stat_line": "At least one side failed to score in 3 of Amal Tiznit's 4 away games."
   },
   {
+   "id": "t_8806012_bet_builder_builder",
+   "published_at": "2027-01-01T22:30:26+00:00",
+   "match_id": 8806012,
+   "season_id": 17879,
+   "competition": "Senegal Premier League",
+   "tier": 3,
+   "home": "Génération Foot",
+   "away": "Gorée",
+   "kickoff": "2027-01-02T16:00:00+00:00",
+   "kickoff_unix": 1798905600,
+   "market": "bet_builder",
+   "selection": [
+    {
+     "market": "1x2",
+     "selection": "home",
+     "line": null
+    },
+    {
+     "market": "btts",
+     "selection": "no",
+     "line": null
+    },
+    {
+     "market": "team_total",
+     "selection": "home_under",
+     "line": 2.5
+    }
+   ],
+   "line": null,
+   "price": 4.14,
+   "model_prob": 0.2417,
+   "evidence": "Génération Foot to win + Both teams to score: no + Génération Foot under 2.5 goals",
+   "status": "pending",
+   "result": null,
+   "settled_at": null,
+   "profit": null,
+   "note": null,
+   "price_source": "model_fair",
+   "role": "builder",
+   "naive_prob": 0.2286,
+   "leg_detail": [
+    {
+     "label": "Génération Foot to win",
+     "prob": 0.4059,
+     "adds": 2.41
+    },
+    {
+     "label": "Both teams to score: no",
+     "prob": 0.6232,
+     "adds": 0.94
+    },
+    {
+     "label": "Génération Foot under 2.5 goals",
+     "prob": 0.9036,
+     "adds": 0.63
+    }
+   ],
+   "correlation_effect": 5.7,
+   "stat_line": "At least one side failed to score in 4 of Génération Foot's 5 home games. At least one side failed to score in 3 of Gorée's 5 away games."
+  },
+  {
    "id": "t_8558002_bet_builder_builder",
-   "published_at": "2027-01-01T13:16:30+00:00",
+   "published_at": "2027-01-01T22:29:32+00:00",
    "match_id": 8558002,
    "season_id": 17146,
    "competition": "England Premier League",
@@ -4944,7 +5127,7 @@
   },
   {
    "id": "t_8628579_bet_builder_builder",
-   "published_at": "2027-01-01T13:17:18+00:00",
+   "published_at": "2027-01-01T22:30:29+00:00",
    "match_id": 8628579,
    "season_id": 17480,
    "competition": "Tunisia Ligue 1",
@@ -5005,7 +5188,7 @@
   },
   {
    "id": "t_8584309_bet_builder_builder",
-   "published_at": "2027-01-01T13:16:58+00:00",
+   "published_at": "2027-01-01T22:30:05+00:00",
    "match_id": 8584309,
    "season_id": 17269,
    "competition": "Spain Segunda División",
@@ -5066,7 +5249,7 @@
   },
   {
    "id": "t_8570536_bet_builder_builder",
-   "published_at": "2027-01-01T13:16:46+00:00",
+   "published_at": "2027-01-01T22:29:52+00:00",
    "match_id": 8570536,
    "season_id": 17199,
    "competition": "Spain La Liga",
@@ -5127,7 +5310,7 @@
   },
   {
    "id": "t_8700420_bet_builder_builder",
-   "published_at": "2027-01-01T13:17:22+00:00",
+   "published_at": "2027-01-01T22:30:33+00:00",
    "match_id": 8700420,
    "season_id": 17850,
    "competition": "Uganda Premier League",
@@ -5188,7 +5371,7 @@
   },
   {
    "id": "t_8570474_bet_builder_builder",
-   "published_at": "2027-01-01T13:16:46+00:00",
+   "published_at": "2027-01-01T22:29:51+00:00",
    "match_id": 8570474,
    "season_id": 17199,
    "competition": "Spain La Liga",
@@ -5249,7 +5432,7 @@
   },
   {
    "id": "t_8723399_bet_builder_builder",
-   "published_at": "2027-01-01T13:17:20+00:00",
+   "published_at": "2027-01-01T22:30:32+00:00",
    "match_id": 8723399,
    "season_id": 17555,
    "competition": "UAE Arabian Gulf League",
@@ -5310,7 +5493,7 @@
   },
   {
    "id": "t_8695476_bet_builder_builder",
-   "published_at": "2027-01-01T13:17:24+00:00",
+   "published_at": "2027-01-01T22:30:35+00:00",
    "match_id": 8695476,
    "season_id": 17818,
    "competition": "Zambia Super League",
@@ -5371,7 +5554,7 @@
   },
   {
    "id": "t_8634733_bet_builder_builder",
-   "published_at": "2027-01-01T13:17:02+00:00",
+   "published_at": "2027-01-01T22:30:09+00:00",
    "match_id": 8634733,
    "season_id": 17519,
    "competition": "Algeria Ligue 1",
@@ -5432,7 +5615,7 @@
   },
   {
    "id": "t_8718310_bet_builder_builder",
-   "published_at": "2027-01-01T13:17:07+00:00",
+   "published_at": "2027-01-01T22:30:13+00:00",
    "match_id": 8718310,
    "season_id": 17951,
    "competition": "Ethiopia Premier League",
@@ -5493,7 +5676,7 @@
   },
   {
    "id": "t_8566999_bet_builder_builder",
-   "published_at": "2027-01-01T13:16:22+00:00",
+   "published_at": "2027-01-01T22:29:24+00:00",
    "match_id": 8566999,
    "season_id": 17185,
    "competition": "England EFL League Two",
@@ -5554,7 +5737,7 @@
   },
   {
    "id": "t_8584458_bet_builder_builder",
-   "published_at": "2027-01-01T13:16:59+00:00",
+   "published_at": "2027-01-01T22:30:05+00:00",
    "match_id": 8584458,
    "season_id": 17269,
    "competition": "Spain Segunda División",
@@ -5615,7 +5798,7 @@
   },
   {
    "id": "t_8628581_bet_builder_builder",
-   "published_at": "2027-01-01T13:17:18+00:00",
+   "published_at": "2027-01-01T22:30:29+00:00",
    "match_id": 8628581,
    "season_id": 17480,
    "competition": "Tunisia Ligue 1",
@@ -5676,7 +5859,7 @@
   },
   {
    "id": "t_8586087_bet_builder_builder",
-   "published_at": "2027-01-01T13:16:26+00:00",
+   "published_at": "2027-01-01T22:29:28+00:00",
    "match_id": 8586087,
    "season_id": 17279,
    "competition": "England National League",
@@ -5737,7 +5920,7 @@
   },
   {
    "id": "t_8558040_bet_builder_builder",
-   "published_at": "2027-01-01T13:16:30+00:00",
+   "published_at": "2027-01-01T22:29:32+00:00",
    "match_id": 8558040,
    "season_id": 17146,
    "competition": "England Premier League",
@@ -5798,7 +5981,7 @@
   },
   {
    "id": "t_8718206_bet_builder_builder",
-   "published_at": "2027-01-01T13:17:06+00:00",
+   "published_at": "2027-01-01T22:30:13+00:00",
    "match_id": 8718206,
    "season_id": 17951,
    "competition": "Ethiopia Premier League",
@@ -5859,7 +6042,7 @@
   },
   {
    "id": "t_8634837_bet_builder_builder",
-   "published_at": "2027-01-01T13:17:02+00:00",
+   "published_at": "2027-01-01T22:30:09+00:00",
    "match_id": 8634837,
    "season_id": 17519,
    "competition": "Algeria Ligue 1",
@@ -5920,7 +6103,7 @@
   },
   {
    "id": "t_8802848_bet_builder_builder",
-   "published_at": "2027-01-01T13:17:12+00:00",
+   "published_at": "2027-01-01T22:30:21+00:00",
    "match_id": 8802848,
    "season_id": 17890,
    "competition": "Morocco Botola Pro",
@@ -5981,7 +6164,7 @@
   },
   {
    "id": "t_8718176_bet_builder_builder",
-   "published_at": "2027-01-01T13:17:06+00:00",
+   "published_at": "2027-01-01T22:30:13+00:00",
    "match_id": 8718176,
    "season_id": 17951,
    "competition": "Ethiopia Premier League",
@@ -6041,8 +6224,69 @@
    "stat_line": "At least one side failed to score in 4 of Welwalo Adigrat Uni's 4 home games."
   },
   {
+   "id": "t_8806018_bet_builder_builder",
+   "published_at": "2027-01-01T22:30:26+00:00",
+   "match_id": 8806018,
+   "season_id": 17879,
+   "competition": "Senegal Premier League",
+   "tier": 3,
+   "home": "Pikine",
+   "away": "Diambars de Saly",
+   "kickoff": "2027-01-02T16:30:00+00:00",
+   "kickoff_unix": 1798907400,
+   "market": "bet_builder",
+   "selection": [
+    {
+     "market": "1x2",
+     "selection": "home",
+     "line": null
+    },
+    {
+     "market": "btts",
+     "selection": "no",
+     "line": null
+    },
+    {
+     "market": "team_total",
+     "selection": "home_under",
+     "line": 2.5
+    }
+   ],
+   "line": null,
+   "price": 4.96,
+   "model_prob": 0.2016,
+   "evidence": "Pikine to win + Both teams to score: no + Pikine under 2.5 goals",
+   "status": "pending",
+   "result": null,
+   "settled_at": null,
+   "profit": null,
+   "note": null,
+   "price_source": "model_fair",
+   "role": "builder",
+   "naive_prob": 0.1906,
+   "leg_detail": [
+    {
+     "label": "Pikine to win",
+     "prob": 0.333,
+     "adds": 3.26
+    },
+    {
+     "label": "Both teams to score: no",
+     "prob": 0.6165,
+     "adds": 1.2
+    },
+    {
+     "label": "Pikine under 2.5 goals",
+     "prob": 0.9286,
+     "adds": 0.61
+    }
+   ],
+   "correlation_effect": 5.7,
+   "stat_line": "At least one side failed to score in 5 of Diambars de Saly's 6 away games."
+  },
+  {
    "id": "t_8802850_bet_builder_builder",
-   "published_at": "2027-01-01T13:17:13+00:00",
+   "published_at": "2027-01-01T22:30:21+00:00",
    "match_id": 8802850,
    "season_id": 17890,
    "competition": "Morocco Botola Pro",
@@ -6103,7 +6347,7 @@
   },
   {
    "id": "t_8544997_bet_builder_builder",
-   "published_at": "2027-01-01T13:16:36+00:00",
+   "published_at": "2027-01-01T22:29:39+00:00",
    "match_id": 8544997,
    "season_id": 17084,
    "competition": "Italy Serie A",
