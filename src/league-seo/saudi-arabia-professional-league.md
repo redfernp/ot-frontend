@@ -9,7 +9,7 @@ OddsTips covers the Saudi Pro League with three picks for every fixture: the mat
 
 ## When are Saudi Pro League games played?
 
-Saudi Pro League rounds are built around Thursday, Friday and Saturday. Those three days held 77% of the 2026/27 matches played before Christmas, so the first picks for a round tend to appear on a Tuesday or Wednesday. Saudi Arabia is three hours ahead of the UK in winter, which turns its evening kick-offs into afternoon games here.
+Saudi Pro League rounds are built around Thursday, Friday and Saturday. Those three days held about seven in ten of the 2026/27 matches played by the end of December, so the first picks for a round tend to appear on a Tuesday or Wednesday. Saudi Arabia is three hours ahead of the UK in winter, which turns its evening kick-offs into afternoon games here.
 
 January 2027 is busier than first planned. The Asian Cup in Saudi Arabia was due to stop the league that month, but it has been moved to December 2027, and the rounds up to matchweek 21 are now set to finish by 30 January. Leagues such as the Polish Ekstraklasa are off for most of that month, so Saudi games may turn up more often in our [acca tips](/football-acca-tips/), which join our strongest picks from different leagues.
 

@@ -41,7 +41,7 @@ Galatasaray won their 26th title in 2025/26 with 77 points. Fenerbahçe were thr
 
 No Turkish Süper Lig matches are scheduled from 22 December 2026 to 14 January 2027. The second half opens on Friday 15 January with Gaziantep v Galatasaray at 5pm UK time, and picks for it should be online by the 14th.
 
-Sunday is the big day in Turkey. Two in three matches before the break were played then, with Saturday next. A Sunday pick from the Süper Lig can join Saturday's games elsewhere, which is how our [acca tips](/football-acca-tips/) are put together: strongest picks, different leagues.
+Sunday is the busiest day in Turkey, but only just. It had 38% of matches before the break and Saturday had 37%. A Sunday pick from the Süper Lig can join Saturday's games elsewhere, which is how our [acca tips](/football-acca-tips/) are put together: strongest picks, different leagues.
 
 ## Amed and Çorum: first seasons in the top flight
 

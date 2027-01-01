@@ -53,7 +53,7 @@ There were just nine goalless draws, fewer than one in 20. Both of the most comm
 
 A Turkish 1. Lig prediction begins with the odds. We work out the bookmaker margin, remove it, and combine the result with our record of goals for and against, where fresh results matter more.
 
-We show the answer as a percentage. Seventy per cent sounds strong and still loses about three times in ten. The steps are in the [betting tips methodology](/betting-tips-methodology/). Most rounds are played over a weekend, with Sunday the main day, and our [acca tips](/football-acca-tips/) may pair a 1. Lig pick with bigger leagues.
+We show the answer as a percentage. Seventy per cent sounds strong and still loses about three times in ten. The steps are in the [betting tips methodology](/betting-tips-methodology/). Two in three games are played on a Saturday or Sunday, and our [acca tips](/football-acca-tips/) may pair a 1. Lig pick with bigger leagues.
 
 ## Turkish 1. Lig form guide for {{stats_season}}
 

@@ -45,7 +45,7 @@ Cameroon's top division of football is the Cameroonian Elite One: one group, hom
 | Planned finish | {{season_end}} |
 | 13th and 14th | Relegated to Elite Two |
 
-APEJES Academy and Union Abong-Mbang were promoted for 2026/27. About four in five matches up to Christmas were on a Sunday. A break is planned for January 2027, after the first half of the season.
+APEJES Academy and Union Abong-Mbang were promoted for 2026/27. Nearly half of the first 77 matches were on a Sunday and about one in five on a Wednesday. A break is planned for January 2027, after the first half of the season.
 
 ## The maths behind a Cameroonian Elite One pick
 

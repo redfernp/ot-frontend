@@ -64,7 +64,7 @@ They finished top in 2025/26. As guests, they could not be Rwanda's national cha
 
 ### Which day are Rwandan Premier League matches played?
 
-Friday was the busiest day in the first half of 2026/27, with half of the 120 games played. A 3pm start in Rwanda is 1pm in the UK during winter.
+Saturday was the busiest day in the first half of 2026/27, with 31% of the 131 games played, and Sunday had 26%. A 3pm start in Rwanda is 1pm in the UK during winter.
 
 ### Is there a charge for your Rwandan tips?
 

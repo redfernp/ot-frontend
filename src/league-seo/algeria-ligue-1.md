@@ -32,7 +32,7 @@ For a line that suits a quieter league, see our [over 1.5 goals tips](/football-
 
 MC Alger have won the last three Algerian Ligue 1 titles, and the 2025/26 one came by ten points. JS Kabylie were the early challengers in 2026/27, with 25 points from 13 games by 23 December.
 
-Look at games played before you trust the table. CR Belouizdad had 21 points from only ten matches at that date, and MC Alger 19 from eleven. More than half of the first 98 matches were on a Thursday, so the table can move in midweek.
+Look at games played before you trust the table. CR Belouizdad had 21 points from only ten matches at that date, and MC Alger 19 from eleven. Games fall on almost every day of the week, so the table can move in midweek.
 
 ## How the Algerian Ligue 1 works in {{season}}
 
@@ -64,7 +64,7 @@ Our [Algerian football betting tips](/football/algeria/) page gathers the countr
 
 ### Which day are most Algerian Ligue 1 matches played?
 
-Thursday, so far in 2026/27. In 2025/26 most were on Friday or Saturday, so check the date on each fixture.
+Friday, just ahead of Saturday. Friday had 27% of the first 103 games in 2026/27 and Saturday 21%. The rest were spread across the week, so check the date on each fixture.
 
 ### Does the Africa Cup of Nations interrupt the 2026/27 season?
 

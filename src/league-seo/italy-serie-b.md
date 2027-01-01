@@ -48,7 +48,7 @@ Seven clubs were new for 2026/27. Cremonese, Hellas Verona and Pisa dropped from
 
 Italian Serie B plays through Christmas in 2026, with round 19 on 26 and 27 December, then stops until 9 January 2027. Saturday is the main day. Kick-offs at 3pm, 5.15pm and 7.30pm in Italy are 2pm, 4.15pm and 6.30pm in the UK, so most predictions for a round are up by Thursday or Friday.
 
-With most of a Serie B round squeezed into one afternoon, a weekend multiple does not have to rely on it alone: our [acca tips](/football-acca-tips/) combine picks from different leagues.
+Most of a Serie B round is played over Saturday and Sunday, but a weekend multiple does not have to rely on it alone: our [acca tips](/football-acca-tips/) combine picks from different leagues.
 
 ## What our Serie B percentages are based on
 

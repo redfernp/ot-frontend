@@ -68,7 +68,7 @@ Young Africans. They entered the 2026/27 CAF Champions League with Simba, the ru
 
 ### When are Tanzanian Premier League games on?
 
-On almost any day. Sunday was the busiest in the first half of 2026/27, with only 21% of games. Tanzania is three hours ahead of the UK in winter and two in summer.
+On almost any day. Friday and Saturday were the busiest in the first half of 2026/27, with only 22% of games each. Tanzania is three hours ahead of the UK in winter and two in summer.
 
 ### Are the tips free, and are they safe?
 

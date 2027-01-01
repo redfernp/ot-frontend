@@ -47,7 +47,7 @@ Only one club goes down. In 2025/26 that was Vukovar 1991, and Rudeš came up af
 
 ## When to look for HNL tips
 
-Saturday is the main day: two in three Croatian First Football League matches in the first half of 2026/27 were played on one. Expect those picks on Thursday or Friday. The league stops for winter just before Christmas and is due back on the weekend of 23 January 2027.
+The Croatian First Football League splits its rounds between Saturday (40% of matches in the first half of 2026/27) and Sunday (38%). Expect Saturday picks on Thursday or Friday. The league stops for winter just before Christmas and is due back on the weekend of 23 January 2027.
 
 A five-game round gives you few options for a multiple. Our [acca tips](/football-acca-tips/) solve that by taking the best picks from many leagues.
 

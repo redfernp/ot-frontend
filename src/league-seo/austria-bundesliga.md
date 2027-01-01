@@ -69,7 +69,7 @@ Nothing is certain at any percentage. Rapid lost twice in those 16 games, and pi
 
 ## Austrian Bundesliga match days and when to check
 
-Check for Austrian Bundesliga picks on Friday and Saturday. Half of the games before Christmas 2026 were on a Sunday, a third on a Saturday and most of the rest on a Friday evening. Each match is added a day or two ahead, once it has odds.
+Check for Austrian Bundesliga picks on Friday and Saturday. Nearly half of the games before Christmas 2026 were on a Sunday, just over a third on a Saturday and most of the rest on a Friday evening. Each match is added a day or two ahead, once it has odds.
 
 There is a long gap in the middle of the season. The last round of 2026 finished on 13 December and the next game was scheduled for 22 January 2027. During the break, our [acca tips](/football-acca-tips/) still draw on the leagues that play on.
 

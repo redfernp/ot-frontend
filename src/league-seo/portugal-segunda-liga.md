@@ -51,7 +51,7 @@ Felgueiras drew nine of their first 14 and won just one. Portimonense games had 
 
 ## Sunday mornings and our picks
 
-Most Portuguese Segunda Liga football is on a Sunday: 69% of matches in the first half of 2026/27. Portugal shares UK time, and some games start at 11am, so check early. Picks are normally up by Saturday, and our [acca tips](/football-acca-tips/) mix them with other leagues when they are strong enough.
+Sunday is the busiest day in the Portuguese Segunda Liga, with 40% of matches in the first half of 2026/27. Saturday had 32%. Portugal shares UK time, and some games start at 11am, so check early. Sunday picks are normally up by Saturday, and our [acca tips](/football-acca-tips/) mix them with other leagues when they are strong enough.
 
 The chance beside each pick blends bookmaker odds, with the margin taken off, and our goals model. At 70% you should still expect about three losers in every ten. More detail is in our [betting tips methodology](/betting-tips-methodology/).
 

@@ -45,7 +45,7 @@ The league's most frequent score up to then was 1-0, in 14 of 89 matches. One-go
 
 ## Vietnamese kick-off times for UK bettors
 
-Vietnam is seven hours ahead of the UK in winter and six in summer. Evening matches in the Vietnamese V.League 1 usually start between 11am and 12.15pm here in winter, and nine out of ten fall on Friday, Saturday or Sunday. A Vietnamese pick in our [acca tips](/football-acca-tips/) will normally be settled before the 3pm games in England begin.
+Vietnam is seven hours ahead of the UK in winter and six in summer. Evening matches in the Vietnamese V.League 1 usually start between 11am and 12.15pm here in winter, and about four in five fall on Friday, Saturday or Sunday. A Vietnamese pick in our [acca tips](/football-acca-tips/) will normally be settled before the 3pm games in England begin.
 
 ## V.League 1 goals and BTTS stats
 

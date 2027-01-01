@@ -9,7 +9,7 @@ Ten clubs, five games a round, nearly all on a Saturday: Scottish League Two is 
 
 ## Scottish League Two tips: when to look
 
-Look on Thursday or Friday for Scottish League Two tips. We post them a day or two ahead, as soon as the bookmakers have prices up, and 97% of the games played before Christmas 2026 were on a Saturday. With so little midweek football to check, one visit usually covers the whole round.
+Look on Thursday or Friday for Scottish League Two tips. We post them a day or two ahead, as soon as the bookmakers have prices up, and 95% of the games played by 26 December 2026 were on a Saturday. With so little midweek football to check, one visit usually covers the whole round.
 
 Punters who like a bigger Saturday bet can use our [acca tips](/football-acca-tips/), which pull picks from more than one league.
 

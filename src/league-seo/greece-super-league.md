@@ -64,7 +64,7 @@ BTTS: No is a real option here when one of the big four plays. Our [BTTS tips](/
 
 ## Greek Super League match days and pick times
 
-Greek Super League picks go live once the odds do, normally one or two days early. Sunday is the main day, with 63% of the games before Christmas 2026, and Saturday had 30%. A few are held on Monday. The league stopped for winter on 21 December 2026, and the next games were scheduled for 9 January 2027.
+Greek Super League picks go live once the odds do, normally one or two days early. Sunday is the main day, with 61% of the games before Christmas 2026, and Saturday had 29%. A few are held on Monday. The league stopped for winter on 21 December 2026, and the next games were scheduled for 9 January 2027.
 
 Sunday-heavy leagues miss most Saturday coupons. For a bet across several countries, try our [acca tips](/football-acca-tips/).
 

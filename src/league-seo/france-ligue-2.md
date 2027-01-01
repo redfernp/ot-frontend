@@ -15,7 +15,7 @@ That is a warning about short-priced home favourites, not a reason to back every
 
 ## Ligue 2 is a Friday league: fixtures and timing
 
-Seven in ten French Ligue 2 matches in the first half of 2026/27 were played on a Friday, with a Saturday game or two and one on Monday. Predictions follow one to two days ahead, so Wednesday and Thursday are the days to check.
+Nearly six in ten French Ligue 2 matches in the first half of 2026/27 were played on a Friday. A third were on a Saturday and the rest on a Monday. Predictions follow one to two days ahead, so Wednesday and Thursday are the days to check.
 
 After Christmas the league starts again on 2 January 2027, when Dijon play Nantes at 6pm UK time. To add other leagues to a Friday bet, see our [acca tips](/football-acca-tips/), which join our strongest picks.
 

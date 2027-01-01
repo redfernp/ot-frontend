@@ -9,7 +9,7 @@ Tips for all 18 Belgian Pro League clubs, home and away. Each match has a result
 
 ## Belgian Pro League tips for Saturday, Sunday and Friday night
 
-Belgian Pro League tips arrive in stages because the round is spread over the weekend. More than half of the games before Christmas 2026 were on a Saturday and about a third on a Sunday, with most of the others on a Friday night, so Friday's pick tends to show first. We wait until bookmakers have priced a game before we post anything on it.
+Belgian Pro League tips arrive in stages because the round is spread over the weekend. Saturday and Sunday each had 44% of the games played by 27 December 2026. Most of the others were on a Friday night, so Friday's pick tends to show first. We wait until bookmakers have priced a game before we post anything on it.
 
 The Christmas fixtures count too. Matchday 16 of 2026/27 was set for 26 and 27 December, when several other European leagues had stopped.
 

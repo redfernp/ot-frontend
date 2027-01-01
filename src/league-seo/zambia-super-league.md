@@ -80,7 +80,7 @@ By a final between the winners of the two pools.
 
 ### What time are Zambian Super League games in the UK?
 
-A 3pm kick-off in Zambia is 1pm in the UK in winter. Three in four games before Christmas 2026 were on a Saturday or Sunday.
+A 3pm kick-off in Zambia is 1pm in the UK in winter. Seven in ten games played by 30 December 2026 were on a Saturday or Sunday.
 
 ### Can I use your Zambian tips for free?
 

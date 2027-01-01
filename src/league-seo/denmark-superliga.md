@@ -67,7 +67,7 @@ Randers 1-6 Nordsjælland and Nordsjælland 5-0 Copenhagen, both in November 202
 
 ## Danish Superliga dates: Sundays, Mondays and a long winter break
 
-Danish Superliga picks usually show from Friday, because 67% of the games before Christmas 2026 were on a Sunday. Monday had 14% and Friday 13%, and only 5% were on a Saturday.
+Danish Superliga picks usually show from Friday, because 64% of the games before Christmas 2026 were on a Sunday. Monday had 15% and Friday 14%, and only 6% were on a Saturday.
 
 The winter break is one of the longer ones in Europe. The last games of 2026 were in early December and the next was scheduled for 19 February 2027. Danish games will rarely fit a Saturday coupon, so for that day look at our [acca tips](/football-acca-tips/) from other leagues.
 

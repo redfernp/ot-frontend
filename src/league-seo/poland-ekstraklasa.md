@@ -28,7 +28,7 @@ Lech Poznań won back-to-back titles in 2024/25 and 2025/26, and were top again 
 
 The Polish Ekstraklasa returns on Friday 29 January 2027 with Radomiak Radom v GKS Katowice at 5pm UK time. Eighteen rounds were played before the break and 16 come after it. Predictions for that first round should appear from about 27 January, when bookmakers have it priced.
 
-Saturday held 59% of the matches before the break, with the rest spread over Friday evening, Sunday and the odd Monday. For one bet across several countries, our [acca tips](/football-acca-tips/) mix our strongest picks.
+Saturday held 35% of the matches before the break and Sunday 32%. Another 20% were on a Friday evening and most of the rest on a Monday. For one bet across several countries, our [acca tips](/football-acca-tips/) mix our strongest picks.
 
 ## How a points deduction sent Lechia Gdańsk down
 
