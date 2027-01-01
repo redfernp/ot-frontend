@@ -2,8 +2,252 @@
  "date": "2027-01-03",
  "builders": [
   {
+   "id": "t_8558376_bet_builder_builder",
+   "published_at": "2027-01-01T13:16:43+00:00",
+   "match_id": 8558376,
+   "season_id": 17148,
+   "competition": "Scotland Premiership",
+   "tier": 1,
+   "home": "Rangers",
+   "away": "Celtic",
+   "kickoff": "2027-01-03T12:00:00+00:00",
+   "kickoff_unix": 1798977600,
+   "market": "bet_builder",
+   "selection": [
+    {
+     "market": "1x2",
+     "selection": "home",
+     "line": null
+    },
+    {
+     "market": "goals",
+     "selection": "over",
+     "line": 1.5
+    },
+    {
+     "market": "team_total",
+     "selection": "away_under",
+     "line": 1.5
+    }
+   ],
+   "line": null,
+   "price": 2.67,
+   "model_prob": 0.3752,
+   "evidence": "Rangers to win + Over 1.5 goals + Celtic under 1.5 goals",
+   "status": "pending",
+   "result": null,
+   "settled_at": null,
+   "profit": null,
+   "note": null,
+   "price_source": "model_fair",
+   "role": "builder",
+   "naive_prob": 0.2879,
+   "leg_detail": [
+    {
+     "label": "Rangers to win",
+     "prob": 0.5294,
+     "adds": 0.6
+    },
+    {
+     "label": "Over 1.5 goals",
+     "prob": 0.8279,
+     "adds": 0.45
+    },
+    {
+     "label": "Celtic under 1.5 goals",
+     "prob": 0.6569,
+     "adds": 0.46
+    }
+   ],
+   "correlation_effect": 30.3,
+   "stat_line": "Rangers won in 9 of their 10 home games."
+  },
+  {
+   "id": "t_8723410_bet_builder_builder",
+   "published_at": "2027-01-01T13:17:21+00:00",
+   "match_id": 8723410,
+   "season_id": 17555,
+   "competition": "UAE Arabian Gulf League",
+   "tier": 3,
+   "home": "Bani Yas",
+   "away": "Al Sharjah",
+   "kickoff": "2027-01-03T12:55:00+00:00",
+   "kickoff_unix": 1798980900,
+   "market": "bet_builder",
+   "selection": [
+    {
+     "market": "1x2",
+     "selection": "away",
+     "line": null
+    },
+    {
+     "market": "goals",
+     "selection": "over",
+     "line": 1.5
+    },
+    {
+     "market": "team_total",
+     "selection": "home_under",
+     "line": 1.5
+    }
+   ],
+   "line": null,
+   "price": 2.81,
+   "model_prob": 0.3557,
+   "evidence": "Al Sharjah to win + Over 1.5 goals + Bani Yas under 1.5 goals",
+   "status": "pending",
+   "result": null,
+   "settled_at": null,
+   "profit": null,
+   "note": null,
+   "price_source": "model_fair",
+   "role": "builder",
+   "naive_prob": 0.2759,
+   "leg_detail": [
+    {
+     "label": "Al Sharjah to win",
+     "prob": 0.5067,
+     "adds": 0.72
+    },
+    {
+     "label": "Over 1.5 goals",
+     "prob": 0.7791,
+     "adds": 0.59
+    },
+    {
+     "label": "Bani Yas under 1.5 goals",
+     "prob": 0.699,
+     "adds": 0.39
+    }
+   ],
+   "correlation_effect": 28.9,
+   "stat_line": "There were over 1.5 goals in 5 of Bani Yas's 6 home games. There were over 1.5 goals in 5 of Al Sharjah's 6 away games."
+  },
+  {
+   "id": "t_8584281_bet_builder_builder",
+   "published_at": "2027-01-01T13:16:58+00:00",
+   "match_id": 8584281,
+   "season_id": 17269,
+   "competition": "Spain Segunda División",
+   "tier": 2,
+   "home": "Córdoba",
+   "away": "FC Andorra",
+   "kickoff": "2027-01-03T13:00:00+00:00",
+   "kickoff_unix": 1798981200,
+   "market": "bet_builder",
+   "selection": [
+    {
+     "market": "1x2",
+     "selection": "home",
+     "line": null
+    },
+    {
+     "market": "goals",
+     "selection": "over",
+     "line": 1.5
+    },
+    {
+     "market": "team_total",
+     "selection": "away_under",
+     "line": 1.5
+    }
+   ],
+   "line": null,
+   "price": 2.89,
+   "model_prob": 0.3461,
+   "evidence": "Córdoba to win + Over 1.5 goals + FC Andorra under 1.5 goals",
+   "status": "pending",
+   "result": null,
+   "settled_at": null,
+   "profit": null,
+   "note": null,
+   "price_source": "model_fair",
+   "role": "builder",
+   "naive_prob": 0.2552,
+   "leg_detail": [
+    {
+     "label": "Córdoba to win",
+     "prob": 0.4938,
+     "adds": 0.7
+    },
+    {
+     "label": "Over 1.5 goals",
+     "prob": 0.8457,
+     "adds": 0.44
+    },
+    {
+     "label": "FC Andorra under 1.5 goals",
+     "prob": 0.611,
+     "adds": 0.57
+    }
+   ],
+   "correlation_effect": 35.6,
+   "stat_line": "There were over 1.5 goals in 9 of Córdoba's 9 home games. There were over 1.5 goals in 7 of FC Andorra's 9 away games."
+  },
+  {
+   "id": "t_8570449_bet_builder_builder",
+   "published_at": "2027-01-01T13:16:45+00:00",
+   "match_id": 8570449,
+   "season_id": 17199,
+   "competition": "Spain La Liga",
+   "tier": 1,
+   "home": "Villarreal",
+   "away": "Sevilla FC",
+   "kickoff": "2027-01-03T13:00:00+00:00",
+   "kickoff_unix": 1798981200,
+   "market": "bet_builder",
+   "selection": [
+    {
+     "market": "1x2",
+     "selection": "home",
+     "line": null
+    },
+    {
+     "market": "goals",
+     "selection": "over",
+     "line": 1.5
+    },
+    {
+     "market": "team_total",
+     "selection": "away_under",
+     "line": 1.5
+    }
+   ],
+   "line": null,
+   "price": 2.89,
+   "model_prob": 0.346,
+   "evidence": "Villarreal to win + Over 1.5 goals + Sevilla FC under 1.5 goals",
+   "status": "pending",
+   "result": null,
+   "settled_at": null,
+   "profit": null,
+   "note": null,
+   "price_source": "model_fair",
+   "role": "builder",
+   "naive_prob": 0.2582,
+   "leg_detail": [
+    {
+     "label": "Villarreal to win",
+     "prob": 0.4941,
+     "adds": 0.71
+    },
+    {
+     "label": "Over 1.5 goals",
+     "prob": 0.8279,
+     "adds": 0.5
+    },
+    {
+     "label": "Sevilla FC under 1.5 goals",
+     "prob": 0.6311,
+     "adds": 0.52
+    }
+   ],
+   "correlation_effect": 34.0,
+   "stat_line": "There were over 1.5 goals in 6 of Villarreal's 8 home games. There were over 1.5 goals in 6 of Sevilla FC's 8 away games."
+  },
+  {
    "id": "t_8736778_bet_builder_builder",
-   "published_at": "2027-01-01T03:22:51+00:00",
+   "published_at": "2027-01-01T13:17:04+00:00",
    "match_id": 8736778,
    "season_id": 18011,
    "competition": "Cameroon Elite One",
@@ -31,8 +275,8 @@
     }
    ],
    "line": null,
-   "price": 3.14,
-   "model_prob": 0.3185,
+   "price": 3.1,
+   "model_prob": 0.3222,
    "evidence": "Colombe to win + Both teams to score: no + Under 3.5 goals",
    "status": "pending",
    "result": null,
@@ -41,30 +285,213 @@
    "note": null,
    "price_source": "model_fair",
    "role": "builder",
-   "naive_prob": 0.2325,
+   "naive_prob": 0.2364,
    "leg_detail": [
     {
      "label": "Colombe to win",
-     "prob": 0.733,
-     "adds": 0.69
+     "prob": 0.7379,
+     "adds": 0.67
     },
     {
      "label": "Both teams to score: no",
-     "prob": 0.5153,
-     "adds": 0.7
+     "prob": 0.5203,
+     "adds": 0.69
     },
     {
      "label": "Under 3.5 goals",
      "prob": 0.6156,
-     "adds": 0.79
+     "adds": 0.78
     }
    ],
-   "correlation_effect": 37.0,
+   "correlation_effect": 36.3,
    "stat_line": "There were under 3.5 goals in 4 of Aigle Royal de Moungo's 5 home games. There were under 3.5 goals in 3 of Colombe's 4 away games."
   },
   {
+   "id": "t_8695418_bet_builder_builder",
+   "published_at": "2027-01-01T13:17:23+00:00",
+   "match_id": 8695418,
+   "season_id": 17818,
+   "competition": "Zambia Super League",
+   "tier": 3,
+   "home": "ZESCO United",
+   "away": "Nkwazi",
+   "kickoff": "2027-01-03T13:00:00+00:00",
+   "kickoff_unix": 1798981200,
+   "market": "bet_builder",
+   "selection": [
+    {
+     "market": "1x2",
+     "selection": "home",
+     "line": null
+    },
+    {
+     "market": "btts",
+     "selection": "no",
+     "line": null
+    },
+    {
+     "market": "team_total",
+     "selection": "home_under",
+     "line": 2.5
+    }
+   ],
+   "line": null,
+   "price": 3.19,
+   "model_prob": 0.313,
+   "evidence": "ZESCO United to win + Both teams to score: no + ZESCO United under 2.5 goals",
+   "status": "pending",
+   "result": null,
+   "settled_at": null,
+   "profit": null,
+   "note": null,
+   "price_source": "model_fair",
+   "role": "builder",
+   "naive_prob": 0.3021,
+   "leg_detail": [
+    {
+     "label": "ZESCO United to win",
+     "prob": 0.5787,
+     "adds": 1.35
+    },
+    {
+     "label": "Both teams to score: no",
+     "prob": 0.6414,
+     "adds": 0.67
+    },
+    {
+     "label": "ZESCO United under 2.5 goals",
+     "prob": 0.8139,
+     "adds": 0.78
+    }
+   ],
+   "correlation_effect": 3.6,
+   "stat_line": "ZESCO United won in 4 of their 6 home games."
+  },
+  {
+   "id": "t_8544990_bet_builder_builder",
+   "published_at": "2027-01-01T13:16:35+00:00",
+   "match_id": 8544990,
+   "season_id": 17084,
+   "competition": "Italy Serie A",
+   "tier": 1,
+   "home": "Inter Milan",
+   "away": "Sassuolo",
+   "kickoff": "2027-01-03T11:30:00+00:00",
+   "kickoff_unix": 1798975800,
+   "market": "bet_builder",
+   "selection": [
+    {
+     "market": "1x2",
+     "selection": "home",
+     "line": null
+    },
+    {
+     "market": "btts",
+     "selection": "yes",
+     "line": null
+    },
+    {
+     "market": "goals",
+     "selection": "over",
+     "line": 3.5
+    }
+   ],
+   "line": null,
+   "price": 3.35,
+   "model_prob": 0.2986,
+   "evidence": "Inter Milan to win + Both teams to score + Over 3.5 goals",
+   "status": "pending",
+   "result": null,
+   "settled_at": null,
+   "profit": null,
+   "note": null,
+   "price_source": "model_fair",
+   "role": "builder",
+   "naive_prob": 0.2165,
+   "leg_detail": [
+    {
+     "label": "Inter Milan to win",
+     "prob": 0.771,
+     "adds": 0.7
+    },
+    {
+     "label": "Both teams to score",
+     "prob": 0.5544,
+     "adds": 1.0
+    },
+    {
+     "label": "Over 3.5 goals",
+     "prob": 0.5065,
+     "adds": 0.75
+    }
+   ],
+   "correlation_effect": 37.9,
+   "stat_line": "Inter Milan won in 7 of their 8 home games. Sassuolo lost in 6 of their 8 away games."
+  },
+  {
+   "id": "t_8723385_bet_builder_builder",
+   "published_at": "2027-01-01T13:17:20+00:00",
+   "match_id": 8723385,
+   "season_id": 17555,
+   "competition": "UAE Arabian Gulf League",
+   "tier": 3,
+   "home": "Khor fakkan",
+   "away": "Al Ittihad Kalba",
+   "kickoff": "2027-01-03T12:55:00+00:00",
+   "kickoff_unix": 1798980900,
+   "market": "bet_builder",
+   "selection": [
+    {
+     "market": "1x2",
+     "selection": "away",
+     "line": null
+    },
+    {
+     "market": "goals",
+     "selection": "over",
+     "line": 1.5
+    },
+    {
+     "market": "team_total",
+     "selection": "home_under",
+     "line": 1.5
+    }
+   ],
+   "line": null,
+   "price": 3.64,
+   "model_prob": 0.2747,
+   "evidence": "Al Ittihad Kalba to win + Over 1.5 goals + Khor fakkan under 1.5 goals",
+   "status": "pending",
+   "result": null,
+   "settled_at": null,
+   "profit": null,
+   "note": null,
+   "price_source": "model_fair",
+   "role": "builder",
+   "naive_prob": 0.1945,
+   "leg_detail": [
+    {
+     "label": "Al Ittihad Kalba to win",
+     "prob": 0.4035,
+     "adds": 1.15
+    },
+    {
+     "label": "Over 1.5 goals",
+     "prob": 0.797,
+     "adds": 0.76
+    },
+    {
+     "label": "Khor fakkan under 1.5 goals",
+     "prob": 0.6047,
+     "adds": 0.62
+    }
+   ],
+   "correlation_effect": 41.2,
+   "stat_line": "There were over 1.5 goals in 4 of Khor fakkan's 6 home games. There were over 1.5 goals in 6 of Al Ittihad Kalba's 6 away games."
+  },
+  {
    "id": "t_8736835_bet_builder_builder",
-   "published_at": "2027-01-01T03:22:51+00:00",
+   "published_at": "2027-01-01T13:17:04+00:00",
    "match_id": 8736835,
    "season_id": 18011,
    "competition": "Cameroon Elite One",
@@ -92,8 +519,8 @@
     }
    ],
    "line": null,
-   "price": 3.71,
-   "model_prob": 0.2692,
+   "price": 3.72,
+   "model_prob": 0.2691,
    "evidence": "Panthère to win + Both teams to score + Over 3.5 goals",
    "status": "pending",
    "result": null,
@@ -102,7 +529,7 @@
    "note": null,
    "price_source": "model_fair",
    "role": "builder",
-   "naive_prob": 0.1958,
+   "naive_prob": 0.1957,
    "leg_detail": [
     {
      "label": "Panthère to win",
@@ -111,21 +538,326 @@
     },
     {
      "label": "Both teams to score",
-     "prob": 0.6586,
+     "prob": 0.6585,
      "adds": 0.72
     },
     {
      "label": "Over 3.5 goals",
-     "prob": 0.485,
-     "adds": 0.96
+     "prob": 0.4848,
+     "adds": 0.97
     }
    ],
    "correlation_effect": 37.5,
    "stat_line": "Both teams scored in 6 of Panthère's 6 home games. Both teams scored in 4 of Aigle Royal Menoua's 5 away games."
   },
   {
+   "id": "t_8628554_bet_builder_builder",
+   "published_at": "2027-01-01T13:17:18+00:00",
+   "match_id": 8628554,
+   "season_id": 17480,
+   "competition": "Tunisia Ligue 1",
+   "tier": 3,
+   "home": "Hammam-Lif",
+   "away": "Hammam-Sousse",
+   "kickoff": "2027-01-03T13:00:00+00:00",
+   "kickoff_unix": 1798981200,
+   "market": "bet_builder",
+   "selection": [
+    {
+     "market": "1x2",
+     "selection": "home",
+     "line": null
+    },
+    {
+     "market": "btts",
+     "selection": "no",
+     "line": null
+    },
+    {
+     "market": "team_total",
+     "selection": "home_under",
+     "line": 2.5
+    }
+   ],
+   "line": null,
+   "price": 3.83,
+   "model_prob": 0.2612,
+   "evidence": "Hammam-Lif to win + Both teams to score: no + Hammam-Lif under 2.5 goals",
+   "status": "pending",
+   "result": null,
+   "settled_at": null,
+   "profit": null,
+   "note": null,
+   "price_source": "model_fair",
+   "role": "builder",
+   "naive_prob": 0.2476,
+   "leg_detail": [
+    {
+     "label": "Hammam-Lif to win",
+     "prob": 0.4464,
+     "adds": 2.08
+    },
+    {
+     "label": "Both teams to score: no",
+     "prob": 0.6257,
+     "adds": 0.86
+    },
+    {
+     "label": "Hammam-Lif under 2.5 goals",
+     "prob": 0.8865,
+     "adds": 0.65
+    }
+   ],
+   "correlation_effect": 5.5,
+   "stat_line": "Hammam-Sousse lost in 6 of their 6 away games."
+  },
+  {
+   "id": "t_8718151_bet_builder_builder",
+   "published_at": "2027-01-01T13:17:06+00:00",
+   "match_id": 8718151,
+   "season_id": 17951,
+   "competition": "Ethiopia Premier League",
+   "tier": 3,
+   "home": "Hadiya Hosaena",
+   "away": "Gamo Chencha",
+   "kickoff": "2027-01-03T13:00:00+00:00",
+   "kickoff_unix": 1798981200,
+   "market": "bet_builder",
+   "selection": [
+    {
+     "market": "1x2",
+     "selection": "away",
+     "line": null
+    },
+    {
+     "market": "btts",
+     "selection": "no",
+     "line": null
+    },
+    {
+     "market": "team_total",
+     "selection": "away_under",
+     "line": 2.5
+    }
+   ],
+   "line": null,
+   "price": 3.97,
+   "model_prob": 0.2521,
+   "evidence": "Gamo Chencha to win + Both teams to score: no + Gamo Chencha under 2.5 goals",
+   "status": "pending",
+   "result": null,
+   "settled_at": null,
+   "profit": null,
+   "note": null,
+   "price_source": "model_fair",
+   "role": "builder",
+   "naive_prob": 0.2392,
+   "leg_detail": [
+    {
+     "label": "Gamo Chencha to win",
+     "prob": 0.3744,
+     "adds": 2.44
+    },
+    {
+     "label": "Both teams to score: no",
+     "prob": 0.6832,
+     "adds": 0.76
+    },
+    {
+     "label": "Gamo Chencha under 2.5 goals",
+     "prob": 0.9351,
+     "adds": 0.42
+    }
+   ],
+   "correlation_effect": 5.4,
+   "stat_line": "At least one side failed to score in 2 of Hadiya Hosaena's 3 home games. At least one side failed to score in 3 of Gamo Chencha's 4 away games."
+  },
+  {
+   "id": "t_8718410_bet_builder_builder",
+   "published_at": "2027-01-01T13:17:07+00:00",
+   "match_id": 8718410,
+   "season_id": 17951,
+   "competition": "Ethiopia Premier League",
+   "tier": 3,
+   "home": "Ethiopian Medhin",
+   "away": "Negele Arsi Ketema",
+   "kickoff": "2027-01-03T12:30:00+00:00",
+   "kickoff_unix": 1798979400,
+   "market": "bet_builder",
+   "selection": [
+    {
+     "market": "1x2",
+     "selection": "away",
+     "line": null
+    },
+    {
+     "market": "goals",
+     "selection": "over",
+     "line": 1.5
+    },
+    {
+     "market": "team_total",
+     "selection": "home_under",
+     "line": 1.5
+    }
+   ],
+   "line": null,
+   "price": 4.04,
+   "model_prob": 0.2478,
+   "evidence": "Negele Arsi Ketema to win + Over 1.5 goals + Ethiopian Medhin under 1.5 goals",
+   "status": "pending",
+   "result": null,
+   "settled_at": null,
+   "profit": null,
+   "note": null,
+   "price_source": "model_fair",
+   "role": "builder",
+   "naive_prob": 0.1822,
+   "leg_detail": [
+    {
+     "label": "Negele Arsi Ketema to win",
+     "prob": 0.3659,
+     "adds": 1.6
+    },
+    {
+     "label": "Over 1.5 goals",
+     "prob": 0.7059,
+     "adds": 1.07
+    },
+    {
+     "label": "Ethiopian Medhin under 1.5 goals",
+     "prob": 0.7054,
+     "adds": 0.42
+    }
+   ],
+   "correlation_effect": 36.0,
+   "stat_line": "There were over 1.5 goals in 3 of Ethiopian Medhin's 4 home games. There were over 1.5 goals in 3 of Negele Arsi Ketema's 4 away games."
+  },
+  {
+   "id": "t_8721877_bet_builder_builder",
+   "published_at": "2027-01-01T13:17:08+00:00",
+   "match_id": 8721877,
+   "season_id": 17964,
+   "competition": "India Super League",
+   "tier": 3,
+   "home": "East Bengal",
+   "away": "Odisha FC",
+   "kickoff": "2027-01-03T11:30:00+00:00",
+   "kickoff_unix": 1798975800,
+   "market": "bet_builder",
+   "selection": [
+    {
+     "market": "1x2",
+     "selection": "home",
+     "line": null
+    },
+    {
+     "market": "btts",
+     "selection": "no",
+     "line": null
+    },
+    {
+     "market": "goals",
+     "selection": "under",
+     "line": 3.5
+    }
+   ],
+   "line": null,
+   "price": 4.21,
+   "model_prob": 0.2374,
+   "evidence": "East Bengal to win + Both teams to score: no + Under 3.5 goals",
+   "status": "pending",
+   "result": null,
+   "settled_at": null,
+   "profit": null,
+   "note": null,
+   "price_source": "model_fair",
+   "role": "builder",
+   "naive_prob": 0.1506,
+   "leg_detail": [
+    {
+     "label": "East Bengal to win",
+     "prob": 0.6228,
+     "adds": 1.33
+    },
+    {
+     "label": "Both teams to score: no",
+     "prob": 0.4105,
+     "adds": 1.24
+    },
+    {
+     "label": "Under 3.5 goals",
+     "prob": 0.5889,
+     "adds": 0.87
+    }
+   ],
+   "correlation_effect": 57.6,
+   "stat_line": "Odisha FC lost in 2 of their 3 away games."
+  },
+  {
+   "id": "t_8628588_bet_builder_builder",
+   "published_at": "2027-01-01T13:17:19+00:00",
+   "match_id": 8628588,
+   "season_id": 17480,
+   "competition": "Tunisia Ligue 1",
+   "tier": 3,
+   "home": "CS Sfaxien",
+   "away": "Monastir",
+   "kickoff": "2027-01-03T13:00:00+00:00",
+   "kickoff_unix": 1798981200,
+   "market": "bet_builder",
+   "selection": [
+    {
+     "market": "1x2",
+     "selection": "home",
+     "line": null
+    },
+    {
+     "market": "btts",
+     "selection": "no",
+     "line": null
+    },
+    {
+     "market": "team_total",
+     "selection": "home_under",
+     "line": 2.5
+    }
+   ],
+   "line": null,
+   "price": 5.04,
+   "model_prob": 0.1985,
+   "evidence": "CS Sfaxien to win + Both teams to score: no + CS Sfaxien under 2.5 goals",
+   "status": "pending",
+   "result": null,
+   "settled_at": null,
+   "profit": null,
+   "note": null,
+   "price_source": "model_fair",
+   "role": "builder",
+   "naive_prob": 0.189,
+   "leg_detail": [
+    {
+     "label": "CS Sfaxien to win",
+     "prob": 0.4617,
+     "adds": 2.71
+    },
+    {
+     "label": "Both teams to score: no",
+     "prob": 0.5003,
+     "adds": 1.58
+    },
+    {
+     "label": "CS Sfaxien under 2.5 goals",
+     "prob": 0.8184,
+     "adds": 1.31
+    }
+   ],
+   "correlation_effect": 5.0,
+   "stat_line": "CS Sfaxien won in 4 of their 6 home games."
+  },
+  {
    "id": "t_8736791_bet_builder_builder",
-   "published_at": "2027-01-01T03:22:51+00:00",
+   "published_at": "2027-01-01T13:17:04+00:00",
    "match_id": 8736791,
    "season_id": 18011,
    "competition": "Cameroon Elite One",
@@ -154,7 +886,7 @@
    ],
    "line": null,
    "price": 5.1,
-   "model_prob": 0.196,
+   "model_prob": 0.1959,
    "evidence": "Canon de Yaoundé to win + Both teams to score: no + Canon de Yaoundé under 2.5 goals",
    "status": "pending",
    "result": null,
@@ -163,7 +895,7 @@
    "note": null,
    "price_source": "model_fair",
    "role": "builder",
-   "naive_prob": 0.1836,
+   "naive_prob": 0.1835,
    "leg_detail": [
     {
      "label": "Canon de Yaoundé to win",
@@ -172,7 +904,7 @@
     },
     {
      "label": "Both teams to score: no",
-     "prob": 0.537,
+     "prob": 0.5369,
      "adds": 1.48
     },
     {
@@ -183,6 +915,67 @@
    ],
    "correlation_effect": 6.8,
    "stat_line": "At least one side failed to score in 4 of Canon de Yaoundé's 4 home games."
+  },
+  {
+   "id": "t_8628572_bet_builder_builder",
+   "published_at": "2027-01-01T13:17:18+00:00",
+   "match_id": 8628572,
+   "season_id": 17480,
+   "competition": "Tunisia Ligue 1",
+   "tier": 3,
+   "home": "Jeunesse Sportive Omrane",
+   "away": "Zarzis",
+   "kickoff": "2027-01-03T13:00:00+00:00",
+   "kickoff_unix": 1798981200,
+   "market": "bet_builder",
+   "selection": [
+    {
+     "market": "1x2",
+     "selection": "home",
+     "line": null
+    },
+    {
+     "market": "btts",
+     "selection": "no",
+     "line": null
+    },
+    {
+     "market": "team_total",
+     "selection": "home_under",
+     "line": 2.5
+    }
+   ],
+   "line": null,
+   "price": 5.21,
+   "model_prob": 0.1919,
+   "evidence": "Jeunesse Sportive Omrane to win + Both teams to score: no + Jeunesse Sportive Omrane under 2.5 goals",
+   "status": "pending",
+   "result": null,
+   "settled_at": null,
+   "profit": null,
+   "note": null,
+   "price_source": "model_fair",
+   "role": "builder",
+   "naive_prob": 0.1813,
+   "leg_detail": [
+    {
+     "label": "Jeunesse Sportive Omrane to win",
+     "prob": 0.3608,
+     "adds": 3.3
+    },
+    {
+     "label": "Both teams to score: no",
+     "prob": 0.559,
+     "adds": 1.46
+    },
+    {
+     "label": "Jeunesse Sportive Omrane under 2.5 goals",
+     "prob": 0.899,
+     "adds": 0.83
+    }
+   ],
+   "correlation_effect": 5.8,
+   "stat_line": "Zarzis lost in 6 of their 6 away games."
   }
  ]
 }
