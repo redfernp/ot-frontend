@@ -2,10 +2,10 @@
 league: NIFL Premiership
 category: 1198
 brief: OT/league-seo/briefs/northern-ireland-premier.md
-status: rewrite after council review and passage audit, 24 December 2026
+status: rewrite after council review and passage audit, 24 December 2026; light edit, 1 January 2027
 ---
 
-Our NIFL Premiership predictions cover every Irish League top-flight match: match result, both teams to score and over/under goals. Picks go up one to two days before kick-off. Games have averaged {{goals_per_game}} goals in {{stats_season}}. OddsTips settles its published tips on [Our Record](/our-record/), win or lose. Open any fixture for our correct score prediction, a bet builder and the stats behind each pick.
+Our NIFL Premiership predictions cover every Irish League top-flight match: match result, both teams to score and over/under goals. Look for them a day or two before each game. Games have averaged {{goals_per_game}} goals in {{stats_season}}. Winners and losers alike are counted on [Our Record](/our-record/). Each fixture also has its own page with a correct score prediction, a bet builder and team stats.
 
 ## When do Irish League predictions go up?
 
@@ -17,9 +17,9 @@ Linfield v Glentoran, the Belfast derby known as the Big Two, gets the same trea
 
 OddsTips starts with the bookmaker odds for each NIFL Premiership game, strips out the bookmaker margin and blends the result with its own model of goals scored and conceded, where recent games count for more. The answer is a percentage chance for each pick.
 
-That percentage is not a promise. A NIFL Premiership pick we rate at 70% still loses about three times in ten. The same goals model gives a chance for each final score, which is where our [correct score tips](/football-correct-score-tips/) come from.
+That percentage is not a promise. Take ten NIFL Premiership picks at 70% and about three of them will lose. The same goals model gives a chance for each final score, which is where our [correct score tips](/football-correct-score-tips/) come from.
 
-Some matches get no main bet, our headline pick for the game, because nothing passed our price rules. The full process is in our [betting tips methodology](/betting-tips-methodology/).
+Now and then a match has no main bet, which is what we call our headline pick, because no price was good enough under our rules. Those rules are in our [betting tips methodology](/betting-tips-methodology/).
 
 ## How the NIFL Premiership split works in {{season}}
 
@@ -28,7 +28,7 @@ The NIFL Premiership is the top division of football in Northern Ireland, also c
 | NIFL Premiership | {{season}} |
 |---|---|
 | Clubs | {{clubs}} |
-| Games per club | 33 before the split, 38 in total |
+| Games per club | 33, then five more after the split |
 | Pre-split matches played | {{matches_played}} of {{matches_total}} |
 | First round | {{season_start}} |
 | Last pre-split round | {{season_end}} |
@@ -52,7 +52,7 @@ Two results on 25 April 2026, the final day, pushed the Section A figure up: Lar
 
 ## NIFL Premiership goals and BTTS stats
 
-NIFL Premiership matches have averaged {{goals_per_game}} goals in {{stats_season}}, and both teams have scored in {{btts_pct}}. Our [BTTS tips](/football-btts-tips/) list the day's strongest picks for that bet across all leagues. Over 1.5 goals has come in for {{over15_pct}} of NIFL Premiership games and over 2.5 goals for {{over25_pct}}. The lower line wins more often but pays less, so our [over 1.5 goals tips](/football-over-1-5-goals-tips/) usually come at short odds. Home sides have won {{home_win_pct}}, away sides {{away_win_pct}}, and {{draw_pct}} have been drawn (last update {{as_of}}).
+Both teams have scored in {{btts_pct}} of NIFL Premiership matches in {{stats_season}}, and the average is {{goals_per_game}} goals. Our [BTTS tips](/football-btts-tips/) rank that bet across every league we cover, so an Irish League game has to earn its place. At least two goals have gone in during {{over15_pct}} of games, and three or more in {{over25_pct}}. Two goals is the easier target and the smaller payout, which is why our [over 1.5 goals tips](/football-over-1-5-goals-tips/) tend to be short prices. By result, {{home_win_pct}} have gone to the home side, {{away_win_pct}} to the visitors and {{draw_pct}} to neither (last update {{as_of}}).
 
 A season average is only a starting point: OddsTips works out each match from the two teams' own goals, so a pick can still be under 2.5 goals or BTTS: No.
 
@@ -64,13 +64,13 @@ The NIFL Premiership champions go into Champions League qualifying instead.
 
 ## More Northern Irish football tips
 
-Our [Northern Irish football betting tips](/football/northern-ireland/) page gathers the competitions in Northern Ireland, including our [Northern Irish Championship predictions](/football/northern-ireland/northern-ireland-championship/) one tier down. Our [League of Ireland Premier Division predictions](/football/ireland/league-of-ireland-premier-division/) run from February to the autumn, so they fill the Irish League's summer break. Our [Scottish Premiership predictions](/football/scotland/scotland-premiership/) follow another 12-club league that splits after 33 games. Every other league is on our [football betting tips](/football/) hub.
+Our [Northern Irish football betting tips](/football/northern-ireland/) page gathers the competitions in Northern Ireland, including the second-tier NIFL Championship. Our [League of Ireland Premier Division predictions](/football/ireland/league-of-ireland-premier-division/) run from February to the autumn, so they fill the Irish League's summer break. Our [Scottish Premiership predictions](/football/scotland/scotland-premiership/) follow another 12-club league that splits after 33 games. For anywhere else in the world, start at our [football betting tips](/football/) hub.
 
 ## NIFL Premiership predictions FAQs
 
-### How many NIFL Premiership games are left before the split?
+### When does the NIFL Premiership split?
 
-{{matches_left}} of the {{matches_total}} pre-split NIFL Premiership matches are still to be played in {{season}}. The last pre-split round is scheduled for {{season_end}}.
+After the round on {{season_end}}. Of the {{matches_total}} NIFL Premiership matches that come before it in {{season}}, {{matches_left}} are still to be played.
 
 ### Who gets relegated from the NIFL Premiership?
 

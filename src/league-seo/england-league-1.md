@@ -2,80 +2,93 @@
 league: English League One
 category: 408
 brief: OT/league-seo/briefs/england-league-1.md
-status: batch 1 draft, 22 December 2026
+status: rewrite, 1 January 2027
 ---
 
-Our English League One predictions give a pick for every League 1 match in the next seven days: match result, both teams to score and over/under goals. This season {{over25_pct}} of League One games have gone over 2.5 goals, and {{draw_pct}} have ended in a draw. Open any fixture for our correct score prediction, a bet builder and the stats behind each pick.
+Our English League One predictions rate every League 1 match three ways: the result, both teams scoring, and over or under on goals. New picks arrive in the two days before a game. Draws make up {{draw_pct}} of results in {{stats_season}}. You can open a match for the score we expect, the stats and a bet builder, or see how past tips did on [Our Record](/our-record/).
 
-## English League One predictions this week
+## How Leicester, Sheffield Wednesday and Oxford took to League One
 
-Every English League One fixture in the next seven days carries a free OddsTips pick. The list opens on match result. The market buttons switch every row to our best bet, both teams to score, over 1.5 goals or over 2.5 goals, and each row then shows that pick, our chance as a percentage and our price.
+All three clubs who came down were in the top ten of English League One at the end of December 2026.
 
-Saturday games usually appear on Thursday or Friday, once bookmakers have priced them. Tuesday night rounds follow the same pattern, one to two days before kick-off.
+| Club | Championship points in 2025/26 | League One, to 31 December 2026 |
+|---|---|---|
+| Oxford United | 47 | 40 from 22 games |
+| Leicester City | 46, after losing six | 33 from 21 games |
+| Sheffield Wednesday | 0, after losing 18 | 32 from 22 games |
 
-## English League One {{season}} at a glance
+Sheffield Wednesday won two games in the whole of 2025/26 and then eight of their first 22 a division lower. They were spared a further 15-point penalty when new owners bought the club in May 2026. When they win it can be big: 7-2 against Bromley, and 5-0 against both Wimbledon and Mansfield.
 
-English League One is the third tier of English football, run by the English Football League (EFL), with {{clubs}} clubs. Each club plays the other 23 twice, home and away, for 46 games and {{matches_total}} matches in total.
+Leicester began 2026/27 in the third tier, ten years after winning the Premier League. Judge them on recent goals, not the badge.
+
+## Fewer home wins in League One in 2026/27
+
+Home advantage shrank in English League One in the first half of 2026/27.
+
+| First 256 matches | 2025/26 | 2026/27 |
+|---|---|---|
+| Home wins | 122 | 101 |
+| Draws | 57 | 76 |
+| Both teams scored | 129 | 147 |
+
+Most of the lost home wins became draws. Burton drew six of 11 at their own ground, and Milton Keynes Dons drew ten of 22 overall. Our [1X2 tips](/football-1x2-tips/) weigh up all three outcomes of a match.
+
+## Bradford for clean sheets, Barnsley for BTTS
+
+Bradford City kept 12 clean sheets in their first 21 English League One games of 2026/27. Both teams scored in just six. Their ten away games had 15 goals in total.
+
+Barnsley were the opposite. Both sides scored in ten of their 11 home games, and the same was true at Burton. Scoring did Barnsley little good, because they conceded 40 in 22 and had 18 points. Our [BTTS tips](/football-btts-tips/) look for matches with that shape.
+
+Notts County suit anyone who likes unders: four of their first 20 went over 2.5 goals. Our [over 2.5 goals tips](/football-over-2-5-goals-tips/) page is for the opposite kind of game.
+
+## Games in hand and League One kick-off days
+
+English League One clubs had played anything from 20 to 22 games by 31 December 2026. Stockport and Huddersfield both had 43 points, but Huddersfield had a game in hand. Check that before judging a position.
+
+Saturday hosts about seven in ten League One matches and Tuesday night most of the others. Our picks follow the bookmakers' prices, a day or two early, so check on Thursday and Friday for a weekend coupon. Our [acca tips](/football-acca-tips/) bring together strong picks from more than one league.
+
+## English League One format for {{season}}
+
+English League One is the third division of football in England. Clubs play 46 games, and seven of the 24 change every summer.
 
 | English League One | {{season}} |
 |---|---|
 | Clubs | {{clubs}} |
-| Games per club | 46 |
-| Matches in the season | {{matches_total}} |
-| Matches played so far | {{matches_played}} |
-| Matches left | {{matches_left}} |
-| First round | {{season_start}} |
-| Last regular-season match | {{season_end}} |
-| Promoted | Top two, plus the play-off winner |
-| Play-offs | 3rd to 6th |
-| Relegated | Bottom four, to English League Two |
+| Matches played | {{matches_played}} of {{matches_total}} |
+| Began | {{season_start}} |
+| Regular season ends | {{season_end}} |
+| Automatic promotion | 1st and 2nd |
+| Play-offs | 3rd to 6th, for one place |
+| Relegated to League Two | 21st to 24th |
 
-The top two clubs in English League One go up to the English Championship automatically. The clubs finishing 3rd to 6th enter the play-offs: two-legged semi-finals, then a final at Wembley for the third promotion place. The bottom four clubs drop into English League Two.
+Lincoln won the 2025/26 title with 103 points, 12 clear of Cardiff. Bolton joined them by beating Stockport 4-1 in the play-off final, even though they had finished fifth. Bromley came up as League Two champions for a first season at this level and let in 47 goals in 21 games by the end of December 2026.
 
-English League One changes a lot from one season to the next. Each summer three clubs come down from the Championship and four come up from League Two, so seven of the 24 sides are new to the division.
+## Our method for a League One tip
 
-## Goals and BTTS in English League One this season
+Odds come first for an English League One tip. We turn them into chances, remove what the bookmaker adds for profit, then combine them with a model of our own based on goals for and against. Fresh results weigh more than old ones. Points play no part.
 
-English League One games this season have averaged {{goals_per_game}} goals. Both teams have scored in {{btts_pct}} of matches, {{over25_pct}} have gone over 2.5 goals and {{over15_pct}} have gone over 1.5 goals. Home sides have won {{home_win_pct}} of games, {{draw_pct}} have been drawn and away sides have won {{away_win_pct}}.
+The number you see is a chance, so expect about three losers from every ten picks at 70%. We leave the main bet blank when the prices on a match do not meet our rules. Our [betting tips methodology](/betting-tips-methodology/) has the rest. The same goals model is behind our [correct score tips](/football-correct-score-tips/).
 
-These figures cover every completed {{season}} League One match in our data, updated four times a day (last update {{as_of}}). Our goals tips use each team's own attack and defence numbers, so a single match can still read "BTTS: No" or "Under 2.5 goals" when the league average points the other way.
+## League One stats for goals bets
 
-Goals picks from every league we cover sit on our [BTTS tips](/football-btts-tips/), [over 2.5 goals tips](/football-over-2-5-goals-tips/) and [over 1.5 goals tips](/football-over-1-5-goals-tips/) pages.
+The English League One average in {{stats_season}} is {{goals_per_game}} goals. Over 2.5 has won in {{over25_pct}} of matches and BTTS in {{btts_pct}}. Over 1.5 has won in {{over15_pct}}, and our [over 1.5 goals tips](/football-over-1-5-goals-tips/) list the day's best chances of two goals. Home teams have taken {{home_win_pct}} of matches and visitors {{away_win_pct}}, as of {{as_of}}.
 
-## How we make our English League One predictions
-
-Each English League One tip starts with the bookmaker market. OddsTips takes the prices for the game, removes the bookmaker margin and blends what is left with our own model, built from team stats such as expected goals, home and away form and goal timings. Every selection carries our chance as a percentage and our price in decimal odds.
-
-The main bet on a League One match page comes from match result (double chance included), total goals and both teams to score. A game gets no main bet when nothing passes our price rules. Our [betting tips methodology](/betting-tips-methodology/) sets out the process, and our [odds and data sources](/odds-data-sources/) page shows where the numbers come from.
-
-One absence can change a game at this level, so check the team news before kick-off.
-
-## English League One correct scores, bet builders and accas
-
-Every English League One match page gives our chance for the likeliest final scores, and our [correct score tips](/football-correct-score-tips/) bring those together across all leagues. Each match page also has a bet builder that prices your legs together from one grid of possible scores. A draw and under 2.5 goals, for example, are linked, so the builder does not multiply them as if they were separate. The same page holds the stats for building your own bet: home and away form, expected goals, goal timings and head to head. For picks from several matches in one bet, see our [acca tips](/football-acca-tips/).
+Waiting can pay: 59% of League One goals up to the end of December 2026 came after the break.
 
 ## More English football tips
 
-Our [English football betting tips](/football/england/) page gathers every English competition we cover. One tier up, our [English Championship predictions](/football/england/england-championship/) work the same way, and one tier down, our [English League Two predictions](/football/england/england-league-2/) cover the fourth tier. For the cups, see our [English FA Cup predictions](/football/england/england-fa-cup/) and [English League Cup predictions](/football/england/england-efl-cup/). For every league and bet type in one place, go to our [football betting tips](/football/) hub.
+The top two and the play-off winners move into our [English Championship predictions](/football/england/england-championship/). The bottom four drop into our [English League Two predictions](/football/england/england-league-2/). League One sides start in the first round in our [English FA Cup predictions](/football/england/england-fa-cup/). For more, go to [English football betting tips](/football/england/) or the worldwide [football betting tips](/football/) hub.
 
 ## English League One predictions FAQs
 
-### How many games are in a League One season?
+### How many teams are relegated from League One?
 
-An English League One season has {{matches_total}} matches. Each of the {{clubs}} clubs plays 46 games, one home and one away against every other club. {{matches_played}} have been played so far in {{season}}, leaving {{matches_left}}.
+Four, which is more than in any other EFL division. They are the clubs that finish 21st, 22nd, 23rd and 24th.
 
-### How many teams get promoted from League One?
+### How do the League One play-offs work?
 
-Three. The top two go up to the English Championship automatically, and the clubs from 3rd to 6th play off for the third place.
+Third meets sixth and fourth meets fifth over two legs, then the winners play one match at Wembley. Only the Championship has moved to six clubs. The regular season finishes first, on {{season_end}}.
 
-### How many teams get relegated from League One?
+### Do I have to pay for League 1 tips?
 
-Four. The clubs finishing 21st, 22nd, 23rd and 24th go down to English League Two.
-
-### When does the League One season end?
-
-The last regular-season League One match is scheduled for {{season_end}}. The play-offs follow in May, ending with the final at Wembley.
-
-### Do your League One tips always win?
-
-No. A pick we rate at 70% will still lose about three times in ten. Keep stakes to money you can afford to lose, and use our [safer gambling guide](/safer-gambling/) if betting stops being fun.
+No, nothing on OddsTips costs money. Bets do, so decide what you can afford to lose first. Deposit limits and support lines are covered in our [safer gambling guide](/safer-gambling/).

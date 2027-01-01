@@ -2,73 +2,95 @@
 league: French Ligue 1
 category: 406
 brief: OT/league-seo/briefs/france-ligue-1.md
-status: batch 1 draft, 22 December 2026
+status: rewrite, 1 January 2027
 ---
 
-Our French Ligue 1 predictions give a pick for every match in the next seven days: match result, both teams to score and over/under goals. Home sides have won {{home_win_pct}} of Ligue 1 games this season, and {{btts_pct}} have seen both teams score. Open any fixture for our correct score prediction, a bet builder and the stats behind each pick.
+PSG keep winning it, but there are eight other games in every round. Our French Ligue 1 predictions treat them all alike, with a match result pick, a both teams to score pick and an over/under goals pick. BTTS has come in for {{btts_pct}} of games in {{stats_season}}. Look inside a fixture for a correct score, bet builder and stats. [Our Record](/our-record/) has our results to date.
 
-## French Ligue 1 predictions this week
+## PSG in Ligue 1: when the goals come
 
-Every French Ligue 1 fixture in the next seven days is listed with the OddsTips pick. The list opens on match result. The market buttons switch every row to our best bet, both teams to score, over 1.5 goals or over 2.5 goals, and each row then shows that pick, our chance as a percentage and our price.
+PSG led French Ligue 1 by nine points on 1 January 2027, after winning the last five titles. Their home games had been much quieter than their trips.
 
-With 18 clubs, a full Ligue 1 round is nine matches. Games appear one to two days before kick-off, once bookmakers have priced them.
+| PSG in Ligue 1 2026/27, to 1 January 2027 | Home | Away |
+|---|---|---|
+| Games | 6 | 8 |
+| Record | W5 D0 L1 | W6 D2 L0 |
+| Goals for and against | 11-3 | 20-9 |
+| Over 2.5 goals | 2 of 6 | 6 of 8 |
 
-## French Ligue 1 {{season}} at a glance
+The only visitors to win at the Parc des Princes in that time were Monaco, 2-1 in September 2026. Fourteen games prove little by themselves, but they show why "PSG to win" and "PSG game to have goals" are two separate bets. Our [1X2 tips](/football-1x2-tips/) deal with the first, and our [over 2.5 goals tips](/football-over-2-5-goals-tips/) with the second.
 
-The French Ligue 1 is the top division of French football, with {{clubs}} clubs. The league was cut from 20 clubs to 18 in 2023/24. Each club plays the other 17 twice, home and away, for 34 games and {{matches_total}} matches in total.
+## Why Marseille have 26 points and not 27
+
+Marseille lost a point on 17 December 2026 when French football's financial watchdog, the DNCG, ruled that they had missed targets set in the summer. They decided not to appeal. Tables built only from scores will therefore show one point too many.
+
+The points do not touch our picks, which are based on goals and odds. Marseille's results are more useful to know: nine wins, five defeats and not one draw in their 14 French Ligue 1 games by 1 January 2027. The losses included 3-2 home defeats to Paris FC and newly promoted Le Mans.
+
+## Which Ligue 1 teams mean goals, and which do not
+
+Rennes and Lorient sat one point apart in French Ligue 1 on 1 January 2027, yet their matches looked nothing alike.
+
+| Club (14 games) | Goals per game | Over 2.5 goals | Both teams scored |
+|---|---|---|---|
+| Rennes | 4.43 | 12 | 11 |
+| Lens | 3.21 | 10 | 11 |
+| Lille | 2.07 | 4 | 7 |
+| Lorient | 1.79 | 3 | 4 |
+
+Lens had no clean sheet in any of the 14, a surprise from the 2025/26 runners-up. Lorient had kept eight. Our [BTTS tips](/football-btts-tips/) look for games with two teams of the first kind.
+
+## Ligue 1 predictions and the Saturday night block
+
+Saturday at 7.45pm UK time is the main French Ligue 1 slot in 2026/27, often with four games at once. Others are spread around it:
+
+- **Friday:** 7.45pm
+- **Saturday:** 4.15pm
+- **Sunday:** 2pm, 4.15pm and 7.45pm
+
+Expect our picks a day or two ahead of each one. They cannot go up until there are odds to study, so Sunday's games often follow after Friday's. The Saturday block settles several legs at the same time. For picks from different leagues in one bet, see our [acca tips](/football-acca-tips/).
+
+## French Ligue 1 {{season}}: who goes up, down and into Europe
+
+French Ligue 1 sits at the top of football in France. It has had 18 clubs since 2023/24, when two places were cut.
 
 | French Ligue 1 | {{season}} |
 |---|---|
-| Clubs | {{clubs}} |
 | Games per club | 34 |
-| Matches in the season | {{matches_total}} |
-| Matches played so far | {{matches_played}} |
-| Matches left | {{matches_left}} |
-| First round | {{season_start}} |
-| Last scheduled match | {{season_end}} |
-| Relegated | 17th and 18th, to the French Ligue 2 |
-| Relegation play-off | 16th place, two legs against a Ligue 2 club |
+| Played so far | {{matches_played}} of {{matches_total}} |
+| Runs from | {{season_start}} to {{season_end}} |
+| 1st to 3rd | Champions League |
+| 4th | Champions League qualifying |
+| 5th and the Coupe de France winners | Europa League |
+| 6th | Conference League |
+| 16th | Play-off against a Ligue 2 club |
+| 17th and 18th | Relegated to Ligue 2 |
 
-The clubs finishing 17th and 18th go straight down to Ligue 2. The club in 16th plays the winner of the Ligue 2 play-offs over two legs, with the second leg at the Ligue 1 ground, and the winner takes the Ligue 1 place. The top three qualify for the Champions League league phase and fourth place enters its third qualifying round. Fifth place and the Coupe de France winners go into the Europa League, and the next club enters the Conference League play-off round.
+Only Troyes and Le Mans were new for 2026/27, because Nice won the last play-off. They drew 0-0 at Saint-Étienne, then won 4-1 at home. The next one is set for 3 and 6 June 2027, after the final round on 29 May. Goal difference decides places when clubs are level on points.
 
-## Goals and BTTS in the French Ligue 1 this season
+## Ligue 1 odds into percentages
 
-French Ligue 1 games this season have averaged {{goals_per_game}} goals. Both teams have scored in {{btts_pct}} of matches, {{over25_pct}} have gone over 2.5 goals and {{over15_pct}} have gone over 1.5 goals. Home sides have won {{home_win_pct}} of games, {{draw_pct}} have been drawn and away sides have won {{away_win_pct}}.
+We turn French Ligue 1 odds into a percentage in two steps. First we take out the margin that bookmakers build in. Next we blend that with our own model, which rates teams by goals scored and conceded and pays most attention to recent weeks.
 
-These figures cover every completed {{season}} Ligue 1 match in our data, updated four times a day (last update {{as_of}}). When one side is a heavy favourite the goals often come from one end, so our pick for a single match can read "BTTS: No" in a season when most games see both teams score. Goals picks from every league we cover sit on our [BTTS tips](/football-btts-tips/), [over 2.5 goals tips](/football-over-2-5-goals-tips/) and [over 1.5 goals tips](/football-over-1-5-goals-tips/) pages.
+Seventy per cent sounds safe, but it means roughly three losers in every ten picks. Some fixtures carry no main bet, which is our headline pick, because no price passed our checks. More detail is in our [betting tips methodology](/betting-tips-methodology/). To see the most likely final score in each game, use our [correct score tips](/football-correct-score-tips/).
 
-## How we make our French Ligue 1 predictions
+## Ligue 1 goals and results in numbers
 
-Each French Ligue 1 prediction starts with the bookmaker prices for the game. OddsTips removes the bookmaker margin and blends what is left with our own model, built from team stats such as expected goals, home and away form and goal timings. Every selection then shows our chance as a percentage and our price in decimal odds.
-
-Only three core markets can give the main bet on a Ligue 1 match page: match result (double chance included), total goals and both teams to score. A game gets no main bet when nothing in those markets passes our price rules. Our [betting tips methodology](/betting-tips-methodology/) sets out each step, and our [odds and data sources](/odds-data-sources/) page lists where the figures come from.
-
-## French Ligue 1 correct scores, bet builders and accas
-
-Every French Ligue 1 match page gives our chance for the likeliest final scores, and our [correct score tips](/football-correct-score-tips/) collect those across all leagues. Each match page also has a bet builder. Legs inside one match move together: a home win makes some goal totals more likely and others less. The builder reads every score-based leg from one grid of possible scores, so the combined price keeps that link. To spread picks over several matches in one bet, see our [acca tips](/football-acca-tips/).
+French Ligue 1 has averaged {{goals_per_game}} goals a game in {{stats_season}}, counted up to {{as_of}}. Of those games, {{over25_pct}} reached three goals and {{over15_pct}} reached two, which is all you need for our [over 1.5 goals tips](/football-over-1-5-goals-tips/). Hosts won {{home_win_pct}}, visitors won {{away_win_pct}} and {{draw_pct}} finished all square.
 
 ## More French football tips
 
-French Ligue 1 is one of several French competitions on OddsTips, and our [French football betting tips](/football/france/) page gathers them all. One tier down, our [French Ligue 2 predictions](/football/france/france-ligue-2/) use the same market buttons and match pages. The Coupe de France has its own [French Cup predictions](/football/france/france-cup/) page, and the top Ligue 1 clubs carry on in Europe on our [UEFA Champions League predictions](/football/uefa/uefa-champions-league/) page. For every league and bet type in one place, go to our [football betting tips](/football/) hub.
+Metz and Nantes went down in 2026, so look for them in our [French Ligue 2 predictions](/football/france/france-ligue-2/). Coupe de France ties and the lower divisions are on our [French football betting tips](/football/france/) page. Ligue 1's European sides turn up in our [UEFA Champions League predictions](/football/uefa/uefa-champions-league/), and the [football betting tips](/football/) hub leads to every other competition.
 
 ## French Ligue 1 predictions FAQs
 
-### How many games are in a Ligue 1 season?
+### Who won Ligue 1 last season?
 
-A Ligue 1 season has {{matches_total}} matches. Each of the {{clubs}} clubs plays 34 games, one home and one away against every other club. {{matches_played}} have been played so far in {{season}}, leaving {{matches_left}}.
+Paris Saint-Germain won it in 2025/26 with 76 points, six more than Lens. It was their fifth title in a row and a record 14th in all.
 
-### How many teams are relegated from Ligue 1?
+### Are there two Paris clubs in Ligue 1?
 
-Two go down automatically, the clubs in 17th and 18th. The 16th-placed club plays a two-legged play-off against a Ligue 2 side, so up to three clubs can drop to Ligue 2.
+Yes. Paris FC came up in 2025 and were third on 1 January 2027. They beat PSG 2-1 on the last day of 2025/26 but lost 2-0 to them in December 2026.
 
-### When does the Ligue 1 season end?
+### Are your French football predictions free to read?
 
-The last scheduled Ligue 1 match of {{season}} is on {{season_end}}. The season started on {{season_start}}.
-
-### Are OddsTips Ligue 1 tips free?
-
-Yes. Every Ligue 1 pick, stat and bet builder price on OddsTips is free to view.
-
-### Do your Ligue 1 predictions always win?
-
-No. A pick we rate at 70% will still lose about three times in ten. Keep stakes to money you can afford to lose, and use our [safer gambling guide](/safer-gambling/) if betting stops being fun.
+They are, along with the stats and bet builder. Please keep your stakes to sums you can afford to lose. The [safer gambling guide](/safer-gambling/) is worth a read before you start.

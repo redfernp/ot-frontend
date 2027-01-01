@@ -2,65 +2,83 @@
 league: Kenyan Premier League
 category: 1042
 brief: OT/league-seo/briefs/kenya-premier-league.md
-status: pilot draft, 22 December 2026
+status: rewrite, 1 January 2027
 ---
 
-Our Kenyan Premier League predictions give a pick for every match in the next seven days, once bookmakers price it: match result, both teams to score and over/under goals. Kenyan Premier League games average {{goals_per_game}} goals this season and {{draw_pct}} have ended level, so draws and unders often feature in our picks. Each fixture also has our correct score prediction, a bet builder and the stats behind each pick.
+Goals are scarce in Kenya, and our Kenyan Premier League predictions take that into account. You get a match result, a BTTS call and an over/under pick for each game the bookmakers price, normally a day or two ahead. In {{stats_season}} the average is {{goals_per_game}} goals. Match pages add a score prediction, stats and a bet builder, while [Our Record](/our-record/) shows how our tips have done.
 
-## Kenyan Premier League predictions this week
+## Kenyan Premier League kick-off times in the UK
 
-Every priced Kenyan Premier League fixture in the next seven days is listed on this page with the OddsTips pick. The market buttons switch every row between match result, our best bet, both teams to score, over 1.5 goals and over 2.5 goals, and each row shows the pick, our chance as a percentage and our price.
+Most Kenyan Premier League games start between 11am and 1.30pm UK time, so they are often over before the Saturday 3pm matches begin. Clocks in Kenya are three hours ahead in our winter and two in our summer.
 
-Games appear once bookmakers have priced them, usually one to two days before kick-off. When nothing is listed, the date of the next fixture is shown at the top of this page instead.
+Just over half of the games are at the weekend. Some never get odds, and then there is no tip, but our [acca tips](/football-acca-tips/) have picks from elsewhere.
 
-## Kenyan Premier League {{season}} at a glance
+## 0-0 was the top Kenyan Premier League score of autumn 2026
 
-The Kenyan Premier League is the top division of football in Kenya, run by the Football Kenya Federation and also known as the FKF Premier League. The {{season}} season has {{clubs}} clubs, and each plays the others home and away over 34 rounds.
+Twenty of the first 120 Kenyan Premier League games in 2026/27 finished 0-0, one in every six. No other score came up as often. Another 31 ended 1-0 or 0-1, which means 51 games had one goal or none.
+
+| Kenyan Premier League | 2025/26, 304 games | 2026/27, first 120 games |
+|---|---|---|
+| Goals a game | 2.01 | 2.03 |
+| 0-0 draws | 40 | 20 |
+| Drawn | 32% | 38% |
+| Home wins | 33% | 38% |
+| Away wins | 35% | 25% |
+
+Even over 1.5 goals, a safe-looking bet in most countries, lost in about four of every ten in both seasons. Our [over 1.5 goals tips](/football-over-1-5-goals-tips/) come from every league we cover.
+
+## The Kenyan Premier League in {{season}}
+
+The Kenyan Premier League is the top division of football in Kenya, also called the FKF Premier League. Clubs play each other home and away.
 
 | Kenyan Premier League | {{season}} |
 |---|---|
 | Clubs | {{clubs}} |
 | Games per club | 34 |
-| Matches played so far | {{matches_played}} |
-| First round | {{season_start}} |
-| Last scheduled match | {{season_end}} |
+| Started | {{season_start}} |
+| Played so far | {{matches_played}} |
+| Champions in 2025/26 | Gor Mahia, 69 points |
 
-The champions represent Kenya in the CAF Champions League.
+Gor Mahia's title was their 22nd, a Kenyan record. AFC Leopards were second with 64 points. In 2025/26 the bottom two, Bidco United and Sofapaka, went straight down, and Kariobangi Sharks followed from 16th after a play-off.
 
-## Goals and BTTS in the Kenyan Premier League this season
+## How Mombasa United reached the Kenyan Premier League
 
-Kenyan Premier League games this season have averaged {{goals_per_game}} goals. Both teams have scored in {{btts_pct}} of matches, {{over25_pct}} have gone over 2.5 goals and {{over15_pct}} have gone over 1.5 goals. Home sides have won {{home_win_pct}} of games, {{draw_pct}} have been drawn and away sides have won {{away_win_pct}}.
+Mombasa United are in the Kenyan Premier League because of a committee ruling. They won the first leg of their play-off with Kariobangi Sharks 2-1. Sharks led 2-1 in the second leg on 6 October 2026 when they protested at a penalty, the referee was attacked and the match was abandoned. The federation's committee awarded it to Mombasa, 2-0.
 
-These figures cover every completed {{season}} match in our data, updated four times a day (last update {{as_of}}). Low scoring and frequent draws shape our picks here: "Under 2.5 goals" and "BTTS: No" come up more often than in Europe's big leagues. Goals picks from every league we cover sit on our [BTTS tips](/football-btts-tips/), [over 2.5 goals tips](/football-over-2-5-goals-tips/) and [over 1.5 goals tips](/football-over-1-5-goals-tips/) pages.
+By 1 January 2027 they had played 14 games without a win, lost ten and scored six goals. Half of the defeats were by a single goal, though, which matters for our [correct score tips](/football-correct-score-tips/).
 
-## How we make our Kenyan Premier League predictions
+## KCB and AFC Leopards: two defences to respect
 
-Each Kenyan Premier League tip starts with the bookmaker market. OddsTips takes the prices for the game, removes the bookmaker margin and blends what is left with our own model, built from this season's team stats: goals for and against, home and away form and goal timings. Every selection then carries our chance as a percentage and our price in decimal odds.
+KCB and AFC Leopards had each kept nine clean sheets in 14 Kenyan Premier League games by 1 January 2027. KCB scored 25 goals too, and half of their games went over 2.5. For Leopards it was just two games.
 
-Some Kenyan matches are priced by only a few bookmakers, and team news can be thin. A game gets no main bet when nothing in match result, total goals or both teams to score passes our price rules. Our [betting tips methodology](/betting-tips-methodology/) sets out the process, and our [odds and data sources](/odds-data-sources/) page shows where the numbers come from.
+Both teams scored in only three of the 14 Leopards games. Our [BTTS tips](/football-btts-tips/) list "yes" picks only, so do not expect to see them there often.
 
-## Kenyan Premier League correct scores, bet builders and accas
+The Mashemeji derby is just as tight. The last three league meetings of Gor Mahia and Leopards before 2027 all finished 1-0 or 0-1, two of them to Gor.
 
-Every Kenyan Premier League match page gives our chance for the likeliest final scores, and our [correct score tips](/football-correct-score-tips/) bring those together across all leagues. In a low-scoring league, 0-0, 1-0 and 1-1 are often near the top of that list. Each match page also has a bet builder, and our [acca tips](/football-acca-tips/) combine picks from several matches.
+## Reading our Kenyan Premier League picks
 
-## More African football tips
+Each Kenyan Premier League percentage blends the bookmaker odds, without their margin, with our model of how many goals each club scores and lets in. Recent games weigh most. At 70%, expect roughly three losers in every ten.
 
-Our [Kenyan football betting tips](/football/kenya/) page gathers every Kenyan competition we cover. Across East Africa, we also cover the [Tanzanian Premier League predictions](/football/tanzania/tanzania-ligi-kuu-bara/) and [Ugandan Premier League predictions](/football/uganda/uganda-uganda-premier-league/). Kenya's champions play in Africa's top club competition, and our [CAF Champions League predictions](/football/caf/caf-champions-league/) follow it. For every league and bet type in one place, go to our [football betting tips](/football/) hub.
+Draws are common here, which pulls down a favourite's chance, so our [1X2 tips](/football-1x2-tips/) show the day's strongest result picks from all leagues. A game that fails our price rules has no main bet, meaning no headline pick. Our [betting tips methodology](/betting-tips-methodology/) explains why.
+
+## Kenyan Premier League BTTS and goals figures
+
+As of {{as_of}}, {{btts_pct}} of Kenyan Premier League games in {{stats_season}} had goals for both teams. {{over15_pct}} went over 1.5 and {{over25_pct}} went over 2.5. Our [over 2.5 goals tips](/football-over-2-5-goals-tips/) cover higher-scoring leagues too. Results split into {{home_win_pct}} home, {{draw_pct}} drawn and {{away_win_pct}} away.
+
+## More Kenyan and East African football tips
+
+See [Kenyan football betting tips](/football/kenya/) for the country page. Two neighbours also play while the UK is having lunch: see our [Ugandan Premier League predictions](/football/uganda/uganda-uganda-premier-league/) and [Tanzanian Premier League predictions](/football/tanzania/tanzania-ligi-kuu-bara/). All other leagues are in [football betting tips](/football/).
 
 ## Kenyan Premier League predictions FAQs
 
-### How many teams are in the Kenyan Premier League?
+### Who won the last Kenyan Premier League title?
 
-{{clubs}} clubs in {{season}}. Each plays 34 games, home and away against every other club.
+Gor Mahia, in 2025/26. They sealed it with one game to go, which earned a place in the CAF Champions League.
 
-### When are Kenyan Premier League games played?
+### How many clubs are in the Kenyan Premier League?
 
-About three in four games this season have been played on a Saturday or Sunday, with the rest spread across midweek. When no match is priced, the next fixture date is shown at the top of this page.
+There are {{clubs}} in {{season}}, and each plays 34 games.
 
-### Are OddsTips Kenyan football tips free?
+### Are these Kenyan Premier League tips free?
 
-Yes. Every Kenyan Premier League pick, stat and bet builder price on OddsTips is free to view.
-
-### Do your Kenyan Premier League tips always win?
-
-No. A pick we rate at 70% will still lose about three times in ten. Keep stakes to money you can afford to lose, and use our [safer gambling guide](/safer-gambling/) if betting stops being fun.
+Yes, every one. Bet small, with money you can afford to lose. Our [safer gambling guide](/safer-gambling/) is there for anyone who finds it hard to stop.

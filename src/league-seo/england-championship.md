@@ -2,78 +2,91 @@
 league: English Championship
 category: 459
 brief: OT/league-seo/briefs/england-championship.md
-status: batch 1 draft, 22 December 2026
+status: rewrite, 1 January 2027
 ---
 
-Our English Championship predictions give a pick for every match in the next seven days, midweek rounds included: match result, both teams to score and over/under goals. Both teams have scored in {{btts_pct}} of Championship games this season, at {{goals_per_game}} goals a game. Open any fixture for our correct score prediction, a bet builder and the stats behind each pick.
+Saturday lunchtime or Tuesday night, our English Championship predictions have a pick on the result, on BTTS and on total goals. They go online one or two days ahead. In {{stats_season}}, {{btts_pct}} of games have been BTTS winners. Go to a fixture for its bet builder, team stats and the score we think most likely. Winning and losing tips alike stay on [Our Record](/our-record/).
 
-## English Championship predictions this week
+## The Championship play-offs now have six clubs
 
-Every English Championship fixture in the next seven days carries a free OddsTips pick. The list opens on match result. The market buttons switch every row to our best bet, both teams to score, over 1.5 goals or over 2.5 goals, and each row then shows that pick, our chance as a percentage and our price.
+Two more clubs reach the English Championship play-offs from 2026/27. Third to eighth all qualify, where it used to stop at sixth.
 
-The Championship fits 46 games into a season, so Tuesday and Wednesday night rounds are common. Saturday games usually appear on Thursday or Friday, and midweek games one to two days before kick-off, once bookmakers have priced them.
+- **Eliminators:** 5th v 8th and 6th v 7th, one match each.
+- **Semi-finals:** the two winners meet the clubs in 3rd and 4th over two legs.
+- **Final:** one match at Wembley for the last Premier League place.
 
-## English Championship {{season}} at a glance
+Goals have been scarce at this stage. The five play-off games in May 2026 had five goals between them in 90 minutes, and none went over 2.5. Hull came through them from sixth place, having finished ten points behind Millwall in third.
 
-The English Championship is the second tier of English football, run by the English Football League (EFL), with {{clubs}} clubs. Each club plays the other 23 twice, home and away, for 46 games and {{matches_total}} matches in total.
+Check how your bet settles, too. Southampton beat Middlesbrough 2-1 after extra time in a semi-final second leg, but it was 1-1 after 90 minutes, so a normal match result bet on Southampton lost.
+
+## Points deductions: Southampton and Leicester
+
+Southampton began the 2026/27 English Championship season with four points taken off. They had been caught filming other clubs' training, were thrown out of the 2026 play-offs after that semi-final win, and Middlesbrough went to Wembley in their place. Hull won the final 1-0.
+
+On the pitch Southampton had earned 39 points from 24 games by 29 December 2026, the joint fifth-best total in the division. The official table gave them 35 and put them tenth.
+
+Leicester paid more heavily. They lost six points in February 2026 for breaking spending rules and were relegated with 46. The 52 they had won would have kept them up. Our model goes by goals instead of points, so deductions do not touch it.
+
+## What Preston's 6-0 win says about a percentage
+
+Preston had the fewest points in the English Championship when they went to West Bromwich Albion, a top-four side, on 29 December 2026. They won 6-0. Hardly anybody would have called that.
+
+We start from the bookmaker odds, strip out the margin and mix in our own figures for goals scored and conceded, with recent matches counting for more. A 70% chance still leaves three defeats in every ten. Some fixtures have no main bet at all, since none of the prices met our rules. Our [betting tips methodology](/betting-tips-methodology/) has the detail, and our [1X2 tips](/football-1x2-tips/) show the home, draw and away picks we rate highest.
+
+## Cardiff games for goals, Wrexham games for fewer
+
+Cardiff kept one clean sheet in their first 24 English Championship games of 2026/27. They scored 44, conceded 45 and beat Burnley 5-4 in November. Their 12 home games averaged more than four goals.
+
+| First 24 games of 2026/27 | Cardiff | Wrexham |
+|---|---|---|
+| Goals for and against | 44-45 | 28-26 |
+| Both teams scored | 17 | 13 |
+| Over 2.5 goals | 17 | 8 |
+
+Both sides scored in more than half of Wrexham's games, yet only a third had three goals. Seven finished 1-1, a score that wins a BTTS bet and loses an over 2.5 one. Compare our [BTTS tips](/football-btts-tips/) with our [over 2.5 goals tips](/football-over-2-5-goals-tips/) before choosing.
+
+## English Championship promotion and relegation in {{season}}
+
+The English Championship is the second division of football in England and the highest in the EFL. A season is 46 games a club, eight more than in the Premier League.
 
 | English Championship | {{season}} |
 |---|---|
 | Clubs | {{clubs}} |
-| Games per club | 46 |
-| Matches in the season | {{matches_total}} |
-| Matches played so far | {{matches_played}} |
-| Matches left | {{matches_left}} |
-| First round | {{season_start}} |
-| Last regular-season match | {{season_end}} |
-| Promoted | Top two, plus the play-off winner |
-| Play-offs | 3rd to 8th |
-| Relegated | Bottom three, to English League One |
+| Matches played | {{matches_played}} of {{matches_total}} |
+| First match | {{season_start}} |
+| Last regular round | {{season_end}} |
+| 1st and 2nd | Promoted to the Premier League |
+| 3rd to 8th | Play-offs for one more place |
+| 22nd, 23rd and 24th | Relegated to League One |
 
-The top two clubs in the English Championship go up to the English Premier League automatically, and the play-off winner takes the third place. Since the 2026/27 season the play-offs have six clubs, up from four. Clubs finishing 5th to 8th meet in single-leg eliminators, the winners face 3rd and 4th in two-legged semi-finals, and the final is played at Wembley. The bottom three clubs drop into English League One.
+Coventry were champions in 2025/26 with 95 points and 97 goals. Of the clubs who came down, Wolves were third on 29 December 2026, while Burnley were 22nd after drawing eight of 12 home games.
 
-## Goals and BTTS in the English Championship this season
+## Midweek rounds and Championship picks
 
-English Championship games this season have averaged {{goals_per_game}} goals. Both teams have scored in {{btts_pct}} of matches, {{over25_pct}} have gone over 2.5 goals and {{over15_pct}} have gone over 1.5 goals. Home sides have won {{home_win_pct}} of games, {{draw_pct}} have been drawn and away sides have won {{away_win_pct}}.
+Nearly three in ten English Championship games were played on a Tuesday or Wednesday in the first part of 2026/27. Picks for those go up a day or two before. Saturday's are normally ready by Friday, including the 12:30pm games.
 
-These figures come from every completed {{season}} Championship match in our data, updated four times a day (last update {{as_of}}). The Championship mixes clubs just down from the Premier League with clubs just up from League One, so a league average hides wide gaps. Our goals tips use each team's own attack and defence numbers, so a single match can still read "BTTS: No" or "Under 2.5 goals".
+A dozen matches a round makes it tempting to put too many in one bet. Our [acca tips](/football-acca-tips/) use strong picks from different leagues instead.
 
-Goals picks from every league we cover sit on our [BTTS tips](/football-btts-tips/), [over 2.5 goals tips](/football-over-2-5-goals-tips/) and [over 1.5 goals tips](/football-over-1-5-goals-tips/) pages.
+## English Championship scoring and results to date
 
-## How we make our English Championship predictions
+English Championship games have produced {{goals_per_game}} goals on average in {{stats_season}}, with {{over25_pct}} going over 2.5. At least two came in {{over15_pct}} of them, which is all our [over 1.5 goals tips](/football-over-1-5-goals-tips/) ask for. The home side has won {{home_win_pct}} of the time and the away side {{away_win_pct}}, leaving {{draw_pct}} drawn. Figures run to {{as_of}}.
 
-Each English Championship tip starts with the bookmaker market. OddsTips takes the prices for the game, removes the bookmaker margin and blends what is left with our own model, built from team stats such as expected goals, home and away form and goal timings. Every selection carries our chance as a percentage and our price in decimal odds.
-
-The main bet on a Championship match page comes from match result (double chance included), total goals and both teams to score. A game gets no main bet when nothing passes our price rules. Our [betting tips methodology](/betting-tips-methodology/) sets out the full process, and our [odds and data sources](/odds-data-sources/) page shows where the numbers come from.
-
-Weeks with two Championship rounds often bring squad rotation, so check the team news before kick-off.
-
-## English Championship correct scores, bet builders and accas
-
-Every English Championship match page gives our chance for the likeliest final scores, and our [correct score tips](/football-correct-score-tips/) bring those together across all leagues. Each match page also has a bet builder. It prices your legs together from one grid of possible scores, so linked legs such as an away win and both teams to score are not multiplied as if they were separate. The stats you need to build your own bet sit on the same page: home and away form, expected goals, goal timings and head to head. For picks from several matches in one bet, see our [acca tips](/football-acca-tips/).
+By the end of December 2026, 41 of 288 games had finished 1-1, more than any other score. Today's likeliest are in our [correct score tips](/football-correct-score-tips/).
 
 ## More English football tips
 
-Our [English football betting tips](/football/england/) page gathers every English competition we cover. One tier up, our [English Premier League predictions](/football/england/england-premier-league/) work the same way, and one tier down, our [English League One predictions](/football/england/england-league-1/) cover the third tier. For the cups, see our [English FA Cup predictions](/football/england/england-fa-cup/) and [English League Cup predictions](/football/england/england-efl-cup/). For every league and bet type in one place, go to our [football betting tips](/football/) hub.
+Promotion leads to our [English Premier League predictions](/football/england/england-premier-league/), and relegation to our [English League One predictions](/football/england/england-league-1/), where Leicester are now. Championship clubs enter the third round in our [English FA Cup predictions](/football/england/england-fa-cup/). Everything else is under [English football betting tips](/football/england/) or, for other countries, the [football betting tips](/football/) hub.
 
 ## English Championship predictions FAQs
 
-### How many games are in a Championship season?
+### How many teams go up from the Championship?
 
-An English Championship season has {{matches_total}} matches. Each of the {{clubs}} clubs plays 46 games, one home and one away against every other club. {{matches_played}} have been played so far in {{season}}, leaving {{matches_left}}.
+Three: first, second and the play-off winners. Three also go down, the clubs in 22nd, 23rd and 24th.
 
-### How many teams get promoted from the Championship?
+### How many Championship games are left in {{season}}?
 
-Three. The top two go up to the English Premier League automatically, and the third place goes to the winner of the play-offs, which take in the clubs from 3rd to 8th.
+{{matches_left}} of {{matches_total}}, before the play-offs. Each club plays 46, and the last regular round is on {{season_end}}.
 
-### How many teams get relegated from the Championship?
+### Can I follow your Championship tips for free?
 
-Three. The clubs finishing 22nd, 23rd and 24th go down to English League One.
-
-### When does the Championship season end?
-
-The last regular-season Championship match is scheduled for {{season_end}}. The play-offs follow in May, ending with the final at Wembley.
-
-### Do your Championship tips always win?
-
-No. A pick we rate at 70% will still lose about three times in ten. Keep stakes to money you can afford to lose, and use our [safer gambling guide](/safer-gambling/) if betting stops being fun.
+Yes, every one. Keep bets small, use only money you can spare and turn to our [safer gambling guide](/safer-gambling/) when it stops being enjoyable.

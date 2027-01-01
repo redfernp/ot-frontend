@@ -2,14 +2,14 @@
 league: Scottish League One
 category: 1145
 brief: OT/league-seo/briefs/scotland-league-one.md
-status: rewrite after council review and passage audit, 24 December 2026
+status: rewrite after council review and passage audit, 24 December 2026; light edit, 1 January 2027
 ---
 
-Our Scottish League One predictions cover every third-tier match in Scotland: match result, both teams to score and over/under goals. Picks go up one to two days before kick-off. Games have averaged {{goals_per_game}} goals in {{stats_season}}. OddsTips settles its published tips on [Our Record](/our-record/), win or lose. Open any fixture for our correct score prediction, a bet builder and the stats behind each pick.
+Our Scottish League One predictions cover every third-tier match in Scotland: match result, both teams to score and over/under goals. New picks arrive a day or two before the games. Matches have averaged {{goals_per_game}} goals in {{stats_season}}. Every tip we publish is added up on [Our Record](/our-record/), good or bad. Tap a fixture to see its correct score prediction, bet builder and the numbers behind the picks.
 
 ## Scottish League One predictions and fixtures this weekend
 
-Scottish League One predictions appear one to two days before kick-off, once bookmakers have priced the round. More than nine in ten matches are played on a Saturday, and a full round is only five games, so the whole weekend fits on one short list. Five games is a small pool for a multi-match bet, so our [acca tips](/football-acca-tips/) join up our strongest picks from different leagues. Each fixture gets a match result pick, a BTTS pick and an over/under goals pick, each with our percentage chance.
+Scottish League One predictions appear on Thursday or Friday for a Saturday round, as soon as there are odds to work from. More than nine in ten matches are played on a Saturday, and a full round is only five games, so the whole weekend fits on one short list. Five games is a small pool for a multi-match bet, so our [acca tips](/football-acca-tips/) join up our strongest picks from different leagues. For every fixture you can see what we make the chance of our result, BTTS and goals picks, and the day's best result picks from all leagues are in our [1X2 tips](/football-1x2-tips/).
 
 ## How we turn Scottish League One odds into predictions
 
@@ -17,7 +17,7 @@ OddsTips takes the bookmaker odds for each Scottish League One game, removes the
 
 Points can mislead in Scottish League One. Hamilton Academical won 16 of their 36 games in 2025/26 and scored more than they let in, yet finished 9th because of a 21-point deduction. Our [over 2.5 goals tips](/football-over-2-5-goals-tips/) also go by what teams score and concede.
 
-Every percentage is a chance, not a promise. A pick we rate at 70% still loses about three times in ten, and some matches get no main bet, our headline pick for the game, because nothing passed our price rules. The full process is in our [betting tips methodology](/betting-tips-methodology/).
+Every percentage is a chance, not a promise. Back ten picks at 70% and about three should lose. When no price in a match meets our rules, we leave out the main bet, our headline pick. Read how that works in our [betting tips methodology](/betting-tips-methodology/).
 
 ## Scottish League One {{season}} at a glance
 
@@ -47,7 +47,7 @@ Scottish League One clubs meet four times a season. The head to head section on 
 
 ## Scottish League One goals and BTTS stats
 
-Scottish League One matches have averaged {{goals_per_game}} goals in {{stats_season}}, and both teams have scored in {{btts_pct}}. Our [BTTS tips](/football-btts-tips/) list the day's strongest picks for that bet across all leagues. Over 1.5 goals has come in for {{over15_pct}} of Scottish League One games and over 2.5 goals for {{over25_pct}}. The lower line wins more often but pays less, so our [over 1.5 goals tips](/football-over-1-5-goals-tips/) usually come at short odds. Home sides have won {{home_win_pct}}, away sides {{away_win_pct}}, and {{draw_pct}} have been drawn (last update {{as_of}}).
+The Scottish League One average in {{stats_season}} is {{goals_per_game}} goals a match, with both teams scoring in {{btts_pct}}. A third-tier Scottish game can make our daily [BTTS tips](/football-btts-tips/) next to one from the Premier League. Over 1.5 goals has been a winner in {{over15_pct}} of Scottish League One games, over 2.5 in {{over25_pct}}. Expect short odds on the first of those, and on most of our [over 1.5 goals tips](/football-over-1-5-goals-tips/). The home team has won {{home_win_pct}} of the time and the away team {{away_win_pct}}, which leaves {{draw_pct}} drawn (last update {{as_of}}).
 
 League averages do not decide a single match. Our pick for each Scottish League One game comes from what those two teams score and concede, so it can go against the figures here.
 
@@ -59,7 +59,7 @@ Stenhousemuir went up through the play-offs in 2025/26. They missed the title by
 
 ## More Scottish football tips
 
-Our [Scottish football betting tips](/football/scotland/) page gathers every Scottish competition we cover. One tier up are our [Scottish Championship predictions](/football/scotland/scotland-championship/), and one tier down are our [Scottish League Two predictions](/football/scotland/scotland-league-two/). League One clubs also play in the competitions covered by our [Scottish Cup predictions](/football/scotland/scotland-fa-cup/) and our [Scottish League Cup predictions](/football/scotland/scotland-league-cup/). Every other league is on our [football betting tips](/football/) hub.
+Start with [Scottish football betting tips](/football/scotland/) for the whole country. One tier up are our [Scottish Championship predictions](/football/scotland/scotland-championship/), and one tier down are our [Scottish League Two predictions](/football/scotland/scotland-league-two/). League One clubs also enter both national cups, and the bigger one has its own page of [Scottish Cup predictions](/football/scotland/scotland-fa-cup/). Leagues outside Scotland are on our [football betting tips](/football/) hub.
 
 ## Scottish League One predictions FAQs
 

@@ -2,73 +2,92 @@
 league: League of Ireland Premier Division
 category: 390
 brief: OT/league-seo/briefs/league-of-ireland-premier-division.md
-status: batch 2 draft, 23 December 2026
+status: rewrite, 1 January 2027
 ---
 
-Our League of Ireland Premier Division predictions give a pick for every match in the next seven days: match result, both teams to score and over/under goals. The {{season}} season runs from {{season_start}} to {{season_end}}, with {{matches_total}} matches between {{clubs}} clubs. Open any fixture for our correct score prediction, a bet builder and the stats behind each pick.
+Summer football, mostly on Friday nights. Our League of Ireland Premier Division predictions cover the result, both teams to score and total goals, and go up a day or two before each match when odds are out. In {{stats_season}}, {{btts_pct}} of games had a goal at both ends. Every fixture gets a bet builder, stats and a correct score, and [Our Record](/our-record/) keeps count of what won and lost.
 
-## League of Ireland Premier Division predictions this week
+## When does the League of Ireland season start and finish?
 
-Every League of Ireland Premier Division fixture in the next seven days carries a free OddsTips pick. The list opens on match result. The market buttons switch every row to our best bet, both teams to score, over 1.5 goals or over 2.5 goals, and each row then shows that pick, our chance as a percentage and our price.
+The {{season}} League of Ireland Premier Division starts on {{season_start}} and the last round is on {{season_end}}. No league rounds are played from November to January.
 
-Friday is the main League of Ireland match night, so most picks appear on Wednesday or Thursday, once bookmakers have priced the games. The league plays through the summer, with no matches in December or January. Tips return one to two days before the first round.
+Friday is the big night. In 2026, 72% of matches were on a Friday and 17% on a Monday, and the usual Friday kick-off was 7.45pm. Tips for a Friday round tend to appear on Wednesday or Thursday. In the winter gap, our [acca tips](/football-acca-tips/) use other leagues.
 
-## League of Ireland Premier Division {{season}} at a glance
+## How the {{season}} League of Ireland Premier Division works
 
-The League of Ireland Premier Division is the top division of football in the Republic of Ireland, with {{clubs}} clubs. Each club plays the other nine four times, twice at home and twice away, for 36 games and {{matches_total}} matches in total.
+The League of Ireland Premier Division is the top division of football in the Republic of Ireland. Clubs meet four times, two at home and two away.
 
 | League of Ireland Premier Division | {{season}} |
 |---|---|
 | Clubs | {{clubs}} |
 | Games per club | 36 |
-| Matches in the season | {{matches_total}} |
-| First match | {{season_start}} |
-| Last scheduled match | {{season_end}} |
-| Relegated | 10th place, to the First Division |
-| Relegation play-off | 9th place |
+| Games in the season | {{matches_total}} |
+| 9th | Play-off against a First Division club |
+| 10th | Relegated to the First Division |
 
-The bottom club drops into the League of Ireland First Division. The club finishing 9th plays off against the winner of the First Division play-offs. Cork City (First Division champions) and UCD (play-off winners) came up for the 2027 season, replacing Sligo Rovers and Drogheda United.
+Two of the ten clubs for 2027 are new. Cork City won the First Division. UCD came up by beating Drogheda United 2-1 in the play-off at Tallaght Stadium on 7 November 2026, and are back for the first time since 2023. Sligo Rovers went down after 21 years in the division.
 
-The Premier Division champions enter Champions League qualifying, and the next places in the table go into Conference League qualifying. The FAI Cup winners also earn a European place.
+## BTTS beat over 2.5 goals in the 2026 League of Ireland
 
-## Goals and BTTS in the League of Ireland Premier Division
+Both teams scored in 61% of 2026 League of Ireland Premier Division games, but only 53% went over 2.5 goals. In many leagues those two figures sit close together.
 
-League of Ireland Premier Division games averaged 2.81 goals in the 2026 season. Both teams scored in 61% of matches, 53% went over 2.5 goals and 78% went over 1.5 goals. Home sides won 41% of games, 31% were drawn and away sides won 29% (rounded figures).
+One scoreline does most of the work. A 1-1 draw wins the BTTS bet and loses the over, and 1-1 was the commonest result of the season, with 23 in 180 games. Dundalk were the best BTTS team: it came in for 28 of their 36. St Patrick's Athletic, with 14 clean sheets, were the lowest on 14.
 
-The figures cover all 180 matches of the 2026 season. Our goals tips use each team's own attack and defence numbers, so a single match can still read "BTTS: No" or "Under 2.5 goals". Goals picks from every league we cover, winter months included, sit on our [BTTS tips](/football-btts-tips/), [over 2.5 goals tips](/football-over-2-5-goals-tips/) and [over 1.5 goals tips](/football-over-1-5-goals-tips/) pages.
+So check both lists before choosing: our [BTTS tips](/football-btts-tips/) and our [over 2.5 goals tips](/football-over-2-5-goals-tips/).
 
-## How we make our League of Ireland Premier Division predictions
+## A slow start: League of Ireland goals in February and March
 
-Each League of Ireland Premier Division tip starts with the bookmaker market. OddsTips takes the prices for the game, removes the bookmaker margin and blends what is left with our own model, built from team stats such as expected goals, home and away form and goal timings. Every selection carries our chance as a percentage and our price in decimal odds.
+The 2026 League of Ireland Premier Division took two months to warm up.
 
-The main bet on a match page comes from match result (double chance included), total goals and both teams to score. A game gets no main bet when nothing passes our price rules. Our [betting tips methodology](/betting-tips-methodology/) sets out the full process, and our [odds and data sources](/odds-data-sources/) page shows where the numbers come from.
+| Part of 2026 | Games | Goals per match | BTTS | Over 2.5 |
+|---|---|---|---|---|
+| February and March | 40 | 2.45 | 45% | 40% |
+| April to October | 140 | 2.91 | 65% | 56% |
 
-## League of Ireland Premier Division correct scores, bet builders and accas
+Cold nights and heavy pitches may be part of it, but one season proves nothing. Still, be careful with goals bets in the opening weeks.
 
-Every League of Ireland Premier Division match page gives our chance for the likeliest final scores, and our [correct score tips](/football-correct-score-tips/) bring those together across all leagues. Each match page also has a bet builder. It prices linked legs, such as a home win and over 2.5 goals, together from one grid of possible scores. For picks from several matches in one bet, see our [acca tips](/football-acca-tips/).
+## Shamrock Rovers at home, Shelbourne at home
+
+Home advantage in the 2026 League of Ireland Premier Division depended on the home team. Shamrock Rovers won 14 of their 18 home games and lost once. Shelbourne won 4 of 18 and lost 9.
+
+Away from home Rovers won only 6 of 18. They still took their 23rd title with a game to spare, finishing on 68 points to 65 for Bohemians. For a result bet, check the venue before the table. Each day's strongest home, draw and away picks are in our [1X2 tips](/football-1x2-tips/).
+
+## Derry City: 15 draws and a place in Europe
+
+Derry City drew 15 of their 36 League of Ireland Premier Division games in 2026, more than any other club, and finished 5th. They still qualified for Europe, by winning the FAI Cup.
+
+| European places won in 2026 | Club |
+|---|---|
+| Champions League qualifying | Shamrock Rovers, 1st |
+| Europa League qualifying | Derry City, FAI Cup winners |
+| Conference League qualifying | Bohemians, 2nd, and St Patrick's Athletic, 3rd |
+
+Across the division 31% of games were drawn. Our [correct score tips](/football-correct-score-tips/) can be draws too, when that is the likeliest finish.
+
+## How we price up a League of Ireland match
+
+We read the bookmaker odds for each League of Ireland Premier Division match, strip the margin and combine them with our own goals model. New results count for more than old ones. A chance of 70% means winning about seven times in ten and losing the other three.
+
+Cork City and UCD spent 2026 in the First Division, so treat early picks on them with extra care. Matches that fail our price rules get no main bet, the label we use for our headline pick. The steps are all in our [betting tips methodology](/betting-tips-methodology/).
+
+## League of Ireland Premier Division stats for {{stats_season}}
+
+The average League of Ireland Premier Division match in {{stats_season}} had {{goals_per_game}} goals. Three or more were scored in {{over25_pct}} of them, and two or more in {{over15_pct}}, the bet covered by our [over 1.5 goals tips](/football-over-1-5-goals-tips/). Home teams took {{home_win_pct}}, away teams {{away_win_pct}}, with {{draw_pct}} drawn (updated {{as_of}}).
 
 ## More Irish football tips
 
-Our [Irish football betting tips](/football/ireland/) page gathers the competitions in the Republic. One tier down from the League of Ireland Premier Division, see our [League of Ireland First Division predictions](/football/ireland/league-of-ireland-first-division/), and for the knockout rounds see our [FAI Cup predictions](/football/ireland/republic-of-ireland-cup/). North of the border, our [NIFL Premiership predictions](/football/northern-ireland/northern-ireland-premier/) run through the winter. For every league and bet type in one place, go to our [football betting tips](/football/) hub.
+Premier Division clubs are also in our [FAI Cup predictions](/football/ireland/republic-of-ireland-cup/), and the winners earn a European place. Our [NIFL Premiership predictions](/football/northern-ireland/northern-ireland-premier/) cover the top league in Northern Ireland, which plays through the winter while this one rests. Use [Irish football betting tips](/football/ireland/) for all competitions in the Republic and [football betting tips](/football/) for the rest of the world.
 
 ## League of Ireland Premier Division predictions FAQs
 
-### How many games are in a League of Ireland season?
+### Why do Derry City play in the League of Ireland?
 
-A League of Ireland Premier Division season has {{matches_total}} matches. Each of the {{clubs}} clubs plays 36 games, meeting every other club twice at home and twice away.
+Derry is in Northern Ireland, but the club left the Irish League in 1972 after it was not allowed to go back to playing at its own ground, the Brandywell. It joined the League of Ireland in 1985 and has stayed.
 
-### When does the League of Ireland season start and end?
+### How many teams go down from the League of Ireland Premier Division?
 
-The {{season}} League of Ireland Premier Division season starts on {{season_start}} and the last scheduled match is on {{season_end}}.
+One or two. Tenth place is relegated automatically, and 9th goes down as well if it loses its play-off. Both happened in 2026.
 
-### How many teams are relegated from the League of Ireland Premier Division?
+### Are League of Ireland tips free on OddsTips?
 
-One or two. The club finishing 10th goes down automatically. The club finishing 9th goes down too when it loses its play-off to a First Division side.
-
-### Why does Derry City play in the League of Ireland?
-
-Derry City, from Northern Ireland, left the Irish League in 1972, after it was refused permission to return to its home ground, the Brandywell. The club joined the League of Ireland in 1985 and has played there since.
-
-### Do your League of Ireland tips always win?
-
-No. A pick we rate at 70% will still lose about three times in ten. Keep stakes to money you can afford to lose, and use our [safer gambling guide](/safer-gambling/) if betting stops being fun.
+Yes, all of them. Keep betting to spare money you can afford to lose, and read our [safer gambling guide](/safer-gambling/) for limits, breaks and support.

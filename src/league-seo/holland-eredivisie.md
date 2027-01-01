@@ -2,73 +2,90 @@
 league: Dutch Eredivisie
 category: 1165
 brief: OT/league-seo/briefs/holland-eredivisie.md
-status: batch 1 draft, 22 December 2026
+status: rewrite, 1 January 2027
 ---
 
-Our Dutch Eredivisie predictions give a pick for every Eredivisie match in the next seven days: match result, both teams to score and over/under goals. Dutch Eredivisie games are averaging {{goals_per_game}} goals this season, and {{over25_pct}} have gone over 2.5 goals. Open any fixture for our correct score prediction, a bet builder and the stats behind each pick.
+Few leagues score like this one. Dutch Eredivisie games have averaged {{goals_per_game}} goals in {{stats_season}}, and our predictions say where we expect more of them, match by match. You get a pick for the winner, for BTTS and for over or under goals, usually the day before or two days before. Scoreline, bet builder and stats sit behind each fixture. Past tips, right and wrong, are on [Our Record](/our-record/).
 
-## Dutch Eredivisie predictions this week
+## Away teams came out ahead in the Eredivisie before Christmas 2026
 
-Every Dutch Eredivisie fixture in the next seven days is listed with the OddsTips pick. The list opens on match result. The market buttons switch every row to our best bet, both teams to score, over 1.5 goals or over 2.5 goals, and each row then shows that pick, our chance as a percentage and our price.
+Visiting sides won 59 of the first 151 Dutch Eredivisie games of 2026/27 and home sides won 53. In most leagues it is the other way round, as it was here in 2025/26, when home teams won 136 and away teams 90.
 
-Eredivisie games appear one to two days before kick-off, once bookmakers have priced them. The league stops for a winter break around Christmas and New Year, and the list fills up again as soon as the first round back is priced.
+Three clubs stood out by 1 January 2027:
 
-## Dutch Eredivisie {{season}} at a glance
+| Club | Home record | Away record |
+|---|---|---|
+| Feyenoord | W2 D4 L2 | W5 D1 L3 |
+| NEC | W1 D4 L4 | W5 D1 L2 |
+| Excelsior | W2 D0 L6 | W4 D2 L2 |
 
-The Dutch Eredivisie is the top division of football in the Netherlands, with {{clubs}} clubs. Each club plays the other 17 twice, home and away, for 34 games and {{matches_total}} matches in total.
+It may not last. Home wins were back in front in December, 12 to eight. Still, home advantage alone is a thin reason to back a Dutch side. Our [1X2 tips](/football-1x2-tips/) cover home win, draw and away win.
+
+## Eredivisie scorelines: 6-5, 0-9 and a lot of 2-2
+
+The Dutch Eredivisie score that came up most in the first half of 2026/27 was 2-2, in 17 of 151 games. The 1-1 draw was next with 14.
+
+Twente won 9-0 at Excelsior on 1 November 2026, and Groningen beat Feyenoord 6-5 on 13 December. Groningen scored in all 17 of their games, and both teams scored in 16 of them.
+
+Not everyone joins in. PEC Zwolle failed to score in seven of 17, and only seven of their games went over 2.5 goals. The whole league cooled from 4.03 goals a game in November to 2.72 in December. Our [correct score tips](/football-correct-score-tips/) show the likeliest result in each match, and our [over 2.5 goals tips](/football-over-2-5-goals-tips/) only include games we rate strongly.
+
+## When do Dutch league predictions go live?
+
+Dutch Eredivisie picks go live one or two days before the match, as soon as odds are out. Sunday is the busiest day, with UK starts at 11.15am, 1.30pm and 3.45pm. Saturday games usually begin at 3.30pm, 5.45pm and 7pm or 8pm, and there is often a 7pm game on Friday.
+
+An early Sunday game can be the first leg of a longer bet, and our [acca tips](/football-acca-tips/) have ready-made ones from a mix of leagues. The league took its winter break after 20 December 2026 and was due back on 8 January 2027.
+
+## Dutch Eredivisie {{season}}: title, Europe and the drop
+
+The Dutch Eredivisie is the top level of football in the Netherlands, one step above the Eerste Divisie.
 
 | Dutch Eredivisie | {{season}} |
 |---|---|
 | Clubs | {{clubs}} |
 | Games per club | 34 |
-| Matches in the season | {{matches_total}} |
-| Matches played so far | {{matches_played}} |
-| Matches left | {{matches_left}} |
-| First round | {{season_start}} |
-| Last scheduled match | {{season_end}} |
-| Relegated | 17th and 18th, to the Eerste Divisie |
-| Relegation play-off | 16th, against Eerste Divisie clubs |
+| Played so far | {{matches_played}} of {{matches_total}} |
+| Opening and closing dates | {{season_start}} and {{season_end}} |
+| Champions | Champions League |
+| 2nd | Champions League qualifying |
+| 3rd | Europa League qualifying |
+| 4th to 7th | Play-offs for a Conference League qualifying place |
+| 16th | Play-offs to stay up |
+| 17th and 18th | Relegated |
 
-The champions qualify directly for the Champions League, and the runners-up enter Champions League qualifying. Third place goes into Europa League qualifying. The clubs from fourth to seventh play off for one Conference League qualifying place. At the bottom, 17th and 18th drop into the Eerste Divisie, and 16th place has to win the promotion and relegation play-offs to stay up.
+The KNVB Cup winners go into the Europa League. In 2025/26 second place also went straight into the Champions League.
 
-## Goals and BTTS in the Dutch Eredivisie this season
+PSV have won three titles in a row. They took the last one with 84 points and 101 goals, 19 points clear of Feyenoord. By 1 January 2027 they led Ajax by five. ADO Den Haag, Cambuur and Willem II were the promoted clubs.
 
-Dutch Eredivisie games this season have averaged {{goals_per_game}} goals. Both teams have scored in {{btts_pct}} of matches, {{over25_pct}} have gone over 2.5 goals and {{over15_pct}} have gone over 1.5 goals. Home sides have won {{home_win_pct}} of games, {{draw_pct}} have been drawn and away sides have won {{away_win_pct}}.
+## A 90-minute lesson from the Eredivisie play-offs
 
-These figures cover every completed {{season}} Eredivisie match in our data, updated four times a day (last update {{as_of}}). The Dutch league has a name for open, attacking football, but OddsTips still judges each game on the two teams' own attack and defence numbers. A row can read "BTTS: No" or "Under 2.5 goals" when one side rarely scores away from home. Goals picks from every league we cover sit on our [BTTS tips](/football-btts-tips/), [over 2.5 goals tips](/football-over-2-5-goals-tips/) and [over 1.5 goals tips](/football-over-1-5-goals-tips/) pages.
+Ajax beat Utrecht on penalties in the Dutch Eredivisie European play-off final on 24 May 2026, yet the score after 90 minutes was 0-0. Both goals in the 1-1 draw came in extra time.
 
-## How we make our Dutch Eredivisie predictions
+Most football bets, including match result, BTTS and goals, settle at the end of normal time. That day the winning bets were the draw, BTTS: No and under 2.5 goals, whoever went through. Keep it in mind for the play-offs that close 2026/27.
 
-Each Dutch Eredivisie tip starts with the bookmaker market. OddsTips takes the odds for the game, removes the bookmaker margin and blends what is left with our own model, built from team stats such as expected goals, home and away form and goal timings. Every selection then carries our chance as a percentage and our price in decimal odds.
+## From Dutch odds to our percentages
 
-The main bet on a match page comes from three core markets only: match result (double chance included), total goals and both teams to score. A game gets no main bet when nothing in those markets passes our price rules. Our [betting tips methodology](/betting-tips-methodology/) sets out the full process, and our [odds and data sources](/odds-data-sources/) page shows where the numbers come from.
+Our Dutch Eredivisie chances are part market, part model. We clear the bookmaker margin out of the odds, then bring in our own estimate from goals scored and conceded, where a game last week matters more than one in August.
 
-## Dutch Eredivisie correct scores, bet builders and accas
+Even in a league with this many goals, a pick we make 70% will let you down about three times in ten. We do not force a main bet, our headline pick, on a match where nothing passes our price rules. See the [betting tips methodology](/betting-tips-methodology/) for how it all fits together.
 
-Every Dutch Eredivisie match page gives our chance for the likeliest final scores, and our [correct score tips](/football-correct-score-tips/) bring the strongest of those together across all leagues. Each match page also has a bet builder: pick your legs and it prices the whole combination from one grid of possible scores. Linked legs, such as a home win and over 2.5 goals, are priced together rather than multiplied as if they were separate. The form, expected goals and goal timing stats on the same page help you choose each leg. For picks from several matches in one bet, see our [acca tips](/football-acca-tips/).
+## Eredivisie stats: BTTS, goals and results
+
+Both teams have scored in {{btts_pct}} of Dutch Eredivisie games in {{stats_season}}, so check our [BTTS tips](/football-btts-tips/) on a Dutch weekend. Over 2.5 goals stands at {{over25_pct}}. Over 1.5 is at {{over15_pct}}, and prices on our [over 1.5 goals tips](/football-over-1-5-goals-tips/) are short for that reason. Home wins make up {{home_win_pct}} of results, draws {{draw_pct}} and away wins {{away_win_pct}}, as of {{as_of}}.
 
 ## More Dutch football tips
 
-Our [Dutch football betting tips](/football/holland/) page gathers every competition we cover in the Netherlands. One tier down, our [Dutch Eerste Divisie predictions](/football/holland/holland-eerste-divisie/) cover the league the Eredivisie's relegated clubs drop into. The KNVB Cup winner earns a Europa League place, and our [Dutch Cup predictions](/football/holland/holland-cup/) cover the cup ties. Eredivisie clubs in Europe appear in our [UEFA Champions League predictions](/football/uefa/uefa-champions-league/) and [UEFA Europa League predictions](/football/uefa/uefa-europa-league/). For every league and bet type in one place, go to our [football betting tips](/football/) hub.
+The Eerste Divisie and the KNVB Cup are on our [Dutch football betting tips](/football/holland/) page. Just over the border, our [Belgian Pro League predictions](/football/belgium/belgium-first-division-a/) follow another 18-club league. Dutch clubs in Europe appear under [UEFA Europa League predictions](/football/uefa/uefa-europa-league/), and the [football betting tips](/football/) hub lists everything else.
 
 ## Dutch Eredivisie predictions FAQs
 
-### How many games are in a Dutch Eredivisie season?
+### Is the Eredivisie good for over 2.5 goals bets?
 
-A Dutch Eredivisie season has {{matches_total}} matches. Each of the {{clubs}} clubs plays 34 games, one home and one away against every other club. {{matches_played}} have been played so far in {{season}}, leaving {{matches_left}}.
+It has been a high-scoring league: 62% of games in the 2025/26 regular season had three goals or more. Bookmakers know that too, so the odds are often short.
 
-### How many teams are relegated from the Eredivisie?
+### How does relegation work in the Eredivisie?
 
-Two go down automatically, and a third can follow. The clubs in 17th and 18th drop to the Eerste Divisie, and 16th place plays off against Eerste Divisie clubs for an Eredivisie place.
+The bottom two go down to the Eerste Divisie. The club in 16th enters play-offs with Eerste Divisie sides, and only the winner plays in the Eredivisie next season.
 
-### When does the Eredivisie season end?
+### Does OddsTips charge for Dutch football tips?
 
-The last scheduled Eredivisie match is on {{season_end}}. The European and relegation play-offs follow after the final round.
-
-### Are OddsTips Eredivisie tips free?
-
-Yes. Every Eredivisie pick, stat and bet builder price on OddsTips is free to view.
-
-### Do your Eredivisie tips always win?
-
-No. A pick we rate at 70% will still lose about three times in ten. Keep stakes to money you can afford to lose, and use our [safer gambling guide](/safer-gambling/) if betting stops being fun.
+No, they cost nothing. Gamble only with what you can afford to lose, and turn to our [safer gambling guide](/safer-gambling/) at the first sign of a problem.

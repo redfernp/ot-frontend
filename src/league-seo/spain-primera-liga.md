@@ -2,75 +2,100 @@
 league: Spanish La Liga
 category: 407
 brief: OT/league-seo/briefs/spain-primera-liga.md
-status: batch 1 draft, 22 December 2026
+status: rewrite, 1 January 2027
 ---
 
-Our Spanish La Liga predictions give a pick for every La Liga match in the next seven days: match result, both teams to score and over/under goals. Home sides have won {{home_win_pct}} of La Liga games this season, and {{over25_pct}} have gone over 2.5 goals. Open any fixture for our correct score prediction, a bet builder and the stats behind each pick.
+A full round of ten games usually runs from Friday night to Monday night. Our Spanish La Liga predictions take in every one: who wins, whether both sides score, and how many goals to expect. The home side has taken {{home_win_pct}} of games in {{stats_season}}. Open a fixture for its correct score, bet builder and form figures, and check [Our Record](/our-record/) for past winners and losers.
 
-## Spanish La Liga predictions this week
+## La Liga kick-off times in the UK
 
-Every Spanish La Liga fixture in the next seven days is listed on this page with the OddsTips pick. The list opens on match result. The market buttons switch every row to our best bet, both teams to score, over 1.5 goals or over 2.5 goals, and each row then shows that pick, our chance as a percentage and our price.
+Spanish La Liga has ten regular weekend slots in 2026/27, so most games have the time to themselves.
 
-A La Liga round is often spread from Friday to Monday, so check the date on each row. Games appear one to two days before kick-off, once bookmakers have priced them. Real Madrid, Barcelona and Atlético Madrid get the same picks, match page and bet builder as every other fixture.
+| Day | UK kick-off |
+|---|---|
+| Friday | 8pm |
+| Saturday and Sunday | 1pm, 3.15pm, 5.30pm and 8pm |
+| Monday | 8pm |
 
-## Spanish La Liga {{season}} at a glance
+Each game needs bookmaker prices before we can rate it, which means one to two days' notice. Friday's pick is normally ready by Thursday, while Monday night's may only show at the weekend. The spread suits an acca you follow leg by leg, and our [acca tips](/football-acca-tips/) join picks from several leagues.
 
-Spanish La Liga is the top division of Spanish football, also known as LaLiga or the Primera División, with {{clubs}} clubs. Each club plays the other 19 twice, home and away, for 38 games and {{matches_total}} matches in total.
+## How much Barcelona lift the La Liga goals average
+
+Barcelona had played 18 Spanish La Liga games by 1 January 2027, and 17 of them had three goals or more. Without them the league looks far more ordinary.
+
+| La Liga 2026/27, to 1 January 2027 | Games | Goals per game | Over 2.5 goals |
+|---|---|---|---|
+| Games involving Barcelona | 18 | 4.94 | 94% |
+| All other games | 154 | 2.82 | 53% |
+
+The champions had scored 71 and won 17 of the 18. The one defeat was 2-1 at home to Real Madrid on 25 October 2026. So the league average tells you little about Espanyol v Osasuna. Our [over 2.5 goals tips](/football-over-2-5-goals-tips/) look at who is actually playing.
+
+The highest-scoring match did not feature Barcelona at all. Real Betis won 6-5 at Atlético Madrid on 6 December 2026.
+
+## Getafe, Racing Santander and BTTS in La Liga
+
+Getafe had scored nine goals in 17 Spanish La Liga matches by 1 January 2027, and every one came at home. They had played eight away games without scoring, so none of the eight had goals at both ends.
+
+Few goals does not always mean a bad team. Getafe came seventh in 2025/26 and qualified for Europe with 32 goals in 38 games. Only relegated Real Oviedo scored fewer.
+
+Racing Santander were the opposite. Their first 17 games back in the division brought no clean sheets, and 12 had goals for both sides. Our [BTTS tips](/football-btts-tips/) are built on that kind of contrast.
+
+## Relegated from La Liga with 42 points
+
+Mallorca went down from Spanish La Liga in 2025/26 with 42 points, the same total as two clubs that survived. Spain separates level teams on results between them before it looks at goal difference.
+
+| 2025/26 finish | Points | Points in games between the three | Goal difference |
+|---|---|---|---|
+| 16th Levante | 42 | 7 | -14 |
+| 17th Osasuna | 42 | 5 | -6 |
+| 18th Mallorca | 42 | 3 | -10 |
+
+On goal difference, Levante would have gone down instead. Only five points covered the ten clubs from 10th to 19th. Mid-table in spring is not always safe.
+
+## La Liga {{season}} format, European places and relegation
+
+Spanish La Liga, also written LaLiga or Primera División, is Spain's top division of {{clubs}} clubs. Everyone meets home and away.
 
 | Spanish La Liga | {{season}} |
 |---|---|
-| Clubs | {{clubs}} |
 | Games per club | 38 |
-| Matches in the season | {{matches_total}} |
-| Matches played so far | {{matches_played}} |
-| Matches left | {{matches_left}} |
-| First round | {{season_start}} |
-| Last scheduled match | {{season_end}} |
-| Relegated | Bottom three, to the Spanish Segunda División |
-| Promoted | Top two in the Segunda División, plus the play-off winner |
+| Played so far | {{matches_played}} of {{matches_total}} |
+| Season dates | {{season_start}} to {{season_end}} |
+| Champions League | Top four |
+| Europa League | 5th and the Copa del Rey winners |
+| Conference League | 6th |
+| Relegated | 18th, 19th and 20th |
 
-The bottom three drop into the Segunda División, and three clubs come up: the top two and the play-off winner. At least the top four in La Liga qualify for the Champions League. The next places go into the Europa League and the Conference League, and the Copa del Rey winner also earns a Europa League place.
+A European spot moves down the table when the cup winners also finish high up. Fifth earns a Champions League place only if Spain gets one of UEFA's two performance spots, as it did in 2025/26.
 
-## Goals and BTTS in Spanish La Liga this season
+Racing Santander are back after 14 years away, with Deportivo La Coruña and Málaga returning after eight. Málaga were still waiting for a win after 17 games on 1 January 2027.
 
-Spanish La Liga games this season have averaged {{goals_per_game}} goals. Both teams have scored in {{btts_pct}} of matches, {{over25_pct}} have gone over 2.5 goals and {{over15_pct}} have gone over 1.5 goals. Home sides have won {{home_win_pct}} of games, {{draw_pct}} have been drawn and away sides have won {{away_win_pct}}.
+## How we work out a La Liga pick
 
-These figures cover every completed {{season}} La Liga match in our data, updated four times a day (last update {{as_of}}). When Real Madrid or Barcelona are heavy favourites, the goals often come from one side. Our pick for a single game uses both teams' own attack and defence numbers, so a row can read "BTTS: No" in a season when most matches see both teams score.
+By 1 January 2027, Barcelona, Real Madrid and Atlético Madrid had won 39 of their 46 Spanish La Liga games against the other 17 clubs, so they are short prices most weeks. Those prices, stripped of the bookmaker margin, are our starting point. We then mix in our own goals model, where last month counts for more than last August.
 
-Goals picks from every league we cover sit on our [BTTS tips](/football-btts-tips/), [over 2.5 goals tips](/football-over-2-5-goals-tips/) and [over 1.5 goals tips](/football-over-1-5-goals-tips/) pages.
+A short price is still not a certainty: of ten picks we rate at 70%, expect about three to lose. Some matches have no main bet (our headline pick), because nothing passed our price rules. The [betting tips methodology](/betting-tips-methodology/) has the detail. For exact results, our [correct score tips](/football-correct-score-tips/) come from the same goals model.
 
-## How we make our Spanish La Liga predictions
+## La Liga stats for {{stats_season}}
 
-Each Spanish La Liga tip starts with the bookmaker market. OddsTips takes the prices for the game, removes the bookmaker margin and blends what is left with our own model, built from team stats such as expected goals, home and away form and goal timings. Every selection then carries our chance as a percentage and our price in decimal odds.
+As of {{as_of}}, the Spanish La Liga average for {{stats_season}} is {{goals_per_game}} goals a game. BTTS has paid out in {{btts_pct}} of matches, over 2.5 in {{over25_pct}} and over 1.5 in {{over15_pct}}. The last of those has its own list of [over 1.5 goals tips](/football-over-1-5-goals-tips/).
 
-The main bet on a La Liga match page comes from three core markets only: match result (double chance included), total goals and both teams to score. A game gets no main bet when nothing in those markets passes our price rules. Our [betting tips methodology](/betting-tips-methodology/) sets out the full process, and our [odds and data sources](/odds-data-sources/) page shows where the numbers come from.
-
-## Spanish La Liga correct scores, bet builders and accas
-
-Every Spanish La Liga match page gives our chance for the likeliest final scores, and our [correct score tips](/football-correct-score-tips/) bring those together across all leagues. Each match page also has a bet builder. Choose your legs and it prices the whole combination from one grid of possible scores, so linked legs such as a home win and both teams to score are priced together, not multiplied as if they were separate. The form, expected goals and head to head figures behind each pick sit on the same match page. For picks from several matches in one bet, see our [acca tips](/football-acca-tips/).
+The away team took {{away_win_pct}} of games, and {{draw_pct}} were drawn. See our [1X2 tips](/football-1x2-tips/) for picks on a home win, draw or away win.
 
 ## More Spanish football tips
 
-Our [Spanish football betting tips](/football/spain/) page gathers every Spanish competition we cover. One tier down from Spanish La Liga, our [Spanish Segunda División predictions](/football/spain/spain-segunda/) cover the second tier. Our [Spanish Copa del Rey predictions](/football/spain/spain-copa-del-rey/) follow the knockout cup, and our [Spanish Super Cup predictions](/football/spain/spain-super-cup/) cover the Supercopa. La Liga clubs in Europe appear in our [UEFA Champions League predictions](/football/uefa/uefa-champions-league/). For every league and bet type in one place, go to our [football betting tips](/football/) hub.
+Mallorca, Girona and Oviedo are now covered by our [Spanish Segunda División predictions](/football/spain/spain-segunda/). The Copa del Rey sits with the rest of the country's football on [Spanish football betting tips](/football/spain/). Spain's top clubs also feature in our [UEFA Champions League predictions](/football/uefa/uefa-champions-league/). Other countries are listed on the [football betting tips](/football/) hub.
 
 ## Spanish La Liga predictions FAQs
 
-### How many games are in a Spanish La Liga season?
+### Who won La Liga last season?
 
-A Spanish La Liga season has {{matches_total}} matches. Each of the {{clubs}} clubs plays 38 games, one home and one away against every other club. {{matches_played}} have been played so far in {{season}}, leaving {{matches_left}}.
-
-### When does the La Liga season start and end?
-
-The {{season}} La Liga season started on {{season_start}}, and the last scheduled match is on {{season_end}}.
+Barcelona won La Liga in 2025/26 with 94 points, eight more than Real Madrid. It was their 29th title, and they won all 19 home games.
 
 ### How many teams are relegated from La Liga?
 
-Three. The clubs finishing 18th, 19th and 20th go down to the Spanish Segunda División.
+Three go straight down to the Segunda División. There is no survival play-off for 18th place.
 
-### Are OddsTips La Liga tips free?
+### Are your La Liga betting tips free?
 
-Yes. Every La Liga pick, stat and bet builder price on OddsTips is free to view.
-
-### Do your La Liga tips always win?
-
-No. A pick we rate at 70% will still lose about three times in ten. Keep stakes to money you can afford to lose, and use our [safer gambling guide](/safer-gambling/) if betting stops being fun.
+Yes, and so are the stats and bet builder on every match page. Only stake what you can afford to lose. The [safer gambling guide](/safer-gambling/) is there for when betting stops being a hobby.

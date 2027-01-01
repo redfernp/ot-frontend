@@ -2,74 +2,97 @@
 league: Italian Serie A
 category: 389
 brief: OT/league-seo/briefs/italy-serie-a.md
-status: batch 1 draft, 22 December 2026
+status: rewrite, 1 January 2027
 ---
 
-Our Italian Serie A predictions give a pick for every match in the next seven days: match result, both teams to score and over/under goals. Serie A games are averaging {{goals_per_game}} goals this season, and both teams have scored in {{btts_pct}} of them. Open any fixture for our correct score prediction, a bet builder and the stats behind each pick.
+From Friday night to Monday night, with an 11.30am start on Sundays, Italy's top flight gives you plenty to bet on. We post Italian Serie A predictions for every game once the odds are out: a result pick, BTTS and a goals line. So far {{over25_pct}} of matches have gone over 2.5 goals in {{stats_season}}. Tap a game for its likely score, bet builder and stats, or look back through [Our Record](/our-record/).
 
-## Italian Serie A predictions this week
+## Serie A goals jumped in the first half of 2026/27
 
-Every Italian Serie A fixture in the next seven days is listed with the OddsTips pick. The list opens on match result. The market buttons switch every row to our best bet, both teams to score, over 1.5 goals or over 2.5 goals, and each row then shows that pick, our chance as a percentage and our price.
+Italian Serie A has been a different league for goals bets in 2026/27. This compares the first 160 games of each season.
 
-A full Serie A round is ten matches, so one matchday adds ten rows to the list. Games appear one to two days before kick-off, once bookmakers have priced them.
+| First 160 Serie A games | 2025/26 | 2026/27 |
+|---|---|---|
+| Goals per game | 2.34 | 3.11 |
+| Over 2.5 goals | 44% | 61% |
+| Both teams scored | 48% | 55% |
+| Draws | 46 | 31 |
+| 0-0 | 18 | 5 |
 
-## Italian Serie A {{season}} at a glance
+The old picture of cautious Italian football fitted last season well. It finished with 36 goalless games and an average of 2.43. Betting on that memory would have gone badly in autumn 2026. The rate can fall again, though, which is why our [over 2.5 goals tips](/football-over-2-5-goals-tips/) lean on what teams have done lately and not on a league's reputation.
 
-The Italian Serie A is the top division of Italian football, with {{clubs}} clubs. Each club plays the other 19 twice, home and away, for 38 games and {{matches_total}} matches in total.
+## Lazio: ninth in May 2026, unbeaten at Christmas
+
+Lazio topped Italian Serie A on 1 January 2027 with 13 wins and three draws from 16 games, five points ahead of Inter. They had finished ninth in 2025/26.
+
+The goals tell the story. Lazio scored 41 in all 38 games last season and already had 40 by Christmas. They won 6-2 away twice, at Sassuolo on 27 October and at Frosinone on 18 December 2026.
+
+Napoli moved the other way. Runners-up in May, they were tenth with five wins from 16. Last season's final table is a weak guide to who wins this weekend.
+
+## Serie A teams to know for goals bets
+
+Cagliari's home games were the quietest in Italian Serie A over the first 16 rounds, and Fiorentina's were rarely quiet anywhere. All figures run to 1 January 2027.
+
+- **Cagliari at home:** seven games, eight goals in total, and none over 2.5.
+- **Fiorentina:** no clean sheet in 16 games, and 13 of them had three or more goals.
+- **Como at home:** two goals conceded in seven games.
+- **Inter:** 73 goals at both ends in 16 games, more than four and a half a match.
+
+These are form figures, not fixed habits. Our [BTTS tips](/football-btts-tips/) show which fixtures we rate highest for goals at both ends.
+
+## When are Serie A predictions posted?
+
+Italian Serie A picks are posted one to two days before each game. In 2026/27 the usual UK kick-off times are:
+
+- **Friday:** 7.45pm
+- **Saturday:** 2pm, 5pm and 7.45pm
+- **Sunday:** 11.30am, 2pm, 5pm and 7.45pm
+- **Monday:** 5.30pm and 7.45pm
+
+Saturday's card is normally complete by Friday, and the Monday games come last. With games spread over four days, a weekend multiple is easy to build, and our [acca tips](/football-acca-tips/) do it with picks from different leagues.
+
+## Serie A format, and the play-off for a tied title
+
+Italian Serie A is Italy's top division, with {{clubs}} clubs who play each other twice.
 
 | Italian Serie A | {{season}} |
 |---|---|
-| Clubs | {{clubs}} |
 | Games per club | 38 |
-| Matches in the season | {{matches_total}} |
-| Matches played so far | {{matches_played}} |
-| Matches left | {{matches_left}} |
-| First round | {{season_start}} |
-| Last scheduled match | {{season_end}} |
-| Relegated | Bottom three, to the Italian Serie B |
+| Played so far | {{matches_played}} of {{matches_total}} |
+| Season dates | {{season_start}} to {{season_end}} |
+| Top four | Champions League |
+| 5th, plus the Coppa Italia winners | Europa League |
+| 6th | Conference League |
+| 18th to 20th | Relegated to Serie B |
 
-The bottom three clubs drop into Serie B, and three clubs come up in their place. Serie A does not split a tie on points for first or 17th place on goal difference: those places go to a play-off. At least the top four qualify for the Champions League. Fifth place and the Coppa Italia winners go into the Europa League, and the next club enters the Conference League play-off round.
+Italy has an unusual rule for ties. Two clubs level on points at the top, or either side of the relegation line, normally meet in a play-off. In June 2023 Hellas Verona beat Spezia 3-1 in one to stay up. Every other tie is split by head-to-head results first. Fifth place becomes a Champions League spot only if Italy is one of UEFA's two best performing countries over the season.
 
-## Goals and BTTS in the Italian Serie A this season
+Venezia, Frosinone and Monza came up for 2026/27, replacing Cremonese, Hellas Verona and Pisa. Frosinone had 27 points by 1 January 2027, the same as Juventus.
 
-Italian Serie A games this season have averaged {{goals_per_game}} goals. Both teams have scored in {{btts_pct}} of matches, {{over25_pct}} have gone over 2.5 goals and {{over15_pct}} have gone over 1.5 goals. Home sides have won {{home_win_pct}} of games, {{draw_pct}} have been drawn and away sides have won {{away_win_pct}}.
+## Where our Serie A percentages come from
 
-These figures cover every completed {{season}} Serie A match in our data, updated four times a day (last update {{as_of}}). Italian football still has a name for tight, organised defending, so go by the live rates, not the old image. Our goals tip for each match uses the two teams' own attack and defence numbers, so a row can read "Under 2.5 goals" or "BTTS: No" whatever the league average says.
+Every Italian Serie A pick combines two views. One is the bookmaker market with its margin taken out. The other is our own model of goals scored and conceded, tuned towards recent games. That second part is how a side such as Lazio can move up faster than last season's table suggests.
 
-Goals picks from every league we cover sit on our [BTTS tips](/football-btts-tips/), [over 2.5 goals tips](/football-over-2-5-goals-tips/) and [over 1.5 goals tips](/football-over-1-5-goals-tips/) pages.
+The result is a percentage chance. Picks we put at 70% should still lose about three times in ten, and some games have no main bet (our headline pick) because nothing met our price rules. Read the full [betting tips methodology](/betting-tips-methodology/), or see the likeliest final scores in our [correct score tips](/football-correct-score-tips/).
 
-## How we make our Italian Serie A predictions
+## Serie A results and goals in {{stats_season}}
 
-Each Italian Serie A tip starts with the bookmaker market. OddsTips takes the prices for the game, removes the bookmaker margin and blends what is left with our own model, built from team stats such as expected goals, home and away form and goal timings. Every selection then carries two numbers: our chance as a percentage and our price in decimal odds.
-
-The main bet on a Serie A match page comes from three core markets only: match result (double chance included), total goals and both teams to score. A game gets no main bet when nothing in those markets passes our price rules. A forced pick helps nobody. Our [betting tips methodology](/betting-tips-methodology/) sets out the full process, and our [odds and data sources](/odds-data-sources/) page shows where the numbers come from.
-
-## Italian Serie A correct scores, bet builders and accas
-
-Every Italian Serie A match page gives our chance for the likeliest final scores, and our [correct score tips](/football-correct-score-tips/) bring those together across all leagues. Each match page also has a bet builder. Pick your legs and it prices the whole combination from one grid of possible scores, so linked legs such as an away win and over 2.5 goals are priced together, not multiplied as if they were separate. For picks from several matches in one bet, see our [acca tips](/football-acca-tips/).
+Italian Serie A results in {{stats_season}} split {{home_win_pct}} home wins, {{draw_pct}} draws and {{away_win_pct}} away wins. Our [1X2 tips](/football-1x2-tips/) cover those three outcomes. The goals average is {{goals_per_game}}, BTTS has come in for {{btts_pct}}, and {{over15_pct}} of games cleared the line used in our [over 1.5 goals tips](/football-over-1-5-goals-tips/). Updated {{as_of}}.
 
 ## More Italian football tips
 
-Italian Serie A is one of several Italian competitions on OddsTips, and our [Italian football betting tips](/football/italy/) page gathers them all. One tier down, our [Italian Serie B predictions](/football/italy/italy-serie-b/) use the same market buttons and match pages. The domestic cup has its own [Coppa Italia predictions](/football/italy/coppa-italia/) page, and the top Serie A clubs carry on in Europe on our [UEFA Champions League predictions](/football/uefa/uefa-champions-league/) page. For every league and bet type in one place, go to our [football betting tips](/football/) hub.
+Follow the promotion race with our [Italian Serie B predictions](/football/italy/italy-serie-b/), or see every competition on the [Italian football betting tips](/football/italy/) page. Looking for Brazil instead? We have separate [Brazilian Serie A predictions](/football/brazil/brazil-serie-a/). For anything else, start at the [football betting tips](/football/) hub.
 
 ## Italian Serie A predictions FAQs
 
-### How many games are in a Serie A season?
+### Who won Serie A last season?
 
-A Serie A season has {{matches_total}} matches. Each of the {{clubs}} clubs plays 38 games, one home and one away against every other club. {{matches_played}} have been played so far in {{season}}, leaving {{matches_left}}.
+Inter Milan won the 2025/26 title, their 21st, with 87 points. Napoli were second on 76.
 
-### When does the Serie A season end?
+### How many teams go down from Serie A?
 
-The last scheduled Serie A match of {{season}} is on {{season_end}}. The season started on {{season_start}}.
+Three clubs are relegated to Serie B each season, with no second chance for 18th place unless it is level on points with 17th.
 
-### How many teams are relegated from Serie A?
+### Do I have to pay for Serie A tips?
 
-Three. The clubs finishing 18th, 19th and 20th go down to Serie B. A tie on points for 17th place is settled by a play-off, not goal difference.
-
-### Are OddsTips Serie A tips free?
-
-Yes. Every Serie A pick, stat and bet builder price on OddsTips is free to view.
-
-### Do your Serie A tips always win?
-
-No. A pick we rate at 70% will still lose about three times in ten. Keep stakes to money you can afford to lose, and use our [safer gambling guide](/safer-gambling/) if betting stops being fun.
+No, every pick and stat is free. Decide what you can afford to lose before you bet, then stick to it. Our [safer gambling guide](/safer-gambling/) explains how to stay in control.

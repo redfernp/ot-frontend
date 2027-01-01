@@ -2,80 +2,89 @@
 league: English League Cup
 category: 1047
 brief: OT/league-seo/briefs/england-efl-cup.md
-status: batch 2 draft, 23 December 2026
+status: rewrite, 1 January 2027
 ---
 
-Our English League Cup predictions cover the Carabao Cup, also called the EFL Cup, with a pick for every match in the next seven days: match result, both teams to score and over/under goals. Both teams have scored in {{btts_pct}} of League Cup games this season, at {{goals_per_game}} goals a game. Open any fixture for our correct score prediction, a bet builder and the stats behind each pick.
+Carabao Cup, EFL Cup or League Cup: our English League Cup predictions cover it under any name, from the first round to Wembley. Each tie gets a pick for the 90-minute result, both teams to score and over/under goals, plus a correct score prediction, stats and a bet builder. There have been {{goals_per_game}} goals a tie in {{stats_season}}. Past tips are on [Our Record](/our-record/).
 
-## English League Cup predictions this week
+## Carabao Cup semi-finals 2027: ties, dates and times
 
-Every English League Cup match in the next seven days is listed with the OddsTips pick. The list opens on match result. The market buttons switch every row to our best bet, both teams to score, over 1.5 goals or over 2.5 goals, and each row then shows that pick, our chance as a percentage and our price.
+Everton play Manchester City and Liverpool play Crystal Palace in the English League Cup semi-finals. All four games start at 8pm.
 
-The Carabao Cup is mostly a midweek competition. Picks go up one to two days before kick-off, once bookmakers have priced the round, so look for them from Sunday or Monday. With only a few rounds a season, many weeks have no League Cup matches.
+| English League Cup 2026/27 | Date | Where |
+|---|---|---|
+| Everton v Manchester City, first leg | Tuesday 12 January 2027 | Everton |
+| Liverpool v Crystal Palace, first leg | Wednesday 13 January 2027 | Liverpool |
+| Crystal Palace v Liverpool, second leg | Wednesday 3 February 2027 | Crystal Palace |
+| Manchester City v Everton, second leg | Thursday 4 February 2027 | Manchester City |
+| Final | Sunday 21 March 2027 | Wembley |
 
-## English League Cup {{season}} at a glance
+Picks for each game go up one to two days before. With one tie a night, our [acca tips](/football-acca-tips/) add games from other competitions.
 
-The English League Cup is the knockout cup run by the English Football League (EFL) for the 92 clubs in the top four divisions. Carabao Cup is its sponsored name, used since the 2017/18 season, and EFL Cup is its unsponsored name.
+## Fleetwood, Arsenal and the 90-minute rule
 
-| English League Cup | {{season}} |
-|---|---|
-| Also called | Carabao Cup, EFL Cup |
-| Clubs | 92: Premier League, Championship, League One and League Two |
-| First and second rounds | August, drawn in north and south sections |
-| Third and fourth rounds | September and October, open draw |
-| Quarter-finals | December |
-| Semi-finals | Two legs, in January and February |
-| Final | March, at Wembley |
-| Level after 90 minutes, up to the quarter-finals | Straight to penalties |
-| Level after the semi-final second leg, or in the final | Extra time, then penalties |
-| Winner gets | A Conference League play-off round place |
+Fleetwood Town of League Two knocked Arsenal out of the English League Cup on 27 October 2026. Anyone who backed Fleetwood to win the match still lost. It was 1-1 after 90 minutes and the shootout did not count.
 
-Premier League clubs join the English League Cup in two groups. Those without European football enter in the second round, and those playing in Europe enter in the third. The 2026/27 competition also had a small preliminary round before the first round.
+Match result, BTTS and goals bets count 90 minutes plus stoppage time. Only "to qualify" bets include penalties. Shootouts are common in this cup: 16 of the first 88 ties in 2026/27 had one, eight of them in the first round, and all eight of those finished 1-1.
 
-The Conference League place goes to the next eligible club in the Premier League table when the winner has already qualified for Europe. Manchester City won the 2025/26 final, beating Arsenal 2-0.
+Two of the semi-finalists needed penalties in the fourth round. Manchester City got past Brighton after a 2-2 draw and Liverpool beat Chelsea after a 1-1. Our [1X2 tips](/football-1x2-tips/) weigh the draw as well as both wins.
 
-## Goals and BTTS in the English League Cup this season
+## How do Premier League clubs do against lower-league sides?
 
-English League Cup games this season have averaged {{goals_per_game}} goals. Both teams have scored in {{btts_pct}} of matches, {{over15_pct}} have gone over 1.5 goals and {{over25_pct}} have gone over 2.5 goals. Home sides have won {{home_win_pct}} of games and away sides {{away_win_pct}}, while {{draw_pct}} were level after 90 minutes.
+Very well in 2026/27. Premier League clubs met EFL opposition 19 times in the English League Cup up to the quarter-finals and won 17 of those inside 90 minutes. The other two were Hull City's shootout win at Stoke City and Arsenal's defeat at Fleetwood.
 
-These numbers come from {{matches_played}} completed League Cup matches in {{season}} (last update {{as_of}}). A knockout cup has far fewer games than a league season, so one high-scoring night can move the averages. Goals picks from every competition we cover sit on our [BTTS tips](/football-btts-tips/), [over 2.5 goals tips](/football-over-2-5-goals-tips/) and [over 1.5 goals tips](/football-over-1-5-goals-tips/) pages.
+Those 19 ties averaged 3.79 goals, yet BTTS came in only nine. Manchester City beat Norwich City and Bradford City 5-0 each. When the gap in level is big, over 2.5 and BTTS are not the same bet.
 
-## How we make our English League Cup predictions
+## Which Carabao Cup round has the most goals?
 
-Each English League Cup tip is built from two sources: the bookmaker market and our own model. OddsTips takes the prices for the game, strips out the bookmaker margin and blends the result with team stats such as expected goals, home and away form and goal timings. You see our chance as a percentage and our price in decimal odds on every selection.
+The quarter-finals in 2026/27, but only just, and from four games. The English League Cup first round was the quietest.
 
-The main bet on a match page comes from match result (double chance included), total goals and both teams to score. A match gets no main bet when nothing passes our price rules. Our [betting tips methodology](/betting-tips-methodology/) sets out the process, and our [odds and data sources](/odds-data-sources/) page shows where the numbers come from.
+| English League Cup 2026/27 | Ties | Goals per tie | Over 2.5 goals |
+|---|---|---|---|
+| First round | 35 | 2.43 | 40% |
+| Second round | 23 | 3.57 | 70% |
+| Third round | 16 | 3.88 | 75% |
+| Fourth round | 8 | 2.88 | 50% |
+| Quarter-finals | 4 | 4.00 | 75% |
 
-Managers often rest regulars for Carabao Cup ties, especially in the early rounds, so check the line-ups before you bet.
+The jump came in round two, when Premier League clubs start to arrive. It did not happen in 2025/26, when rounds two and three had fewer than 2.8 goals a tie. For picks based on the teams, use our [over 2.5 goals tips](/football-over-2-5-goals-tips/).
 
-## English League Cup correct scores, bet builders and accas
+## How does the English League Cup work?
 
-Every English League Cup match page lists the likeliest final scores with our chance for each, and our [correct score tips](/football-correct-score-tips/) bring those together across all competitions. Each semi-final leg is its own match for betting, so a team can lose the second leg and still go through on aggregate.
+The English League Cup is a knockout for the 92 clubs in the Premier League, Championship, League One and League Two. The EFL runs it, and Carabao is the sponsor.
 
-Each match page also has a bet builder, which prices linked legs from one grid of possible scores. For picks from several Carabao Cup games on the same night, see our [acca tips](/football-acca-tips/).
+The first two rounds are drawn in north and south sections. Eleven Premier League clubs came in at round two in 2026/27, and the nine with European football joined in round three. Every tie is one game except the semi-finals, which are home and away.
+
+The winners get a place in the Conference League play-off round. Liverpool have won the cup most often, with 10. Manchester City have nine, the latest a 2-0 win over Arsenal in March 2026.
+
+## Betting on two-legged League Cup semi-finals
+
+Each English League Cup semi-final leg is its own match for betting. A team can lose the second leg and still reach Wembley. In 2025/26 it was simpler: Manchester City beat Newcastle United 2-0 and 3-1, and Arsenal beat Chelsea 3-2 and 1-0, so both winners won both legs. Level on aggregate after the second leg means extra time and then penalties. Away goals do not count extra.
+
+## How we work out our League Cup chances
+
+Team changes make English League Cup games harder to call, and bookmaker odds react to them. We take those odds, remove the margin and combine them with our model of each side's recent goals for and against.
+
+Ten picks at 70% should give about seven winners and three losers. A tie can also have no main bet. Our [betting tips methodology](/betting-tips-methodology/) has the detail, and the [correct score tips](/football-correct-score-tips/) use the same model.
+
+## League Cup BTTS and goals figures
+
+In the {{stats_season}} English League Cup, {{btts_pct}} of ties had a goal for both sides, the bet on our [BTTS tips](/football-btts-tips/) page. {{over25_pct}} had three goals or more. {{over15_pct}} had at least two, the line behind our [over 1.5 goals tips](/football-over-1-5-goals-tips/). {{home_win_pct}} were home wins, {{away_win_pct}} away wins and {{draw_pct}} level at 90 minutes. These figures are from {{as_of}}.
 
 ## More English football tips
 
-Our [English football betting tips](/football/england/) page gathers every English competition we cover. For the older and larger knockout, see our [English FA Cup predictions](/football/england/england-fa-cup/). Clubs in the third and fourth tiers also play in a separate EFL competition, covered by our [English EFL Trophy predictions](/football/england/england-efl-trophy/). Our [English Premier League predictions](/football/england/england-premier-league/) and [English Championship predictions](/football/england/england-championship/) cover the clubs' league games. For every league and bet type, go to our [football betting tips](/football/) hub.
+Non-league clubs get their chance in the other big knockout, covered by our [English FA Cup predictions](/football/england/england-fa-cup/). The semi-finalists' league games are in our [English Premier League predictions](/football/england/england-premier-league/), and Fleetwood's are in our [English League Two predictions](/football/england/england-league-2/). The [English football betting tips](/football/england/) page has every English league, and the [football betting tips](/football/) hub has other countries.
 
-## English League Cup predictions FAQs
-
-### Is the EFL Cup the same as the Carabao Cup?
-
-Yes. The EFL Cup, the Carabao Cup and the English League Cup are one competition. Carabao, an energy drink brand, has been the title sponsor since the 2017/18 season.
+## Carabao Cup predictions FAQs
 
 ### Is there extra time in the Carabao Cup?
 
-Only in the semi-finals and the final. Matches up to and including the quarter-finals go straight to penalties when the score is level after 90 minutes. A semi-final that is level on aggregate after the second leg goes to extra time, then penalties.
+Only at the end of a semi-final second leg that is level on aggregate, and in the final. Up to and including the quarter-finals, a draw after 90 minutes goes straight to penalties.
 
-### Are Carabao Cup semi-finals played over two legs?
+### When is the Carabao Cup final in 2027?
 
-Yes. Each semi-final is played home and away, with the first legs in January and the second legs usually in early February. Every other League Cup tie is a single game, and away goals do not count extra.
+Sunday 21 March 2027 at Wembley. Manchester City are the holders.
 
-### When is the Carabao Cup final?
+### Are League Cup predictions free here?
 
-The Carabao Cup final is played in March at Wembley Stadium. The 2026/27 final is on Sunday 21 March 2027.
-
-### Do your League Cup tips always win?
-
-No. A pick we rate at 70% will still lose about three times in ten. Keep stakes to money you can afford to lose, and use our [safer gambling guide](/safer-gambling/) if betting stops being fun.
+Yes. Only bet money you can afford to lose, and see our [safer gambling guide](/safer-gambling/) for limits and help.

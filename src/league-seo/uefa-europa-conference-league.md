@@ -2,79 +2,88 @@
 league: UEFA Conference League
 category: 5138
 brief: OT/league-seo/briefs/uefa-europa-conference-league.md
-status: batch 2 draft, 23 December 2026
+status: rewrite, 1 January 2027
 ---
 
-Our UEFA Conference League predictions give a pick for every match in the next seven days, whenever a round is on: match result, both teams to score and over/under goals. Both teams have scored in {{btts_pct}} of games since the league phase began, at {{goals_per_game}} goals a game. Open any fixture for our correct score prediction, a bet builder and the stats behind each pick.
+From the play-offs on 18 February 2027 to the final in June, our UEFA Conference League predictions cover the 90-minute result, both teams to score and over/under goals. Picks go up a day or two before each round. Games have averaged {{goals_per_game}} goals in {{stats_season}}. You also get a correct score prediction, a bet builder and stats for each game, and [Our Record](/our-record/) counts every published tip.
 
-## UEFA Conference League predictions this week
+## Conference League fixtures: the road to Istanbul in 2027
 
-UEFA Conference League tips appear on OddsTips around each round, usually one to two days before kick-off, once bookmakers have priced the games. Conference League nights are normally Thursdays, so most picks go up on a Tuesday or Wednesday.
+There are no UEFA Conference League games in January 2027. The play-off draw is on 15 January and the draw for later rounds on 26 February.
 
-There are weeks between rounds with no matches and no tips. The longest gap in a season runs from the last league phase night in December to the knockout play-offs in February.
+| UEFA Conference League 2026/27 | First leg | Second leg |
+|---|---|---|
+| Knockout play-offs | 18 February 2027 | 25 February 2027 |
+| Round of 16 | 11 March 2027 | 18 March 2027 |
+| Quarter-finals | 8 April 2027 | 15 April 2027 |
+| Semi-finals | 29 April 2027 | 6 May 2027 |
+| Final | Wednesday 2 June 2027 | One game |
 
-On a match week the list opens on match result. The market buttons switch every row to our best bet, both teams to score, over 1.5 goals or over 2.5 goals, and each row then shows that pick, our chance as a percentage and our price.
+UEFA lists Besiktas Stadium in Istanbul for the final. The two-legged dates are all Thursdays. Between rounds, our [acca tips](/football-acca-tips/) have picks from leagues that are playing.
 
-## UEFA Conference League {{season}} at a glance
+## Who can Hearts play in the Conference League play-offs?
 
-The UEFA Conference League is the third-tier European club competition, behind the Champions League and the Europa League. It has {{clubs}} clubs in one league table, followed by knockout rounds. It began in the 2021/22 season and was called the UEFA Europa Conference League until 2024.
+FC Copenhagen or Nordsjaelland, both from Denmark. Hearts took 24th, the last UEFA Conference League place that stays in, and the bracket pairs 23rd and 24th with 9th and 10th.
 
-| UEFA Conference League | {{season}} |
-|---|---|
-| Clubs | {{clubs}} |
-| League phase | 108 matches, 6 per club (3 home, 3 away), October to December |
-| First league phase night | {{season_start}} |
-| Knockout play-offs | February, two legs |
-| Round of 16 | March, two legs |
-| Quarter-finals | April, two legs |
-| Semi-finals | April and May, two legs |
-| Final | One match, late May or early June |
-| Final venue in 2027 | Besiktas Stadium, Istanbul |
-| Ties level on aggregate | Extra time, then penalties. No away goals rule |
-| Winner gets | A Europa League league phase place next season |
+It was close. Hearts and Mjallby of Sweden both had seven points and a goal difference of minus two. Hearts went through because they had scored seven goals to Mjallby's five.
 
-The top eight clubs in the UEFA Conference League table go straight to the round of 16. Clubs finishing 9th to 24th meet in the knockout play-offs, where the sides from 9th to 16th are seeded and play the second leg at home. Clubs finishing 25th to 36th are out of Europe for the season.
+Hearts are at home first, on 18 February, and away a week later. Only two of their six league phase games went over 2.5 goals.
 
-## Goals and BTTS in the UEFA Conference League this season
+## Brighton skipped the play-offs: what comes next?
 
-UEFA Conference League games this season have averaged {{goals_per_game}} goals. Both teams have scored in {{btts_pct}} of matches, {{over25_pct}} have gone over 2.5 goals and {{over15_pct}} have gone over 1.5 goals. Home sides have won {{home_win_pct}} of games, {{draw_pct}} have been drawn and away sides have won {{away_win_pct}}.
+Brighton finished 6th in the UEFA Conference League table and went straight to the round of 16. They were unbeaten, with three wins, three draws and a 12-3 goal record. Four of their six games were clean sheets.
 
-These figures cover the {{matches_played}} matches completed from the {{season}} league phase onwards (last update {{as_of}}). Summer qualifiers are left out. The clubs come from very different domestic leagues, so our goals tips use each team's own attack and defence numbers. A single match can read "BTTS: No" or "Under 2.5 goals" in any round.
+Their opponents will come from a group of four: Red Star Belgrade, Gent, CSKA Sofia and Egnatia of Albania. Brighton are away on 11 March and at home on 18 March. A match result bet on the second leg ignores the first-leg score. For home win, draw and away win picks, see our [1X2 tips](/football-1x2-tips/).
 
-Goals picks from every competition we cover sit on our [BTTS tips](/football-btts-tips/), [over 2.5 goals tips](/football-over-2-5-goals-tips/) and [over 1.5 goals tips](/football-over-1-5-goals-tips/) pages.
+## Conference League goals went up in 2026/27
 
-## How we make our UEFA Conference League predictions
+The 2026/27 UEFA Conference League league phase had 54 more goals than the one before, from the same number of games.
 
-Each UEFA Conference League tip starts with the bookmaker market. OddsTips takes the prices for the game, removes the bookmaker margin and blends what is left with our own model, built from team stats such as expected goals, home and away form and goal timings. Every selection carries our percentage chance and our decimal price.
+| League phase, 108 games | 2025/26 | 2026/27 |
+|---|---|---|
+| Goals per game | 2.37 | 2.87 |
+| Over 2.5 goals | 45% | 50% |
+| Both teams scored | 45% | 48% |
+| Goalless draws | 9 | 5 |
 
-The main bet on a Conference League match page comes from match result (double chance included), total goals and both teams to score. A game gets no main bet when nothing passes our price rules. Our [betting tips methodology](/betting-tips-methodology/) sets out the full process, and our [odds and data sources](/odds-data-sources/) page shows where the numbers come from.
+BTTS hardly moved while goals rose by half a goal a game. On the last night Monaco beat Lincoln Red Imps 6-0 and Riga won 6-0 at Borac Banja Luka. In games like those, an over 2.5 bet wins while BTTS loses. Compare the two with our [over 2.5 goals tips](/football-over-2-5-goals-tips/) and [BTTS tips](/football-btts-tips/).
 
-Clubs often rotate between a Thursday night in Europe and a weekend league game, so read the team news before a Conference League bet. In the second leg of a knockout tie, a side with a lead has less reason to attack.
+## Is home advantage bigger in the later rounds?
 
-## UEFA Conference League correct scores, bet builders and accas
+It depended on the round in 2025/26. Home sides won just three of 16 games in the UEFA Conference League round of 16, then seven of eight in the quarter-finals.
 
-Every UEFA Conference League match page gives our chance for the likeliest final scores, and our [correct score tips](/football-correct-score-tips/) bring those together across all competitions. Each match page also has a bet builder. It prices linked legs, such as a home win and over 2.5 goals, together from one grid of possible scores.
+All four quarter-final first legs were home wins to nil. Mainz won theirs 2-0, then lost 4-0 at Strasbourg and went out. These are small samples, not a pattern.
 
-Match result, goals and correct score bets on knockout ties are normally settled on 90 minutes plus stoppage time. Extra time and penalties do not count, and neither does the first-leg score. For picks from several matches in one bet, see our [acca tips](/football-acca-tips/).
+## How the Conference League works and how bets settle
 
-## More UEFA football tips
+The UEFA Conference League is the third level of European club football. Its 36 clubs play six games each in one table. Eight go to the round of 16 and the next 16 enter the play-offs. Places 9 to 16 have the second leg at home in the play-offs, and the top eight have it in the round of 16.
 
-Our [UEFA football betting tips](/football/uefa/) page gathers every European club competition we cover. One level up, our [UEFA Europa League predictions](/football/uefa/uefa-europa-league/) follow the competition the Conference League winner joins next season, and our [UEFA Champions League predictions](/football/uefa/uefa-champions-league/) cover the top tier. Between European rounds, our [English Premier League predictions](/football/england/england-premier-league/) and [Spanish La Liga predictions](/football/spain/spain-primera-liga/) work the same way. For every league and bet type in one place, go to our [football betting tips](/football/) hub.
+Ties level on aggregate go to extra time and then penalties, with no away goals rule. Bets on the result, BTTS and goals normally count 90 minutes plus stoppage time only. Crystal Palace won 2-1 at AEK Larnaca after extra time in March 2026, but for the match result bet it was a draw.
 
-## UEFA Conference League predictions FAQs
+## Our way of pricing Conference League games
 
-### Where is the Conference League final in 2027?
+Clubs from 30 countries played in the 2026/27 UEFA Conference League league phase, including the first from Andorra to get that far, Inter Club d'Escaldes. Domestic tables do not help much when the leagues are so different.
 
-The 2027 UEFA Conference League final is at Besiktas Stadium in Istanbul, in early June. It is a single match.
+So we start from the odds, strip out the bookmaker margin and blend in our goals model. A 70% chance still means about three losers in ten, and some games have no main bet. The steps are in our [betting tips methodology](/betting-tips-methodology/). For the scores the model rates likeliest, try our [correct score tips](/football-correct-score-tips/).
 
-### What do you get for winning the Conference League?
+## Conference League stats, {{stats_season}}
 
-The UEFA Conference League winner gets a place in the next season's Europa League league phase. The place is not needed when the club has already qualified for the Champions League or Europa League at home.
+Since the {{stats_season}} UEFA Conference League league phase began, {{home_win_pct}} of games have gone to the home side, {{away_win_pct}} to the away side, and {{draw_pct}} have been drawn. Both teams scored in {{btts_pct}}. The over 2.5 line has won {{over25_pct}} of the time and over 1.5 {{over15_pct}}. That lower line has its own page of [over 1.5 goals tips](/football-over-1-5-goals-tips/). Last updated {{as_of}}.
 
-### Who won the Conference League in 2026?
+## More UEFA and Scottish tips
 
-Crystal Palace won the 2025/26 UEFA Conference League final, beating Rayo Vallecano 1-0 in Leipzig.
+One step up is the [UEFA Europa League](/football/uefa/uefa-europa-league/), where the winners go next. Our [UEFA Champions League predictions](/football/uefa/uefa-champions-league/) cover the top level, and the [UEFA football betting tips](/football/uefa/) page brings them together. Hearts' weekend games are in our [Scottish Premiership predictions](/football/scotland/scotland-premiership/). The [football betting tips](/football/) hub has everything else.
 
-### Do your Conference League tips always win?
+## Conference League predictions FAQs
 
-No. A pick we rate at 70% will still lose about three times in ten. Keep stakes to money you can afford to lose, and use our [safer gambling guide](/safer-gambling/) if betting stops being fun.
+### Who has won the Conference League?
+
+Roma, West Ham, Olympiacos, Chelsea and Crystal Palace, in that order. Palace beat Rayo Vallecano 1-0 in Leipzig on 27 May 2026. They cannot defend the trophy, because winning it put them in the Europa League.
+
+### What does the Conference League winner qualify for?
+
+The next season's Europa League league phase.
+
+### Are these Conference League tips free to use?
+
+Yes. Many of these clubs are hard to know well, so keep stakes small and within what you can afford to lose. The [safer gambling guide](/safer-gambling/) covers limits and support.

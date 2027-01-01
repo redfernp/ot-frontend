@@ -2,75 +2,92 @@
 league: German Bundesliga
 category: 404
 brief: OT/league-seo/briefs/germany-bundesliga-i.md
-status: batch 1 draft, 22 December 2026
+status: rewrite, 1 January 2027
 ---
 
-Our German Bundesliga predictions give a pick for every top-flight match in Germany over the next seven days: match result, both teams to score and over/under goals. Bundesliga games are averaging {{goals_per_game}} goals this season, and {{btts_pct}} have seen both teams score. Open any fixture for our correct score prediction, a bet builder and the stats behind each pick.
+Five games at 2.30pm on a Saturday make this an easy league to bet on alongside the English one. Our German Bundesliga predictions rate all nine fixtures in a round for the winner, BTTS and total goals. The {{stats_season}} average is {{goals_per_game}} goals a match. Inside each fixture you get our likeliest score, a bet builder and the numbers, while [Our Record](/our-record/) counts our published tips, good and bad.
 
-## German Bundesliga predictions this week
+## Bundesliga predictions this weekend: UK times
 
-Every German Bundesliga fixture in the next seven days is listed on this page with the OddsTips pick. The list opens on match result. The market buttons switch every row to our best bet, both teams to score, over 1.5 goals or over 2.5 goals, and each row then shows that pick, our chance as a percentage and our price.
+Weekend German Bundesliga predictions start to appear on Wednesday or Thursday, one to two days before each game, and Sunday's come last. Germany is an hour ahead, so the usual UK kick-offs are:
 
-A Bundesliga round usually starts on Friday evening and finishes on Sunday. Games appear one to two days before kick-off, once bookmakers have priced them. The Bundesliga takes a winter break over Christmas and New Year, when the list can be empty for a few weeks.
+| Day | UK time | Games |
+|---|---|---|
+| Friday | 7.30pm | 1 |
+| Saturday | 2.30pm | 5 |
+| Saturday | 5.30pm | 1 |
+| Sunday | 2.30pm and 4.30pm, sometimes 6.30pm | 2 |
 
-## German Bundesliga {{season}} at a glance
+An empty list around New Year is normal. The winter break began after the games of 20 December 2026, with the league due back on 8 January 2027. Our [acca tips](/football-acca-tips/) carry on with other leagues in the gap.
 
-The German Bundesliga is the top division of German football, with {{clubs}} clubs. Each club plays the other 17 twice, home and away, for 34 games and {{matches_total}} matches in total.
+## Four clubs within two points at the 2026/27 winter break
+
+Bayer Leverkusen led the German Bundesliga on 31 points at the winter break. Freiburg and Borussia Dortmund had 30 and Bayern Munich were fourth on 29, after 14 games each.
+
+That is a big change. Bayern won 2025/26 with 89 points, 16 clear of Dortmund, and scored 122 goals, a Bundesliga record. They drew five times in that whole season and had already drawn five by Christmas 2026, including 0-0 at Schalke and at Hamburg. They still scored 34 in those 14 games, but a Bayern win was no longer an automatic leg for an acca.
+
+## Home and away form can flip in the Bundesliga
+
+RB Leipzig and Mainz show why one league table is not enough for German Bundesliga result tips. These are their records up to 1 January 2027.
+
+| Club | Home record | Home goals | Away record | Away goals |
+|---|---|---|---|---|
+| RB Leipzig | W6 D0 L1 | 26-5 | W2 D1 L4 | 12-18 |
+| Mainz 05 | W1 D2 L5 | 12-19 | W4 D0 L2 | 15-11 |
+
+Leipzig won 6-0 and 5-0 at home, yet lost more away games than they won. Mainz had won at four away grounds and only once in front of their own fans. Six to eight games each way is a small sample, so let it raise a question, not settle one. For picks on home win, draw or away win, go to our [1X2 tips](/football-1x2-tips/).
+
+## BTTS and over 2.5 goals often arrive together
+
+Just over half of German Bundesliga games in 2025/26, 155 of 306, had both teams scoring and at least three goals. In the first 126 games of 2026/27 it was 73, or 58%. A 2-2 draw was the second most common score behind 2-1.
+
+Not every club joins in. Schalke's first seven home games produced seven goals in total. Then there is Paderborn, who beat Schalke 8-1 on 28 November 2026. They scored only 11 in their other 13 matches.
+
+Our [BTTS tips](/football-btts-tips/) and [over 2.5 goals tips](/football-over-2-5-goals-tips/) treat the two bets separately, because a 3-0 wins one and loses the other.
+
+## How the German Bundesliga {{season}} is set up
+
+The German Bundesliga is the first tier of football in Germany, with {{clubs}} clubs and no split or closing play-off for the title.
 
 | German Bundesliga | {{season}} |
 |---|---|
-| Clubs | {{clubs}} |
 | Games per club | 34 |
-| Matches in the season | {{matches_total}} |
-| Matches played so far | {{matches_played}} |
-| Matches left | {{matches_left}} |
-| First round | {{season_start}} |
-| Last scheduled match | {{season_end}} |
-| Relegated | Bottom two, to the German 2. Bundesliga |
-| Relegation play-off | 16th place v 3rd in the 2. Bundesliga |
+| Played so far | {{matches_played}} of {{matches_total}} |
+| Starts and ends | {{season_start}} to {{season_end}} |
+| 1st to 4th | Champions League |
+| 5th and the DFB Pokal winners | Europa League |
+| 6th | Conference League |
+| 16th | Relegation play-off |
+| 17th and 18th | Down to the 2. Bundesliga |
 
-The bottom two go down, and the club in 16th plays a two-legged play-off against the third-placed 2. Bundesliga side for the last Bundesliga place. At least the top four qualify for the Champions League. The next places go into the Europa League and the Conference League.
+Goal difference splits clubs level on points. A cup win by a club already in the top places passes its European spot down the table.
 
-## Goals and BTTS in the German Bundesliga this season
+Elversberg are in the top flight for the first time and sat seventh at the break. They beat Leverkusen 3-2 on their Bundesliga debut. Schalke and Paderborn also came up, replacing Wolfsburg, Heidenheim and St. Pauli.
 
-German Bundesliga games this season have averaged {{goals_per_game}} goals. Both teams have scored in {{btts_pct}} of matches, {{over25_pct}} have gone over 2.5 goals and {{over15_pct}} have gone over 1.5 goals. Home sides have won {{home_win_pct}} of games, {{draw_pct}} have been drawn and away sides have won {{away_win_pct}}.
+## Turning Bundesliga odds into our percentages
 
-These figures cover every completed {{season}} Bundesliga match in our data, updated four times a day (last update {{as_of}}). Our goals tips for each match use the two teams' own attack and defence numbers, so a row can still read "BTTS: No" or "Under 2.5 goals" when a strong favourite meets a side that rarely scores.
+Our German Bundesliga figures begin with what bookmakers charge. Once their margin is stripped away, we blend in our own view of how many each side is likely to score, based on goals for and against with the latest games weighted most.
 
-Goals picks from every league we cover sit on our [BTTS tips](/football-btts-tips/), [over 2.5 goals tips](/football-over-2-5-goals-tips/) and [over 1.5 goals tips](/football-over-1-5-goals-tips/) pages.
+Say that gives a home win 70%. Over a long run about three in ten such picks would lose, even with everything working as it should. When no price meets our rules we leave out the main bet, our headline pick for a game. The [betting tips methodology](/betting-tips-methodology/) covers this in full. Bundesliga score predictions come from the same place, and our [correct score tips](/football-correct-score-tips/) show the likeliest.
 
-## How we make our German Bundesliga predictions
+## German Bundesliga stats, updated {{as_of}}
 
-Each German Bundesliga tip starts with the bookmaker market. OddsTips takes the prices for the game, removes the bookmaker margin and blends what is left with our own model, built from team stats such as expected goals, home and away form and goal timings. Every selection then carries two numbers: our chance as a percentage and our price in decimal odds.
-
-The main bet on a Bundesliga match page comes from three core markets only: match result (double chance included), total goals and both teams to score. A game gets no main bet when nothing in those markets passes our price rules. Our [betting tips methodology](/betting-tips-methodology/) sets out the full process, and our [odds and data sources](/odds-data-sources/) page shows where the numbers come from.
-
-## German Bundesliga correct scores, bet builders and accas
-
-Every German Bundesliga match page gives our chance for the likeliest final scores, and our [correct score tips](/football-correct-score-tips/) bring those together across all leagues. Each match page also has a bet builder. Pick your legs and it prices the whole combination from one grid of possible scores, so linked legs such as a home win and over 2.5 goals are priced together, not multiplied as if they were separate. The same page shows the form, expected goals and head to head figures behind each pick. For picks from several matches in one bet, see our [acca tips](/football-acca-tips/).
+Across {{stats_season}}, the German Bundesliga has seen {{home_win_pct}} home wins, {{draw_pct}} draws and {{away_win_pct}} away wins. At least two goals were scored in {{over15_pct}} of games, the target for our [over 1.5 goals tips](/football-over-1-5-goals-tips/). Three or more came in {{over25_pct}}, and BTTS was a winner in {{btts_pct}}.
 
 ## More German football tips
 
-Our [German football betting tips](/football/germany/) page gathers every German competition we cover. One tier down from the German Bundesliga, our [German 2. Bundesliga predictions](/football/germany/germany-bundesliga-ii/) cover the second tier, and our [German 3.Liga predictions](/football/germany/germany-3-liga/) the third. Our [German DFB Pokal predictions](/football/germany/germany-dfb-pokal/) follow the knockout cup, and our [UEFA Champions League predictions](/football/uefa/uefa-champions-league/) cover the Bundesliga clubs in Europe. For every league and bet type in one place, go to our [football betting tips](/football/) hub.
+Wolfsburg's drop means they now appear in our [German 2. Bundesliga predictions](/football/germany/germany-bundesliga-ii/). The DFB Pokal and 3. Liga are under [German football betting tips](/football/germany/). Austria's league shares the name, and has its own [Austrian Bundesliga predictions](/football/austria/austria-bundesliga/). The [football betting tips](/football/) hub has the rest.
 
 ## German Bundesliga predictions FAQs
 
-### How many games are in a German Bundesliga season?
+### What does Bundesliga mean?
 
-A German Bundesliga season has {{matches_total}} matches. Each of the {{clubs}} clubs plays 34 games, one home and one away against every other club. {{matches_played}} have been played so far in {{season}}, leaving {{matches_left}}.
+Bundesliga means "federal league" in German. Austria's top division has the same name, so check your bet is on the right one.
 
-### How many teams are relegated from the Bundesliga?
+### How does the Bundesliga relegation play-off work?
 
-Two go down automatically, and a third can follow through the relegation play-off. The clubs finishing 17th and 18th drop to the 2. Bundesliga. The 16th-placed club plays two legs against the third-placed 2. Bundesliga side to keep its place.
+The club in 16th plays the club third in the 2. Bundesliga, once at home and once away, in late May and early June. In 2026 Paderborn beat Wolfsburg 2-1 on aggregate to take their place.
 
-### Where can I find Bundesliga predictions for this weekend?
+### Is there a charge for Bundesliga tips?
 
-On this page. Every Bundesliga match in the next seven days is listed with our pick, and weekend fixtures usually appear one to two days before kick-off.
-
-### Are OddsTips Bundesliga tips free?
-
-Yes. Every Bundesliga pick, stat and bet builder price on OddsTips is free to view.
-
-### Do your Bundesliga tips always win?
-
-No. A pick we rate at 70% will still lose about three times in ten. Keep stakes to money you can afford to lose, and use our [safer gambling guide](/safer-gambling/) if betting stops being fun.
+No. OddsTips is free to use. Only bet with money you could lose without it hurting, and see the [safer gambling guide](/safer-gambling/) for support.
