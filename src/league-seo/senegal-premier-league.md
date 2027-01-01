@@ -61,7 +61,7 @@ Our [Senegalese football betting tips](/football/senegal/) page has the League C
 
 ### When is the next round of the Senegalese Premier League?
 
-No date had been confirmed to us on 24 December 2026. New picks appear once the next games are scheduled and priced.
+Rounds are usually played at a weekend. The tips box near the top of this page shows the next fixture, or our picks once bookmakers have priced the games.
 
 ### What was the commonest score in the Senegalese Premier League?
 

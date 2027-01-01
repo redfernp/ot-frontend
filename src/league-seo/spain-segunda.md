@@ -61,7 +61,7 @@ What you see at the end is a chance. A 70% pick should fail about three times in
 
 Sunday is the main day for the Spanish Segunda División: 71% of its matches before Christmas 2026 were on a Sunday, with others on Friday, Saturday and Monday. Most Sunday picks are therefore up by Saturday morning.
 
-The league is back on 2 January 2027, when Eibar host Real Sociedad B at 1pm UK time. For one bet over several leagues, use our [acca tips](/football-acca-tips/).
+The winter break ends on 2 January 2027, with Eibar against Real Sociedad B at 1pm UK time the first game. For one bet over several leagues, use our [acca tips](/football-acca-tips/).
 
 ## Spanish Segunda División goals data
 

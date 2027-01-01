@@ -62,9 +62,9 @@ Cups and lower divisions are on our [South African football betting tips](/footb
 
 ## South African Premier Soccer League predictions FAQs
 
-### When do Sundowns and Pirates meet in the league?
+### When do Sundowns and Pirates meet in the 2026/27 league?
 
-Their next league meeting is listed for 5 January 2027 at 5.30pm UK time, with Sundowns at home. It is also the first match after the Christmas break.
+Sundowns are at home on 5 January 2027, listed for 5.30pm UK time. It is also the first match after the Christmas break.
 
 ### Who won the South African Premier Soccer League in 2025/26?
 
