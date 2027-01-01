@@ -27,7 +27,6 @@
 # Spanish localisation removed (Sept 2026). It was never indexed; send any
 # remaining hits to the English homepage.
 /es / 301
-/es/* / 301
 
 # Legacy flat football URLs that Google still has indexed. paul365 moved to
 # /football/<country>/<league>/ but these old paths still receive crawler
@@ -140,6 +139,16 @@
 
 # Page slug rename: "responsible-gambling" → "safer-gambling".
 /responsible-gambling/ /safer-gambling/ 301
+
+# Older copies of the legal pages, and old offer pages (January 2027).
+/terms-of-service/ /terms-and-conditions/ 301
+/privacy/ /privacy-policy/ 301
+/free-bet-betfair-offers/ /free-bets/ 301
+/mobilebet-10-free-bet-offer-review/ /free-bets/ 301
+/professional-football-betting-tips/ /football/ 301
+
+# Wildcards stay below the exact rules: Cloudflare reads only 100 rules after the first one.
+/es/* / 301
 
 # WordPress lives on Cloudways. The frontend rewrites WP-authored image URLs
 # to start with /wp-content/uploads/... under www.oddstips.co.uk; this 200

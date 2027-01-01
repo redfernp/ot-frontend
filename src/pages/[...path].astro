@@ -65,7 +65,10 @@ export async function getStaticPaths() {
   // shadow its redirect or enter the sitemap while it is still published.
   // Newsletter pages are local too (src/pages), so their WP copies are skipped.
   const seen = new Set<string>(["football", "football-1x2-tips", "football-btts-tips", "football-over-2-5-goals-tips", "football-over-1-5-goals-tips", "football-correct-score-tips", "football-acca-tips", "football-best-bets-today",
-    "thanks-signing-football-tips-newsletter", "betfred-offer", "email-preferences-saved"]);
+    "thanks-signing-football-tips-newsletter", "betfred-offer", "email-preferences-saved",
+    // Retired WordPress pages: redirected in public/_redirects, or simply gone (blog, redirect).
+    "terms-of-service", "privacy", "free-bet-betfair-offers", "mobilebet-10-free-bet-offer-review",
+    "professional-football-betting-tips", "blog", "redirect"]);
   const paths: Array<{ params: { path: string }; props: RouteProps }> = [];
 
   function add(path: string | undefined | null, props: RouteProps) {
@@ -206,7 +209,7 @@ if (unresolved && WPGRAPHQL_ENDPOINT) {
   title={football?.title || (unresolved ? "Page not found | Oddstips" : page?.title || post?.title || `${category?.name || "Category"} Betting Tips`)}
   description={unresolved ? "The page you requested isn't here. Browse our latest betting tips by sport instead." : page?.seo?.metaDesc || post?.excerpt || category?.description || ""}
   seo={football ? { ...category?.seo, title:football.title, canonical:undefined, ...(hasSeoText ? { noindex:false } : {}) } : page?.seo || post?.seo || category?.seo}
-  noindex={unresolved || emptyLeague || oldFootballTip}
+  noindex={unresolved || emptyLeague || oldFootballTip || page?.uri === "/confirm-subscription/"}
 >
   {page ? (
     <GenericPage page={page} />
