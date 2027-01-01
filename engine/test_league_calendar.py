@@ -53,6 +53,53 @@ class LastSeason(unittest.TestCase):
         self.assertIsNone(lc.last_season({"name": "x"}, {}, broken, NOW))
 
 
+class Internationals(unittest.TestCase):
+    """National-team and continental competitions: page figures without the club model."""
+    league = {"name": "International Gulf Cup of Nations"}
+    chosen = [{"name": "International Gulf Cup of Nations",
+               "season": [{"id": 1, "year": 2024}, {"id": 3, "year": 2028}, {"id": 2, "year": 2026}]}]
+
+    def run_one(self, feeds, league=None, chosen=None, stored=None):
+        asked = []
+        out = lc.internationals([league or self.league], chosen or self.chosen, stored or {},
+                                lambda sid: asked.append(sid) or feeds.get(sid, []), NOW)
+        return out, asked
+
+    def test_newest_edition_with_fixtures_and_the_one_before(self):
+        out, asked = self.run_one({2: [match((9, 1), 1, 1, 2, 3, 0)], 1: [match((1, 1), 1, 1, 2, 1, 1)]})
+        entry = out["International Gulf Cup of Nations"]
+        self.assertEqual((asked, entry["season"], entry["goals_per_game"], entry["finished"]), ([3, 2, 1], "2026", 3.0, True))
+        self.assertEqual((entry["last_season"]["season"], entry["last_season"]["draw_pct"]), ("2024", 100.0))
+        self.assertTrue(entry["tipped"])
+
+    def test_long_finished_edition_is_not_fetched_again(self):
+        kept = {"season_id": 3, "finished": True, "season_end": "2026-01-10T00:00+00:00"}
+        out, asked = self.run_one({}, stored={"International Gulf Cup of Nations": kept})
+        self.assertEqual((out["International Gulf Cup of Nations"], asked), (kept, []))
+
+    def test_club_cup_counts_from_the_group_stage_but_shows_the_next_qualifier(self):
+        name = "South America Copa Libertadores"
+        qualifying = [dict(match((2, 1), 2, 1, 2, 5, 5), roundID=1)]
+        groups = [dict(match((4, w), w, 3, 4, 1, 0), roundID=2) for w in range(1, 7)]
+        ahead = [dict(match((12, 30), 0, 7, 8, -1, -1, "incomplete"), roundID=1)]
+        chosen = [{"name": name, "season": [{"id": 1, "year": 2025}, {"id": 2, "year": 2026}]}]
+        out, _ = self.run_one({2: ahead, 1: qualifying + groups}, {"name": name}, chosen)
+        self.assertEqual((out[name]["matches_played"], out[name]["next_match"]), (0, "7 v 8"))
+        self.assertFalse(out[name]["tipped"])
+        self.assertEqual((out[name]["last_season"]["matches_played"], out[name]["last_season"]["goals_per_game"]), (6, 1.0))
+
+    def test_extra_time_goals_are_left_out_when_the_feed_forgets_the_flag(self):
+        rows = [dict(match((7, 1), 1, 1, 2, 2, 1), homeGoals=["90+5", "91"], awayGoals=["25"])]
+        self.assertEqual(lc.edition("x", rows, NOW)["draw_pct"], 100.0)
+
+    def test_postponed_event_names_no_next_game_and_old_world_cups_are_left_out(self):
+        rows = [match((12, 29), 1, 5, 6, -1, -1, "suspended"), match((12, 30), 1, 7, 8, -1, -1, "incomplete")]
+        entry = lc.edition("x", rows, NOW)
+        self.assertEqual((entry["next_match"], entry["next_kickoff"], entry["finished"]), (None, None, False))
+        self.assertEqual(lc.edition("x", rows[1:], NOW)["next_match"], "7 v 8")
+        self.assertEqual(self.run_one({}, {"name": "International FIFA World Cup 2022 Qatar"})[0], {})
+
+
 class ScoreAt90(unittest.TestCase):
     def test_extra_time_goals_do_not_count(self):
         m = dict(match((9, 1), 0, 1, 2, 3, 2), extra_time=1,
