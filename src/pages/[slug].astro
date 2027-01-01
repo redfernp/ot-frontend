@@ -62,7 +62,7 @@ const roleLabel: Record<string, string> = {
 };
 
 const description = fx.international
-  ? `${fx.home} v ${fx.away} in the ${fx.competition}. Compare recent international form and the chances behind the bookmaker prices.`
+  ? `${fx.home} v ${fx.away}, ${fullName(fx)}. Compare recent ${fx.club_cup ? "continental" : "international"} form and the chances behind the bookmaker prices.`
   : headline
   ? `${fx.home} v ${fx.away} prediction: ${headline.evidence}. Full stat pack, our probability for every market, and the reasoning behind the pick.`
   : `${fx.home} v ${fx.away}: full stat pack and our probability for every market.`;
@@ -177,7 +177,7 @@ const links = await matchLinks(fx);
       <aside class="ot-verdict">
         {fx.international && (
           <>
-            <p class="ot-verdict-label">International form</p>
+            <p class="ot-verdict-label">{fx.club_cup ? "Continental form" : "International form"}</p>
             <small>Latest first</small>
             {(["home", "away"] as const).map(side => {
               const count = pack[side === "home" ? "home_matches" : "away_matches"] ?? 0;
@@ -186,7 +186,7 @@ const links = await matchLinks(fx);
                 <span class="ot-results">{Array.from(form?.[side] ?? "").map(code => (
                   <span class={code} title={results[code as keyof typeof results]}>{code}</span>
                 ))}</span>
-                {count < 5 && <small>only {counted(count, "game")} in the last two years</small>}
+                {count < 5 && <small>only {counted(count, fx.club_cup ? "continental game" : "game")} in the last two years</small>}
               </div>;
             })}
           </>
@@ -272,9 +272,9 @@ const links = await matchLinks(fx);
             </li>
           ))}
         </ol>
-        {!fx.international && history.over25 != null &&
+        {(!fx.international || fx.club_cup) && history.over25 != null &&
           <p>Over 2.5 goals in {history.over25} of {counted(history.total, "meeting")}.</p>}
-        {!fx.international && history.btts != null &&
+        {(!fx.international || fx.club_cup) && history.btts != null &&
           <p>Both teams scored in {history.btts} of {counted(history.total, "meeting")}.</p>}
       </>}
   </section>
@@ -471,7 +471,7 @@ const links = await matchLinks(fx);
       <h2 id="probs">{fx.home} v {fx.away} odds{!fx.international && " for every market"}</h2>
       {fx.international ? (
         <p>The bars show the chances implied by the available odds.
-          You can also check how each team has played in recent internationals.</p>
+          You can also check how each team has played in recent {fx.club_cup ? "continental games" : "internationals"}.</p>
       ) : <p>
         The bars show how likely we think each selection is.
         {" "}<a href="/how-we-pick/#pricing">How we price a market</a>

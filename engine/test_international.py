@@ -81,12 +81,66 @@ class InternationalTest(unittest.TestCase):
         self.assertEqual(rows["Goals conceded"]["away"], "10")
         self.assertEqual(rows["Losses"]["away"], "5")
 
+    def test_impossible_book_is_left_out(self):
+        m = fixture(odds_ft_1=18, odds_ft_x=7.5, odds_ft_2=23, odds_ft_over25=1.9, odds_ft_under25=1.9)
+        rows, pick = intl.markets(m)
+        self.assertEqual({r["group"] for r in rows}, {"Total goals"})
+        self.assertEqual(pick["market"], "goals")
+
+    def test_late_competitions_need_an_even_chance(self):
+        m = fixture(odds_ft_1=2.47, odds_ft_x=3.18, odds_ft_2=2.47)
+        fx, tip = intl.preview(m, "Africa CAF Champions League", {}, NOW.isoformat())
+        self.assertEqual((fx["tips"], tip), ([], None))
+        self.assertEqual(len(fx["probabilities"]), 3)
+        self.assertIsNotNone(intl.preview(m, "World Cup", {}, NOW.isoformat())[1])
+
+    def test_published_pick_survives_later_prices(self):
+        early = fixture(odds_ft_1=1.7, odds_ft_x=3.6, odds_ft_2=5)
+        late = dict(early, odds_ft_1=1.75, odds_ft_over25=1.5, odds_ft_under25=2.6)
+        name = "South America Copa Libertadores"
+        with tempfile.TemporaryDirectory() as tmp, patch.object(store, "TIPS_DIR", tmp):
+            _, tip = intl.preview(early, name, {}, NOW.isoformat())
+            store.add_tips(tip["kickoff"][:10], [tip])
+            kept = intl.locked(NOW)
+            self.assertEqual(list(kept), [30])
+            self.assertEqual(intl.preview(late, name, {}, NOW.isoformat())[1]["market"], "goals")
+            fx, again = intl.preview(late, name, {}, NOW.isoformat(), kept[30])
+        self.assertIsNone(again)
+        self.assertEqual([t["evidence"] for t in fx["tips"]], ["A to win"])
+        self.assertEqual(fx["tips"][0]["model_prob"], fx["probabilities"][0]["prob"])
+        self.assertEqual(fx["tips"][0]["book_price"], 1.75)
+        self.assertNotIn("line_history", fx["tips"][0])
+
+    def test_club_cups_and_friendlies_wait_for_the_window(self):
+        chosen = [dict(country="South America", name="South America Copa Libertadores", season=[dict(year=2026, id=1)]),
+                  league("International Friendlies", 2), league("AFC Asian Cup", 3),
+                  dict(country="England", name="England Premier League", season=[dict(year=2026, id=9)])]
+        prices = dict(odds_ft_over25=1.7, odds_ft_under25=2.1)
+        played = [fixture(id=i, status="complete", date_unix=T-i, homeGoalCount=1, awayGoalCount=0)
+                  for i in range(1, 6)]
+        data = {1: played + [fixture(id=40, **prices), fixture(id=41, date_unix=T + 4 * 86400, **prices)],
+                2: [fixture(id=50, **prices), fixture(id=51, date_unix=T + 4 * 86400, **prices)],
+                3: [fixture(id=60, date_unix=T + 4 * 86400, **prices)]}
+        with patch.object(intl.footystats, "get", return_value={"data": chosen}), \
+                patch.object(intl.footystats, "match", return_value={}):
+            out = {fx["match_id"]: (fx, tip) for fx, tip in intl.scan(data.__getitem__, NOW, hours=48)}
+        self.assertEqual(set(out), {40, 50, 60})
+        club, tip = out[40]
+        self.assertTrue(club["club_cup"])
+        self.assertEqual(tip["competition"], "South America Copa Libertadores")
+        self.assertEqual(club["stat_pack"]["sections"][0]["title"], "Continental form")
+        self.assertIn("Domestic league games are not included", club["stat_pack"]["note"])
+        self.assertEqual(club["stat_pack"]["home_matches"], 5)
+        # Club results never count as a national team's form.
+        self.assertEqual(out[50][0]["stat_pack"]["home_matches"], 0)
+        self.assertNotIn("club_cup", out[50][0])
+
     def test_daily_run_without_prices_then_priced_then_removed(self):
         chosen = [league("AFC Asian Cup", 1), league("WC Qualification Asia", 2),
                   league("International Friendlies", 3), league("FIFA Club World Cup", 4)]
         games = [fixture(id=i, status="complete", date_unix=T-i, homeGoalCount=1,
                          awayGoalCount=0) for i in range(1, 6)]
-        data = {1: [fixture()], 2: games[:3], 3: games[3:]}
+        data = {1: [fixture()], 2: games[:3], 3: games[3:], 4: []}
         with tempfile.TemporaryDirectory() as tmp, patch.object(pipeline, "load_leagues", return_value=[]), \
                 patch.object(pipeline, "FIXTURES_DIR", tmp), patch.object(pipeline.league_calendar, "PATH", tmp+"/league-calendar.json"), patch.object(store, "TIPS_DIR", tmp+"/tips"), \
                 patch.object(intl.footystats, "get", return_value={"data": chosen}), \

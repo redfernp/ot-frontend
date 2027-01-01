@@ -221,7 +221,7 @@ def internationals(leagues, chosen, stored, fetch, now):
             continue
     for name, entry in out.items():
         # The page must not promise a tip in a competition the engine never tips.
-        entry["tipped"] = name.removeprefix("International ") in international.TOURNAMENTS
+        entry["tipped"] = name.removeprefix("International ") in international.TIPPED
     return out
 
 

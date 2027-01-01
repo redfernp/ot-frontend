@@ -85,7 +85,7 @@ class Internationals(unittest.TestCase):
         chosen = [{"name": name, "season": [{"id": 1, "year": 2025}, {"id": 2, "year": 2026}]}]
         out, _ = self.run_one({2: ahead, 1: qualifying + groups}, {"name": name}, chosen)
         self.assertEqual((out[name]["matches_played"], out[name]["next_match"]), (0, "7 v 8"))
-        self.assertFalse(out[name]["tipped"])
+        self.assertTrue(out[name]["tipped"])
         self.assertEqual((out[name]["last_season"]["matches_played"], out[name]["last_season"]["goals_per_game"]), (6, 1.0))
 
     def test_extra_time_goals_are_left_out_when_the_feed_forgets_the_flag(self):

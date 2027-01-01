@@ -199,6 +199,8 @@ export type HeadToHead = {
 export type Fixture = {
   h2h?: HeadToHead | null;
   international?: boolean;
+  /** Continental club cup: priced like an international, worded as club football. */
+  club_cup?: boolean;
   category_ids?: number[];
   country?: string;
   stats_brief?: BriefItem[];

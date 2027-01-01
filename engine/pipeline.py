@@ -470,7 +470,7 @@ def run(hours=48, only_season=None, dry_run=False, verbose=True):
     national, national_tips = [], []
     if not only_season or not leagues:
         fetch = functools.cache(season_matches)  # the page figures below reuse these rows
-        for fixture, tip in international.scan(fetch, now, only_season):
+        for fixture, tip in international.scan(fetch, now, only_season, hours):
             national.append(fixture)
             if tip:
                 national_tips.append(tip)
