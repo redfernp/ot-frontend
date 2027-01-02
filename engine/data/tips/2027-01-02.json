@@ -19,11 +19,11 @@
    "model_prob": 0.6307,
    "edge": -0.036,
    "evidence": "Both teams to score",
-   "status": "pending",
-   "result": null,
-   "settled_at": null,
-   "profit": null,
-   "note": null,
+   "status": "settled",
+   "result": "won",
+   "settled_at": "2027-01-02T20:02:17+00:00",
+   "profit": 0.5,
+   "note": "FT 4-2",
    "role": "main",
    "stat_line": "Both teams scored in 6 of Manchester United's 9 away games.",
    "line_history": {
@@ -34,7 +34,15 @@
      "books": 5,
      "fair_price": 1.6001609010458568
     },
-    "model_before_anchor": 0.49221707049196445
+    "model_before_anchor": 0.49221707049196445,
+    "settlement": {
+     "observed_at": "2027-01-02T20:02:22+00:00",
+     "quote": 1.53,
+     "books": 5,
+     "fair_price": 1.6204918032786886
+    },
+    "quote_clv_pct": -1.960784,
+    "fair_price_clv_pct": -1.254613
    }
   },
   {
@@ -71,11 +79,11 @@
    "model_prob": 0.3713,
    "edge": -0.0004,
    "evidence": "Brighton & Hove Albion to win + Over 1.5 goals + Manchester United under 1.5 goals",
-   "status": "pending",
-   "result": null,
-   "settled_at": null,
+   "status": "settled",
+   "result": "lost",
+   "settled_at": "2027-01-02T20:02:17+00:00",
    "profit": null,
-   "note": null,
+   "note": "FT 4-2",
    "price_source": "model_fair",
    "role": "builder",
    "naive_prob": 0.2813,
@@ -119,6 +127,26 @@
        0.6323529411764707
       ]
      }
+    },
+    "settlement": {
+     "observed_at": "2027-01-02T20:02:22+00:00",
+     "quote": null,
+     "books": 0,
+     "FT Result": {
+      "books": 15,
+      "probabilities": [
+       0.5476802836210297,
+       0.2295665859489346,
+       0.22275313043003567
+      ]
+     },
+     "Goals Over/Under": {
+      "books": 5,
+      "probabilities": [
+       0.36849852796859667,
+       0.6315014720314034
+      ]
+     }
     }
    }
   },
@@ -140,11 +168,11 @@
    "model_prob": 0.5268,
    "edge": -0.0446,
    "evidence": "Brighton & Hove Albion to win",
-   "status": "pending",
-   "result": null,
-   "settled_at": null,
-   "profit": null,
-   "note": null,
+   "status": "settled",
+   "result": "won",
+   "settled_at": "2027-01-02T20:02:17+00:00",
+   "profit": 0.75,
+   "note": "FT 4-2",
    "role": "banker",
    "stat_line": "Brighton & Hove Albion won in 6 of their 8 home games. Manchester United lost in 6 of their 9 away games.",
    "line_history": {
@@ -155,7 +183,15 @@
      "books": 15,
      "fair_price": 1.8981633560907152
     },
-    "model_before_anchor": 0.7376675183034898
+    "model_before_anchor": 0.7376675183034898,
+    "settlement": {
+     "observed_at": "2027-01-02T20:02:22+00:00",
+     "quote": 1.72,
+     "books": 15,
+     "fair_price": 1.8258827821743449
+    },
+    "quote_clv_pct": 1.744186,
+    "fair_price_clv_pct": 3.958665
    }
   },
   {
@@ -369,11 +405,11 @@
    "model_prob": 0.6042,
    "edge": -0.0625,
    "evidence": "Both teams to score",
-   "status": "pending",
-   "result": null,
-   "settled_at": null,
-   "profit": null,
-   "note": null,
+   "status": "settled",
+   "result": "won",
+   "settled_at": "2027-01-02T20:02:17+00:00",
+   "profit": 0.5,
+   "note": "FT 2-2",
    "role": "main",
    "stat_line": "Both teams scored in 7 of Dundee's 10 home games.",
    "line_history": {
@@ -384,7 +420,15 @@
      "books": 5,
      "fair_price": 1.6395641240569994
     },
-    "model_before_anchor": 0.5629198326782104
+    "model_before_anchor": 0.5629198326782104,
+    "settlement": {
+     "observed_at": "2027-01-02T20:02:25+00:00",
+     "quote": 1.6,
+     "books": 5,
+     "fair_price": 1.750457038391225
+    },
+    "quote_clv_pct": -6.25,
+    "fair_price_clv_pct": -6.335083
    }
   },
   {
@@ -421,11 +465,11 @@
    "model_prob": 0.2772,
    "edge": 0.0002,
    "evidence": "Dundee United to win + Over 1.5 goals + Dundee under 1.5 goals",
-   "status": "pending",
-   "result": null,
-   "settled_at": null,
+   "status": "settled",
+   "result": "lost",
+   "settled_at": "2027-01-02T20:02:17+00:00",
    "profit": null,
-   "note": null,
+   "note": "FT 2-2",
    "price_source": "model_fair",
    "role": "builder",
    "naive_prob": 0.196,
@@ -469,6 +513,26 @@
        0.5716519020323085
       ]
      }
+    },
+    "settlement": {
+     "observed_at": "2027-01-02T20:02:25+00:00",
+     "quote": null,
+     "books": 0,
+     "FT Result": {
+      "books": 14,
+      "probabilities": [
+       0.307009276354761,
+       0.27126162088879574,
+       0.4217291027564433
+      ]
+     },
+     "Goals Over/Under": {
+      "books": 6,
+      "probabilities": [
+       0.4726716222125056,
+       0.5273283777874945
+      ]
+     }
     }
    }
   },
@@ -490,11 +554,11 @@
    "model_prob": 0.744,
    "edge": -0.0497,
    "evidence": "Either team to win",
-   "status": "pending",
-   "result": null,
-   "settled_at": null,
-   "profit": null,
-   "note": null,
+   "status": "settled",
+   "result": "lost",
+   "settled_at": "2027-01-02T20:02:17+00:00",
+   "profit": -1.0,
+   "note": "FT 2-2",
    "role": "banker",
    "stat_line": null,
    "line_history": {
@@ -504,7 +568,13 @@
      "quote": 1.26,
      "books": 0
     },
-    "model_before_anchor": 0.7627166475937801
+    "model_before_anchor": 0.7627166475937801,
+    "settlement": {
+     "observed_at": "2027-01-02T20:02:25+00:00",
+     "quote": 1.26,
+     "books": 0
+    },
+    "quote_clv_pct": 0.0
    }
   },
   {
@@ -525,11 +595,11 @@
    "model_prob": 0.3412,
    "edge": -0.039,
    "evidence": "Draw",
-   "status": "pending",
-   "result": null,
-   "settled_at": null,
-   "profit": null,
-   "note": null,
+   "status": "settled",
+   "result": "lost",
+   "settled_at": "2027-01-02T20:02:17+00:00",
+   "profit": -1.0,
+   "note": "FT 2-1",
    "role": "main",
    "stat_line": null,
    "line_history": {
@@ -540,7 +610,15 @@
      "books": 1,
      "fair_price": 2.9304377104377104
     },
-    "model_before_anchor": 0.41421624499318643
+    "model_before_anchor": 0.41421624499318643,
+    "settlement": {
+     "observed_at": "2027-01-02T20:02:38+00:00",
+     "quote": 2.57,
+     "books": 14,
+     "fair_price": 2.8313851793045806
+    },
+    "quote_clv_pct": 2.33463,
+    "fair_price_clv_pct": 3.498377
    }
   },
   {
@@ -572,11 +650,11 @@
    "model_prob": 0.2873,
    "edge": -0.0001,
    "evidence": "Ethiopia Nigd Bank to win + Ethiopia Nigd Bank under 2.5 goals",
-   "status": "pending",
-   "result": null,
-   "settled_at": null,
+   "status": "settled",
+   "result": "won",
+   "settled_at": "2027-01-02T20:02:17+00:00",
    "profit": null,
-   "note": null,
+   "note": "FT 2-1",
    "price_source": "model_fair",
    "role": "builder",
    "naive_prob": 0.3168,
@@ -608,6 +686,26 @@
        0.3263552175012064
       ]
      }
+    },
+    "settlement": {
+     "observed_at": "2027-01-02T20:02:38+00:00",
+     "quote": null,
+     "books": 0,
+     "FT Result": {
+      "books": 14,
+      "probabilities": [
+       0.3606942549819116,
+       0.35318402007232763,
+       0.28612172494576077
+      ]
+     },
+     "Goals Over/Under": {
+      "books": 3,
+      "probabilities": [
+       0.7332402234636871,
+       0.26675977653631283
+      ]
+     }
     }
    }
   },
@@ -629,11 +727,11 @@
    "model_prob": 0.6129,
    "edge": -0.0407,
    "evidence": "Both teams to score",
-   "status": "pending",
-   "result": null,
-   "settled_at": null,
-   "profit": null,
-   "note": null,
+   "status": "settled",
+   "result": "won",
+   "settled_at": "2027-01-02T20:02:17+00:00",
+   "profit": 0.53,
+   "note": "FT 3-1",
    "role": "main",
    "stat_line": "Both teams scored in 9 of Luton Town's 11 away games.",
    "line_history": {
@@ -644,7 +742,15 @@
      "books": 5,
      "fair_price": 1.6338615512927437
     },
-    "model_before_anchor": 0.6220258935008459
+    "model_before_anchor": 0.6220258935008459,
+    "settlement": {
+     "observed_at": "2027-01-02T20:02:27+00:00",
+     "quote": 1.5,
+     "books": 5,
+     "fair_price": 1.5956765412329865
+    },
+    "quote_clv_pct": 2.0,
+    "fair_price_clv_pct": 2.393029
    }
   },
   {
@@ -681,11 +787,11 @@
    "model_prob": 0.3329,
    "edge": -0.0004,
    "evidence": "Luton Town to win + Over 1.5 goals + Plymouth Argyle under 1.5 goals",
-   "status": "pending",
-   "result": null,
-   "settled_at": null,
+   "status": "settled",
+   "result": "lost",
+   "settled_at": "2027-01-02T20:02:17+00:00",
    "profit": null,
-   "note": null,
+   "note": "FT 3-1",
    "price_source": "model_fair",
    "role": "builder",
    "naive_prob": 0.2465,
@@ -729,6 +835,26 @@
        0.5951313260730301
       ]
      }
+    },
+    "settlement": {
+     "observed_at": "2027-01-02T20:02:27+00:00",
+     "quote": null,
+     "books": 0,
+     "FT Result": {
+      "books": 8,
+      "probabilities": [
+       0.25937187484995994,
+       0.24377376341468468,
+       0.4968543617353554
+      ]
+     },
+     "Goals Over/Under": {
+      "books": 4,
+      "probabilities": [
+       0.3912483912483913,
+       0.6087516087516088
+      ]
+     }
     }
    }
   },
@@ -750,11 +876,11 @@
    "model_prob": 0.5548,
    "edge": -0.0369,
    "evidence": "Both teams to score",
-   "status": "pending",
-   "result": null,
-   "settled_at": null,
-   "profit": null,
-   "note": null,
+   "status": "settled",
+   "result": "lost",
+   "settled_at": "2027-01-02T20:02:17+00:00",
+   "profit": -1.0,
+   "note": "FT 1-0",
    "role": "main",
    "stat_line": "Both teams scored in 6 of Cambridge United's 11 home games.",
    "line_history": {
@@ -765,7 +891,15 @@
      "books": 5,
      "fair_price": 1.7895734597156396
     },
-    "model_before_anchor": 0.5428070584360923
+    "model_before_anchor": 0.5428070584360923,
+    "settlement": {
+     "observed_at": "2027-01-02T20:02:27+00:00",
+     "quote": 1.81,
+     "books": 5,
+     "fair_price": 1.922051282051282
+    },
+    "quote_clv_pct": -6.629834,
+    "fair_price_clv_pct": -6.892523
    }
   },
   {
@@ -802,11 +936,11 @@
    "model_prob": 0.2877,
    "edge": 0.0003,
    "evidence": "Cambridge United to win + Over 1.5 goals + Mansfield Town under 1.5 goals",
-   "status": "pending",
-   "result": null,
-   "settled_at": null,
+   "status": "settled",
+   "result": "lost",
+   "settled_at": "2027-01-02T20:02:17+00:00",
    "profit": null,
-   "note": null,
+   "note": "FT 1-0",
    "price_source": "model_fair",
    "role": "builder",
    "naive_prob": 0.2124,
@@ -850,6 +984,26 @@
        0.5055236411842686
       ]
      }
+    },
+    "settlement": {
+     "observed_at": "2027-01-02T20:02:27+00:00",
+     "quote": null,
+     "books": 0,
+     "FT Result": {
+      "books": 8,
+      "probabilities": [
+       0.4215751268388511,
+       0.2897197279329863,
+       0.28870514522816265
+      ]
+     },
+     "Goals Over/Under": {
+      "books": 6,
+      "probabilities": [
+       0.5444542253521126,
+       0.45554577464788726
+      ]
+     }
     }
    }
   },
@@ -871,11 +1025,11 @@
    "model_prob": 0.5808,
    "edge": -0.0253,
    "evidence": "Under 3.5 goals",
-   "status": "pending",
-   "result": null,
-   "settled_at": null,
-   "profit": null,
-   "note": null,
+   "status": "settled",
+   "result": "won",
+   "settled_at": "2027-01-02T20:02:17+00:00",
+   "profit": 0.65,
+   "note": "FT 1-0",
    "role": "main",
    "stat_line": "There were under 3.5 goals in 7 of Stockport County's 11 home games. There were under 3.5 goals in 8 of Burton Albion's 11 away games.",
    "line_history": {
@@ -886,7 +1040,15 @@
      "books": 3,
      "fair_price": 1.7619783616692426
     },
-    "model_before_anchor": 0.5974361898069886
+    "model_before_anchor": 0.5974361898069886,
+    "settlement": {
+     "observed_at": "2027-01-02T20:02:27+00:00",
+     "quote": 1.57,
+     "books": 4,
+     "fair_price": 1.6691648822269807
+    },
+    "quote_clv_pct": 5.095541,
+    "fair_price_clv_pct": 5.560474
    }
   },
   {
@@ -923,11 +1085,11 @@
    "model_prob": 0.3026,
    "edge": -0.0004,
    "evidence": "Stockport County to win + Both teams to score: no + Under 3.5 goals",
-   "status": "pending",
-   "result": null,
-   "settled_at": null,
+   "status": "settled",
+   "result": "won",
+   "settled_at": "2027-01-02T20:02:17+00:00",
    "profit": null,
-   "note": null,
+   "note": "FT 1-0",
    "price_source": "model_fair",
    "role": "builder",
    "naive_prob": 0.2129,
@@ -971,6 +1133,26 @@
        0.6401985111662531
       ]
      }
+    },
+    "settlement": {
+     "observed_at": "2027-01-02T20:02:27+00:00",
+     "quote": null,
+     "books": 0,
+     "FT Result": {
+      "books": 8,
+      "probabilities": [
+       0.7443342199571954,
+       0.16165653795843143,
+       0.09400924208437314
+      ]
+     },
+     "Goals Over/Under": {
+      "books": 5,
+      "probabilities": [
+       0.3916155419222904,
+       0.6083844580777097
+      ]
+     }
     }
    }
   },
@@ -992,11 +1174,11 @@
    "model_prob": 0.5714,
    "edge": -0.0347,
    "evidence": "Under 2.5 goals",
-   "status": "pending",
-   "result": null,
-   "settled_at": null,
-   "profit": null,
-   "note": null,
+   "status": "settled",
+   "result": "won",
+   "settled_at": "2027-01-02T20:02:17+00:00",
+   "profit": 0.65,
+   "note": "FT 0-0",
    "role": "main",
    "stat_line": "There were under 2.5 goals in 9 of Northampton Town's 11 home games. There were under 2.5 goals in 6 of Bristol Rovers's 11 away games.",
    "line_history": {
@@ -1007,7 +1189,15 @@
      "books": 5,
      "fair_price": 1.7499999999999998
     },
-    "model_before_anchor": 0.6964017526921602
+    "model_before_anchor": 0.6964017526921602,
+    "settlement": {
+     "observed_at": "2027-01-02T20:02:28+00:00",
+     "quote": 1.61,
+     "books": 3,
+     "fair_price": 1.7253731343283583
+    },
+    "quote_clv_pct": 2.484472,
+    "fair_price_clv_pct": 1.427336
    }
   },
   {
@@ -1044,11 +1234,11 @@
    "model_prob": 0.2238,
    "edge": 0.0001,
    "evidence": "Northampton Town to win + Over 1.5 goals + Bristol Rovers under 1.5 goals",
-   "status": "pending",
-   "result": null,
-   "settled_at": null,
+   "status": "settled",
+   "result": "lost",
+   "settled_at": "2027-01-02T20:02:17+00:00",
    "profit": null,
-   "note": null,
+   "note": "FT 0-0",
    "price_source": "model_fair",
    "role": "builder",
    "naive_prob": 0.1642,
@@ -1092,6 +1282,26 @@
        0.42857142857142855
       ]
      }
+    },
+    "settlement": {
+     "observed_at": "2027-01-02T20:02:28+00:00",
+     "quote": null,
+     "books": 0,
+     "FT Result": {
+      "books": 15,
+      "probabilities": [
+       0.3574999475519918,
+       0.29798070483200007,
+       0.34451934761600805
+      ]
+     },
+     "Goals Over/Under": {
+      "books": 3,
+      "probabilities": [
+       0.5795847750865052,
+       0.4204152249134948
+      ]
+     }
     }
    }
   },
@@ -1113,11 +1323,11 @@
    "model_prob": 0.5386,
    "edge": -0.0394,
    "evidence": "Under 2.5 goals",
-   "status": "pending",
-   "result": null,
-   "settled_at": null,
-   "profit": null,
-   "note": null,
+   "status": "settled",
+   "result": "won",
+   "settled_at": "2027-01-02T20:02:17+00:00",
+   "profit": 0.73,
+   "note": "FT 0-1",
    "role": "main",
    "stat_line": "There were under 2.5 goals in 6 of Gillingham's 11 home games. There were under 2.5 goals in 8 of Exeter City's 11 away games.",
    "line_history": {
@@ -1128,7 +1338,15 @@
      "books": 4,
      "fair_price": 1.85679012345679
     },
-    "model_before_anchor": 0.6312418687111306
+    "model_before_anchor": 0.6312418687111306,
+    "settlement": {
+     "observed_at": "2027-01-02T20:02:28+00:00",
+     "quote": 1.77,
+     "books": 3,
+     "fair_price": 1.9516407599309156
+    },
+    "quote_clv_pct": -2.259887,
+    "fair_price_clv_pct": -4.860046
    }
   },
   {
@@ -1165,11 +1383,11 @@
    "model_prob": 0.275,
    "edge": 0.0003,
    "evidence": "Gillingham to win + Over 1.5 goals + Exeter City under 1.5 goals",
-   "status": "pending",
-   "result": null,
-   "settled_at": null,
+   "status": "settled",
+   "result": "lost",
+   "settled_at": "2027-01-02T20:02:17+00:00",
    "profit": null,
-   "note": null,
+   "note": "FT 0-1",
    "price_source": "model_fair",
    "role": "builder",
    "naive_prob": 0.2065,
@@ -1211,6 +1429,26 @@
       "probabilities": [
        0.538563829787234,
        0.46143617021276595
+      ]
+     }
+    },
+    "settlement": {
+     "observed_at": "2027-01-02T20:02:28+00:00",
+     "quote": null,
+     "books": 0,
+     "FT Result": {
+      "books": 15,
+      "probabilities": [
+       0.4271565348382068,
+       0.2772109830376581,
+       0.295632482124135
+      ]
+     },
+     "Goals Over/Under": {
+      "books": 3,
+      "probabilities": [
+       0.5123893805309734,
+       0.4876106194690266
       ]
      }
     }
@@ -1355,11 +1593,11 @@
    "model_prob": 0.589,
    "edge": -0.0479,
    "evidence": "Both teams to score",
-   "status": "pending",
-   "result": null,
-   "settled_at": null,
-   "profit": null,
-   "note": null,
+   "status": "settled",
+   "result": "lost",
+   "settled_at": "2027-01-02T20:02:17+00:00",
+   "profit": -1.0,
+   "note": "FT 2-0",
    "role": "main",
    "stat_line": "Both teams scored in 7 of Worthing's 13 home games. Both teams scored in 7 of Kidderminster Harriers's 12 away games.",
    "line_history": {
@@ -1370,7 +1608,15 @@
      "books": 4,
      "fair_price": 1.6905286343612334
     },
-    "model_before_anchor": 0.5627296883029147
+    "model_before_anchor": 0.5627296883029147,
+    "settlement": {
+     "observed_at": "2027-01-02T20:02:30+00:00",
+     "quote": 1.51,
+     "books": 5,
+     "fair_price": 1.6397984886649875
+    },
+    "quote_clv_pct": 3.97351,
+    "fair_price_clv_pct": 3.093682
    }
   },
   {
@@ -1407,11 +1653,11 @@
    "model_prob": 0.343,
    "edge": 0.0005,
    "evidence": "Worthing to win + Over 1.5 goals + Kidderminster Harriers under 1.5 goals",
-   "status": "pending",
-   "result": null,
-   "settled_at": null,
+   "status": "settled",
+   "result": "won",
+   "settled_at": "2027-01-02T20:02:17+00:00",
    "profit": null,
-   "note": null,
+   "note": "FT 2-0",
    "price_source": "model_fair",
    "role": "builder",
    "naive_prob": 0.2593,
@@ -1455,6 +1701,26 @@
        0.5679662802950475
       ]
      }
+    },
+    "settlement": {
+     "observed_at": "2027-01-02T20:02:30+00:00",
+     "quote": null,
+     "books": 0,
+     "FT Result": {
+      "books": 15,
+      "probabilities": [
+       0.49371968437191316,
+       0.24753150872555207,
+       0.25874880690253477
+      ]
+     },
+     "Goals Over/Under": {
+      "books": 4,
+      "probabilities": [
+       0.4043927648578811,
+       0.5956072351421189
+      ]
+     }
     }
    }
   },
@@ -1476,11 +1742,11 @@
    "model_prob": 0.5502,
    "edge": -0.0486,
    "evidence": "Both teams to score",
-   "status": "pending",
-   "result": null,
-   "settled_at": null,
-   "profit": null,
-   "note": null,
+   "status": "settled",
+   "result": "won",
+   "settled_at": "2027-01-02T20:02:17+00:00",
+   "profit": 0.67,
+   "note": "FT 2-3",
    "role": "main",
    "stat_line": "Both teams scored in 7 of Harrogate Town's 12 away games.",
    "line_history": {
@@ -1491,7 +1757,15 @@
      "books": 4,
      "fair_price": 1.823386114494519
     },
-    "model_before_anchor": 0.5041227644670396
+    "model_before_anchor": 0.5041227644670396,
+    "settlement": {
+     "observed_at": "2027-01-02T20:02:31+00:00",
+     "quote": 1.67,
+     "books": 5,
+     "fair_price": 1.8158914728682174
+    },
+    "quote_clv_pct": 0.0,
+    "fair_price_clv_pct": 0.412725
    }
   },
   {
@@ -1528,11 +1802,11 @@
    "model_prob": 0.3021,
    "edge": -0.0,
    "evidence": "Harrogate Town to win + Over 1.5 goals + Sutton United under 1.5 goals",
-   "status": "pending",
-   "result": null,
-   "settled_at": null,
+   "status": "settled",
+   "result": "lost",
+   "settled_at": "2027-01-02T20:02:17+00:00",
    "profit": null,
-   "note": null,
+   "note": "FT 2-3",
    "price_source": "model_fair",
    "role": "builder",
    "naive_prob": 0.2264,
@@ -1576,6 +1850,26 @@
        0.5055679287305123
       ]
      }
+    },
+    "settlement": {
+     "observed_at": "2027-01-02T20:02:31+00:00",
+     "quote": null,
+     "books": 0,
+     "FT Result": {
+      "books": 15,
+      "probabilities": [
+       0.25928821796613444,
+       0.2675850337353688,
+       0.4731267482984967
+      ]
+     },
+     "Goals Over/Under": {
+      "books": 6,
+      "probabilities": [
+       0.4826666666666667,
+       0.5173333333333333
+      ]
+     }
     }
    }
   },
@@ -1597,11 +1891,11 @@
    "model_prob": 0.6123,
    "edge": -0.0413,
    "evidence": "Both teams to score",
-   "status": "pending",
-   "result": null,
-   "settled_at": null,
-   "profit": null,
-   "note": null,
+   "status": "settled",
+   "result": "won",
+   "settled_at": "2027-01-02T20:02:17+00:00",
+   "profit": 0.53,
+   "note": "FT 5-3",
    "role": "main",
    "stat_line": "Both teams scored in 10 of Tamworth's 12 home games. Both teams scored in 7 of Gateshead's 13 away games.",
    "line_history": {
@@ -1612,7 +1906,15 @@
      "books": 4,
      "fair_price": 1.650692225772098
     },
-    "model_before_anchor": 0.5921683345880171
+    "model_before_anchor": 0.5921683345880171,
+    "settlement": {
+     "observed_at": "2027-01-02T20:02:31+00:00",
+     "quote": 1.46,
+     "books": 5,
+     "fair_price": 1.6014551333872273
+    },
+    "quote_clv_pct": 4.794521,
+    "fair_price_clv_pct": 3.074522
    }
   },
   {
@@ -1649,11 +1951,11 @@
    "model_prob": 0.2196,
    "edge": -0.0002,
    "evidence": "Tamworth to win + Both teams to score + Gateshead under 1.5 goals",
-   "status": "pending",
-   "result": null,
-   "settled_at": null,
+   "status": "settled",
+   "result": "lost",
+   "settled_at": "2027-01-02T20:02:17+00:00",
    "profit": null,
-   "note": null,
+   "note": "FT 5-3",
    "price_source": "model_fair",
    "role": "builder",
    "naive_prob": 0.2308,
@@ -1697,6 +1999,26 @@
        0.6270161290322581
       ]
      }
+    },
+    "settlement": {
+     "observed_at": "2027-01-02T20:02:31+00:00",
+     "quote": null,
+     "books": 0,
+     "FT Result": {
+      "books": 15,
+      "probabilities": [
+       0.5092746646128833,
+       0.23099428620275986,
+       0.25973104918435685
+      ]
+     },
+     "Goals Over/Under": {
+      "books": 5,
+      "probabilities": [
+       0.37544214249621016,
+       0.6245578575037898
+      ]
+     }
     }
    }
   },
@@ -1718,11 +2040,11 @@
    "model_prob": 0.6265,
    "edge": -0.0271,
    "evidence": "Over 2.5 goals",
-   "status": "pending",
-   "result": null,
-   "settled_at": null,
-   "profit": null,
-   "note": null,
+   "status": "settled",
+   "result": "lost",
+   "settled_at": "2027-01-02T20:02:17+00:00",
+   "profit": -1.0,
+   "note": "FT 1-0",
    "role": "main",
    "stat_line": "There were over 2.5 goals in 8 of Halifax Town's 12 home games. There were over 2.5 goals in 10 of Southend United's 13 away games.",
    "line_history": {
@@ -1733,7 +2055,15 @@
      "books": 5,
      "fair_price": 1.596293311845286
     },
-    "model_before_anchor": 0.6276048992962849
+    "model_before_anchor": 0.6276048992962849,
+    "settlement": {
+     "observed_at": "2027-01-02T20:02:31+00:00",
+     "quote": 1.44,
+     "books": 5,
+     "fair_price": 1.5816164817749603
+    },
+    "quote_clv_pct": 6.25,
+    "fair_price_clv_pct": 0.927964
    }
   },
   {
@@ -1770,11 +2100,11 @@
    "model_prob": 0.2558,
    "edge": 0.0,
    "evidence": "Southend United to win + Over 1.5 goals + Halifax Town under 1.5 goals",
-   "status": "pending",
-   "result": null,
-   "settled_at": null,
+   "status": "settled",
+   "result": "lost",
+   "settled_at": "2027-01-02T20:02:17+00:00",
    "profit": null,
-   "note": null,
+   "note": "FT 1-0",
    "price_source": "model_fair",
    "role": "builder",
    "naive_prob": 0.1699,
@@ -1818,6 +2148,26 @@
        0.6264512872286724
       ]
      }
+    },
+    "settlement": {
+     "observed_at": "2027-01-02T20:02:31+00:00",
+     "quote": null,
+     "books": 0,
+     "FT Result": {
+      "books": 15,
+      "probabilities": [
+       0.35810167987310915,
+       0.2483492380782092,
+       0.3935490820486818
+      ]
+     },
+     "Goals Over/Under": {
+      "books": 5,
+      "probabilities": [
+       0.36773547094188375,
+       0.6322645290581163
+      ]
+     }
     }
    }
   },
@@ -1839,11 +2189,11 @@
    "model_prob": 0.5953,
    "edge": -0.0583,
    "evidence": "Both teams to score",
-   "status": "pending",
-   "result": null,
-   "settled_at": null,
-   "profit": null,
-   "note": null,
+   "status": "settled",
+   "result": "won",
+   "settled_at": "2027-01-02T20:02:17+00:00",
+   "profit": 0.53,
+   "note": "FT 1-1",
    "role": "main",
    "stat_line": "Both teams scored in 7 of Boston United's 13 home games. Both teams scored in 8 of Eastleigh's 12 away games.",
    "line_history": {
@@ -1854,7 +2204,15 @@
      "books": 4,
      "fair_price": 1.663793103448276
     },
-    "model_before_anchor": 0.5021607959753328
+    "model_before_anchor": 0.5021607959753328,
+    "settlement": {
+     "observed_at": "2027-01-02T20:02:32+00:00",
+     "quote": 1.5,
+     "books": 5,
+     "fair_price": 1.63302752293578
+    },
+    "quote_clv_pct": 2.0,
+    "fair_price_clv_pct": 1.88396
    }
   },
   {
@@ -1891,11 +2249,11 @@
    "model_prob": 0.3037,
    "edge": -0.0003,
    "evidence": "Boston United to win + Over 1.5 goals + Eastleigh under 1.5 goals",
-   "status": "pending",
-   "result": null,
-   "settled_at": null,
+   "status": "settled",
+   "result": "lost",
+   "settled_at": "2027-01-02T20:02:17+00:00",
    "profit": null,
-   "note": null,
+   "note": "FT 1-1",
    "price_source": "model_fair",
    "role": "builder",
    "naive_prob": 0.2214,
@@ -1939,6 +2297,26 @@
        0.5622362869198313
       ]
      }
+    },
+    "settlement": {
+     "observed_at": "2027-01-02T20:02:32+00:00",
+     "quote": null,
+     "books": 0,
+     "FT Result": {
+      "books": 15,
+      "probabilities": [
+       0.42471931057549317,
+       0.2571871320406212,
+       0.3180935573838855
+      ]
+     },
+     "Goals Over/Under": {
+      "books": 5,
+      "probabilities": [
+       0.4230366492146597,
+       0.5769633507853403
+      ]
+     }
     }
    }
   },
@@ -1960,11 +2338,11 @@
    "model_prob": 0.6063,
    "edge": -0.0431,
    "evidence": "Both teams to score",
-   "status": "pending",
-   "result": null,
-   "settled_at": null,
-   "profit": null,
-   "note": null,
+   "status": "settled",
+   "result": "won",
+   "settled_at": "2027-01-02T20:02:17+00:00",
+   "profit": 0.54,
+   "note": "FT 4-3",
    "role": "main",
    "stat_line": "Both teams scored in 9 of Carlisle United's 13 home games. Both teams scored in 7 of Solihull Moors's 12 away games.",
    "line_history": {
@@ -1975,7 +2353,15 @@
      "books": 4,
      "fair_price": 1.669197396963124
     },
-    "model_before_anchor": 0.5965925220166449
+    "model_before_anchor": 0.5965925220166449,
+    "settlement": {
+     "observed_at": "2027-01-02T20:02:32+00:00",
+     "quote": 1.5,
+     "books": 5,
+     "fair_price": 1.6419545071609096
+    },
+    "quote_clv_pct": 2.666667,
+    "fair_price_clv_pct": 1.659174
    }
   },
   {
@@ -2012,11 +2398,11 @@
    "model_prob": 0.2512,
    "edge": -0.0001,
    "evidence": "Carlisle United to win + Both teams to score + Over 3.5 goals",
-   "status": "pending",
-   "result": null,
-   "settled_at": null,
+   "status": "settled",
+   "result": "won",
+   "settled_at": "2027-01-02T20:02:17+00:00",
    "profit": null,
-   "note": null,
+   "note": "FT 4-3",
    "price_source": "model_fair",
    "role": "builder",
    "naive_prob": 0.175,
@@ -2060,6 +2446,26 @@
        0.6653883029721955
       ]
      }
+    },
+    "settlement": {
+     "observed_at": "2027-01-02T20:02:32+00:00",
+     "quote": null,
+     "books": 0,
+     "FT Result": {
+      "books": 15,
+      "probabilities": [
+       0.626472400401895,
+       0.20536678026419738,
+       0.16816081933390772
+      ]
+     },
+     "Goals Over/Under": {
+      "books": 5,
+      "probabilities": [
+       0.33978702807357203,
+       0.6602129719264279
+      ]
+     }
     }
    }
   },
@@ -2081,11 +2487,11 @@
    "model_prob": 0.5851,
    "edge": -0.021,
    "evidence": "Under 3.5 goals",
-   "status": "pending",
-   "result": null,
-   "settled_at": null,
-   "profit": null,
-   "note": null,
+   "status": "settled",
+   "result": "lost",
+   "settled_at": "2027-01-02T20:02:17+00:00",
+   "profit": -1.0,
+   "note": "FT 3-2",
    "role": "main",
    "stat_line": "There were under 3.5 goals in 7 of Woking's 12 home games. There were under 3.5 goals in 9 of Scunthorpe United's 12 away games.",
    "line_history": {
@@ -2096,7 +2502,15 @@
      "books": 3,
      "fair_price": 1.7644305772230888
     },
-    "model_before_anchor": 0.5152241341784987
+    "model_before_anchor": 0.5152241341784987,
+    "settlement": {
+     "observed_at": "2027-01-02T20:02:32+00:00",
+     "quote": 1.62,
+     "books": 4,
+     "fair_price": 1.7187851518560182
+    },
+    "quote_clv_pct": 1.851852,
+    "fair_price_clv_pct": 2.65568
    }
   },
   {
@@ -2133,11 +2547,11 @@
    "model_prob": 0.3315,
    "edge": 0.0004,
    "evidence": "Woking to win + Over 1.5 goals + Scunthorpe United under 1.5 goals",
-   "status": "pending",
-   "result": null,
-   "settled_at": null,
+   "status": "settled",
+   "result": "lost",
+   "settled_at": "2027-01-02T20:02:17+00:00",
    "profit": null,
-   "note": null,
+   "note": "FT 3-2",
    "price_source": "model_fair",
    "role": "builder",
    "naive_prob": 0.2397,
@@ -2181,6 +2595,26 @@
        0.6362275449101797
       ]
      }
+    },
+    "settlement": {
+     "observed_at": "2027-01-02T20:02:32+00:00",
+     "quote": null,
+     "books": 0,
+     "FT Result": {
+      "books": 15,
+      "probabilities": [
+       0.5045440333553802,
+       0.24397418845661487,
+       0.25148177818800505
+      ]
+     },
+     "Goals Over/Under": {
+      "books": 5,
+      "probabilities": [
+       0.3746848209783157,
+       0.6253151790216842
+      ]
+     }
     }
    }
   },
@@ -2202,11 +2636,11 @@
    "model_prob": 0.5512,
    "edge": -0.044,
    "evidence": "Boreham Wood to win",
-   "status": "pending",
-   "result": null,
-   "settled_at": null,
-   "profit": null,
-   "note": null,
+   "status": "settled",
+   "result": "lost",
+   "settled_at": "2027-01-02T20:02:17+00:00",
+   "profit": -1.0,
+   "note": "FT 3-2",
    "role": "main",
    "stat_line": "Boreham Wood won in 9 of their 12 away games.",
    "line_history": {
@@ -2217,7 +2651,15 @@
      "books": 14,
      "fair_price": 1.814236950788675
     },
-    "model_before_anchor": 0.4683903598287871
+    "model_before_anchor": 0.4683903598287871,
+    "settlement": {
+     "observed_at": "2027-01-02T20:02:32+00:00",
+     "quote": 1.63,
+     "books": 15,
+     "fair_price": 1.8167468933305795
+    },
+    "quote_clv_pct": 3.067485,
+    "fair_price_clv_pct": -0.138156
    }
   },
   {
@@ -2254,11 +2696,11 @@
    "model_prob": 0.384,
    "edge": -0.0006,
    "evidence": "Boreham Wood to win + Over 1.5 goals + Fylde under 1.5 goals",
-   "status": "pending",
-   "result": null,
-   "settled_at": null,
+   "status": "settled",
+   "result": "lost",
+   "settled_at": "2027-01-02T20:02:17+00:00",
    "profit": null,
-   "note": null,
+   "note": "FT 3-2",
    "price_source": "model_fair",
    "role": "builder",
    "naive_prob": 0.2884,
@@ -2302,6 +2744,26 @@
        0.6997294860234444
       ]
      }
+    },
+    "settlement": {
+     "observed_at": "2027-01-02T20:02:32+00:00",
+     "quote": null,
+     "books": 0,
+     "FT Result": {
+      "books": 15,
+      "probabilities": [
+       0.22873155789526953,
+       0.22083403449898284,
+       0.5504344076057477
+      ]
+     },
+     "Goals Over/Under": {
+      "books": 4,
+      "probabilities": [
+       0.29909706546275394,
+       0.7009029345372461
+      ]
+     }
     }
    }
   },
@@ -2323,11 +2785,11 @@
    "model_prob": 0.5927,
    "edge": -0.0609,
    "evidence": "Both teams to score",
-   "status": "pending",
-   "result": null,
-   "settled_at": null,
-   "profit": null,
-   "note": null,
+   "status": "settled",
+   "result": "won",
+   "settled_at": "2027-01-02T20:02:17+00:00",
+   "profit": 0.53,
+   "note": "FT 3-1",
    "role": "main",
    "stat_line": "Both teams scored in 8 of Altrincham's 12 home games. Both teams scored in 8 of Yeovil Town's 11 away games.",
    "line_history": {
@@ -2338,7 +2800,15 @@
      "books": 4,
      "fair_price": 1.6928176795580112
     },
-    "model_before_anchor": 0.5623617044961197
+    "model_before_anchor": 0.5623617044961197,
+    "settlement": {
+     "observed_at": "2027-01-02T20:02:33+00:00",
+     "quote": 1.5,
+     "books": 5,
+     "fair_price": 1.6356783919597988
+    },
+    "quote_clv_pct": 2.0,
+    "fair_price_clv_pct": 3.493308
    }
   },
   {
@@ -2375,11 +2845,11 @@
    "model_prob": 0.2992,
    "edge": -0.0002,
    "evidence": "Altrincham to win + Over 1.5 goals + Yeovil Town under 1.5 goals",
-   "status": "pending",
-   "result": null,
-   "settled_at": null,
+   "status": "settled",
+   "result": "won",
+   "settled_at": "2027-01-02T20:02:17+00:00",
    "profit": null,
-   "note": null,
+   "note": "FT 3-1",
    "price_source": "model_fair",
    "role": "builder",
    "naive_prob": 0.2177,
@@ -2421,6 +2891,26 @@
       "probabilities": [
        0.4403815580286167,
        0.5596184419713832
+      ]
+     }
+    },
+    "settlement": {
+     "observed_at": "2027-01-02T20:02:33+00:00",
+     "quote": null,
+     "books": 0,
+     "FT Result": {
+      "books": 15,
+      "probabilities": [
+       0.4377264583351692,
+       0.25707875251253687,
+       0.30519478915229387
+      ]
+     },
+     "Goals Over/Under": {
+      "books": 5,
+      "probabilities": [
+       0.4175365344467641,
+       0.5824634655532359
       ]
      }
     }
@@ -2565,11 +3055,11 @@
    "model_prob": 0.5752,
    "edge": -0.0498,
    "evidence": "Both teams to score",
-   "status": "pending",
-   "result": null,
-   "settled_at": null,
-   "profit": null,
-   "note": null,
+   "status": "settled",
+   "result": "lost",
+   "settled_at": "2027-01-02T20:02:17+00:00",
+   "profit": -1.0,
+   "note": "FT 4-0",
    "role": "main",
    "stat_line": "Both teams scored in 8 of Wealdstone's 12 home games. Both teams scored in 9 of Aldershot Town's 13 away games.",
    "line_history": {
@@ -2580,7 +3070,15 @@
      "books": 4,
      "fair_price": 1.7442396313364052
     },
-    "model_before_anchor": 0.529230223218237
+    "model_before_anchor": 0.529230223218237,
+    "settlement": {
+     "observed_at": "2027-01-02T20:02:33+00:00",
+     "quote": 1.57,
+     "books": 5,
+     "fair_price": 1.7154398563734294
+    },
+    "quote_clv_pct": 1.910828,
+    "fair_price_clv_pct": 1.678857
    }
   },
   {
@@ -2617,11 +3115,11 @@
    "model_prob": 0.3902,
    "edge": -0.0004,
    "evidence": "Wealdstone to win + Over 1.5 goals + Aldershot Town under 1.5 goals",
-   "status": "pending",
-   "result": null,
-   "settled_at": null,
+   "status": "settled",
+   "result": "won",
+   "settled_at": "2027-01-02T20:02:17+00:00",
    "profit": null,
-   "note": null,
+   "note": "FT 4-0",
    "price_source": "model_fair",
    "role": "builder",
    "naive_prob": 0.3068,
@@ -2665,6 +3163,26 @@
        0.5749475890985325
       ]
      }
+    },
+    "settlement": {
+     "observed_at": "2027-01-02T20:02:33+00:00",
+     "quote": null,
+     "books": 0,
+     "FT Result": {
+      "books": 15,
+      "probabilities": [
+       0.5623897746963811,
+       0.23090179737998687,
+       0.206708427923632
+      ]
+     },
+     "Goals Over/Under": {
+      "books": 1,
+      "probabilities": [
+       0.41025641025641024,
+       0.5897435897435896
+      ]
+     }
     }
    }
   },
@@ -2686,11 +3204,11 @@
    "model_prob": 0.5512,
    "edge": -0.0405,
    "evidence": "Both teams to score",
-   "status": "pending",
-   "result": null,
-   "settled_at": null,
-   "profit": null,
-   "note": null,
+   "status": "settled",
+   "result": "won",
+   "settled_at": "2027-01-02T20:02:17+00:00",
+   "profit": 0.69,
+   "note": "FT 2-1",
    "role": "main",
    "stat_line": null,
    "line_history": {
@@ -2701,7 +3219,15 @@
      "books": 5,
      "fair_price": 1.8246124031007755
     },
-    "model_before_anchor": 0.5179861500213099
+    "model_before_anchor": 0.5179861500213099,
+    "settlement": {
+     "observed_at": "2027-01-02T20:02:22+00:00",
+     "quote": 1.7,
+     "books": 5,
+     "fair_price": 1.7779868297271872
+    },
+    "quote_clv_pct": -0.588235,
+    "fair_price_clv_pct": 2.62238
    }
   },
   {
@@ -2738,11 +3264,11 @@
    "model_prob": 0.293,
    "edge": -0.0003,
    "evidence": "Liverpool to win + Both teams to score + Over 3.5 goals",
-   "status": "pending",
-   "result": null,
-   "settled_at": null,
+   "status": "settled",
+   "result": "lost",
+   "settled_at": "2027-01-02T20:02:17+00:00",
    "profit": null,
-   "note": null,
+   "note": "FT 2-1",
    "price_source": "model_fair",
    "role": "builder",
    "naive_prob": 0.2107,
@@ -2786,6 +3312,26 @@
        0.7083333333333333
       ]
      }
+    },
+    "settlement": {
+     "observed_at": "2027-01-02T20:02:22+00:00",
+     "quote": null,
+     "books": 0,
+     "FT Result": {
+      "books": 15,
+      "probabilities": [
+       0.7651109001340128,
+       0.13994271503439304,
+       0.0949463848315941
+      ]
+     },
+     "Goals Over/Under": {
+      "books": 3,
+      "probabilities": [
+       0.281922525107604,
+       0.718077474892396
+      ]
+     }
     }
    }
   },
@@ -2807,11 +3353,11 @@
    "model_prob": 0.7673,
    "edge": -0.0327,
    "evidence": "Liverpool to win",
-   "status": "pending",
-   "result": null,
-   "settled_at": null,
-   "profit": null,
-   "note": null,
+   "status": "settled",
+   "result": "won",
+   "settled_at": "2027-01-02T20:02:17+00:00",
+   "profit": 0.25,
+   "note": "FT 2-1",
    "role": "banker",
    "stat_line": "Coventry City lost in 6 of their 8 away games.",
    "line_history": {
@@ -2822,7 +3368,15 @@
      "books": 15,
      "fair_price": 1.3032822951613667
     },
-    "model_before_anchor": 0.7416375920269169
+    "model_before_anchor": 0.7416375920269169,
+    "settlement": {
+     "observed_at": "2027-01-02T20:02:22+00:00",
+     "quote": 1.25,
+     "books": 15,
+     "fair_price": 1.3070000699569764
+    },
+    "quote_clv_pct": 0.0,
+    "fair_price_clv_pct": -0.284451
    }
   },
   {
@@ -2843,11 +3397,11 @@
    "model_prob": 0.6236,
    "edge": -0.0387,
    "evidence": "Both teams to score",
-   "status": "pending",
-   "result": null,
-   "settled_at": null,
-   "profit": null,
-   "note": null,
+   "status": "settled",
+   "result": "won",
+   "settled_at": "2027-01-02T20:02:17+00:00",
+   "profit": 0.51,
+   "note": "FT 1-1",
    "role": "main",
    "stat_line": null,
    "line_history": {
@@ -2858,7 +3412,15 @@
      "books": 5,
      "fair_price": 1.619556285949055
     },
-    "model_before_anchor": 0.6060155005956097
+    "model_before_anchor": 0.6060155005956097,
+    "settlement": {
+     "observed_at": "2027-01-02T20:02:22+00:00",
+     "quote": 1.5,
+     "books": 5,
+     "fair_price": 1.6271748135874067
+    },
+    "quote_clv_pct": 0.666667,
+    "fair_price_clv_pct": -0.468206
    }
   },
   {
@@ -2895,11 +3457,11 @@
    "model_prob": 0.2797,
    "edge": 0.0004,
    "evidence": "AFC Bournemouth to win + Over 1.5 goals + Aston Villa under 1.5 goals",
-   "status": "pending",
-   "result": null,
-   "settled_at": null,
+   "status": "settled",
+   "result": "lost",
+   "settled_at": "2027-01-02T20:02:17+00:00",
    "profit": null,
-   "note": null,
+   "note": "FT 1-1",
    "price_source": "model_fair",
    "role": "builder",
    "naive_prob": 0.195,
@@ -2943,6 +3505,26 @@
        0.5917843388960204
       ]
      }
+    },
+    "settlement": {
+     "observed_at": "2027-01-02T20:02:22+00:00",
+     "quote": null,
+     "books": 0,
+     "FT Result": {
+      "books": 15,
+      "probabilities": [
+       0.4422759890579239,
+       0.26317788643830686,
+       0.2945461245037692
+      ]
+     },
+     "Goals Over/Under": {
+      "books": 4,
+      "probabilities": [
+       0.4132390745501286,
+       0.5867609254498715
+      ]
+     }
     }
    }
   },
@@ -2964,11 +3546,11 @@
    "model_prob": 0.6196,
    "edge": 0.0061,
    "evidence": "Under 3.5 goals",
-   "status": "pending",
-   "result": null,
-   "settled_at": null,
-   "profit": null,
-   "note": null,
+   "status": "settled",
+   "result": "lost",
+   "settled_at": "2027-01-02T20:02:17+00:00",
+   "profit": -1.0,
+   "note": "FT 4-4",
    "role": "main",
    "stat_line": "There were under 3.5 goals in 7 of Brentford's 9 home games.",
    "line_history": {
@@ -2979,7 +3561,15 @@
      "books": 4,
      "fair_price": 1.6528066528066525
     },
-    "model_before_anchor": 0.5232070092715543
+    "model_before_anchor": 0.5232070092715543,
+    "settlement": {
+     "observed_at": "2027-01-02T20:02:22+00:00",
+     "quote": 1.5,
+     "books": 3,
+     "fair_price": 1.5822454308093996
+    },
+    "quote_clv_pct": 8.666667,
+    "fair_price_clv_pct": 4.459562
    }
   },
   {
@@ -3016,11 +3606,11 @@
    "model_prob": 0.2343,
    "edge": 0.0001,
    "evidence": "Brentford to win + Both teams to score: no + Under 3.5 goals",
-   "status": "pending",
-   "result": null,
-   "settled_at": null,
+   "status": "settled",
+   "result": "lost",
+   "settled_at": "2027-01-02T20:02:17+00:00",
    "profit": null,
-   "note": null,
+   "note": "FT 4-4",
    "price_source": "model_fair",
    "role": "builder",
    "naive_prob": 0.1499,
@@ -3064,6 +3654,26 @@
        0.6038598273235144
       ]
      }
+    },
+    "settlement": {
+     "observed_at": "2027-01-02T20:02:22+00:00",
+     "quote": null,
+     "books": 0,
+     "FT Result": {
+      "books": 15,
+      "probabilities": [
+       0.6087731405700187,
+       0.22295922731736936,
+       0.16826763211261192
+      ]
+     },
+     "Goals Over/Under": {
+      "books": 4,
+      "probabilities": [
+       0.4254357650096838,
+       0.5745642349903163
+      ]
+     }
     }
    }
   },
@@ -3085,11 +3695,11 @@
    "model_prob": 0.5214,
    "edge": -0.0221,
    "evidence": "Under 2.5 goals",
-   "status": "pending",
-   "result": null,
-   "settled_at": null,
-   "profit": null,
-   "note": null,
+   "status": "settled",
+   "result": "won",
+   "settled_at": "2027-01-02T20:02:17+00:00",
+   "profit": 0.84,
+   "note": "FT 1-0",
    "role": "main",
    "stat_line": "There were under 2.5 goals in 5 of Nottingham Forest's 8 home games. There were under 2.5 goals in 6 of Fulham's 9 away games.",
    "line_history": {
@@ -3100,7 +3710,15 @@
      "books": 6,
      "fair_price": 1.9179916317991632
     },
-    "model_before_anchor": 0.5912368674527784
+    "model_before_anchor": 0.5912368674527784,
+    "settlement": {
+     "observed_at": "2027-01-02T20:02:23+00:00",
+     "quote": 1.72,
+     "books": 6,
+     "fair_price": 1.858757062146893
+    },
+    "quote_clv_pct": 6.976744,
+    "fair_price_clv_pct": 3.186784
    }
   },
   {
@@ -3137,11 +3755,11 @@
    "model_prob": 0.3433,
    "edge": -0.0003,
    "evidence": "Nottingham Forest to win + Over 1.5 goals + Fulham under 1.5 goals",
-   "status": "pending",
-   "result": null,
-   "settled_at": null,
+   "status": "settled",
+   "result": "lost",
+   "settled_at": "2027-01-02T20:02:17+00:00",
    "profit": null,
-   "note": null,
+   "note": "FT 1-0",
    "price_source": "model_fair",
    "role": "builder",
    "naive_prob": 0.2694,
@@ -3185,6 +3803,26 @@
        0.47862129144851656
       ]
      }
+    },
+    "settlement": {
+     "observed_at": "2027-01-02T20:02:23+00:00",
+     "quote": null,
+     "books": 0,
+     "FT Result": {
+      "books": 15,
+      "probabilities": [
+       0.5055440343801398,
+       0.2723349193421773,
+       0.22212104627768295
+      ]
+     },
+     "Goals Over/Under": {
+      "books": 6,
+      "probabilities": [
+       0.5379939209726443,
+       0.4620060790273556
+      ]
+     }
     }
    }
   },
@@ -3206,11 +3844,11 @@
    "model_prob": 0.7678,
    "edge": -0.0259,
    "evidence": "Nottingham Forest or draw",
-   "status": "pending",
-   "result": null,
-   "settled_at": null,
-   "profit": null,
-   "note": null,
+   "status": "settled",
+   "result": "won",
+   "settled_at": "2027-01-02T20:02:17+00:00",
+   "profit": 0.26,
+   "note": "FT 1-0",
    "role": "banker",
    "stat_line": null,
    "line_history": {
@@ -3220,7 +3858,13 @@
      "quote": 1.26,
      "books": 0
     },
-    "model_before_anchor": 0.784759617809126
+    "model_before_anchor": 0.784759617809126,
+    "settlement": {
+     "observed_at": "2027-01-02T20:02:23+00:00",
+     "quote": 1.22,
+     "books": 0
+    },
+    "quote_clv_pct": 3.278689
    }
   },
   {
@@ -3241,11 +3885,11 @@
    "model_prob": 0.5725,
    "edge": -0.0525,
    "evidence": "Under 2.5 goals",
-   "status": "pending",
-   "result": null,
-   "settled_at": null,
-   "profit": null,
-   "note": null,
+   "status": "settled",
+   "result": "won",
+   "settled_at": "2027-01-02T20:02:17+00:00",
+   "profit": 0.6,
+   "note": "FT 0-1",
    "role": "main",
    "stat_line": "There were under 2.5 goals in 6 of Sunderland's 8 home games.",
    "line_history": {
@@ -3256,7 +3900,15 @@
      "books": 6,
      "fair_price": 1.7468164794007488
     },
-    "model_before_anchor": 0.6223684128983656
+    "model_before_anchor": 0.6223684128983656,
+    "settlement": {
+     "observed_at": "2027-01-02T20:02:23+00:00",
+     "quote": 1.51,
+     "books": 5,
+     "fair_price": 1.5863956215793589
+    },
+    "quote_clv_pct": 5.960265,
+    "fair_price_clv_pct": 10.112286
    }
   },
   {
@@ -3293,11 +3945,11 @@
    "model_prob": 0.216,
    "edge": 0.0,
    "evidence": "Sunderland to win + Both teams to score: no + Sunderland under 2.5 goals",
-   "status": "pending",
-   "result": null,
-   "settled_at": null,
+   "status": "settled",
+   "result": "lost",
+   "settled_at": "2027-01-02T20:02:17+00:00",
    "profit": null,
-   "note": null,
+   "note": "FT 0-1",
    "price_source": "model_fair",
    "role": "builder",
    "naive_prob": 0.2029,
@@ -3341,6 +3993,26 @@
        0.42753001715265865
       ]
      }
+    },
+    "settlement": {
+     "observed_at": "2027-01-02T20:02:23+00:00",
+     "quote": null,
+     "books": 0,
+     "FT Result": {
+      "books": 15,
+      "probabilities": [
+       0.4635438140242935,
+       0.3019250895943675,
+       0.234531096381339
+      ]
+     },
+     "Goals Over/Under": {
+      "books": 5,
+      "probabilities": [
+       0.6303597831444061,
+       0.36964021685559395
+      ]
+     }
     }
    }
   },
@@ -3362,11 +4034,11 @@
    "model_prob": 0.5574,
    "edge": -0.0076,
    "evidence": "Under 3.5 goals",
-   "status": "pending",
-   "result": null,
-   "settled_at": null,
-   "profit": null,
-   "note": null,
+   "status": "settled",
+   "result": "won",
+   "settled_at": "2027-01-02T20:02:17+00:00",
+   "profit": 0.77,
+   "note": "FT 2-0",
    "role": "main",
    "stat_line": "There were under 3.5 goals in 5 of Arsenal's 8 home games.",
    "line_history": {
@@ -3377,7 +4049,15 @@
      "books": 5,
      "fair_price": 1.838926174496644
     },
-    "model_before_anchor": 0.5971065960383599
+    "model_before_anchor": 0.5971065960383599,
+    "settlement": {
+     "observed_at": "2027-01-02T20:02:23+00:00",
+     "quote": 1.56,
+     "books": 5,
+     "fair_price": 1.6860564585115483
+    },
+    "quote_clv_pct": 13.461538,
+    "fair_price_clv_pct": 9.066702
    }
   },
   {
@@ -3414,11 +4094,11 @@
    "model_prob": 0.3356,
    "edge": 0.0,
    "evidence": "Arsenal to win + Both teams to score: no + Under 3.5 goals",
-   "status": "pending",
-   "result": null,
-   "settled_at": null,
+   "status": "settled",
+   "result": "won",
+   "settled_at": "2027-01-02T20:02:17+00:00",
    "profit": null,
-   "note": null,
+   "note": "FT 2-0",
    "price_source": "model_fair",
    "role": "builder",
    "naive_prob": 0.252,
@@ -3460,6 +4140,26 @@
       "probabilities": [
        0.33890214797136037,
        0.6610978520286396
+      ]
+     }
+    },
+    "settlement": {
+     "observed_at": "2027-01-02T20:02:23+00:00",
+     "quote": null,
+     "books": 0,
+     "FT Result": {
+      "books": 15,
+      "probabilities": [
+       0.8259855460927781,
+       0.11983498118858449,
+       0.05417947271863749
+      ]
+     },
+     "Goals Over/Under": {
+      "books": 5,
+      "probabilities": [
+       0.37742416708105425,
+       0.6225758329189458
       ]
      }
     }
@@ -3604,11 +4304,11 @@
    "model_prob": 0.597,
    "edge": -0.0566,
    "evidence": "Both teams to score",
-   "status": "pending",
-   "result": null,
-   "settled_at": null,
-   "profit": null,
-   "note": null,
+   "status": "settled",
+   "result": "won",
+   "settled_at": "2027-01-02T20:02:17+00:00",
+   "profit": 0.53,
+   "note": "FT 2-1",
    "role": "main",
    "stat_line": null,
    "line_history": {
@@ -3619,7 +4319,15 @@
      "books": 5,
      "fair_price": 1.6730268863833477
     },
-    "model_before_anchor": 0.5657782135989684
+    "model_before_anchor": 0.5657782135989684,
+    "settlement": {
+     "observed_at": "2027-01-02T20:02:19+00:00",
+     "quote": 1.5,
+     "books": 5,
+     "fair_price": 1.6401006711409394
+    },
+    "quote_clv_pct": 2.0,
+    "fair_price_clv_pct": 2.007573
    }
   },
   {
@@ -3656,11 +4364,11 @@
    "model_prob": 0.2533,
    "edge": 0.0001,
    "evidence": "Olympique Marseille to win + Over 1.5 goals + Brest under 1.5 goals",
-   "status": "pending",
-   "result": null,
-   "settled_at": null,
+   "status": "settled",
+   "result": "lost",
+   "settled_at": "2027-01-02T20:02:17+00:00",
    "profit": null,
-   "note": null,
+   "note": "FT 2-1",
    "price_source": "model_fair",
    "role": "builder",
    "naive_prob": 0.1752,
@@ -3702,6 +4410,26 @@
       "probabilities": [
        0.4437716262975778,
        0.5562283737024222
+      ]
+     }
+    },
+    "settlement": {
+     "observed_at": "2027-01-02T20:02:19+00:00",
+     "quote": null,
+     "books": 0,
+     "FT Result": {
+      "books": 15,
+      "probabilities": [
+       0.33807874920360853,
+       0.26555632484791225,
+       0.3963649259484792
+      ]
+     },
+     "Goals Over/Under": {
+      "books": 6,
+      "probabilities": [
+       0.4299185597942563,
+       0.5700814402057437
       ]
      }
     }
@@ -4209,11 +4937,11 @@
    "model_prob": 0.617,
    "edge": -0.0453,
    "evidence": "Both teams to score",
-   "status": "pending",
-   "result": null,
-   "settled_at": null,
-   "profit": null,
-   "note": null,
+   "status": "settled",
+   "result": "won",
+   "settled_at": "2027-01-02T20:02:17+00:00",
+   "profit": 0.51,
+   "note": "FT 5-2",
    "role": "main",
    "stat_line": "Both teams scored in 7 of Fiorentina's 8 home games. Both teams scored in 5 of Lazio's 8 away games.",
    "line_history": {
@@ -4224,7 +4952,15 @@
      "books": 5,
      "fair_price": 1.6155737704918034
     },
-    "model_before_anchor": 0.6075532447283104
+    "model_before_anchor": 0.6075532447283104,
+    "settlement": {
+     "observed_at": "2027-01-02T20:02:18+00:00",
+     "quote": 1.44,
+     "books": 5,
+     "fair_price": 1.5476009139375477
+    },
+    "quote_clv_pct": 4.861111,
+    "fair_price_clv_pct": 4.392144
    }
   },
   {
@@ -4261,11 +4997,11 @@
    "model_prob": 0.3315,
    "edge": 0.0004,
    "evidence": "Lazio to win + Over 1.5 goals + Fiorentina under 1.5 goals",
-   "status": "pending",
-   "result": null,
-   "settled_at": null,
+   "status": "settled",
+   "result": "lost",
+   "settled_at": "2027-01-02T20:02:17+00:00",
    "profit": null,
-   "note": null,
+   "note": "FT 5-2",
    "price_source": "model_fair",
    "role": "builder",
    "naive_prob": 0.2445,
@@ -4309,6 +5045,26 @@
        0.5986733001658375
       ]
      }
+    },
+    "settlement": {
+     "observed_at": "2027-01-02T20:02:18+00:00",
+     "quote": null,
+     "books": 0,
+     "FT Result": {
+      "books": 15,
+      "probabilities": [
+       0.27827695017550386,
+       0.2468617125947153,
+       0.47486133722978074
+      ]
+     },
+     "Goals Over/Under": {
+      "books": 6,
+      "probabilities": [
+       0.3772802653399668,
+       0.6227197346600332
+      ]
+     }
     }
    }
   },
@@ -4330,11 +5086,11 @@
    "model_prob": 0.5311,
    "edge": -0.0403,
    "evidence": "Both teams to score",
-   "status": "pending",
-   "result": null,
-   "settled_at": null,
-   "profit": null,
-   "note": null,
+   "status": "settled",
+   "result": "won",
+   "settled_at": "2027-01-02T20:02:17+00:00",
+   "profit": 0.75,
+   "note": "FT 2-1",
    "role": "main",
    "stat_line": "Both teams scored in 6 of Torino's 8 home games.",
    "line_history": {
@@ -4345,7 +5101,15 @@
      "books": 5,
      "fair_price": 1.8601190476190481
     },
-    "model_before_anchor": 0.40779532655852496
+    "model_before_anchor": 0.40779532655852496,
+    "settlement": {
+     "observed_at": "2027-01-02T20:02:18+00:00",
+     "quote": 1.7,
+     "books": 5,
+     "fair_price": 1.8447937131630647
+    },
+    "quote_clv_pct": 2.941176,
+    "fair_price_clv_pct": 0.830734
    }
   },
   {
@@ -4382,11 +5146,11 @@
    "model_prob": 0.2792,
    "edge": -0.0001,
    "evidence": "Torino to win + Over 1.5 goals + Venezia under 1.5 goals",
-   "status": "pending",
-   "result": null,
-   "settled_at": null,
+   "status": "settled",
+   "result": "won",
+   "settled_at": "2027-01-02T20:02:17+00:00",
    "profit": null,
-   "note": null,
+   "note": "FT 2-1",
    "price_source": "model_fair",
    "role": "builder",
    "naive_prob": 0.208,
@@ -4430,6 +5194,26 @@
        0.47368421052631576
       ]
      }
+    },
+    "settlement": {
+     "observed_at": "2027-01-02T20:02:18+00:00",
+     "quote": null,
+     "books": 0,
+     "FT Result": {
+      "books": 15,
+      "probabilities": [
+       0.40900762223445797,
+       0.2894079219318045,
+       0.3015844558337376
+      ]
+     },
+     "Goals Over/Under": {
+      "books": 3,
+      "probabilities": [
+       0.522847100175747,
+       0.47715289982425313
+      ]
+     }
     }
    }
   },
@@ -4451,11 +5235,11 @@
    "model_prob": 0.6128,
    "edge": 0.0246,
    "evidence": "Under 4.5 goals",
-   "status": "pending",
-   "result": null,
-   "settled_at": null,
-   "profit": null,
-   "note": null,
+   "status": "settled",
+   "result": "won",
+   "settled_at": "2027-01-02T20:02:17+00:00",
+   "profit": 0.7,
+   "note": "FT 2-1",
    "role": "main",
    "stat_line": null,
    "line_history": {
@@ -4466,7 +5250,15 @@
      "books": 3,
      "fair_price": 1.7231222385861562
     },
-    "model_before_anchor": 0.4951771857848661
+    "model_before_anchor": 0.4951771857848661,
+    "settlement": {
+     "observed_at": "2027-01-02T20:02:19+00:00",
+     "quote": 1.77,
+     "books": 5,
+     "fair_price": 1.7731015553522411
+    },
+    "quote_clv_pct": -3.954802,
+    "fair_price_clv_pct": -2.818751
    }
   },
   {
@@ -4503,11 +5295,11 @@
    "model_prob": 0.3364,
    "edge": -0.0003,
    "evidence": "Roma to win + Both teams to score + Over 3.5 goals",
-   "status": "pending",
-   "result": null,
-   "settled_at": null,
+   "status": "settled",
+   "result": "lost",
+   "settled_at": "2027-01-02T20:02:17+00:00",
    "profit": null,
-   "note": null,
+   "note": "FT 2-1",
    "price_source": "model_fair",
    "role": "builder",
    "naive_prob": 0.2671,
@@ -4551,6 +5343,26 @@
        0.7737260402057036
       ]
      }
+    },
+    "settlement": {
+     "observed_at": "2027-01-02T20:02:19+00:00",
+     "quote": null,
+     "books": 0,
+     "FT Result": {
+      "books": 15,
+      "probabilities": [
+       0.6813603890694262,
+       0.16712916235185496,
+       0.15151044857871887
+      ]
+     },
+     "Goals Over/Under": {
+      "books": 4,
+      "probabilities": [
+       0.21010989010989012,
+       0.7898901098901099
+      ]
+     }
     }
    }
   },
@@ -4572,11 +5384,11 @@
    "model_prob": 0.5838,
    "edge": -0.0373,
    "evidence": "Over 2.5 goals",
-   "status": "pending",
-   "result": null,
-   "settled_at": null,
-   "profit": null,
-   "note": null,
+   "status": "settled",
+   "result": "won",
+   "settled_at": "2027-01-02T20:02:17+00:00",
+   "profit": 0.61,
+   "note": "FT 0-6",
    "role": "main",
    "stat_line": "There were over 2.5 goals in 9 of Crusaders's 10 home games. There were over 2.5 goals in 6 of Linfield's 11 away games.",
    "line_history": {
@@ -4587,7 +5399,15 @@
      "books": 3,
      "fair_price": 1.712797619047619
     },
-    "model_before_anchor": 0.4798674941497987
+    "model_before_anchor": 0.4798674941497987,
+    "settlement": {
+     "observed_at": "2027-01-02T20:02:26+00:00",
+     "quote": 1.62,
+     "books": 4,
+     "fair_price": 1.7170675830469648
+    },
+    "quote_clv_pct": -0.617284,
+    "fair_price_clv_pct": -0.248678
    }
   },
   {
@@ -4624,11 +5444,11 @@
    "model_prob": 0.309,
    "edge": 0.0004,
    "evidence": "Linfield to win + Both teams to score: no + Under 3.5 goals",
-   "status": "pending",
-   "result": null,
-   "settled_at": null,
+   "status": "settled",
+   "result": "lost",
+   "settled_at": "2027-01-02T20:02:17+00:00",
    "profit": null,
-   "note": null,
+   "note": "FT 0-6",
    "price_source": "model_fair",
    "role": "builder",
    "naive_prob": 0.2195,
@@ -4672,6 +5492,26 @@
        0.5838401390095569
       ]
      }
+    },
+    "settlement": {
+     "observed_at": "2027-01-02T20:02:26+00:00",
+     "quote": null,
+     "books": 0,
+     "FT Result": {
+      "books": 14,
+      "probabilities": [
+       0.12208629881978976,
+       0.18546901890630732,
+       0.6924446822739031
+      ]
+     },
+     "Goals Over/Under": {
+      "books": 4,
+      "probabilities": [
+       0.4176117411607738,
+       0.5823882588392261
+      ]
+     }
     }
    }
   },
@@ -4693,11 +5533,11 @@
    "model_prob": 0.58,
    "edge": -0.0373,
    "evidence": "Under 3.5 goals",
-   "status": "pending",
-   "result": null,
-   "settled_at": null,
-   "profit": null,
-   "note": null,
+   "status": "settled",
+   "result": "lost",
+   "settled_at": "2027-01-02T20:02:17+00:00",
+   "profit": -1.0,
+   "note": "FT 3-1",
    "role": "main",
    "stat_line": "There were under 3.5 goals in 6 of Coleraine's 11 home games. There were under 3.5 goals in 6 of Carrick Rangers's 10 away games.",
    "line_history": {
@@ -4708,7 +5548,15 @@
      "books": 2,
      "fair_price": 1.7511520737327189
     },
-    "model_before_anchor": 0.4262925444023794
+    "model_before_anchor": 0.4262925444023794,
+    "settlement": {
+     "observed_at": "2027-01-02T20:02:26+00:00",
+     "quote": 1.61,
+     "books": 3,
+     "fair_price": 1.768860353130016
+    },
+    "quote_clv_pct": 0.621118,
+    "fair_price_clv_pct": -1.001112
    }
   },
   {
@@ -4745,11 +5593,11 @@
    "model_prob": 0.2701,
    "edge": -0.0002,
    "evidence": "Coleraine to win + Both teams to score: no + Under 3.5 goals",
-   "status": "pending",
-   "result": null,
-   "settled_at": null,
+   "status": "settled",
+   "result": "lost",
+   "settled_at": "2027-01-02T20:02:17+00:00",
    "profit": null,
-   "note": null,
+   "note": "FT 3-1",
    "price_source": "model_fair",
    "role": "builder",
    "naive_prob": 0.1793,
@@ -4793,6 +5641,26 @@
        0.6408977556109725
       ]
      }
+    },
+    "settlement": {
+     "observed_at": "2027-01-02T20:02:26+00:00",
+     "quote": null,
+     "books": 0,
+     "FT Result": {
+      "books": 14,
+      "probabilities": [
+       0.6964467728942366,
+       0.1793683609282534,
+       0.1241848661775101
+      ]
+     },
+     "Goals Over/Under": {
+      "books": 4,
+      "probabilities": [
+       0.3632286995515695,
+       0.6367713004484304
+      ]
+     }
     }
    }
   },
@@ -4814,11 +5682,11 @@
    "model_prob": 0.5391,
    "edge": -0.0978,
    "evidence": "Both teams to score",
-   "status": "pending",
-   "result": null,
-   "settled_at": null,
-   "profit": null,
-   "note": null,
+   "status": "settled",
+   "result": "won",
+   "settled_at": "2027-01-02T20:02:17+00:00",
+   "profit": 0.57,
+   "note": "FT 4-1",
    "role": "main",
    "stat_line": "Both teams scored in 7 of Bangor's 11 home games.",
    "line_history": {
@@ -4829,7 +5697,15 @@
      "books": 3,
      "fair_price": 1.8756302521008403
     },
-    "model_before_anchor": 0.44359940995459907
+    "model_before_anchor": 0.44359940995459907,
+    "settlement": {
+     "observed_at": "2027-01-02T20:02:26+00:00",
+     "quote": 1.57,
+     "books": 4,
+     "fair_price": 1.8771021992238037
+    },
+    "quote_clv_pct": 0.0,
+    "fair_price_clv_pct": -0.078416
    }
   },
   {
@@ -4866,11 +5742,11 @@
    "model_prob": 0.3149,
    "edge": 0.0004,
    "evidence": "Bangor to win + Over 1.5 goals + Portadown under 1.5 goals",
-   "status": "pending",
-   "result": null,
-   "settled_at": null,
+   "status": "settled",
+   "result": "won",
+   "settled_at": "2027-01-02T20:02:17+00:00",
    "profit": null,
-   "note": null,
+   "note": "FT 4-1",
    "price_source": "model_fair",
    "role": "builder",
    "naive_prob": 0.2398,
@@ -4912,6 +5788,26 @@
       "probabilities": [
        0.5020080321285141,
        0.4979919678714859
+      ]
+     }
+    },
+    "settlement": {
+     "observed_at": "2027-01-02T20:02:26+00:00",
+     "quote": null,
+     "books": 0,
+     "FT Result": {
+      "books": 14,
+      "probabilities": [
+       0.4688858860855069,
+       0.26890371173931643,
+       0.2622104021751766
+      ]
+     },
+     "Goals Over/Under": {
+      "books": 5,
+      "probabilities": [
+       0.5032715376226827,
+       0.49672846237731744
       ]
      }
     }
@@ -5056,11 +5952,11 @@
    "model_prob": 0.6136,
    "edge": -0.0193,
    "evidence": "Under 3.5 goals",
-   "status": "pending",
-   "result": null,
-   "settled_at": null,
-   "profit": null,
-   "note": null,
+   "status": "settled",
+   "result": "won",
+   "settled_at": "2027-01-02T20:02:17+00:00",
+   "profit": 0.58,
+   "note": "FT 1-1",
    "role": "main",
    "stat_line": "There were under 3.5 goals in 6 of Dungannon Swifts's 11 home games. There were under 3.5 goals in 6 of Limavady United's 11 away games.",
    "line_history": {
@@ -5071,7 +5967,15 @@
      "books": 1,
      "fair_price": 1.691964285714286
     },
-    "model_before_anchor": 0.706077006913075
+    "model_before_anchor": 0.706077006913075,
+    "settlement": {
+     "observed_at": "2027-01-02T20:02:27+00:00",
+     "quote": 1.61,
+     "books": 2,
+     "fair_price": 1.7301204819277107
+    },
+    "quote_clv_pct": -1.863354,
+    "fair_price_clv_pct": -2.205407
    }
   },
   {
@@ -5108,11 +6012,11 @@
    "model_prob": 0.2654,
    "edge": 0.0001,
    "evidence": "Dungannon Swifts to win + Both teams to score: no + Under 3.5 goals",
-   "status": "pending",
-   "result": null,
-   "settled_at": null,
+   "status": "settled",
+   "result": "lost",
+   "settled_at": "2027-01-02T20:02:17+00:00",
    "profit": null,
-   "note": null,
+   "note": "FT 1-1",
    "price_source": "model_fair",
    "role": "builder",
    "naive_prob": 0.1761,
@@ -5156,6 +6060,26 @@
        0.609597924773022
       ]
      }
+    },
+    "settlement": {
+     "observed_at": "2027-01-02T20:02:27+00:00",
+     "quote": null,
+     "books": 0,
+     "FT Result": {
+      "books": 14,
+      "probabilities": [
+       0.6639306948240141,
+       0.1913275586352845,
+       0.1447417465407014
+      ]
+     },
+     "Goals Over/Under": {
+      "books": 3,
+      "probabilities": [
+       0.3861824623560673,
+       0.6138175376439328
+      ]
+     }
     }
    }
   },
@@ -5177,11 +6101,11 @@
    "model_prob": 0.5224,
    "edge": -0.0426,
    "evidence": "Over 2.5 goals",
-   "status": "pending",
-   "result": null,
-   "settled_at": null,
-   "profit": null,
-   "note": null,
+   "status": "settled",
+   "result": "won",
+   "settled_at": "2027-01-02T20:02:17+00:00",
+   "profit": 0.77,
+   "note": "FT 4-0",
    "role": "main",
    "stat_line": "There were over 2.5 goals in 7 of Larne's 12 home games. There were over 2.5 goals in 8 of Ballymena United's 12 away games.",
    "line_history": {
@@ -5192,7 +6116,15 @@
      "books": 4,
      "fair_price": 1.914322250639386
     },
-    "model_before_anchor": 0.5052848686160428
+    "model_before_anchor": 0.5052848686160428,
+    "settlement": {
+     "observed_at": "2027-01-02T20:02:27+00:00",
+     "quote": 1.67,
+     "books": 5,
+     "fair_price": 2.0131578947368425
+    },
+    "quote_clv_pct": 5.988024,
+    "fair_price_clv_pct": -4.909483
    }
   },
   {
@@ -5229,11 +6161,11 @@
    "model_prob": 0.3203,
    "edge": -0.0002,
    "evidence": "Larne to win + Both teams to score: no + Under 3.5 goals",
-   "status": "pending",
-   "result": null,
-   "settled_at": null,
+   "status": "settled",
+   "result": "lost",
+   "settled_at": "2027-01-02T20:02:17+00:00",
    "profit": null,
-   "note": null,
+   "note": "FT 4-0",
    "price_source": "model_fair",
    "role": "builder",
    "naive_prob": 0.2342,
@@ -5275,6 +6207,26 @@
       "probabilities": [
        0.47762191048764197,
        0.5223780895123581
+      ]
+     }
+    },
+    "settlement": {
+     "observed_at": "2027-01-02T20:02:27+00:00",
+     "quote": null,
+     "books": 0,
+     "FT Result": {
+      "books": 14,
+      "probabilities": [
+       0.6453043438084418,
+       0.21694908105705552,
+       0.13774657513450267
+      ]
+     },
+     "Goals Over/Under": {
+      "books": 5,
+      "probabilities": [
+       0.5032679738562091,
+       0.4967320261437908
       ]
      }
     }
@@ -5540,11 +6492,11 @@
    "model_prob": 0.5428,
    "edge": -0.0286,
    "evidence": "Over 2.5 goals",
-   "status": "pending",
-   "result": null,
-   "settled_at": null,
-   "profit": null,
-   "note": null,
+   "status": "settled",
+   "result": "won",
+   "settled_at": "2027-01-02T20:02:17+00:00",
+   "profit": 0.75,
+   "note": "FT 1-2",
    "role": "main",
    "stat_line": null,
    "line_history": {
@@ -5555,7 +6507,15 @@
      "books": 5,
      "fair_price": 1.842311459353575
     },
-    "model_before_anchor": 0.4972372567925092
+    "model_before_anchor": 0.4972372567925092,
+    "settlement": {
+     "observed_at": "2027-01-02T20:02:21+00:00",
+     "quote": 1.71,
+     "books": 1,
+     "fair_price": 1.8309178743961352
+    },
+    "quote_clv_pct": 2.339181,
+    "fair_price_clv_pct": 0.622288
    }
   },
   {
@@ -5592,11 +6552,11 @@
    "model_prob": 0.2919,
    "edge": 0.0004,
    "evidence": "Partick Thistle to win + Both teams to score: no + Under 3.5 goals",
-   "status": "pending",
-   "result": null,
-   "settled_at": null,
+   "status": "settled",
+   "result": "lost",
+   "settled_at": "2027-01-02T20:02:17+00:00",
    "profit": null,
-   "note": null,
+   "note": "FT 1-2",
    "price_source": "model_fair",
    "role": "builder",
    "naive_prob": 0.2057,
@@ -5640,6 +6600,26 @@
        0.542796384901648
       ]
      }
+    },
+    "settlement": {
+     "observed_at": "2027-01-02T20:02:21+00:00",
+     "quote": null,
+     "books": 0,
+     "FT Result": {
+      "books": 15,
+      "probabilities": [
+       0.15553588256934986,
+       0.22139773618410374,
+       0.6230663812465465
+      ]
+     },
+     "Goals Over/Under": {
+      "books": 1,
+      "probabilities": [
+       0.45382585751978893,
+       0.5461741424802111
+      ]
+     }
     }
    }
   },
@@ -5661,11 +6641,11 @@
    "model_prob": 0.5662,
    "edge": -0.0667,
    "evidence": "Raith Rovers to win",
-   "status": "pending",
-   "result": null,
-   "settled_at": null,
-   "profit": null,
-   "note": null,
+   "status": "settled",
+   "result": "won",
+   "settled_at": "2027-01-02T20:02:17+00:00",
+   "profit": 0.58,
+   "note": "FT 4-0",
    "role": "main",
    "stat_line": "Arbroath lost in 7 of their 10 away games.",
    "line_history": {
@@ -5676,7 +6656,15 @@
      "books": 13,
      "fair_price": 1.7663081206394897
     },
-    "model_before_anchor": 0.5527403331571209
+    "model_before_anchor": 0.5527403331571209,
+    "settlement": {
+     "observed_at": "2027-01-02T20:02:21+00:00",
+     "quote": 1.63,
+     "books": 15,
+     "fair_price": 1.8293423398996798
+    },
+    "quote_clv_pct": -3.067485,
+    "fair_price_clv_pct": -3.445731
    }
   },
   {
@@ -5713,11 +6701,11 @@
    "model_prob": 0.3068,
    "edge": 0.0001,
    "evidence": "Raith Rovers to win + Both teams to score: no + Under 3.5 goals",
-   "status": "pending",
-   "result": null,
-   "settled_at": null,
+   "status": "settled",
+   "result": "lost",
+   "settled_at": "2027-01-02T20:02:17+00:00",
    "profit": null,
-   "note": null,
+   "note": "FT 4-0",
    "price_source": "model_fair",
    "role": "builder",
    "naive_prob": 0.2278,
@@ -5761,6 +6749,26 @@
        0.45933014354066987
       ]
      }
+    },
+    "settlement": {
+     "observed_at": "2027-01-02T20:02:21+00:00",
+     "quote": null,
+     "books": 0,
+     "FT Result": {
+      "books": 15,
+      "probabilities": [
+       0.546644538963024,
+       0.27023541206909946,
+       0.18312004896787662
+      ]
+     },
+     "Goals Over/Under": {
+      "books": 5,
+      "probabilities": [
+       0.5673684210526316,
+       0.4326315789473685
+      ]
+     }
     }
    }
   },
@@ -5782,11 +6790,11 @@
    "model_prob": 0.542,
    "edge": -0.036,
    "evidence": "Under 2.5 goals",
-   "status": "pending",
-   "result": null,
-   "settled_at": null,
-   "profit": null,
-   "note": null,
+   "status": "settled",
+   "result": "lost",
+   "settled_at": "2027-01-02T20:02:17+00:00",
+   "profit": -1.0,
+   "note": "FT 2-1",
    "role": "main",
    "stat_line": "There were under 2.5 goals in 8 of Inverness CT's 9 home games. There were under 2.5 goals in 10 of Dunfermline Athletic's 10 away games.",
    "line_history": {
@@ -5797,7 +6805,15 @@
      "books": 5,
      "fair_price": 1.8449460255152108
     },
-    "model_before_anchor": 0.6881451162239516
+    "model_before_anchor": 0.6881451162239516,
+    "settlement": {
+     "observed_at": "2027-01-02T20:02:21+00:00",
+     "quote": 1.8,
+     "books": 5,
+     "fair_price": 1.9268795056642636
+    },
+    "quote_clv_pct": -3.888889,
+    "fair_price_clv_pct": -4.252133
    }
   },
   {
@@ -5834,11 +6850,11 @@
    "model_prob": 0.2652,
    "edge": -0.0001,
    "evidence": "Dunfermline Athletic to win + Over 1.5 goals + Inverness CT under 1.5 goals",
-   "status": "pending",
-   "result": null,
-   "settled_at": null,
+   "status": "settled",
+   "result": "lost",
+   "settled_at": "2027-01-02T20:02:17+00:00",
    "profit": null,
-   "note": null,
+   "note": "FT 2-1",
    "price_source": "model_fair",
    "role": "builder",
    "naive_prob": 0.1971,
@@ -5880,6 +6896,26 @@
       "probabilities": [
        0.5420212765957447,
        0.4579787234042554
+      ]
+     }
+    },
+    "settlement": {
+     "observed_at": "2027-01-02T20:02:21+00:00",
+     "quote": null,
+     "books": 0,
+     "FT Result": {
+      "books": 14,
+      "probabilities": [
+       0.3210143708253084,
+       0.2885333805985549,
+       0.39045224857613664
+      ]
+     },
+     "Goals Over/Under": {
+      "books": 5,
+      "probabilities": [
+       0.5189738107963656,
+       0.4810261892036345
       ]
      }
     }
@@ -6024,11 +7060,11 @@
    "model_prob": 0.5747,
    "edge": -0.0426,
    "evidence": "Both teams to score",
-   "status": "pending",
-   "result": null,
-   "settled_at": null,
-   "profit": null,
-   "note": null,
+   "status": "settled",
+   "result": "lost",
+   "settled_at": "2027-01-02T20:02:17+00:00",
+   "profit": -1.0,
+   "note": "FT 0-2",
    "role": "main",
    "stat_line": "Both teams scored in 5 of Hibernian's 9 away games.",
    "line_history": {
@@ -6039,7 +7075,15 @@
      "books": 5,
      "fair_price": 1.7289211242067086
     },
-    "model_before_anchor": 0.4010943298562133
+    "model_before_anchor": 0.4010943298562133,
+    "settlement": {
+     "observed_at": "2027-01-02T20:02:25+00:00",
+     "quote": 1.59,
+     "books": 5,
+     "fair_price": 1.7137745974955276
+    },
+    "quote_clv_pct": 1.886792,
+    "fair_price_clv_pct": 0.883811
    }
   },
   {
@@ -6076,11 +7120,11 @@
    "model_prob": 0.2851,
    "edge": 0.0002,
    "evidence": "Hibernian to win + Over 1.5 goals + Falkirk under 1.5 goals",
-   "status": "pending",
-   "result": null,
-   "settled_at": null,
+   "status": "settled",
+   "result": "won",
+   "settled_at": "2027-01-02T20:02:17+00:00",
    "profit": null,
-   "note": null,
+   "note": "FT 0-2",
    "price_source": "model_fair",
    "role": "builder",
    "naive_prob": 0.2073,
@@ -6124,6 +7168,26 @@
        0.5317180616740088
       ]
      }
+    },
+    "settlement": {
+     "observed_at": "2027-01-02T20:02:25+00:00",
+     "quote": null,
+     "books": 0,
+     "FT Result": {
+      "books": 15,
+      "probabilities": [
+       0.3485212089240433,
+       0.2728768825721596,
+       0.3786019085037971
+      ]
+     },
+     "Goals Over/Under": {
+      "books": 6,
+      "probabilities": [
+       0.4642072902942469,
+       0.5357927097057532
+      ]
+     }
     }
    }
   },
@@ -6145,11 +7209,11 @@
    "model_prob": 0.5579,
    "edge": -0.0409,
    "evidence": "Both teams to score",
-   "status": "pending",
-   "result": null,
-   "settled_at": null,
-   "profit": null,
-   "note": null,
+   "status": "settled",
+   "result": "lost",
+   "settled_at": "2027-01-02T20:02:17+00:00",
+   "profit": -1.0,
+   "note": "FT 3-0",
    "role": "main",
    "stat_line": "Both teams scored in 7 of St. Johnstone's 10 away games.",
    "line_history": {
@@ -6160,7 +7224,15 @@
      "books": 5,
      "fair_price": 1.8159922928709056
     },
-    "model_before_anchor": 0.5316479720862863
+    "model_before_anchor": 0.5316479720862863,
+    "settlement": {
+     "observed_at": "2027-01-02T20:02:25+00:00",
+     "quote": 1.73,
+     "books": 5,
+     "fair_price": 1.8375733855185914
+    },
+    "quote_clv_pct": -3.468208,
+    "fair_price_clv_pct": -1.174434
    }
   },
   {
@@ -6197,11 +7269,11 @@
    "model_prob": 0.3281,
    "edge": 0.0002,
    "evidence": "Motherwell to win + Over 1.5 goals + St. Johnstone under 1.5 goals",
-   "status": "pending",
-   "result": null,
-   "settled_at": null,
+   "status": "settled",
+   "result": "won",
+   "settled_at": "2027-01-02T20:02:17+00:00",
    "profit": null,
-   "note": null,
+   "note": "FT 3-0",
    "price_source": "model_fair",
    "role": "builder",
    "naive_prob": 0.2495,
@@ -6245,6 +7317,26 @@
        0.523117569352708
       ]
      }
+    },
+    "settlement": {
+     "observed_at": "2027-01-02T20:02:25+00:00",
+     "quote": null,
+     "books": 0,
+     "FT Result": {
+      "books": 15,
+      "probabilities": [
+       0.4445699828059673,
+       0.2745641814692238,
+       0.2808658357248089
+      ]
+     },
+     "Goals Over/Under": {
+      "books": 6,
+      "probabilities": [
+       0.5037494486104985,
+       0.4962505513895016
+      ]
+     }
     }
    }
   },
@@ -6266,11 +7358,11 @@
    "model_prob": 0.595,
    "edge": -0.0419,
    "evidence": "Both teams to score",
-   "status": "pending",
-   "result": null,
-   "settled_at": null,
-   "profit": null,
-   "note": null,
+   "status": "settled",
+   "result": "won",
+   "settled_at": "2027-01-02T20:02:17+00:00",
+   "profit": 0.57,
+   "note": "FT 1-2",
    "role": "main",
    "stat_line": "Both teams scored in 6 of Hearts's 10 home games.",
    "line_history": {
@@ -6281,7 +7373,15 @@
      "books": 5,
      "fair_price": 1.7002652519893902
     },
-    "model_before_anchor": 0.6289456170419111
+    "model_before_anchor": 0.6289456170419111,
+    "settlement": {
+     "observed_at": "2027-01-02T20:02:26+00:00",
+     "quote": 1.67,
+     "books": 5,
+     "fair_price": 1.7918250950570342
+    },
+    "quote_clv_pct": -5.988024,
+    "fair_price_clv_pct": -5.109865
    }
   },
   {
@@ -6318,11 +7418,11 @@
    "model_prob": 0.2778,
    "edge": 0.0,
    "evidence": "Hearts to win + Both teams to score + Over 3.5 goals",
-   "status": "pending",
-   "result": null,
-   "settled_at": null,
+   "status": "settled",
+   "result": "lost",
+   "settled_at": "2027-01-02T20:02:17+00:00",
    "profit": null,
-   "note": null,
+   "note": "FT 1-2",
    "price_source": "model_fair",
    "role": "builder",
    "naive_prob": 0.1983,
@@ -6364,6 +7464,26 @@
       "probabilities": [
        0.3086757990867579,
        0.691324200913242
+      ]
+     }
+    },
+    "settlement": {
+     "observed_at": "2027-01-02T20:02:26+00:00",
+     "quote": null,
+     "books": 0,
+     "FT Result": {
+      "books": 15,
+      "probabilities": [
+       0.7106209960049732,
+       0.17152020366468315,
+       0.11785880033034353
+      ]
+     },
+     "Goals Over/Under": {
+      "books": 5,
+      "probabilities": [
+       0.34180249280920416,
+       0.6581975071907957
       ]
      }
     }
@@ -6508,11 +7628,11 @@
    "model_prob": 0.636,
    "edge": -0.0176,
    "evidence": "Under 3.5 goals",
-   "status": "pending",
-   "result": null,
-   "settled_at": null,
-   "profit": null,
-   "note": null,
+   "status": "settled",
+   "result": "won",
+   "settled_at": "2027-01-02T20:02:17+00:00",
+   "profit": 0.53,
+   "note": "FT 1-1",
    "role": "main",
    "stat_line": "There were under 3.5 goals in 6 of Real Sociedad's 9 home games.",
    "line_history": {
@@ -6523,7 +7643,15 @@
      "books": 4,
      "fair_price": 1.5954500494559842
     },
-    "model_before_anchor": 0.6066858456524273
+    "model_before_anchor": 0.6066858456524273,
+    "settlement": {
+     "observed_at": "2027-01-02T20:02:29+00:00",
+     "quote": 1.55,
+     "books": 2,
+     "fair_price": 1.6043737574552681
+    },
+    "quote_clv_pct": -1.290323,
+    "fair_price_clv_pct": -0.556211
    }
   },
   {
@@ -6560,11 +7688,11 @@
    "model_prob": 0.2386,
    "edge": -0.0001,
    "evidence": "Real Sociedad to win + Both teams to score: no + Under 3.5 goals",
-   "status": "pending",
-   "result": null,
-   "settled_at": null,
+   "status": "settled",
+   "result": "lost",
+   "settled_at": "2027-01-02T20:02:17+00:00",
    "profit": null,
-   "note": null,
+   "note": "FT 1-1",
    "price_source": "model_fair",
    "role": "builder",
    "naive_prob": 0.1549,
@@ -6608,6 +7736,26 @@
        0.5879610004239085
       ]
      }
+    },
+    "settlement": {
+     "observed_at": "2027-01-02T20:02:29+00:00",
+     "quote": null,
+     "books": 0,
+     "FT Result": {
+      "books": 15,
+      "probabilities": [
+       0.5756914183886696,
+       0.22927164294644925,
+       0.19503693866488123
+      ]
+     },
+     "Goals Over/Under": {
+      "books": 3,
+      "probabilities": [
+       0.41008403361344536,
+       0.5899159663865545
+      ]
+     }
     }
    }
   },
@@ -6629,11 +7777,11 @@
    "model_prob": 0.5566,
    "edge": -0.0386,
    "evidence": "Both teams to score",
-   "status": "pending",
-   "result": null,
-   "settled_at": null,
-   "profit": null,
-   "note": null,
+   "status": "settled",
+   "result": "won",
+   "settled_at": "2027-01-02T20:02:17+00:00",
+   "profit": 0.68,
+   "note": "FT 1-2",
    "role": "main",
    "stat_line": "Both teams scored in 5 of Rayo Vallecano's 9 home games.",
    "line_history": {
@@ -6644,7 +7792,15 @@
      "books": 5,
      "fair_price": 1.7779868297271872
     },
-    "model_before_anchor": 0.5888375584203867
+    "model_before_anchor": 0.5888375584203867,
+    "settlement": {
+     "observed_at": "2027-01-02T20:02:29+00:00",
+     "quote": 1.71,
+     "books": 5,
+     "fair_price": 1.8172147001934236
+    },
+    "quote_clv_pct": -1.754386,
+    "fair_price_clv_pct": -2.158681
    }
   },
   {
@@ -6681,11 +7837,11 @@
    "model_prob": 0.3964,
    "edge": -0.0004,
    "evidence": "Atlético Madrid to win + Over 1.5 goals + Rayo Vallecano under 1.5 goals",
-   "status": "pending",
-   "result": null,
-   "settled_at": null,
+   "status": "settled",
+   "result": "won",
+   "settled_at": "2027-01-02T20:02:17+00:00",
    "profit": null,
-   "note": null,
+   "note": "FT 1-2",
    "price_source": "model_fair",
    "role": "builder",
    "naive_prob": 0.3151,
@@ -6729,6 +7885,26 @@
        0.555795847750865
       ]
      }
+    },
+    "settlement": {
+     "observed_at": "2027-01-02T20:02:29+00:00",
+     "quote": null,
+     "books": 0,
+     "FT Result": {
+      "books": 15,
+      "probabilities": [
+       0.1940445151245224,
+       0.23756578871241077,
+       0.5683896961630669
+      ]
+     },
+     "Goals Over/Under": {
+      "books": 6,
+      "probabilities": [
+       0.4437716262975778,
+       0.5562283737024222
+      ]
+     }
     }
    }
   },
@@ -6750,11 +7926,11 @@
    "model_prob": 0.5428,
    "edge": -0.0454,
    "evidence": "Both teams to score",
-   "status": "pending",
-   "result": null,
-   "settled_at": null,
-   "profit": null,
-   "note": null,
+   "status": "settled",
+   "result": "lost",
+   "settled_at": "2027-01-02T20:02:17+00:00",
+   "profit": -1.0,
+   "note": "FT 0-0",
    "role": "main",
    "stat_line": "Both teams scored in 7 of Levante UD's 8 home games.",
    "line_history": {
@@ -6765,7 +7941,15 @@
      "books": 5,
      "fair_price": 1.8164251207729467
     },
-    "model_before_anchor": 0.5135045473211199
+    "model_before_anchor": 0.5135045473211199,
+    "settlement": {
+     "observed_at": "2027-01-02T20:02:29+00:00",
+     "quote": 1.78,
+     "books": 5,
+     "fair_price": 1.8869828456104947
+    },
+    "quote_clv_pct": -4.494382,
+    "fair_price_clv_pct": -3.739182
    }
   },
   {
@@ -6802,11 +7986,11 @@
    "model_prob": 0.2435,
    "edge": 0.0002,
    "evidence": "Levante UD to win + Over 1.5 goals + Valencia CF under 1.5 goals",
-   "status": "pending",
-   "result": null,
-   "settled_at": null,
+   "status": "settled",
+   "result": "lost",
+   "settled_at": "2027-01-02T20:02:17+00:00",
    "profit": null,
-   "note": null,
+   "note": "FT 0-0",
    "price_source": "model_fair",
    "role": "builder",
    "naive_prob": 0.1745,
@@ -6848,6 +8032,26 @@
       "probabilities": [
        0.5146596858638742,
        0.4853403141361256
+      ]
+     }
+    },
+    "settlement": {
+     "observed_at": "2027-01-02T20:02:29+00:00",
+     "quote": null,
+     "books": 0,
+     "FT Result": {
+      "books": 15,
+      "probabilities": [
+       0.35698607018994083,
+       0.29369644927605054,
+       0.3493174805340087
+      ]
+     },
+     "Goals Over/Under": {
+      "books": 5,
+      "probabilities": [
+       0.5435122459614382,
+       0.45648775403856173
       ]
      }
     }
@@ -7718,11 +8922,11 @@
    "model_prob": 0.5855,
    "edge": -0.0474,
    "evidence": "Both teams to score",
-   "status": "pending",
-   "result": null,
-   "settled_at": null,
-   "profit": null,
-   "note": null,
+   "status": "settled",
+   "result": "won",
+   "settled_at": "2027-01-02T20:02:17+00:00",
+   "profit": 0.58,
+   "note": "FT 3-1",
    "role": "main",
    "stat_line": "Both teams scored in 6 of Al Faisaly's 8 home games.",
    "line_history": {
@@ -7733,7 +8937,15 @@
      "books": 3,
      "fair_price": 1.7078986587183307
     },
-    "model_before_anchor": 0.5409735033065636
+    "model_before_anchor": 0.5409735033065636,
+    "settlement": {
+     "observed_at": "2027-01-02T20:02:34+00:00",
+     "quote": 1.53,
+     "books": 5,
+     "fair_price": 1.6950354609929077
+    },
+    "quote_clv_pct": 3.267974,
+    "fair_price_clv_pct": 0.758875
    }
   },
   {
@@ -7770,11 +8982,11 @@
    "model_prob": 0.3234,
    "edge": -0.0002,
    "evidence": "Al Faisaly to win + Over 1.5 goals + Al Riyadh under 1.5 goals",
-   "status": "pending",
-   "result": null,
-   "settled_at": null,
+   "status": "settled",
+   "result": "won",
+   "settled_at": "2027-01-02T20:02:17+00:00",
    "profit": null,
-   "note": null,
+   "note": "FT 3-1",
    "price_source": "model_fair",
    "role": "builder",
    "naive_prob": 0.2412,
@@ -7816,6 +9028,26 @@
       "probabilities": [
        0.44539473684210534,
        0.5546052631578947
+      ]
+     }
+    },
+    "settlement": {
+     "observed_at": "2027-01-02T20:02:34+00:00",
+     "quote": null,
+     "books": 0,
+     "FT Result": {
+      "books": 15,
+      "probabilities": [
+       0.4025297191729388,
+       0.2708412925998673,
+       0.326628988227194
+      ]
+     },
+     "Goals Over/Under": {
+      "books": 3,
+      "probabilities": [
+       0.45155555555555554,
+       0.5484444444444444
       ]
      }
     }
@@ -7960,11 +9192,11 @@
    "model_prob": 0.5269,
    "edge": -0.0613,
    "evidence": "Hamilton Academical to win",
-   "status": "pending",
-   "result": null,
-   "settled_at": null,
-   "profit": null,
-   "note": null,
+   "status": "settled",
+   "result": "lost",
+   "settled_at": "2027-01-02T20:02:17+00:00",
+   "profit": -1.0,
+   "note": "FT 2-0",
    "role": "main",
    "stat_line": "Hamilton Academical won in 5 of their 9 away games.",
    "line_history": {
@@ -7975,7 +9207,15 @@
      "books": 11,
      "fair_price": 1.8980007532002348
     },
-    "model_before_anchor": 0.5087418517459262
+    "model_before_anchor": 0.5087418517459262,
+    "settlement": {
+     "observed_at": "2027-01-02T20:02:24+00:00",
+     "quote": 1.71,
+     "books": 15,
+     "fair_price": 1.8922422481112684
+    },
+    "quote_clv_pct": -0.584795,
+    "fair_price_clv_pct": 0.304322
    }
   },
   {
@@ -8012,11 +9252,11 @@
    "model_prob": 0.3712,
    "edge": -0.0005,
    "evidence": "Hamilton Academical to win + Over 1.5 goals + East Fife under 1.5 goals",
-   "status": "pending",
-   "result": null,
-   "settled_at": null,
+   "status": "settled",
+   "result": "lost",
+   "settled_at": "2027-01-02T20:02:17+00:00",
    "profit": null,
-   "note": null,
+   "note": "FT 2-0",
    "price_source": "model_fair",
    "role": "builder",
    "naive_prob": 0.2958,
@@ -8060,6 +9300,26 @@
        0.4869333333333334
       ]
      }
+    },
+    "settlement": {
+     "observed_at": "2027-01-02T20:02:24+00:00",
+     "quote": null,
+     "books": 0,
+     "FT Result": {
+      "books": 15,
+      "probabilities": [
+       0.20537076460704834,
+       0.2661556739352974,
+       0.5284735614576541
+      ]
+     },
+     "Goals Over/Under": {
+      "books": 6,
+      "probabilities": [
+       0.5167485484591336,
+       0.48325145154086635
+      ]
+     }
     }
    }
   },
@@ -8081,11 +9341,11 @@
    "model_prob": 0.6133,
    "edge": -0.0534,
    "evidence": "Over 2.5 goals",
-   "status": "pending",
-   "result": null,
-   "settled_at": null,
-   "profit": null,
-   "note": null,
+   "status": "settled",
+   "result": "won",
+   "settled_at": "2027-01-02T20:02:17+00:00",
+   "profit": 0.5,
+   "note": "FT 2-3",
    "role": "main",
    "stat_line": "There were over 2.5 goals in 7 of East Kilbride's 10 away games.",
    "line_history": {
@@ -8096,7 +9356,15 @@
      "books": 5,
      "fair_price": 1.6303986710963454
     },
-    "model_before_anchor": 0.4718309267889486
+    "model_before_anchor": 0.4718309267889486,
+    "settlement": {
+     "observed_at": "2027-01-02T20:02:24+00:00",
+     "quote": 1.57,
+     "books": 4,
+     "fair_price": 1.7058165548098436
+    },
+    "quote_clv_pct": -4.458599,
+    "fair_price_clv_pct": -4.421219
    }
   },
   {
@@ -8133,11 +9401,11 @@
    "model_prob": 0.2667,
    "edge": 0.0,
    "evidence": "East Kilbride to win + Over 1.5 goals + Airdrieonians under 1.5 goals",
-   "status": "pending",
-   "result": null,
-   "settled_at": null,
+   "status": "settled",
+   "result": "lost",
+   "settled_at": "2027-01-02T20:02:17+00:00",
    "profit": null,
-   "note": null,
+   "note": "FT 2-3",
    "price_source": "model_fair",
    "role": "builder",
    "naive_prob": 0.1802,
@@ -8181,6 +9449,26 @@
        0.6133469179826796
       ]
      }
+    },
+    "settlement": {
+     "observed_at": "2027-01-02T20:02:24+00:00",
+     "quote": null,
+     "books": 0,
+     "FT Result": {
+      "books": 15,
+      "probabilities": [
+       0.3067152729518364,
+       0.26277120938389714,
+       0.4305135176642665
+      ]
+     },
+     "Goals Over/Under": {
+      "books": 4,
+      "probabilities": [
+       0.4137704918032787,
+       0.5862295081967213
+      ]
+     }
     }
    }
   },
@@ -8202,11 +9490,11 @@
    "model_prob": 0.6401,
    "edge": -0.0135,
    "evidence": "Under 3.5 goals",
-   "status": "pending",
-   "result": null,
-   "settled_at": null,
-   "profit": null,
-   "note": null,
+   "status": "settled",
+   "result": "lost",
+   "settled_at": "2027-01-02T20:02:17+00:00",
+   "profit": -1.0,
+   "note": "FT 3-3",
    "role": "main",
    "stat_line": "There were under 3.5 goals in 7 of Montrose's 10 home games. There were under 3.5 goals in 6 of Cove Rangers's 10 away games.",
    "line_history": {
@@ -8217,7 +9505,15 @@
      "books": 3,
      "fair_price": 1.6434659090909092
     },
-    "model_before_anchor": 0.732205206493106
+    "model_before_anchor": 0.732205206493106,
+    "settlement": {
+     "observed_at": "2027-01-02T20:02:24+00:00",
+     "quote": 1.33,
+     "books": 4,
+     "fair_price": 1.495971351835273
+    },
+    "quote_clv_pct": 15.037594,
+    "fair_price_clv_pct": 9.859451
    }
   },
   {
@@ -8254,11 +9550,11 @@
    "model_prob": 0.2514,
    "edge": 0.0001,
    "evidence": "Cove Rangers to win + Over 1.5 goals + Montrose under 1.5 goals",
-   "status": "pending",
-   "result": null,
-   "settled_at": null,
+   "status": "settled",
+   "result": "lost",
+   "settled_at": "2027-01-02T20:02:17+00:00",
    "profit": null,
-   "note": null,
+   "note": "FT 3-3",
    "price_source": "model_fair",
    "role": "builder",
    "naive_prob": 0.169,
@@ -8302,6 +9598,26 @@
        0.5839416058394161
       ]
      }
+    },
+    "settlement": {
+     "observed_at": "2027-01-02T20:02:24+00:00",
+     "quote": null,
+     "books": 0,
+     "FT Result": {
+      "books": 15,
+      "probabilities": [
+       0.29584573447704327,
+       0.2774841495637815,
+       0.42667011595917514
+      ]
+     },
+     "Goals Over/Under": {
+      "books": 6,
+      "probabilities": [
+       0.48235819562304594,
+       0.517641804376954
+      ]
+     }
     }
    }
   },
@@ -8323,11 +9639,11 @@
    "model_prob": 0.5904,
    "edge": -0.0157,
    "evidence": "Under 3.5 goals",
-   "status": "pending",
-   "result": null,
-   "settled_at": null,
-   "profit": null,
-   "note": null,
+   "status": "settled",
+   "result": "lost",
+   "settled_at": "2027-01-02T20:02:17+00:00",
+   "profit": -1.0,
+   "note": "FT 3-1",
    "role": "main",
    "stat_line": "There were under 3.5 goals in 6 of Queen of the South's 10 home games. There were under 3.5 goals in 8 of Alloa Athletic's 10 away games.",
    "line_history": {
@@ -8338,7 +9654,15 @@
      "books": 3,
      "fair_price": 1.7407975460122698
     },
-    "model_before_anchor": 0.6278215353819161
+    "model_before_anchor": 0.6278215353819161,
+    "settlement": {
+     "observed_at": "2027-01-02T20:02:25+00:00",
+     "quote": 1.5,
+     "books": 4,
+     "fair_price": 1.6247401247401247
+    },
+    "quote_clv_pct": 10.0,
+    "fair_price_clv_pct": 7.143138
    }
   },
   {
@@ -8375,11 +9699,11 @@
    "model_prob": 0.2653,
    "edge": 0.0,
    "evidence": "Alloa Athletic to win + Over 1.5 goals + Queen of the South under 1.5 goals",
-   "status": "pending",
-   "result": null,
-   "settled_at": null,
+   "status": "settled",
+   "result": "lost",
+   "settled_at": "2027-01-02T20:02:17+00:00",
    "profit": null,
-   "note": null,
+   "note": "FT 3-1",
    "price_source": "model_fair",
    "role": "builder",
    "naive_prob": 0.177,
@@ -8423,6 +9747,26 @@
        0.6313941825476429
       ]
      }
+    },
+    "settlement": {
+     "observed_at": "2027-01-02T20:02:25+00:00",
+     "quote": null,
+     "books": 0,
+     "FT Result": {
+      "books": 15,
+      "probabilities": [
+       0.39462128302862737,
+       0.2639748194240042,
+       0.34140389754736855
+      ]
+     },
+     "Goals Over/Under": {
+      "books": 5,
+      "probabilities": [
+       0.4083769633507854,
+       0.5916230366492147
+      ]
+     }
     }
    }
   },
@@ -8444,11 +9788,11 @@
    "model_prob": 0.5941,
    "edge": -0.027,
    "evidence": "Under 3.5 goals",
-   "status": "pending",
-   "result": null,
-   "settled_at": null,
-   "profit": null,
-   "note": null,
+   "status": "settled",
+   "result": "lost",
+   "settled_at": "2027-01-02T20:02:17+00:00",
+   "profit": -1.0,
+   "note": "FT 3-4",
    "role": "main",
    "stat_line": "There were under 3.5 goals in 9 of Peterhead's 9 home games.",
    "line_history": {
@@ -8459,7 +9803,15 @@
      "books": 3,
      "fair_price": 1.748456790123457
     },
-    "model_before_anchor": 0.6187503228918895
+    "model_before_anchor": 0.6187503228918895,
+    "settlement": {
+     "observed_at": "2027-01-02T20:02:25+00:00",
+     "quote": 1.57,
+     "books": 3,
+     "fair_price": 1.6552217453505007
+    },
+    "quote_clv_pct": 2.547771,
+    "fair_price_clv_pct": 5.632783
    }
   },
   {
@@ -8496,11 +9848,11 @@
    "model_prob": 0.2848,
    "edge": -0.0001,
    "evidence": "Ross County to win + Both teams to score: no + Under 3.5 goals",
-   "status": "pending",
-   "result": null,
-   "settled_at": null,
+   "status": "settled",
+   "result": "lost",
+   "settled_at": "2027-01-02T20:02:17+00:00",
    "profit": null,
-   "note": null,
+   "note": "FT 3-4",
    "price_source": "model_fair",
    "role": "builder",
    "naive_prob": 0.1951,
@@ -8544,6 +9896,26 @@
        0.6279537456008044
       ]
      }
+    },
+    "settlement": {
+     "observed_at": "2027-01-02T20:02:25+00:00",
+     "quote": null,
+     "books": 0,
+     "FT Result": {
+      "books": 15,
+      "probabilities": [
+       0.11858385922032236,
+       0.18788207024776157,
+       0.693534070531916
+      ]
+     },
+     "Goals Over/Under": {
+      "books": 4,
+      "probabilities": [
+       0.40090968161143603,
+       0.599090318388564
+      ]
+     }
     }
    }
   },
@@ -8565,11 +9937,11 @@
    "model_prob": 0.6088,
    "edge": -0.0448,
    "evidence": "Both teams to score",
-   "status": "pending",
-   "result": null,
-   "settled_at": null,
-   "profit": null,
-   "note": null,
+   "status": "settled",
+   "result": "won",
+   "settled_at": "2027-01-02T20:02:17+00:00",
+   "profit": 0.53,
+   "note": "FT 1-2",
    "role": "main",
    "stat_line": "Both teams scored in 6 of Annan Athletic's 9 home games. Both teams scored in 6 of Spartans's 9 away games.",
    "line_history": {
@@ -8580,7 +9952,15 @@
      "books": 4,
      "fair_price": 1.6308654848800834
     },
-    "model_before_anchor": 0.679618216255598
+    "model_before_anchor": 0.679618216255598,
+    "settlement": {
+     "observed_at": "2027-01-02T20:02:19+00:00",
+     "quote": 1.52,
+     "books": 5,
+     "fair_price": 1.6151960784313726
+    },
+    "quote_clv_pct": 0.657895,
+    "fair_price_clv_pct": 0.970124
    }
   },
   {
@@ -8617,11 +9997,11 @@
    "model_prob": 0.2673,
    "edge": -0.0001,
    "evidence": "Spartans to win + Over 1.5 goals + Annan Athletic under 1.5 goals",
-   "status": "pending",
-   "result": null,
-   "settled_at": null,
+   "status": "settled",
+   "result": "won",
+   "settled_at": "2027-01-02T20:02:17+00:00",
    "profit": null,
-   "note": null,
+   "note": "FT 1-2",
    "price_source": "model_fair",
    "role": "builder",
    "naive_prob": 0.1858,
@@ -8665,6 +10045,26 @@
        0.5694006309148265
       ]
      }
+    },
+    "settlement": {
+     "observed_at": "2027-01-02T20:02:19+00:00",
+     "quote": null,
+     "books": 0,
+     "FT Result": {
+      "books": 15,
+      "probabilities": [
+       0.3081516718634756,
+       0.2666708874121953,
+       0.425177440724329
+      ]
+     },
+     "Goals Over/Under": {
+      "books": 6,
+      "probabilities": [
+       0.41791044776119407,
+       0.582089552238806
+      ]
+     }
     }
    }
   },
@@ -8686,11 +10086,11 @@
    "model_prob": 0.6081,
    "edge": -0.0498,
    "evidence": "Both teams to score",
-   "status": "pending",
-   "result": null,
-   "settled_at": null,
-   "profit": null,
-   "note": null,
+   "status": "settled",
+   "result": "won",
+   "settled_at": "2027-01-02T20:02:17+00:00",
+   "profit": 0.52,
+   "note": "FT 1-3",
    "role": "main",
    "stat_line": "Both teams scored in 5 of Edinburgh City's 9 home games. Both teams scored in 5 of Elgin City's 9 away games.",
    "line_history": {
@@ -8701,7 +10101,15 @@
      "books": 5,
      "fair_price": 1.658432708688245
     },
-    "model_before_anchor": 0.5807133701166846
+    "model_before_anchor": 0.5807133701166846,
+    "settlement": {
+     "observed_at": "2027-01-02T20:02:20+00:00",
+     "quote": 1.64,
+     "books": 5,
+     "fair_price": 1.781042654028436
+    },
+    "quote_clv_pct": -7.317073,
+    "fair_price_clv_pct": -6.884167
    }
   },
   {
@@ -8738,11 +10146,11 @@
    "model_prob": 0.2809,
    "edge": 0.0,
    "evidence": "Elgin City to win + Over 1.5 goals + Edinburgh City under 1.5 goals",
-   "status": "pending",
-   "result": null,
-   "settled_at": null,
+   "status": "settled",
+   "result": "won",
+   "settled_at": "2027-01-02T20:02:17+00:00",
    "profit": null,
-   "note": null,
+   "note": "FT 1-3",
    "price_source": "model_fair",
    "role": "builder",
    "naive_prob": 0.1985,
@@ -8786,6 +10194,26 @@
        0.5731578947368421
       ]
      }
+    },
+    "settlement": {
+     "observed_at": "2027-01-02T20:02:20+00:00",
+     "quote": null,
+     "books": 0,
+     "FT Result": {
+      "books": 15,
+      "probabilities": [
+       0.3196318230431061,
+       0.27616450968448336,
+       0.4042036672724105
+      ]
+     },
+     "Goals Over/Under": {
+      "books": 5,
+      "probabilities": [
+       0.48577563070316687,
+       0.514224369296833
+      ]
+     }
     }
    }
   },
@@ -8807,11 +10235,11 @@
    "model_prob": 0.6173,
    "edge": -0.0321,
    "evidence": "Under 3.5 goals",
-   "status": "pending",
-   "result": null,
-   "settled_at": null,
-   "profit": null,
-   "note": null,
+   "status": "settled",
+   "result": "lost",
+   "settled_at": "2027-01-02T20:02:17+00:00",
+   "profit": -1.0,
+   "note": "FT 6-0",
    "role": "main",
    "stat_line": "There were under 3.5 goals in 5 of Stranraer's 9 away games.",
    "line_history": {
@@ -8822,7 +10250,15 @@
      "books": 3,
      "fair_price": 1.6808199121522696
     },
-    "model_before_anchor": 0.6274019748654193
+    "model_before_anchor": 0.6274019748654193,
+    "settlement": {
+     "observed_at": "2027-01-02T20:02:20+00:00",
+     "quote": 1.54,
+     "books": 4,
+     "fair_price": 1.6896551724137927
+    },
+    "quote_clv_pct": 0.0,
+    "fair_price_clv_pct": -0.522903
    }
   },
   {
@@ -8859,11 +10295,11 @@
    "model_prob": 0.3025,
    "edge": 0.0004,
    "evidence": "Clyde to win + Over 1.5 goals + Stranraer under 1.5 goals",
-   "status": "pending",
-   "result": null,
-   "settled_at": null,
+   "status": "settled",
+   "result": "won",
+   "settled_at": "2027-01-02T20:02:17+00:00",
    "profit": null,
-   "note": null,
+   "note": "FT 6-0",
    "price_source": "model_fair",
    "role": "builder",
    "naive_prob": 0.2142,
@@ -8907,6 +10343,26 @@
        0.6060918946824988
       ]
      }
+    },
+    "settlement": {
+     "observed_at": "2027-01-02T20:02:20+00:00",
+     "quote": null,
+     "books": 0,
+     "FT Result": {
+      "books": 15,
+      "probabilities": [
+       0.406206058750389,
+       0.2628996597399872,
+       0.3308942815096238
+      ]
+     },
+     "Goals Over/Under": {
+      "books": 5,
+      "probabilities": [
+       0.39276485788113696,
+       0.6072351421188631
+      ]
+     }
     }
    }
   },
@@ -8928,11 +10384,11 @@
    "model_prob": 0.5863,
    "edge": -0.0466,
    "evidence": "Both teams to score",
-   "status": "pending",
-   "result": null,
-   "settled_at": null,
-   "profit": null,
-   "note": null,
+   "status": "settled",
+   "result": "won",
+   "settled_at": "2027-01-02T20:02:17+00:00",
+   "profit": 0.58,
+   "note": "FT 1-1",
    "role": "main",
    "stat_line": "Both teams scored in 5 of Forfar Athletic's 9 home games. Both teams scored in 5 of Kelty Hearts's 9 away games.",
    "line_history": {
@@ -8943,7 +10399,15 @@
      "books": 4,
      "fair_price": 1.706473214285714
     },
-    "model_before_anchor": 0.49786518940566754
+    "model_before_anchor": 0.49786518940566754,
+    "settlement": {
+     "observed_at": "2027-01-02T20:02:20+00:00",
+     "quote": 1.53,
+     "books": 5,
+     "fair_price": 1.7264492753623193
+    },
+    "quote_clv_pct": 3.267974,
+    "fair_price_clv_pct": -1.15706
    }
   },
   {
@@ -8980,11 +10444,11 @@
    "model_prob": 0.2643,
    "edge": -0.0003,
    "evidence": "Kelty Hearts to win + Over 1.5 goals + Forfar Athletic under 1.5 goals",
-   "status": "pending",
-   "result": null,
-   "settled_at": null,
+   "status": "settled",
+   "result": "lost",
+   "settled_at": "2027-01-02T20:02:17+00:00",
    "profit": null,
-   "note": null,
+   "note": "FT 1-1",
    "price_source": "model_fair",
    "role": "builder",
    "naive_prob": 0.1865,
@@ -9026,6 +10490,26 @@
       "probabilities": [
        0.46026666666666666,
        0.5397333333333333
+      ]
+     }
+    },
+    "settlement": {
+     "observed_at": "2027-01-02T20:02:20+00:00",
+     "quote": null,
+     "books": 0,
+     "FT Result": {
+      "books": 15,
+      "probabilities": [
+       0.3338407961737479,
+       0.27727275515027766,
+       0.3888864486759743
+      ]
+     },
+     "Goals Over/Under": {
+      "books": 6,
+      "probabilities": [
+       0.4560071460473426,
+       0.5439928539526574
       ]
      }
     }
@@ -9170,11 +10654,11 @@
    "model_prob": 0.5344,
    "edge": -0.0004,
    "evidence": "Under 2.5 goals",
-   "status": "pending",
-   "result": null,
-   "settled_at": null,
-   "profit": null,
-   "note": null,
+   "status": "settled",
+   "result": "lost",
+   "settled_at": "2027-01-02T20:02:17+00:00",
+   "profit": -1.0,
+   "note": "FT 2-1",
    "role": "main",
    "stat_line": null,
    "line_history": {
@@ -9185,7 +10669,15 @@
      "books": 6,
      "fair_price": 1.871100164203613
     },
-    "model_before_anchor": 0.39960228320472324
+    "model_before_anchor": 0.39960228320472324,
+    "settlement": {
+     "observed_at": "2027-01-02T20:02:29+00:00",
+     "quote": 1.84,
+     "books": 6,
+     "fair_price": 1.9671848013816928
+    },
+    "quote_clv_pct": 1.630435,
+    "fair_price_clv_pct": -4.884373
    }
   },
   {
@@ -9222,11 +10714,11 @@
    "model_prob": 0.3342,
    "edge": -0.0002,
    "evidence": "Real Valladolid to win + Over 1.5 goals + Burgos CF under 1.5 goals",
-   "status": "pending",
-   "result": null,
-   "settled_at": null,
+   "status": "settled",
+   "result": "won",
+   "settled_at": "2027-01-02T20:02:17+00:00",
    "profit": null,
-   "note": null,
+   "note": "FT 2-1",
    "price_source": "model_fair",
    "role": "builder",
    "naive_prob": 0.2622,
@@ -9268,6 +10760,26 @@
       "probabilities": [
        0.5344449319877138,
        0.46555506801228613
+      ]
+     }
+    },
+    "settlement": {
+     "observed_at": "2027-01-02T20:02:29+00:00",
+     "quote": null,
+     "books": 0,
+     "FT Result": {
+      "books": 15,
+      "probabilities": [
+       0.5176574716541766,
+       0.2648318558261448,
+       0.21751067251967843
+      ]
+     },
+     "Goals Over/Under": {
+      "books": 6,
+      "probabilities": [
+       0.5083406496927129,
+       0.4916593503072871
       ]
      }
     }
@@ -9412,11 +10924,11 @@
    "model_prob": 0.5579,
    "edge": -0.0409,
    "evidence": "Under 2.5 goals",
-   "status": "pending",
-   "result": null,
-   "settled_at": null,
-   "profit": null,
-   "note": null,
+   "status": "settled",
+   "result": "lost",
+   "settled_at": "2027-01-02T20:02:17+00:00",
+   "profit": -1.0,
+   "note": "FT 3-2",
    "role": "main",
    "stat_line": "There were under 2.5 goals in 6 of Girona FC's 10 home games. There were under 2.5 goals in 7 of CE Sabadell FC's 10 away games.",
    "line_history": {
@@ -9427,7 +10939,15 @@
      "books": 5,
      "fair_price": 1.792488262910798
     },
-    "model_before_anchor": 0.6338673733172895
+    "model_before_anchor": 0.6338673733172895,
+    "settlement": {
+     "observed_at": "2027-01-02T20:02:29+00:00",
+     "quote": 1.66,
+     "books": 6,
+     "fair_price": 1.7937499999999997
+    },
+    "quote_clv_pct": 0.60241,
+    "fair_price_clv_pct": -0.070341
    }
   },
   {
@@ -9464,11 +10984,11 @@
    "model_prob": 0.2218,
    "edge": 0.0001,
    "evidence": "Girona FC to win + Both teams to score: no + Girona FC under 2.5 goals",
-   "status": "pending",
-   "result": null,
-   "settled_at": null,
+   "status": "settled",
+   "result": "lost",
+   "settled_at": "2027-01-02T20:02:17+00:00",
    "profit": null,
-   "note": null,
+   "note": "FT 3-2",
    "price_source": "model_fair",
    "role": "builder",
    "naive_prob": 0.2082,
@@ -9512,6 +11032,26 @@
        0.44211629125196433
       ]
      }
+    },
+    "settlement": {
+     "observed_at": "2027-01-02T20:02:29+00:00",
+     "quote": null,
+     "books": 0,
+     "FT Result": {
+      "books": 15,
+      "probabilities": [
+       0.4665883308382005,
+       0.28120405801278503,
+       0.2522076111490145
+      ]
+     },
+     "Goals Over/Under": {
+      "books": 6,
+      "probabilities": [
+       0.5574912891986064,
+       0.4425087108013938
+      ]
+     }
     }
    }
   },
@@ -9533,11 +11073,11 @@
    "model_prob": 0.5624,
    "edge": -0.0364,
    "evidence": "Both teams to score",
-   "status": "pending",
-   "result": null,
-   "settled_at": null,
-   "profit": null,
-   "note": null,
+   "status": "settled",
+   "result": "lost",
+   "settled_at": "2027-01-02T20:02:17+00:00",
+   "profit": -1.0,
+   "note": "FT 0-0",
    "role": "main",
    "stat_line": "Both teams scored in 5 of SD Eibar's 9 home games. Both teams scored in 7 of Real Sociedad II's 9 away games.",
    "line_history": {
@@ -9548,7 +11088,15 @@
      "books": 4,
      "fair_price": 1.7831753554502372
     },
-    "model_before_anchor": 0.4863940213740441
+    "model_before_anchor": 0.4863940213740441,
+    "settlement": {
+     "observed_at": "2027-01-02T20:02:30+00:00",
+     "quote": 1.66,
+     "books": 5,
+     "fair_price": 1.7931363203050525
+    },
+    "quote_clv_pct": 0.60241,
+    "fair_price_clv_pct": -0.555505
    }
   },
   {
@@ -9585,11 +11133,11 @@
    "model_prob": 0.379,
    "edge": 0.0002,
    "evidence": "SD Eibar to win + Over 1.5 goals + Real Sociedad II under 1.5 goals",
-   "status": "pending",
-   "result": null,
-   "settled_at": null,
+   "status": "settled",
+   "result": "lost",
+   "settled_at": "2027-01-02T20:02:17+00:00",
    "profit": null,
-   "note": null,
+   "note": "FT 0-0",
    "price_source": "model_fair",
    "role": "builder",
    "naive_prob": 0.2974,
@@ -9633,6 +11181,26 @@
        0.55083857442348
       ]
      }
+    },
+    "settlement": {
+     "observed_at": "2027-01-02T20:02:30+00:00",
+     "quote": null,
+     "books": 0,
+     "FT Result": {
+      "books": 15,
+      "probabilities": [
+       0.5555463854851371,
+       0.24237786718596438,
+       0.2020757473288986
+      ]
+     },
+     "Goals Over/Under": {
+      "books": 5,
+      "probabilities": [
+       0.44659685863874343,
+       0.5534031413612565
+      ]
+     }
     }
    }
   },
@@ -9654,11 +11222,11 @@
    "model_prob": 0.575,
    "edge": 0.0225,
    "evidence": "Over 1.5 goals",
-   "status": "pending",
-   "result": null,
-   "settled_at": null,
-   "profit": null,
-   "note": null,
+   "status": "settled",
+   "result": "won",
+   "settled_at": "2027-01-02T20:02:17+00:00",
+   "profit": 0.81,
+   "note": "FT 0-2",
    "role": "main",
    "stat_line": null,
    "line_history": {
@@ -9669,7 +11237,15 @@
      "books": 2,
      "fair_price": 1.8822055137844613
     },
-    "model_before_anchor": 0.47935860881454506
+    "model_before_anchor": 0.47935860881454506,
+    "settlement": {
+     "observed_at": "2027-01-02T20:02:36+00:00",
+     "quote": 1.76,
+     "books": 5,
+     "fair_price": 1.8900308324768758
+    },
+    "quote_clv_pct": 2.840909,
+    "fair_price_clv_pct": -0.414031
    }
   },
   {
@@ -9706,11 +11282,11 @@
    "model_prob": 0.221,
    "edge": 0.0002,
    "evidence": "MB Rouisset to win + Both teams to score: no + MB Rouisset under 2.5 goals",
-   "status": "pending",
-   "result": null,
-   "settled_at": null,
+   "status": "settled",
+   "result": "lost",
+   "settled_at": "2027-01-02T20:02:17+00:00",
    "profit": null,
-   "note": null,
+   "note": "FT 0-2",
    "price_source": "model_fair",
    "role": "builder",
    "naive_prob": 0.2088,
@@ -9754,6 +11330,26 @@
        0.29188384214445273
       ]
      }
+    },
+    "settlement": {
+     "observed_at": "2027-01-02T20:02:36+00:00",
+     "quote": null,
+     "books": 0,
+     "FT Result": {
+      "books": 14,
+      "probabilities": [
+       0.36859100559755226,
+       0.3475257548635121,
+       0.2838832395389357
+      ]
+     },
+     "Goals Over/Under": {
+      "books": 5,
+      "probabilities": [
+       0.7168458781362007,
+       0.28315412186379924
+      ]
+     }
     }
    }
   },
@@ -9775,11 +11371,11 @@
    "model_prob": 0.6065,
    "edge": -0.0602,
    "evidence": "Both teams to score: no",
-   "status": "pending",
-   "result": null,
-   "settled_at": null,
-   "profit": null,
-   "note": null,
+   "status": "settled",
+   "result": "lost",
+   "settled_at": "2027-01-02T20:02:17+00:00",
+   "profit": -1.0,
+   "note": "FT 1-2",
    "role": "main",
    "stat_line": "At least one side failed to score in 7 of US Biskra's 7 home games. At least one side failed to score in 6 of Oued Akbou's 7 away games.",
    "line_history": {
@@ -9790,7 +11386,15 @@
      "books": 3,
      "fair_price": 1.5938748335552595
     },
-    "model_before_anchor": 0.6284320345383134
+    "model_before_anchor": 0.6284320345383134,
+    "settlement": {
+     "observed_at": "2027-01-02T20:02:36+00:00",
+     "quote": 1.43,
+     "books": 5,
+     "fair_price": 1.5842787682333872
+    },
+    "quote_clv_pct": 4.895105,
+    "fair_price_clv_pct": 0.605706
    }
   },
   {
@@ -9827,11 +11431,11 @@
    "model_prob": 0.2035,
    "edge": -0.0002,
    "evidence": "US Biskra to win + Both teams to score: no + US Biskra under 2.5 goals",
-   "status": "pending",
-   "result": null,
-   "settled_at": null,
+   "status": "settled",
+   "result": "lost",
+   "settled_at": "2027-01-02T20:02:17+00:00",
    "profit": null,
-   "note": null,
+   "note": "FT 1-2",
    "price_source": "model_fair",
    "role": "builder",
    "naive_prob": 0.1926,
@@ -9875,6 +11479,26 @@
        0.29705215419501135
       ]
      }
+    },
+    "settlement": {
+     "observed_at": "2027-01-02T20:02:36+00:00",
+     "quote": null,
+     "books": 0,
+     "FT Result": {
+      "books": 14,
+      "probabilities": [
+       0.307915330769056,
+       0.3614927754383912,
+       0.3305918937925529
+      ]
+     },
+     "Goals Over/Under": {
+      "books": 4,
+      "probabilities": [
+       0.7312943746586564,
+       0.2687056253413435
+      ]
+     }
     }
    }
   },
@@ -9896,11 +11520,11 @@
    "model_prob": 0.5738,
    "edge": -0.0473,
    "evidence": "Under 2.5 goals",
-   "status": "pending",
-   "result": null,
-   "settled_at": null,
-   "profit": null,
-   "note": null,
+   "status": "settled",
+   "result": "won",
+   "settled_at": "2027-01-02T20:02:17+00:00",
+   "profit": 0.61,
+   "note": "FT 0-0",
    "role": "main",
    "stat_line": "There were under 2.5 goals in 4 of Amal Tiznit's 4 away games.",
    "line_history": {
@@ -9911,7 +11535,15 @@
      "books": 3,
      "fair_price": 1.742725880551302
     },
-    "model_before_anchor": 0.3811735667423924
+    "model_before_anchor": 0.3811735667423924,
+    "settlement": {
+     "observed_at": "2027-01-02T20:02:40+00:00",
+     "quote": 1.73,
+     "books": 5,
+     "fair_price": 1.8526211671612265
+    },
+    "quote_clv_pct": -6.936416,
+    "fair_price_clv_pct": -5.931881
    }
   },
   {
@@ -9948,11 +11580,11 @@
    "model_prob": 0.2373,
    "edge": -0.0002,
    "evidence": "Hassania Agadir to win + Both teams to score: no + Hassania Agadir under 2.5 goals",
-   "status": "pending",
-   "result": null,
-   "settled_at": null,
+   "status": "settled",
+   "result": "lost",
+   "settled_at": "2027-01-02T20:02:17+00:00",
    "profit": null,
-   "note": null,
+   "note": "FT 0-0",
    "price_source": "model_fair",
    "role": "builder",
    "naive_prob": 0.2244,
@@ -9994,6 +11626,26 @@
       "probabilities": [
        0.5738137082601054,
        0.4261862917398946
+      ]
+     }
+    },
+    "settlement": {
+     "observed_at": "2027-01-02T20:02:40+00:00",
+     "quote": null,
+     "books": 0,
+     "FT Result": {
+      "books": 14,
+      "probabilities": [
+       0.5155287060003333,
+       0.27066641406333297,
+       0.21380487993633374
+      ]
+     },
+     "Goals Over/Under": {
+      "books": 5,
+      "probabilities": [
+       0.5397757608115323,
+       0.4602242391884677
       ]
      }
     }
@@ -10494,11 +12146,11 @@
    "model_prob": 0.5897,
    "edge": -0.0353,
    "evidence": "Under 2.5 goals",
-   "status": "pending",
-   "result": null,
-   "settled_at": null,
-   "profit": null,
-   "note": null,
+   "status": "settled",
+   "result": "won",
+   "settled_at": "2027-01-02T20:02:17+00:00",
+   "profit": 0.6,
+   "note": "FT 1-0",
    "role": "main",
    "stat_line": "There were under 2.5 goals in 5 of CA Bizertin's 6 away games.",
    "line_history": {
@@ -10508,7 +12160,14 @@
      "quote": 1.6,
      "books": 0
     },
-    "model_before_anchor": 0.6688807963558059
+    "model_before_anchor": 0.6688807963558059,
+    "settlement": {
+     "observed_at": "2027-01-02T20:02:35+00:00",
+     "quote": 1.66,
+     "books": 1,
+     "fair_price": 1.7499999999999998
+    },
+    "quote_clv_pct": -3.614458
    }
   },
   {
@@ -10545,11 +12204,11 @@
    "model_prob": 0.3211,
    "edge": -0.0004,
    "evidence": "ES Tunis to win + Both teams to score: no + ES Tunis under 2.5 goals",
-   "status": "pending",
-   "result": null,
-   "settled_at": null,
+   "status": "settled",
+   "result": "won",
+   "settled_at": "2027-01-02T20:02:17+00:00",
    "profit": null,
-   "note": null,
+   "note": "FT 1-0",
    "price_source": "model_fair",
    "role": "builder",
    "naive_prob": 0.3141,
@@ -10586,6 +12245,26 @@
        0.11184164209110038
       ]
      }
+    },
+    "settlement": {
+     "observed_at": "2027-01-02T20:02:35+00:00",
+     "quote": null,
+     "books": 0,
+     "FT Result": {
+      "books": 13,
+      "probabilities": [
+       0.6701435972606935,
+       0.2212797767060239,
+       0.1085766260332826
+      ]
+     },
+     "Goals Over/Under": {
+      "books": 1,
+      "probabilities": [
+       0.5714285714285715,
+       0.4285714285714286
+      ]
+     }
     }
    }
   },
@@ -10607,11 +12286,11 @@
    "model_prob": 0.4441,
    "edge": 0.0667,
    "evidence": "Stade Tunisien to win",
-   "status": "pending",
-   "result": null,
-   "settled_at": null,
-   "profit": null,
-   "note": null,
+   "status": "settled",
+   "result": "won",
+   "settled_at": "2027-01-02T20:02:17+00:00",
+   "profit": 1.65,
+   "note": "FT 0-2",
    "role": "main",
    "stat_line": null,
    "line_history": {
@@ -10622,7 +12301,15 @@
      "books": 2,
      "fair_price": 2.251554764787769
     },
-    "model_before_anchor": 0.3683003773435707
+    "model_before_anchor": 0.3683003773435707,
+    "settlement": {
+     "observed_at": "2027-01-02T20:02:35+00:00",
+     "quote": 2.51,
+     "books": 13,
+     "fair_price": 3.129148319445656
+    },
+    "quote_clv_pct": 5.577689,
+    "fair_price_clv_pct": -28.045764
    }
   },
   {
@@ -10659,11 +12346,11 @@
    "model_prob": 0.2651,
    "edge": -0.0002,
    "evidence": "Stade Tunisien to win + Both teams to score: no + Stade Tunisien under 2.5 goals",
-   "status": "pending",
-   "result": null,
-   "settled_at": null,
+   "status": "settled",
+   "result": "won",
+   "settled_at": "2027-01-02T20:02:17+00:00",
    "profit": null,
-   "note": null,
+   "note": "FT 0-2",
    "price_source": "model_fair",
    "role": "builder",
    "naive_prob": 0.2516,
@@ -10700,6 +12387,26 @@
        0.4441375424835646
       ]
      }
+    },
+    "settlement": {
+     "observed_at": "2027-01-02T20:02:35+00:00",
+     "quote": null,
+     "books": 0,
+     "FT Result": {
+      "books": 13,
+      "probabilities": [
+       0.32881414313704277,
+       0.3516100816318378,
+       0.3195757752311194
+      ]
+     },
+     "Goals Over/Under": {
+      "books": 1,
+      "probabilities": [
+       0.7322175732217574,
+       0.2677824267782427
+      ]
+     }
     }
    }
   },
@@ -10721,11 +12428,11 @@
    "model_prob": 0.7096,
    "edge": -0.0423,
    "evidence": "Under 2.5 goals",
-   "status": "pending",
-   "result": null,
-   "settled_at": null,
-   "profit": null,
-   "note": null,
+   "status": "settled",
+   "result": "won",
+   "settled_at": "2027-01-02T20:02:17+00:00",
+   "profit": 0.33,
+   "note": "FT 0-2",
    "role": "banker",
    "stat_line": "There were under 2.5 goals in 5 of Marsa's 6 home games.",
    "line_history": {
@@ -10735,7 +12442,14 @@
      "quote": 1.33,
      "books": 0
     },
-    "model_before_anchor": 0.7149304339234509
+    "model_before_anchor": 0.7149304339234509,
+    "settlement": {
+     "observed_at": "2027-01-02T20:02:35+00:00",
+     "quote": 1.3,
+     "books": 1,
+     "fair_price": 1.3657142857142857
+    },
+    "quote_clv_pct": 2.307692
    }
   },
   {
@@ -10756,11 +12470,11 @@
    "model_prob": 0.3837,
    "edge": -0.0418,
    "evidence": "Progrès Sakiet Eddaïer to win",
-   "status": "pending",
-   "result": null,
-   "settled_at": null,
-   "profit": null,
-   "note": null,
+   "status": "settled",
+   "result": "lost",
+   "settled_at": "2027-01-02T20:02:17+00:00",
+   "profit": -1.0,
+   "note": "FT 2-0",
    "role": "main",
    "stat_line": "Métlaoui lost in 4 of their 6 home games.",
    "line_history": {
@@ -10771,7 +12485,15 @@
      "books": 2,
      "fair_price": 2.6060332072990304
     },
-    "model_before_anchor": 0.33609546064147794
+    "model_before_anchor": 0.33609546064147794,
+    "settlement": {
+     "observed_at": "2027-01-02T20:02:35+00:00",
+     "quote": 2.5,
+     "books": 13,
+     "fair_price": 2.8439004152641014
+    },
+    "quote_clv_pct": -6.0,
+    "fair_price_clv_pct": -8.364119
    }
   },
   {
@@ -10808,11 +12530,11 @@
    "model_prob": 0.234,
    "edge": -0.0002,
    "evidence": "Progrès Sakiet Eddaïer to win + Both teams to score: no + Progrès Sakiet Eddaïer under 2.5 goals",
-   "status": "pending",
-   "result": null,
-   "settled_at": null,
+   "status": "settled",
+   "result": "lost",
+   "settled_at": "2027-01-02T20:02:17+00:00",
    "profit": null,
-   "note": null,
+   "note": "FT 2-0",
    "price_source": "model_fair",
    "role": "builder",
    "naive_prob": 0.2209,
@@ -10849,6 +12571,26 @@
        0.38372496451663773
       ]
      }
+    },
+    "settlement": {
+     "observed_at": "2027-01-02T20:02:35+00:00",
+     "quote": null,
+     "books": 0,
+     "FT Result": {
+      "books": 13,
+      "probabilities": [
+       0.29726594233209,
+       0.35110430487041827,
+       0.3516297527974917
+      ]
+     },
+     "Goals Over/Under": {
+      "books": 1,
+      "probabilities": [
+       0.7234042553191489,
+       0.2765957446808511
+      ]
+     }
     }
    }
   },
@@ -10870,11 +12612,11 @@
    "model_prob": 0.6303,
    "edge": -0.0191,
    "evidence": "Club Africain to win",
-   "status": "pending",
-   "result": null,
-   "settled_at": null,
-   "profit": null,
-   "note": null,
+   "status": "settled",
+   "result": "won",
+   "settled_at": "2027-01-02T20:02:17+00:00",
+   "profit": 0.54,
+   "note": "FT 1-3",
    "role": "main",
    "stat_line": null,
    "line_history": {
@@ -10885,7 +12627,15 @@
      "books": 1,
      "fair_price": 1.5864784058356685
     },
-    "model_before_anchor": 0.4741835225482105
+    "model_before_anchor": 0.4741835225482105,
+    "settlement": {
+     "observed_at": "2027-01-02T20:02:35+00:00",
+     "quote": 1.68,
+     "books": 12,
+     "fair_price": 1.989962289915376
+    },
+    "quote_clv_pct": -8.333333,
+    "fair_price_clv_pct": -20.275956
    }
   },
   {
@@ -10922,11 +12672,11 @@
    "model_prob": 0.344,
    "edge": 0.0004,
    "evidence": "Club Africain to win + Both teams to score: no + Club Africain under 2.5 goals",
-   "status": "pending",
-   "result": null,
-   "settled_at": null,
+   "status": "settled",
+   "result": "lost",
+   "settled_at": "2027-01-02T20:02:17+00:00",
    "profit": null,
-   "note": null,
+   "note": "FT 1-3",
    "price_source": "model_fair",
    "role": "builder",
    "naive_prob": 0.336,
@@ -10963,6 +12713,26 @@
        0.6303268902505205
       ]
      }
+    },
+    "settlement": {
+     "observed_at": "2027-01-02T20:02:35+00:00",
+     "quote": null,
+     "books": 0,
+     "FT Result": {
+      "books": 12,
+      "probabilities": [
+       0.20471362840421833,
+       0.2927642860930833,
+       0.5025220855026984
+      ]
+     },
+     "Goals Over/Under": {
+      "books": 1,
+      "probabilities": [
+       0.625,
+       0.375
+      ]
+     }
     }
    }
   },
@@ -10984,11 +12754,11 @@
    "model_prob": 0.6126,
    "edge": -0.041,
    "evidence": "Over 2.5 goals",
-   "status": "pending",
-   "result": null,
-   "settled_at": null,
-   "profit": null,
-   "note": null,
+   "status": "settled",
+   "result": "won",
+   "settled_at": "2027-01-02T20:02:17+00:00",
+   "profit": 0.53,
+   "note": "FT 1-4",
    "role": "main",
    "stat_line": "There were over 2.5 goals in 6 of Ajman's 6 away games.",
    "line_history": {
@@ -10999,7 +12769,15 @@
      "books": 4,
      "fair_price": 1.632460732984293
     },
-    "model_before_anchor": 0.6588771732561217
+    "model_before_anchor": 0.6588771732561217,
+    "settlement": {
+     "observed_at": "2027-01-02T20:02:39+00:00",
+     "quote": 1.47,
+     "books": 5,
+     "fair_price": 1.6435304198800342
+    },
+    "quote_clv_pct": 4.081633,
+    "fair_price_clv_pct": -0.673531
    }
   },
   {
@@ -11036,11 +12814,11 @@
    "model_prob": 0.3538,
    "edge": 0.0004,
    "evidence": "Ajman to win + Over 1.5 goals + Al Dhafra under 1.5 goals",
-   "status": "pending",
-   "result": null,
-   "settled_at": null,
+   "status": "settled",
+   "result": "won",
+   "settled_at": "2027-01-02T20:02:17+00:00",
    "profit": null,
-   "note": null,
+   "note": "FT 1-4",
    "price_source": "model_fair",
    "role": "builder",
    "naive_prob": 0.2652,
@@ -11084,6 +12862,26 @@
        0.6125721616420783
       ]
      }
+    },
+    "settlement": {
+     "observed_at": "2027-01-02T20:02:39+00:00",
+     "quote": null,
+     "books": 0,
+     "FT Result": {
+      "books": 15,
+      "probabilities": [
+       0.20944065711600834,
+       0.22882607816793926,
+       0.5617332647160523
+      ]
+     },
+     "Goals Over/Under": {
+      "books": 5,
+      "probabilities": [
+       0.39155370177267984,
+       0.6084462982273201
+      ]
+     }
     }
    }
   },
@@ -11105,11 +12903,11 @@
    "model_prob": 0.6165,
    "edge": -0.0502,
    "evidence": "Both teams to score",
-   "status": "pending",
-   "result": null,
-   "settled_at": null,
-   "profit": null,
-   "note": null,
+   "status": "settled",
+   "result": "won",
+   "settled_at": "2027-01-02T20:02:17+00:00",
+   "profit": 0.5,
+   "note": "FT 2-2",
    "role": "main",
    "stat_line": "Both teams scored in 5 of Al Wasl's 6 home games. Both teams scored in 3 of Al Nasr's 5 away games.",
    "line_history": {
@@ -11120,7 +12918,15 @@
      "books": 3,
      "fair_price": 1.6395511921458628
     },
-    "model_before_anchor": 0.5348002957480142
+    "model_before_anchor": 0.5348002957480142,
+    "settlement": {
+     "observed_at": "2027-01-02T20:02:39+00:00",
+     "quote": 1.53,
+     "books": 5,
+     "fair_price": 1.702262443438914
+    },
+    "quote_clv_pct": -1.960784,
+    "fair_price_clv_pct": -3.683994
    }
   },
   {
@@ -11157,11 +12963,11 @@
    "model_prob": 0.2293,
    "edge": -0.0001,
    "evidence": "Al Wasl to win + Both teams to score + Al Nasr under 1.5 goals",
-   "status": "pending",
-   "result": null,
-   "settled_at": null,
+   "status": "settled",
+   "result": "lost",
+   "settled_at": "2027-01-02T20:02:17+00:00",
    "profit": null,
-   "note": null,
+   "note": "FT 2-2",
    "price_source": "model_fair",
    "role": "builder",
    "naive_prob": 0.2439,
@@ -11205,6 +13011,26 @@
        0.6443618339529119
       ]
      }
+    },
+    "settlement": {
+     "observed_at": "2027-01-02T20:02:39+00:00",
+     "quote": null,
+     "books": 0,
+     "FT Result": {
+      "books": 15,
+      "probabilities": [
+       0.6188224362303394,
+       0.2054835806952192,
+       0.17569398307444162
+      ]
+     },
+     "Goals Over/Under": {
+      "books": 5,
+      "probabilities": [
+       0.35205616850551646,
+       0.6479438314944835
+      ]
+     }
     }
    }
   },
@@ -11226,11 +13052,11 @@
    "model_prob": 0.5696,
    "edge": -0.0477,
    "evidence": "Both teams to score",
-   "status": "pending",
-   "result": null,
-   "settled_at": null,
-   "profit": null,
-   "note": null,
+   "status": "settled",
+   "result": "won",
+   "settled_at": "2027-01-02T20:02:17+00:00",
+   "profit": 0.62,
+   "note": "FT 3-2",
    "role": "main",
    "stat_line": "Both teams scored in 3 of Dubai United's 5 home games.",
    "line_history": {
@@ -11241,7 +13067,15 @@
      "books": 3,
      "fair_price": 1.7596899224806202
     },
-    "model_before_anchor": 0.5179274250228397
+    "model_before_anchor": 0.5179274250228397,
+    "settlement": {
+     "observed_at": "2027-01-02T20:02:39+00:00",
+     "quote": 1.65,
+     "books": 4,
+     "fair_price": 1.8031212484993997
+    },
+    "quote_clv_pct": -1.818182,
+    "fair_price_clv_pct": -2.408675
    }
   },
   {
@@ -11278,11 +13112,11 @@
    "model_prob": 0.2649,
    "edge": -0.0004,
    "evidence": "Al Ain to win + Both teams to score + Over 3.5 goals",
-   "status": "pending",
-   "result": null,
-   "settled_at": null,
+   "status": "settled",
+   "result": "lost",
+   "settled_at": "2027-01-02T20:02:17+00:00",
    "profit": null,
-   "note": null,
+   "note": "FT 3-2",
    "price_source": "model_fair",
    "role": "builder",
    "naive_prob": 0.1842,
@@ -11326,6 +13160,26 @@
        0.6735504368546466
       ]
      }
+    },
+    "settlement": {
+     "observed_at": "2027-01-02T20:02:39+00:00",
+     "quote": null,
+     "books": 0,
+     "FT Result": {
+      "books": 14,
+      "probabilities": [
+       0.14234918671001584,
+       0.18887254981807322,
+       0.6687782634719109
+      ]
+     },
+     "Goals Over/Under": {
+      "books": 4,
+      "probabilities": [
+       0.3677298311444653,
+       0.6322701688555347
+      ]
+     }
     }
    }
   },
@@ -11347,11 +13201,11 @@
    "model_prob": 0.6396,
    "edge": -0.0271,
    "evidence": "Over 1.5 goals",
-   "status": "pending",
-   "result": null,
-   "settled_at": null,
-   "profit": null,
-   "note": null,
+   "status": "settled",
+   "result": "won",
+   "settled_at": "2027-01-02T20:02:17+00:00",
+   "profit": 0.5,
+   "note": "FT 2-0",
    "role": "main",
    "stat_line": "There were over 1.5 goals in 5 of Kitara's 7 home games. There were over 1.5 goals in 5 of URA's 8 away games.",
    "line_history": {
@@ -11361,7 +13215,14 @@
      "quote": 1.5,
      "books": 0
     },
-    "model_before_anchor": 0.685664055864955
+    "model_before_anchor": 0.685664055864955,
+    "settlement": {
+     "observed_at": "2027-01-02T20:02:38+00:00",
+     "quote": 1.45,
+     "books": 2,
+     "fair_price": 1.586206896551724
+    },
+    "quote_clv_pct": 3.448276
    }
   },
   {
@@ -11398,11 +13259,11 @@
    "model_prob": 0.2367,
    "edge": 0.0003,
    "evidence": "Kitara to win + Both teams to score: no + Kitara under 2.5 goals",
-   "status": "pending",
-   "result": null,
-   "settled_at": null,
+   "status": "settled",
+   "result": "won",
+   "settled_at": "2027-01-02T20:02:17+00:00",
    "profit": null,
-   "note": null,
+   "note": "FT 2-0",
    "price_source": "model_fair",
    "role": "builder",
    "naive_prob": 0.2232,
@@ -11439,6 +13300,26 @@
        0.24107038849653878
       ]
      }
+    },
+    "settlement": {
+     "observed_at": "2027-01-02T20:02:38+00:00",
+     "quote": null,
+     "books": 0,
+     "FT Result": {
+      "books": 10,
+      "probabilities": [
+       0.40690943185246786,
+       0.3166300244293598,
+       0.2764605437181723
+      ]
+     },
+     "Goals Over/Under": {
+      "books": 4,
+      "probabilities": [
+       0.6174540682414698,
+       0.3825459317585302
+      ]
+     }
     }
    }
   },
@@ -11460,11 +13341,11 @@
    "model_prob": 0.4528,
    "edge": -0.0548,
    "evidence": "NAPSA Stars to win",
-   "status": "pending",
-   "result": null,
-   "settled_at": null,
-   "profit": null,
-   "note": null,
+   "status": "settled",
+   "result": "lost",
+   "settled_at": "2027-01-02T20:02:17+00:00",
+   "profit": -1.0,
+   "note": "FT 1-3",
    "role": "main",
    "stat_line": null,
    "line_history": {
@@ -11475,7 +13356,15 @@
      "books": 1,
      "fair_price": 2.208699633699634
     },
-    "model_before_anchor": 0.288643713539344
+    "model_before_anchor": 0.288643713539344,
+    "settlement": {
+     "observed_at": "2027-01-02T20:02:36+00:00",
+     "quote": 2.15,
+     "books": 13,
+     "fair_price": 2.7044630877357827
+    },
+    "quote_clv_pct": -8.372093,
+    "fair_price_clv_pct": -18.331308
    }
   },
   {
@@ -11512,11 +13401,11 @@
    "model_prob": 0.291,
    "edge": 0.0003,
    "evidence": "NAPSA Stars to win + Both teams to score: no + NAPSA Stars under 2.5 goals",
-   "status": "pending",
-   "result": null,
-   "settled_at": null,
+   "status": "settled",
+   "result": "lost",
+   "settled_at": "2027-01-02T20:02:17+00:00",
    "profit": null,
-   "note": null,
+   "note": "FT 1-3",
    "price_source": "model_fair",
    "role": "builder",
    "naive_prob": 0.2779,
@@ -11553,6 +13442,26 @@
        0.22869936564534188
       ]
      }
+    },
+    "settlement": {
+     "observed_at": "2027-01-02T20:02:36+00:00",
+     "quote": null,
+     "books": 0,
+     "FT Result": {
+      "books": 13,
+      "probabilities": [
+       0.36975916015818694,
+       0.36570859032859804,
+       0.264532249513215
+      ]
+     },
+     "Goals Over/Under": {
+      "books": 2,
+      "probabilities": [
+       0.7458847736625513,
+       0.2541152263374485
+      ]
+     }
     }
    }
   },
@@ -11574,11 +13483,11 @@
    "model_prob": 0.383,
    "edge": -0.0462,
    "evidence": "Power Dynamos to win",
-   "status": "pending",
-   "result": null,
-   "settled_at": null,
-   "profit": null,
-   "note": null,
+   "status": "settled",
+   "result": "lost",
+   "settled_at": "2027-01-02T20:02:17+00:00",
+   "profit": -1.0,
+   "note": "FT 1-1",
    "role": "main",
    "stat_line": null,
    "line_history": {
@@ -11589,7 +13498,15 @@
      "books": 1,
      "fair_price": 2.6112071535022356
     },
-    "model_before_anchor": 0.2766114789739857
+    "model_before_anchor": 0.2766114789739857,
+    "settlement": {
+     "observed_at": "2027-01-02T20:02:38+00:00",
+     "quote": 2.6,
+     "books": 13,
+     "fair_price": 2.939534458607393
+    },
+    "quote_clv_pct": -10.384615,
+    "fair_price_clv_pct": -11.169364
    }
   },
   {
@@ -11626,11 +13543,11 @@
    "model_prob": 0.2625,
    "edge": 0.0,
    "evidence": "Power Dynamos to win + Both teams to score: no + Power Dynamos under 2.5 goals",
-   "status": "pending",
-   "result": null,
-   "settled_at": null,
+   "status": "settled",
+   "result": "lost",
+   "settled_at": "2027-01-02T20:02:17+00:00",
    "profit": null,
-   "note": null,
+   "note": "FT 1-1",
    "price_source": "model_fair",
    "role": "builder",
    "naive_prob": 0.2499,
@@ -11667,6 +13584,26 @@
        0.38296463712531104
       ]
      }
+    },
+    "settlement": {
+     "observed_at": "2027-01-02T20:02:38+00:00",
+     "quote": null,
+     "books": 0,
+     "FT Result": {
+      "books": 13,
+      "probabilities": [
+       0.3049550154207516,
+       0.35485506196349154,
+       0.3401899226157569
+      ]
+     },
+     "Goals Over/Under": {
+      "books": 3,
+      "probabilities": [
+       0.6933744221879814,
+       0.3066255778120185
+      ]
+     }
     }
    }
   },
@@ -11688,11 +13625,11 @@
    "model_prob": 0.7429,
    "edge": -0.0571,
    "evidence": "Stockport County to win",
-   "status": "pending",
-   "result": null,
-   "settled_at": null,
-   "profit": null,
-   "note": null,
+   "status": "settled",
+   "result": "won",
+   "settled_at": "2027-01-02T20:02:17+00:00",
+   "profit": 0.25,
+   "note": "FT 1-0",
    "role": "banker",
    "stat_line": "Stockport County won in 7 of their 11 home games. Burton Albion lost in 6 of their 11 away games.",
    "line_history": {
@@ -11703,7 +13640,15 @@
      "books": 7,
      "fair_price": 1.3460825387336117
     },
-    "model_before_anchor": 0.7041001411413254
+    "model_before_anchor": 0.7041001411413254,
+    "settlement": {
+     "observed_at": "2027-01-02T20:02:27+00:00",
+     "quote": 1.25,
+     "books": 8,
+     "fair_price": 1.3434825017953727
+    },
+    "quote_clv_pct": 0.0,
+    "fair_price_clv_pct": 0.19353
    }
   },
   {
@@ -11724,11 +13669,11 @@
    "model_prob": 0.627,
    "edge": -0.0266,
    "evidence": "Over 2.5 goals",
-   "status": "pending",
-   "result": null,
-   "settled_at": null,
-   "profit": null,
-   "note": null,
+   "status": "settled",
+   "result": "won",
+   "settled_at": "2027-01-02T20:02:17+00:00",
+   "profit": 0.53,
+   "note": "FT 5-3",
    "role": "main",
    "stat_line": "There were over 2.5 goals in 8 of Tamworth's 12 home games. There were over 2.5 goals in 10 of Gateshead's 13 away games.",
    "line_history": {
@@ -11739,7 +13684,15 @@
      "books": 5,
      "fair_price": 1.5948553054662378
     },
-    "model_before_anchor": 0.617799266509799
+    "model_before_anchor": 0.617799266509799,
+    "settlement": {
+     "observed_at": "2027-01-02T20:02:31+00:00",
+     "quote": 1.5,
+     "books": 5,
+     "fair_price": 1.6011326860841424
+    },
+    "quote_clv_pct": 2.0,
+    "fair_price_clv_pct": -0.392059
    }
   },
   {
@@ -11760,11 +13713,11 @@
    "model_prob": 0.5946,
    "edge": -0.0227,
    "evidence": "Under 3.5 goals",
-   "status": "pending",
-   "result": null,
-   "settled_at": null,
-   "profit": null,
-   "note": null,
+   "status": "settled",
+   "result": "won",
+   "settled_at": "2027-01-02T20:02:17+00:00",
+   "profit": 0.62,
+   "note": "FT 1-0",
    "role": "main",
    "stat_line": "There were under 3.5 goals in 7 of Halifax Town's 12 home games. There were under 3.5 goals in 7 of Southend United's 13 away games.",
    "line_history": {
@@ -11775,7 +13728,15 @@
      "books": 4,
      "fair_price": 1.7422680412371132
     },
-    "model_before_anchor": 0.5904158937997115
+    "model_before_anchor": 0.5904158937997115,
+    "settlement": {
+     "observed_at": "2027-01-02T20:02:31+00:00",
+     "quote": 1.65,
+     "books": 4,
+     "fair_price": 1.7569444444444446
+    },
+    "quote_clv_pct": -1.818182,
+    "fair_price_clv_pct": -0.835337
    }
   },
   {
@@ -11832,11 +13793,11 @@
    "model_prob": 0.5216,
    "edge": -0.1034,
    "evidence": "Both teams to score: no",
-   "status": "pending",
-   "result": null,
-   "settled_at": null,
-   "profit": null,
-   "note": null,
+   "status": "settled",
+   "result": "won",
+   "settled_at": "2027-01-02T20:02:17+00:00",
+   "profit": 0.6,
+   "note": "FT 4-0",
    "role": "main",
    "stat_line": null,
    "line_history": {
@@ -11847,7 +13808,15 @@
      "books": 4,
      "fair_price": 1.920948616600791
     },
-    "model_before_anchor": 0.5166851057748209
+    "model_before_anchor": 0.5166851057748209,
+    "settlement": {
+     "observed_at": "2027-01-02T20:02:27+00:00",
+     "quote": 1.73,
+     "books": 4,
+     "fair_price": 1.8171641791044775
+    },
+    "quote_clv_pct": -7.514451,
+    "fair_price_clv_pct": 5.711341
    }
   },
   {
@@ -11868,11 +13837,11 @@
    "model_prob": 0.5562,
    "edge": -0.039,
    "evidence": "Atlético Madrid to win",
-   "status": "pending",
-   "result": null,
-   "settled_at": null,
-   "profit": null,
-   "note": null,
+   "status": "settled",
+   "result": "won",
+   "settled_at": "2027-01-02T20:02:17+00:00",
+   "profit": 0.68,
+   "note": "FT 1-2",
    "role": "main",
    "stat_line": "Atlético Madrid won in 8 of their 10 away games.",
    "line_history": {
@@ -11883,7 +13852,15 @@
      "books": 14,
      "fair_price": 1.7978679883219346
     },
-    "model_before_anchor": 0.5664710839384305
+    "model_before_anchor": 0.5664710839384305,
+    "settlement": {
+     "observed_at": "2027-01-02T20:02:29+00:00",
+     "quote": 1.64,
+     "books": 15,
+     "fair_price": 1.7593563126681087
+    },
+    "quote_clv_pct": 2.439024,
+    "fair_price_clv_pct": 2.188964
    }
   },
   {
@@ -11904,11 +13881,11 @@
    "model_prob": 0.595,
    "edge": -0.03,
    "evidence": "Under 3.5 goals",
-   "status": "pending",
-   "result": null,
-   "settled_at": null,
-   "profit": null,
-   "note": null,
+   "status": "settled",
+   "result": "lost",
+   "settled_at": "2027-01-02T20:02:17+00:00",
+   "profit": -1.0,
+   "note": "FT 2-3",
    "role": "main",
    "stat_line": "There were under 3.5 goals in 9 of Airdrieonians's 10 home games. There were under 3.5 goals in 8 of East Kilbride's 10 away games.",
    "line_history": {
@@ -11919,7 +13896,15 @@
      "books": 4,
      "fair_price": 1.7154105736782903
     },
-    "model_before_anchor": 0.7411012589832084
+    "model_before_anchor": 0.7411012589832084,
+    "settlement": {
+     "observed_at": "2027-01-02T20:02:24+00:00",
+     "quote": 1.48,
+     "books": 3,
+     "fair_price": 1.6057298772169166
+    },
+    "quote_clv_pct": 8.108108,
+    "fair_price_clv_pct": 6.830582
    }
   },
   {
@@ -11976,11 +13961,11 @@
    "model_prob": 0.5557,
    "edge": 0.0152,
    "evidence": "Over 1.5 goals",
-   "status": "pending",
-   "result": null,
-   "settled_at": null,
-   "profit": null,
-   "note": null,
+   "status": "settled",
+   "result": "won",
+   "settled_at": "2027-01-02T20:02:17+00:00",
+   "profit": 0.85,
+   "note": "FT 1-2",
    "role": "main",
    "stat_line": null,
    "line_history": {
@@ -11991,7 +13976,15 @@
      "books": 1,
      "fair_price": 1.941798941798942
     },
-    "model_before_anchor": 0.5775001431838904
+    "model_before_anchor": 0.5775001431838904,
+    "settlement": {
+     "observed_at": "2027-01-02T20:02:36+00:00",
+     "quote": 1.86,
+     "books": 4,
+     "fair_price": 1.93324432576769
+    },
+    "quote_clv_pct": -0.537634,
+    "fair_price_clv_pct": 0.442501
    }
   },
   {
@@ -12012,11 +14005,11 @@
    "model_prob": 0.3503,
    "edge": -0.0419,
    "evidence": "Draw",
-   "status": "pending",
-   "result": null,
-   "settled_at": null,
-   "profit": null,
-   "note": null,
+   "status": "settled",
+   "result": "won",
+   "settled_at": "2027-01-02T20:02:17+00:00",
+   "profit": 1.55,
+   "note": "FT 1-1",
    "role": "main",
    "stat_line": null,
    "line_history": {
@@ -12027,7 +14020,15 @@
      "books": 1,
      "fair_price": 2.854545454545455
     },
-    "model_before_anchor": 0.3789108011591836
+    "model_before_anchor": 0.3789108011591836,
+    "settlement": {
+     "observed_at": "2027-01-02T20:02:38+00:00",
+     "quote": 2.45,
+     "books": 14,
+     "fair_price": 2.795531977707798
+    },
+    "quote_clv_pct": 4.081633,
+    "fair_price_clv_pct": 2.110993
    }
   },
   {
@@ -12064,11 +14065,11 @@
    "model_prob": 0.2027,
    "edge": -0.0001,
    "evidence": "Welayta Dicha to win + Both teams to score: no + Welayta Dicha under 2.5 goals",
-   "status": "pending",
-   "result": null,
-   "settled_at": null,
+   "status": "settled",
+   "result": "lost",
+   "settled_at": "2027-01-02T20:02:17+00:00",
    "profit": null,
-   "note": null,
+   "note": "FT 1-1",
    "price_source": "model_fair",
    "role": "builder",
    "naive_prob": 0.1918,
@@ -12105,6 +14106,26 @@
        0.3248407643312102
       ]
      }
+    },
+    "settlement": {
+     "observed_at": "2027-01-02T20:02:38+00:00",
+     "quote": null,
+     "books": 0,
+     "FT Result": {
+      "books": 14,
+      "probabilities": [
+       0.3563925671845621,
+       0.3577136688022979,
+       0.2858937640131401
+      ]
+     },
+     "Goals Over/Under": {
+      "books": 4,
+      "probabilities": [
+       0.7433264887063655,
+       0.2566735112936345
+      ]
+     }
     }
    }
   },
@@ -12126,11 +14147,11 @@
    "model_prob": 0.6116,
    "edge": -0.0213,
    "evidence": "Under 3.5 goals",
-   "status": "pending",
-   "result": null,
-   "settled_at": null,
-   "profit": null,
-   "note": null,
+   "status": "settled",
+   "result": "lost",
+   "settled_at": "2027-01-02T20:02:17+00:00",
+   "profit": -1.0,
+   "note": "FT 1-4",
    "role": "main",
    "stat_line": null,
    "line_history": {
@@ -12141,7 +14162,15 @@
      "books": 1,
      "fair_price": 1.697777777777778
     },
-    "model_before_anchor": 0.5558031195169483
+    "model_before_anchor": 0.5558031195169483,
+    "settlement": {
+     "observed_at": "2027-01-02T20:02:39+00:00",
+     "quote": 1.62,
+     "books": 4,
+     "fair_price": 1.6755260243632337
+    },
+    "quote_clv_pct": -2.469136,
+    "fair_price_clv_pct": 1.328046
    }
   },
   {
@@ -12162,11 +14191,11 @@
    "model_prob": 0.5897,
    "edge": -0.0353,
    "evidence": "Under 2.5 goals",
-   "status": "pending",
-   "result": null,
-   "settled_at": null,
-   "profit": null,
-   "note": null,
+   "status": "settled",
+   "result": "won",
+   "settled_at": "2027-01-02T20:02:17+00:00",
+   "profit": 0.6,
+   "note": "FT 1-1",
    "role": "main",
    "stat_line": null,
    "line_history": {
@@ -12177,7 +14206,15 @@
      "books": 1,
      "fair_price": 1.6956521739130437
     },
-    "model_before_anchor": 0.4616211598654153
+    "model_before_anchor": 0.4616211598654153,
+    "settlement": {
+     "observed_at": "2027-01-02T20:02:37+00:00",
+     "quote": 1.6,
+     "books": 2,
+     "fair_price": 1.7191011235955058
+    },
+    "quote_clv_pct": 0.0,
+    "fair_price_clv_pct": -1.364024
    }
   },
   {
@@ -12214,11 +14251,11 @@
    "model_prob": 0.2615,
    "edge": -0.0003,
    "evidence": "Zanaco to win + Both teams to score: no + Zanaco under 2.5 goals",
-   "status": "pending",
-   "result": null,
-   "settled_at": null,
+   "status": "settled",
+   "result": "lost",
+   "settled_at": "2027-01-02T20:02:17+00:00",
    "profit": null,
-   "note": null,
+   "note": "FT 1-1",
    "price_source": "model_fair",
    "role": "builder",
    "naive_prob": 0.2495,
@@ -12262,6 +14299,26 @@
        0.41025641025641024
       ]
      }
+    },
+    "settlement": {
+     "observed_at": "2027-01-02T20:02:37+00:00",
+     "quote": null,
+     "books": 0,
+     "FT Result": {
+      "books": 13,
+      "probabilities": [
+       0.5403115960013867,
+       0.27562248003082496,
+       0.18406592396778854
+      ]
+     },
+     "Goals Over/Under": {
+      "books": 2,
+      "probabilities": [
+       0.5816993464052287,
+       0.41830065359477125
+      ]
+     }
     }
    }
   },
@@ -12283,11 +14340,11 @@
    "model_prob": 0.6333,
    "edge": -0.029,
    "evidence": "Under 3.5 goals",
-   "status": "pending",
-   "result": null,
-   "settled_at": null,
-   "profit": null,
-   "note": null,
+   "status": "settled",
+   "result": "lost",
+   "settled_at": "2027-01-02T20:02:17+00:00",
+   "profit": -1.0,
+   "note": "FT 3-1",
    "role": "main",
    "stat_line": "There were under 3.5 goals in 8 of Plymouth Argyle's 11 home games. There were under 3.5 goals in 7 of Luton Town's 11 away games.",
    "line_history": {
@@ -12298,7 +14355,15 @@
      "books": 3,
      "fair_price": 1.6187845303867403
     },
-    "model_before_anchor": 0.6208261992101664
+    "model_before_anchor": 0.6208261992101664,
+    "settlement": {
+     "observed_at": "2027-01-02T20:02:27+00:00",
+     "quote": 1.61,
+     "books": 3,
+     "fair_price": 1.6896046852122988
+    },
+    "quote_clv_pct": -6.21118,
+    "fair_price_clv_pct": -4.191522
    }
   },
   {
@@ -12319,11 +14384,11 @@
    "model_prob": 0.6277,
    "edge": -0.0346,
    "evidence": "Under 3.5 goals",
-   "status": "pending",
-   "result": null,
-   "settled_at": null,
-   "profit": null,
-   "note": null,
+   "status": "settled",
+   "result": "won",
+   "settled_at": "2027-01-02T20:02:17+00:00",
+   "profit": 0.51,
+   "note": "FT 1-1",
    "role": "main",
    "stat_line": "There were under 3.5 goals in 8 of AFC Bournemouth's 9 home games.",
    "line_history": {
@@ -12334,7 +14399,15 @@
      "books": 2,
      "fair_price": 1.6325678496868474
     },
-    "model_before_anchor": 0.6539767551875639
+    "model_before_anchor": 0.6539767551875639,
+    "settlement": {
+     "observed_at": "2027-01-02T20:02:22+00:00",
+     "quote": 1.49,
+     "books": 2,
+     "fair_price": 1.596
+    },
+    "quote_clv_pct": 1.342282,
+    "fair_price_clv_pct": 2.291219
    }
   },
   {
@@ -12355,11 +14428,11 @@
    "model_prob": 0.7591,
    "edge": -0.0283,
    "evidence": "Either team to win",
-   "status": "pending",
-   "result": null,
-   "settled_at": null,
-   "profit": null,
-   "note": null,
+   "status": "settled",
+   "result": "won",
+   "settled_at": "2027-01-02T20:02:17+00:00",
+   "profit": 0.27,
+   "note": "FT 4-2",
    "role": "banker",
    "stat_line": null,
    "line_history": {
@@ -12369,7 +14442,13 @@
      "quote": 1.27,
      "books": 0
     },
-    "model_before_anchor": 0.8194160812943456
+    "model_before_anchor": 0.8194160812943456,
+    "settlement": {
+     "observed_at": "2027-01-02T20:02:22+00:00",
+     "quote": 1.25,
+     "books": 0
+    },
+    "quote_clv_pct": 1.6
    }
   },
   {
@@ -12390,11 +14469,11 @@
    "model_prob": 0.5361,
    "edge": -0.0419,
    "evidence": "Under 2.5 goals",
-   "status": "pending",
-   "result": null,
-   "settled_at": null,
-   "profit": null,
-   "note": null,
+   "status": "settled",
+   "result": "won",
+   "settled_at": "2027-01-02T20:02:17+00:00",
+   "profit": 0.73,
+   "note": "FT 0-0",
    "role": "main",
    "stat_line": null,
    "line_history": {
@@ -12405,7 +14484,15 @@
      "books": 5,
      "fair_price": 1.8653658536585367
     },
-    "model_before_anchor": 0.5553449710424392
+    "model_before_anchor": 0.5553449710424392,
+    "settlement": {
+     "observed_at": "2027-01-02T20:02:29+00:00",
+     "quote": 1.7,
+     "books": 5,
+     "fair_price": 1.8398849472674976
+    },
+    "quote_clv_pct": 1.764706,
+    "fair_price_clv_pct": 1.384918
    }
   },
   {
@@ -12462,11 +14549,11 @@
    "model_prob": 0.6204,
    "edge": -0.0463,
    "evidence": "Over 2.5 goals",
-   "status": "pending",
-   "result": null,
-   "settled_at": null,
-   "profit": null,
-   "note": null,
+   "status": "settled",
+   "result": "won",
+   "settled_at": "2027-01-02T20:02:17+00:00",
+   "profit": 0.5,
+   "note": "FT 3-1",
    "role": "main",
    "stat_line": "There were over 2.5 goals in 6 of Queen of the South's 10 home games.",
    "line_history": {
@@ -12477,7 +14564,15 @@
      "books": 5,
      "fair_price": 1.611977030352748
     },
-    "model_before_anchor": 0.5920313933131649
+    "model_before_anchor": 0.5920313933131649,
+    "settlement": {
+     "observed_at": "2027-01-02T20:02:25+00:00",
+     "quote": 1.53,
+     "books": 5,
+     "fair_price": 1.6902654867256637
+    },
+    "quote_clv_pct": -1.960784,
+    "fair_price_clv_pct": -4.631725
    }
   },
   {
@@ -12498,11 +14593,11 @@
    "model_prob": 0.6291,
    "edge": -0.0376,
    "evidence": "Over 2.5 goals",
-   "status": "pending",
-   "result": null,
-   "settled_at": null,
-   "profit": null,
-   "note": null,
+   "status": "settled",
+   "result": "won",
+   "settled_at": "2027-01-02T20:02:17+00:00",
+   "profit": 0.5,
+   "note": "FT 3-4",
    "role": "main",
    "stat_line": "There were over 2.5 goals in 7 of Ross County's 10 away games.",
    "line_history": {
@@ -12513,7 +14608,15 @@
      "books": 5,
      "fair_price": 1.5894568690095847
     },
-    "model_before_anchor": 0.6004838321586169
+    "model_before_anchor": 0.6004838321586169,
+    "settlement": {
+     "observed_at": "2027-01-02T20:02:25+00:00",
+     "quote": 1.51,
+     "books": 4,
+     "fair_price": 1.6691973969631237
+    },
+    "quote_clv_pct": -0.662252,
+    "fair_price_clv_pct": -4.777178
    }
   },
   {
@@ -12534,11 +14637,11 @@
    "model_prob": 0.5616,
    "edge": -0.0634,
    "evidence": "SD Eibar to win",
-   "status": "pending",
-   "result": null,
-   "settled_at": null,
-   "profit": null,
-   "note": null,
+   "status": "settled",
+   "result": "lost",
+   "settled_at": "2027-01-02T20:02:17+00:00",
+   "profit": -1.0,
+   "note": "FT 0-0",
    "role": "main",
    "stat_line": "Real Sociedad II lost in 5 of their 9 away games.",
    "line_history": {
@@ -12549,7 +14652,15 @@
      "books": 14,
      "fair_price": 1.7805748320723176
     },
-    "model_before_anchor": 0.6588119119981803
+    "model_before_anchor": 0.6588119119981803,
+    "settlement": {
+     "observed_at": "2027-01-02T20:02:30+00:00",
+     "quote": 1.68,
+     "books": 15,
+     "fair_price": 1.8000297115185777
+    },
+    "quote_clv_pct": -4.761905,
+    "fair_price_clv_pct": -1.080809
    }
   },
   {
@@ -12570,11 +14681,11 @@
    "model_prob": 0.601,
    "edge": -0.0526,
    "evidence": "Both teams to score: no",
-   "status": "pending",
-   "result": null,
-   "settled_at": null,
-   "profit": null,
-   "note": null,
+   "status": "settled",
+   "result": "won",
+   "settled_at": "2027-01-02T20:02:17+00:00",
+   "profit": 0.53,
+   "note": "FT 0-1",
    "role": "main",
    "stat_line": "At least one side failed to score in 4 of Welwalo Adigrat Uni's 4 home games.",
    "line_history": {
@@ -12585,7 +14696,15 @@
      "books": 2,
      "fair_price": 1.6666666666666667
     },
-    "model_before_anchor": 0.6125399819762989
+    "model_before_anchor": 0.6125399819762989,
+    "settlement": {
+     "observed_at": "2027-01-02T20:02:38+00:00",
+     "quote": 1.51,
+     "books": 4,
+     "fair_price": 1.647497337593184
+    },
+    "quote_clv_pct": 1.324503,
+    "fair_price_clv_pct": 1.163542
    }
   },
   {
@@ -12622,11 +14741,11 @@
    "model_prob": 0.2036,
    "edge": -0.0001,
    "evidence": "Ethiopia Bunna to win + Both teams to score: no + Ethiopia Bunna under 2.5 goals",
-   "status": "pending",
-   "result": null,
-   "settled_at": null,
+   "status": "settled",
+   "result": "won",
+   "settled_at": "2027-01-02T20:02:17+00:00",
    "profit": null,
-   "note": null,
+   "note": "FT 0-1",
    "price_source": "model_fair",
    "role": "builder",
    "naive_prob": 0.1921,
@@ -12670,6 +14789,26 @@
        0.3119266055045871
       ]
      }
+    },
+    "settlement": {
+     "observed_at": "2027-01-02T20:02:38+00:00",
+     "quote": null,
+     "books": 0,
+     "FT Result": {
+      "books": 14,
+      "probabilities": [
+       0.2464500638683775,
+       0.3302210405897518,
+       0.4233288955418707
+      ]
+     },
+     "Goals Over/Under": {
+      "books": 5,
+      "probabilities": [
+       0.6923076923076923,
+       0.30769230769230765
+      ]
+     }
     }
    }
   },
@@ -12691,11 +14830,11 @@
    "model_prob": 0.5709,
    "edge": -0.0105,
    "evidence": "Over 1.5 goals",
-   "status": "pending",
-   "result": null,
-   "settled_at": null,
-   "profit": null,
-   "note": null,
+   "status": "settled",
+   "result": "won",
+   "settled_at": "2027-01-02T20:02:17+00:00",
+   "profit": 0.72,
+   "note": "FT 1-1",
    "role": "main",
    "stat_line": "There were over 1.5 goals in 3 of Welayta Dicha's 4 home games. There were over 1.5 goals in 2 of Sidama Bunna's 3 away games.",
    "line_history": {
@@ -12705,7 +14844,14 @@
      "quote": 1.72,
      "books": 0
     },
-    "model_before_anchor": 0.5690449307182054
+    "model_before_anchor": 0.5690449307182054,
+    "settlement": {
+     "observed_at": "2027-01-02T20:02:38+00:00",
+     "quote": 1.79,
+     "books": 4,
+     "fair_price": 1.9825970548862115
+    },
+    "quote_clv_pct": -3.910615
    }
   },
   {
@@ -12726,11 +14872,11 @@
    "model_prob": 0.5544,
    "edge": -0.0304,
    "evidence": "Over 1.5 goals",
-   "status": "pending",
-   "result": null,
-   "settled_at": null,
-   "profit": null,
-   "note": null,
+   "status": "settled",
+   "result": "won",
+   "settled_at": "2027-01-02T20:02:17+00:00",
+   "profit": 0.71,
+   "note": "FT 2-1",
    "role": "main",
    "stat_line": null,
    "line_history": {
@@ -12740,7 +14886,14 @@
      "quote": 1.71,
      "books": 0
     },
-    "model_before_anchor": 0.49546715412845393
+    "model_before_anchor": 0.49546715412845393,
+    "settlement": {
+     "observed_at": "2027-01-02T20:02:38+00:00",
+     "quote": 1.78,
+     "books": 4,
+     "fair_price": 1.9365284974093262
+    },
+    "quote_clv_pct": -3.932584
    }
   },
   {
@@ -12761,11 +14914,11 @@
    "model_prob": 0.5646,
    "edge": -0.0683,
    "evidence": "Blue Eagles to win",
-   "status": "pending",
-   "result": null,
-   "settled_at": null,
-   "profit": null,
-   "note": null,
+   "status": "settled",
+   "result": "won",
+   "settled_at": "2027-01-02T20:02:17+00:00",
+   "profit": 0.58,
+   "note": "FT 2-1",
    "role": "main",
    "stat_line": "Blue Eagles won in 7 of their 12 home games. Kamuzu Barracks lost in 6 of their 11 away games.",
    "line_history": {
@@ -12776,7 +14929,15 @@
      "books": 5,
      "fair_price": 1.7710893731768542
     },
-    "model_before_anchor": 0.5672710383304227
+    "model_before_anchor": 0.5672710383304227,
+    "settlement": {
+     "observed_at": "2027-01-02T20:02:17+00:00",
+     "quote": 1.61,
+     "books": 10,
+     "fair_price": 1.7849004388692291
+    },
+    "quote_clv_pct": -1.863354,
+    "fair_price_clv_pct": -0.773772
    }
   },
   {
@@ -12813,11 +14974,11 @@
    "model_prob": 0.3079,
    "edge": 0.0002,
    "evidence": "Blue Eagles to win + Both teams to score: no + Under 3.5 goals",
-   "status": "pending",
-   "result": null,
-   "settled_at": null,
+   "status": "settled",
+   "result": "lost",
+   "settled_at": "2027-01-02T20:02:17+00:00",
    "profit": null,
-   "note": null,
+   "note": "FT 2-1",
    "price_source": "model_fair",
    "role": "builder",
    "naive_prob": 0.2293,
@@ -12861,6 +15022,26 @@
        0.4552736982643525
       ]
      }
+    },
+    "settlement": {
+     "observed_at": "2027-01-02T20:02:17+00:00",
+     "quote": null,
+     "books": 0,
+     "FT Result": {
+      "books": 10,
+      "probabilities": [
+       0.5602553387423225,
+       0.2633496175356601,
+       0.17639504372201736
+      ]
+     },
+     "Goals Over/Under": {
+      "books": 3,
+      "probabilities": [
+       0.5405164737310775,
+       0.4594835262689226
+      ]
+     }
     }
    }
   },
@@ -12882,11 +15063,11 @@
    "model_prob": 0.5995,
    "edge": -0.0499,
    "evidence": "Under 2.5 goals",
-   "status": "pending",
-   "result": null,
-   "settled_at": null,
-   "profit": null,
-   "note": null,
+   "status": "settled",
+   "result": "won",
+   "settled_at": "2027-01-02T20:02:17+00:00",
+   "profit": 0.54,
+   "note": "FT 0-0",
    "role": "main",
    "stat_line": "There were under 2.5 goals in 9 of Karonga United's 12 home games. There were under 2.5 goals in 9 of Silver Strikers's 12 away games.",
    "line_history": {
@@ -12897,7 +15078,15 @@
      "books": 1,
      "fair_price": 1.668085106382979
     },
-    "model_before_anchor": 0.5241826291162699
+    "model_before_anchor": 0.5241826291162699,
+    "settlement": {
+     "observed_at": "2027-01-02T20:02:18+00:00",
+     "quote": 1.57,
+     "books": 3,
+     "fair_price": 1.6807580174927115
+    },
+    "quote_clv_pct": -1.910828,
+    "fair_price_clv_pct": -0.754
    }
   },
   {
@@ -12934,11 +15123,11 @@
    "model_prob": 0.2782,
    "edge": -0.0004,
    "evidence": "Silver Strikers to win + Both teams to score: no + Silver Strikers under 2.5 goals",
-   "status": "pending",
-   "result": null,
-   "settled_at": null,
+   "status": "settled",
+   "result": "lost",
+   "settled_at": "2027-01-02T20:02:17+00:00",
    "profit": null,
-   "note": null,
+   "note": "FT 0-0",
    "price_source": "model_fair",
    "role": "builder",
    "naive_prob": 0.2668,
@@ -12982,6 +15171,26 @@
        0.4005102040816326
       ]
      }
+    },
+    "settlement": {
+     "observed_at": "2027-01-02T20:02:18+00:00",
+     "quote": null,
+     "books": 0,
+     "FT Result": {
+      "books": 10,
+      "probabilities": [
+       0.18722823196607555,
+       0.2855185860048999,
+       0.5272531820290247
+      ]
+     },
+     "Goals Over/Under": {
+      "books": 3,
+      "probabilities": [
+       0.5949696444058976,
+       0.40503035559410233
+      ]
+     }
     }
    }
   },
@@ -13003,11 +15212,11 @@
    "model_prob": 0.5897,
    "edge": -0.0353,
    "evidence": "Under 2.5 goals",
-   "status": "pending",
-   "result": null,
-   "settled_at": null,
-   "profit": null,
-   "note": null,
+   "status": "settled",
+   "result": "lost",
+   "settled_at": "2027-01-02T20:02:17+00:00",
+   "profit": -1.0,
+   "note": "FT 3-0",
    "role": "main",
    "stat_line": "There were under 2.5 goals in 6 of Be Forward Wanderers's 11 home games. There were under 2.5 goals in 10 of CIVO United's 12 away games.",
    "line_history": {
@@ -13018,7 +15227,15 @@
      "books": 1,
      "fair_price": 1.6956521739130437
     },
-    "model_before_anchor": 0.682720289351742
+    "model_before_anchor": 0.682720289351742,
+    "settlement": {
+     "observed_at": "2027-01-02T20:02:18+00:00",
+     "quote": 1.6,
+     "books": 1,
+     "fair_price": 1.6956521739130437
+    },
+    "quote_clv_pct": 0.0,
+    "fair_price_clv_pct": 0.0
    }
   },
   {
@@ -13055,11 +15272,11 @@
    "model_prob": 0.3649,
    "edge": -0.0001,
    "evidence": "Be Forward Wanderers to win + Both teams to score: no + Under 3.5 goals",
-   "status": "pending",
-   "result": null,
-   "settled_at": null,
+   "status": "settled",
+   "result": "won",
+   "settled_at": "2027-01-02T20:02:17+00:00",
    "profit": null,
-   "note": null,
+   "note": "FT 3-0",
    "price_source": "model_fair",
    "role": "builder",
    "naive_prob": 0.2896,
@@ -13094,6 +15311,26 @@
        0.6077773031319678,
        0.2556796870116068,
        0.13654300985642542
+      ]
+     },
+     "Goals Over/Under": {
+      "books": 1,
+      "probabilities": [
+       0.5897435897435896,
+       0.41025641025641024
+      ]
+     }
+    },
+    "settlement": {
+     "observed_at": "2027-01-02T20:02:18+00:00",
+     "quote": null,
+     "books": 0,
+     "FT Result": {
+      "books": 10,
+      "probabilities": [
+       0.5736956697454786,
+       0.2696594220032196,
+       0.15664490825130176
       ]
      },
      "Goals Over/Under": {
@@ -13196,11 +15433,11 @@
    "model_prob": 0.575,
    "edge": -0.0274,
    "evidence": "Under 3.5 goals",
-   "status": "pending",
-   "result": null,
-   "settled_at": null,
-   "profit": null,
-   "note": null,
+   "status": "settled",
+   "result": "lost",
+   "settled_at": "2027-01-02T20:02:17+00:00",
+   "profit": -1.0,
+   "note": "FT 3-2",
    "role": "main",
    "stat_line": "There were under 3.5 goals in 4 of Dubai United's 5 home games. There were under 3.5 goals in 5 of Al Ain's 6 away games.",
    "line_history": {
@@ -13211,7 +15448,15 @@
      "books": 3,
      "fair_price": 1.7496159754224268
     },
-    "model_before_anchor": 0.6969152595658825
+    "model_before_anchor": 0.6969152595658825,
+    "settlement": {
+     "observed_at": "2027-01-02T20:02:39+00:00",
+     "quote": 1.68,
+     "books": 4,
+     "fair_price": 1.7340909090909091
+    },
+    "quote_clv_pct": -1.190476,
+    "fair_price_clv_pct": 0.895286
    }
   },
   {
@@ -13232,11 +15477,11 @@
    "model_prob": 0.6096,
    "edge": -0.0483,
    "evidence": "Both teams to score: no",
-   "status": "pending",
-   "result": null,
-   "settled_at": null,
-   "profit": null,
-   "note": null,
+   "status": "settled",
+   "result": "lost",
+   "settled_at": "2027-01-02T20:02:17+00:00",
+   "profit": -1.0,
+   "note": "FT 1-3",
    "role": "main",
    "stat_line": "At least one side failed to score in 5 of NAPSA Stars's 7 home games. At least one side failed to score in 6 of Kansanshi Dynamos's 7 away games.",
    "line_history": {
@@ -13247,7 +15492,15 @@
      "books": 2,
      "fair_price": 1.6439232409381666
     },
-    "model_before_anchor": 0.6413304837455526
+    "model_before_anchor": 0.6413304837455526,
+    "settlement": {
+     "observed_at": "2027-01-02T20:02:36+00:00",
+     "quote": 1.41,
+     "books": 3,
+     "fair_price": 1.5504469987228608
+    },
+    "quote_clv_pct": 7.801418,
+    "fair_price_clv_pct": 6.028987
    }
   },
   {
@@ -13268,11 +15521,11 @@
    "model_prob": 0.6047,
    "edge": -0.0532,
    "evidence": "Both teams to score: no",
-   "status": "pending",
-   "result": null,
-   "settled_at": null,
-   "profit": null,
-   "note": null,
+   "status": "settled",
+   "result": "lost",
+   "settled_at": "2027-01-02T20:02:17+00:00",
+   "profit": -1.0,
+   "note": "FT 1-1",
    "role": "main",
    "stat_line": "At least one side failed to score in 5 of Nkana's 6 home games. At least one side failed to score in 4 of Power Dynamos's 7 away games.",
    "line_history": {
@@ -13283,7 +15536,15 @@
      "books": 2,
      "fair_price": 1.6439232409381666
     },
-    "model_before_anchor": 0.6670373176313444
+    "model_before_anchor": 0.6670373176313444,
+    "settlement": {
+     "observed_at": "2027-01-02T20:02:38+00:00",
+     "quote": 1.54,
+     "books": 3,
+     "fair_price": 1.6500711237553345
+    },
+    "quote_clv_pct": -1.298701,
+    "fair_price_clv_pct": -0.372583
    }
   },
   {
@@ -13304,11 +15565,11 @@
    "model_prob": 0.791,
    "edge": -0.009,
    "evidence": "Tamworth or draw",
-   "status": "pending",
-   "result": null,
-   "settled_at": null,
-   "profit": null,
-   "note": null,
+   "status": "settled",
+   "result": "won",
+   "settled_at": "2027-01-02T20:02:17+00:00",
+   "profit": 0.25,
+   "note": "FT 5-3",
    "role": "banker",
    "stat_line": null,
    "line_history": {
@@ -13318,7 +15579,13 @@
      "quote": 1.25,
      "books": 0
     },
-    "model_before_anchor": 0.759268750202111
+    "model_before_anchor": 0.759268750202111,
+    "settlement": {
+     "observed_at": "2027-01-02T20:02:31+00:00",
+     "quote": 1.3,
+     "books": 0
+    },
+    "quote_clv_pct": -3.846154
    }
   },
   {
@@ -13339,11 +15606,11 @@
    "model_prob": 0.6461,
    "edge": -0.0118,
    "evidence": "Under 3.5 goals",
-   "status": "pending",
-   "result": null,
-   "settled_at": null,
-   "profit": null,
-   "note": null,
+   "status": "settled",
+   "result": "lost",
+   "settled_at": "2027-01-02T20:02:17+00:00",
+   "profit": -1.0,
+   "note": "FT 4-0",
    "role": "main",
    "stat_line": "There were under 3.5 goals in 9 of Aldershot Town's 13 away games.",
    "line_history": {
@@ -13354,7 +15621,13 @@
      "books": 4,
      "fair_price": 1.5819265143992054
     },
-    "model_before_anchor": 0.6963475617058323
+    "model_before_anchor": 0.6963475617058323,
+    "settlement": {
+     "observed_at": "2027-01-02T20:02:33+00:00",
+     "quote": 1.54,
+     "books": 0
+    },
+    "quote_clv_pct": -1.298701
    }
   },
   {
@@ -13638,11 +15911,11 @@
    "model_prob": 0.4059,
    "edge": -0.0446,
    "evidence": "Génération Foot to win",
-   "status": "pending",
-   "result": null,
-   "settled_at": null,
-   "profit": null,
-   "note": null,
+   "status": "settled",
+   "result": "lost",
+   "settled_at": "2027-01-02T20:02:17+00:00",
+   "profit": -1.0,
+   "note": "FT 0-0",
    "role": "main",
    "stat_line": "Génération Foot won in 3 of their 5 home games.",
    "line_history": {
@@ -13652,7 +15925,14 @@
      "quote": 2.22,
      "books": 0
     },
-    "model_before_anchor": 0.32810587157630733
+    "model_before_anchor": 0.32810587157630733,
+    "settlement": {
+     "observed_at": "2027-01-02T20:02:40+00:00",
+     "quote": 2.22,
+     "books": 5,
+     "fair_price": 2.299223340312014
+    },
+    "quote_clv_pct": 0.0
    }
   },
   {
@@ -13689,11 +15969,11 @@
    "model_prob": 0.2417,
    "edge": 0.0002,
    "evidence": "Génération Foot to win + Both teams to score: no + Génération Foot under 2.5 goals",
-   "status": "pending",
-   "result": null,
-   "settled_at": null,
+   "status": "settled",
+   "result": "lost",
+   "settled_at": "2027-01-02T20:02:17+00:00",
    "profit": null,
-   "note": null,
+   "note": "FT 0-0",
    "price_source": "model_fair",
    "role": "builder",
    "naive_prob": 0.2286,
@@ -13722,6 +16002,26 @@
      "observed_at": "2027-01-01T22:30:26+00:00",
      "quote": null,
      "books": 0
+    },
+    "settlement": {
+     "observed_at": "2027-01-02T20:02:40+00:00",
+     "quote": null,
+     "books": 0,
+     "FT Result": {
+      "books": 5,
+      "probabilities": [
+       0.4349294748653238,
+       0.34046515453258375,
+       0.2246053706020925
+      ]
+     },
+     "Goals Over/Under": {
+      "books": 4,
+      "probabilities": [
+       0.708193041526375,
+       0.2918069584736252
+      ]
+     }
     }
    }
   },
@@ -13743,11 +16043,11 @@
    "model_prob": 0.3458,
    "edge": -0.0359,
    "evidence": "Draw",
-   "status": "pending",
-   "result": null,
-   "settled_at": null,
-   "profit": null,
-   "note": null,
+   "status": "settled",
+   "result": "won",
+   "settled_at": "2027-01-02T20:02:17+00:00",
+   "profit": 1.62,
+   "note": "FT 1-1",
    "role": "main",
    "stat_line": "The teams finished level in 3 of Pikine's 5 home games. The teams finished level in 4 of Diambars de Saly's 6 away games.",
    "line_history": {
@@ -13758,7 +16058,15 @@
      "books": 1,
      "fair_price": 2.8915343915343916
     },
-    "model_before_anchor": 0.3570925352319242
+    "model_before_anchor": 0.3570925352319242,
+    "settlement": {
+     "observed_at": "2027-01-02T20:02:40+00:00",
+     "quote": 2.62,
+     "books": 5,
+     "fair_price": 2.8938895561789884
+    },
+    "quote_clv_pct": 0.0,
+    "fair_price_clv_pct": -0.081384
    }
   },
   {
@@ -13795,11 +16103,11 @@
    "model_prob": 0.2016,
    "edge": -0.0,
    "evidence": "Pikine to win + Both teams to score: no + Pikine under 2.5 goals",
-   "status": "pending",
-   "result": null,
-   "settled_at": null,
+   "status": "settled",
+   "result": "lost",
+   "settled_at": "2027-01-02T20:02:17+00:00",
    "profit": null,
-   "note": null,
+   "note": "FT 1-1",
    "price_source": "model_fair",
    "role": "builder",
    "naive_prob": 0.1906,
@@ -13843,6 +16151,26 @@
        0.2903930131004367
       ]
      }
+    },
+    "settlement": {
+     "observed_at": "2027-01-02T20:02:40+00:00",
+     "quote": null,
+     "books": 0,
+     "FT Result": {
+      "books": 5,
+      "probabilities": [
+       0.3307970514990365,
+       0.34555568918130114,
+       0.32364725931966243
+      ]
+     },
+     "Goals Over/Under": {
+      "books": 4,
+      "probabilities": [
+       0.7096594081518705,
+       0.29034059184812955
+      ]
+     }
     }
    }
   },
@@ -13864,11 +16192,11 @@
    "model_prob": 0.5697,
    "edge": -0.0476,
    "evidence": "Both teams to score: no",
-   "status": "pending",
-   "result": null,
-   "settled_at": null,
-   "profit": null,
-   "note": null,
+   "status": "settled",
+   "result": "won",
+   "settled_at": "2027-01-02T20:02:17+00:00",
+   "profit": 0.62,
+   "note": "FT 2-0",
    "role": "main",
    "stat_line": null,
    "line_history": {
@@ -13879,7 +16207,15 @@
      "books": 5,
      "fair_price": 1.7461044912923922
     },
-    "model_before_anchor": 0.5414058266295075
+    "model_before_anchor": 0.5414058266295075,
+    "settlement": {
+     "observed_at": "2027-01-02T20:02:23+00:00",
+     "quote": 1.47,
+     "books": 5,
+     "fair_price": 1.6097165991902835
+    },
+    "quote_clv_pct": 10.204082,
+    "fair_price_clv_pct": 8.472789
    }
   },
   {
@@ -13900,11 +16236,11 @@
    "model_prob": 0.7255,
    "edge": -0.0619,
    "evidence": "Both teams to score",
-   "status": "pending",
-   "result": null,
-   "settled_at": null,
-   "profit": null,
-   "note": null,
+   "status": "settled",
+   "result": "won",
+   "settled_at": "2027-01-02T20:02:17+00:00",
+   "profit": 0.27,
+   "note": "FT 2-1",
    "role": "banker",
    "stat_line": "Both teams scored in 4 of Frosinone's 7 away games.",
    "line_history": {
@@ -13915,7 +16251,15 @@
      "books": 5,
      "fair_price": 1.3515624999999998
     },
-    "model_before_anchor": 0.7155735870939839
+    "model_before_anchor": 0.7155735870939839,
+    "settlement": {
+     "observed_at": "2027-01-02T20:02:19+00:00",
+     "quote": 1.31,
+     "books": 5,
+     "fair_price": 1.4080745341614906
+    },
+    "quote_clv_pct": -3.053435,
+    "fair_price_clv_pct": -4.013426
    }
   },
   {
@@ -13972,11 +16316,11 @@
    "model_prob": 0.6031,
    "edge": -0.0592,
    "evidence": "Be Forward Wanderers to win",
-   "status": "pending",
-   "result": null,
-   "settled_at": null,
-   "profit": null,
-   "note": null,
+   "status": "settled",
+   "result": "won",
+   "settled_at": "2027-01-02T20:02:17+00:00",
+   "profit": 0.51,
+   "note": "FT 3-0",
    "role": "main",
    "stat_line": "Be Forward Wanderers won in 6 of their 11 home games. CIVO United lost in 7 of their 12 away games.",
    "line_history": {
@@ -13987,7 +16331,15 @@
      "books": 10,
      "fair_price": 1.6580820568484314
     },
-    "model_before_anchor": 0.4992884681280963
+    "model_before_anchor": 0.4992884681280963,
+    "settlement": {
+     "observed_at": "2027-01-02T20:02:18+00:00",
+     "quote": 1.6,
+     "books": 10,
+     "fair_price": 1.7430844483167396
+    },
+    "quote_clv_pct": -5.625,
+    "fair_price_clv_pct": -4.87655
    }
   },
   {
@@ -14008,11 +16360,11 @@
    "model_prob": 0.3534,
    "edge": -0.0434,
    "evidence": "Draw",
-   "status": "pending",
-   "result": null,
-   "settled_at": null,
-   "profit": null,
-   "note": null,
+   "status": "settled",
+   "result": "lost",
+   "settled_at": "2027-01-02T20:02:17+00:00",
+   "profit": -1.0,
+   "note": "FT 2-0",
    "role": "main",
    "stat_line": "The teams finished level in 4 of Progrès Sakiet Eddaïer's 6 away games.",
    "line_history": {
@@ -14023,7 +16375,15 @@
      "books": 13,
      "fair_price": 2.8294056035611406
     },
-    "model_before_anchor": 0.3600592041121483
+    "model_before_anchor": 0.3600592041121483,
+    "settlement": {
+     "observed_at": "2027-01-02T20:02:35+00:00",
+     "quote": 2.57,
+     "books": 13,
+     "fair_price": 2.8481564769451317
+    },
+    "quote_clv_pct": -1.945525,
+    "fair_price_clv_pct": -0.658351
    }
   },
   {
@@ -14044,11 +16404,11 @@
    "model_prob": 0.4291,
    "edge": -0.0471,
    "evidence": "Green Eagles to win",
-   "status": "pending",
-   "result": null,
-   "settled_at": null,
-   "profit": null,
-   "note": null,
+   "status": "settled",
+   "result": "lost",
+   "settled_at": "2027-01-02T20:02:17+00:00",
+   "profit": -1.0,
+   "note": "FT 0-0",
    "role": "main",
    "stat_line": null,
    "line_history": {
@@ -14059,7 +16419,15 @@
      "books": 2,
      "fair_price": 2.330192934101729
     },
-    "model_before_anchor": 0.38447454733720804
+    "model_before_anchor": 0.38447454733720804,
+    "settlement": {
+     "observed_at": "2027-01-02T20:02:36+00:00",
+     "quote": 2.1,
+     "books": 2,
+     "fair_price": 2.330192934101729
+    },
+    "quote_clv_pct": 0.0,
+    "fair_price_clv_pct": 0.0
    }
   },
   {
@@ -14096,11 +16464,11 @@
    "model_prob": 0.2154,
    "edge": -0.0001,
    "evidence": "Green Eagles to win + Both teams to score: no + Green Eagles under 2.5 goals",
-   "status": "pending",
-   "result": null,
-   "settled_at": null,
+   "status": "settled",
+   "result": "lost",
+   "settled_at": "2027-01-02T20:02:17+00:00",
    "profit": null,
-   "note": null,
+   "note": "FT 0-0",
    "price_source": "model_fair",
    "role": "builder",
    "naive_prob": 0.202,
@@ -14137,6 +16505,19 @@
        0.4291490139572894
       ]
      }
+    },
+    "settlement": {
+     "observed_at": "2027-01-02T20:02:36+00:00",
+     "quote": null,
+     "books": 0,
+     "FT Result": {
+      "books": 2,
+      "probabilities": [
+       0.27729628594163314,
+       0.2935547001010775,
+       0.4291490139572894
+      ]
+     }
     }
    }
   },
@@ -14158,11 +16539,11 @@
    "model_prob": 0.4521,
    "edge": -0.0504,
    "evidence": "Green Buffaloes to win",
-   "status": "pending",
-   "result": null,
-   "settled_at": null,
-   "profit": null,
-   "note": null,
+   "status": "settled",
+   "result": "lost",
+   "settled_at": "2027-01-02T20:02:17+00:00",
+   "profit": -1.0,
+   "note": "FT 2-1",
    "role": "main",
    "stat_line": null,
    "line_history": {
@@ -14173,7 +16554,15 @@
      "books": 2,
      "fair_price": 2.2118169848584595
     },
-    "model_before_anchor": 0.3656719803230811
+    "model_before_anchor": 0.3656719803230811,
+    "settlement": {
+     "observed_at": "2027-01-02T20:02:37+00:00",
+     "quote": 1.99,
+     "books": 2,
+     "fair_price": 2.2118169848584595
+    },
+    "quote_clv_pct": 0.0,
+    "fair_price_clv_pct": 0.0
    }
   },
   {
@@ -14210,11 +16599,11 @@
    "model_prob": 0.2482,
    "edge": 0.0001,
    "evidence": "Green Buffaloes to win + Both teams to score: no + Green Buffaloes under 2.5 goals",
-   "status": "pending",
-   "result": null,
-   "settled_at": null,
+   "status": "settled",
+   "result": "lost",
+   "settled_at": "2027-01-02T20:02:17+00:00",
    "profit": null,
-   "note": null,
+   "note": "FT 2-1",
    "price_source": "model_fair",
    "role": "builder",
    "naive_prob": 0.2343,
@@ -14251,6 +16640,26 @@
        0.45211697298906167
       ]
      }
+    },
+    "settlement": {
+     "observed_at": "2027-01-02T20:02:37+00:00",
+     "quote": null,
+     "books": 0,
+     "FT Result": {
+      "books": 2,
+      "probabilities": [
+       0.24185827318500883,
+       0.30602475382592953,
+       0.45211697298906167
+      ]
+     },
+     "Goals Over/Under": {
+      "books": 1,
+      "probabilities": [
+       0.681710213776722,
+       0.3182897862232779
+      ]
+     }
     }
    }
   },
@@ -14272,11 +16681,11 @@
    "model_prob": 0.4151,
    "edge": -0.0457,
    "evidence": "Man Utd Zambia Academy to win",
-   "status": "pending",
-   "result": null,
-   "settled_at": null,
-   "profit": null,
-   "note": null,
+   "status": "settled",
+   "result": "lost",
+   "settled_at": "2027-01-02T20:02:17+00:00",
+   "profit": -1.0,
+   "note": "FT 1-1",
    "role": "main",
    "stat_line": "Man Utd Zambia Academy won in 5 of their 6 home games. Nchanga Rangers lost in 4 of their 6 away games.",
    "line_history": {
@@ -14287,7 +16696,15 @@
      "books": 2,
      "fair_price": 2.409317920937632
     },
-    "model_before_anchor": 0.4045925130056741
+    "model_before_anchor": 0.4045925130056741,
+    "settlement": {
+     "observed_at": "2027-01-02T20:02:37+00:00",
+     "quote": 2.17,
+     "books": 2,
+     "fair_price": 2.408609125008799
+    },
+    "quote_clv_pct": 0.0,
+    "fair_price_clv_pct": 0.029428
    }
   },
   {
@@ -14324,11 +16741,11 @@
    "model_prob": 0.2642,
    "edge": -0.0004,
    "evidence": "Man Utd Zambia Academy to win + Both teams to score: no + Man Utd Zambia Academy under 2.5 goals",
-   "status": "pending",
-   "result": null,
-   "settled_at": null,
+   "status": "settled",
+   "result": "lost",
+   "settled_at": "2027-01-02T20:02:17+00:00",
    "profit": null,
-   "note": null,
+   "note": "FT 1-1",
    "price_source": "model_fair",
    "role": "builder",
    "naive_prob": 0.251,
@@ -14365,6 +16782,19 @@
        0.23035034415891076
       ]
      }
+    },
+    "settlement": {
+     "observed_at": "2027-01-02T20:02:37+00:00",
+     "quote": null,
+     "books": 0,
+     "FT Result": {
+      "books": 2,
+      "probabilities": [
+       0.4151773692198176,
+       0.3546987760657497,
+       0.23012385471443275
+      ]
+     }
     }
    }
   },
@@ -14386,11 +16816,11 @@
    "model_prob": 0.6413,
    "edge": 0.0044,
    "evidence": "Over 2.5 goals",
-   "status": "pending",
-   "result": null,
-   "settled_at": null,
-   "profit": null,
-   "note": null,
+   "status": "settled",
+   "result": "lost",
+   "settled_at": "2027-01-02T20:02:17+00:00",
+   "profit": -1.0,
+   "note": "FT 1-0",
    "role": "main",
    "stat_line": "There were over 2.5 goals in 7 of Stockport County's 11 home games. There were over 2.5 goals in 7 of Burton Albion's 11 away games.",
    "line_history": {
@@ -14401,7 +16831,15 @@
      "books": 3,
      "fair_price": 1.559278350515464
     },
-    "model_before_anchor": 0.619327058086884
+    "model_before_anchor": 0.619327058086884,
+    "settlement": {
+     "observed_at": "2027-01-02T20:02:27+00:00",
+     "quote": 1.5,
+     "books": 5,
+     "fair_price": 1.6436974789915964
+    },
+    "quote_clv_pct": 4.666667,
+    "fair_price_clv_pct": -5.135929
    }
   },
   {
@@ -14422,11 +16860,11 @@
    "model_prob": 0.6335,
    "edge": -0.0332,
    "evidence": "Over 2.5 goals",
-   "status": "pending",
-   "result": null,
-   "settled_at": null,
-   "profit": null,
-   "note": null,
+   "status": "settled",
+   "result": "won",
+   "settled_at": "2027-01-02T20:02:17+00:00",
+   "profit": 0.5,
+   "note": "FT 3-2",
    "role": "main",
    "stat_line": "There were over 2.5 goals in 9 of Woking's 12 home games.",
    "line_history": {
@@ -14437,7 +16875,15 @@
      "books": 5,
      "fair_price": 1.5785319652722967
     },
-    "model_before_anchor": 0.6932895450321569
+    "model_before_anchor": 0.6932895450321569,
+    "settlement": {
+     "observed_at": "2027-01-02T20:02:32+00:00",
+     "quote": 1.5,
+     "books": 5,
+     "fair_price": 1.5991935483870972
+    },
+    "quote_clv_pct": 0.0,
+    "fair_price_clv_pct": -1.292
    }
   },
   {
@@ -14458,11 +16904,11 @@
    "model_prob": 0.6687,
    "edge": 0.002,
    "evidence": "Over 1.5 goals",
-   "status": "pending",
-   "result": null,
-   "settled_at": null,
-   "profit": null,
-   "note": null,
+   "status": "settled",
+   "result": "lost",
+   "settled_at": "2027-01-02T20:02:17+00:00",
+   "profit": -1.0,
+   "note": "FT 0-1",
    "role": "main",
    "stat_line": "There were over 1.5 goals in 5 of Sunderland's 8 home games. There were over 1.5 goals in 5 of Hull City's 8 away games.",
    "line_history": {
@@ -14473,7 +16919,15 @@
      "books": 3,
      "fair_price": 1.5469336670838547
     },
-    "model_before_anchor": 0.6631074076731145
+    "model_before_anchor": 0.6631074076731145,
+    "settlement": {
+     "observed_at": "2027-01-02T20:02:23+00:00",
+     "quote": 1.5,
+     "books": 4,
+     "fair_price": 1.5863414634146342
+    },
+    "quote_clv_pct": 0.0,
+    "fair_price_clv_pct": -2.484194
    }
   },
   {
@@ -14494,11 +16948,11 @@
    "model_prob": 0.6281,
    "edge": 0.007,
    "evidence": "Under 3.5 goals",
-   "status": "pending",
-   "result": null,
-   "settled_at": null,
-   "profit": null,
-   "note": null,
+   "status": "settled",
+   "result": "lost",
+   "settled_at": "2027-01-02T20:02:17+00:00",
+   "profit": -1.0,
+   "note": "FT 5-2",
    "role": "main",
    "stat_line": "There were under 3.5 goals in 6 of Lazio's 8 away games.",
    "line_history": {
@@ -14509,7 +16963,15 @@
      "books": 1,
      "fair_price": 1.625
     },
-    "model_before_anchor": 0.5340012580304423
+    "model_before_anchor": 0.5340012580304423,
+    "settlement": {
+     "observed_at": "2027-01-02T20:02:18+00:00",
+     "quote": 1.61,
+     "books": 5,
+     "fair_price": 1.7139107611548559
+    },
+    "quote_clv_pct": 0.0,
+    "fair_price_clv_pct": -5.187596
    }
   },
   {
@@ -14565,11 +17027,11 @@
    "model_prob": 0.6284,
    "edge": -0.0045,
    "evidence": "Both teams to score",
-   "status": "pending",
-   "result": null,
-   "settled_at": null,
-   "profit": null,
-   "note": null,
+   "status": "settled",
+   "result": "won",
+   "settled_at": "2027-01-02T20:02:17+00:00",
+   "profit": 0.58,
+   "note": "FT 3-3",
    "role": "main",
    "stat_line": null,
    "line_history": {
@@ -14580,7 +17042,15 @@
      "books": 5,
      "fair_price": 1.5816164817749603
     },
-    "model_before_anchor": 0.5277382954656888
+    "model_before_anchor": 0.5277382954656888,
+    "settlement": {
+     "observed_at": "2027-01-02T20:02:24+00:00",
+     "quote": 1.57,
+     "books": 5,
+     "fair_price": 1.7403669724770643
+    },
+    "quote_clv_pct": 0.636943,
+    "fair_price_clv_pct": -9.121668
    }
   },
   {
@@ -14601,11 +17071,11 @@
    "model_prob": 0.7671,
    "edge": -0.0266,
    "evidence": "Girona FC or draw",
-   "status": "pending",
-   "result": null,
-   "settled_at": null,
-   "profit": null,
-   "note": null,
+   "status": "settled",
+   "result": "won",
+   "settled_at": "2027-01-02T20:02:17+00:00",
+   "profit": 0.26,
+   "note": "FT 3-2",
    "role": "banker",
    "stat_line": null,
    "line_history": {
@@ -14615,7 +17085,13 @@
      "quote": 1.26,
      "books": 0
     },
-    "model_before_anchor": 0.8092924689908452
+    "model_before_anchor": 0.8092924689908452,
+    "settlement": {
+     "observed_at": "2027-01-02T20:02:29+00:00",
+     "quote": 1.27,
+     "books": 0
+    },
+    "quote_clv_pct": -0.787402
    }
   },
   {
@@ -14636,11 +17112,11 @@
    "model_prob": 0.5906,
    "edge": 0.0192,
    "evidence": "Under 1.5 goals",
-   "status": "pending",
-   "result": null,
-   "settled_at": null,
-   "profit": null,
-   "note": null,
+   "status": "settled",
+   "result": "won",
+   "settled_at": "2027-01-02T20:02:17+00:00",
+   "profit": 0.75,
+   "note": "FT 1-0",
    "role": "main",
    "stat_line": "There were under 1.5 goals in 3 of Mebrat Hayl's 4 away games.",
    "line_history": {
@@ -14650,7 +17126,14 @@
      "quote": 1.75,
      "books": 0
     },
-    "model_before_anchor": 0.5601810251382423
+    "model_before_anchor": 0.5601810251382423,
+    "settlement": {
+     "observed_at": "2027-01-02T20:02:39+00:00",
+     "quote": 1.73,
+     "books": 3,
+     "fair_price": 1.8602329450915145
+    },
+    "quote_clv_pct": 1.156069
    }
   },
   {
@@ -14682,11 +17165,11 @@
    "model_prob": 0.3125,
    "edge": 0.0,
    "evidence": "Fasil Ketema to win + Fasil Ketema under 2.5 goals",
-   "status": "pending",
-   "result": null,
-   "settled_at": null,
+   "status": "settled",
+   "result": "won",
+   "settled_at": "2027-01-02T20:02:17+00:00",
    "profit": null,
-   "note": null,
+   "note": "FT 1-0",
    "price_source": "model_fair",
    "role": "builder",
    "naive_prob": 0.3397,
@@ -14710,6 +17193,26 @@
      "observed_at": "2027-01-02T11:50:02+00:00",
      "quote": null,
      "books": 0
+    },
+    "settlement": {
+     "observed_at": "2027-01-02T20:02:39+00:00",
+     "quote": null,
+     "books": 0,
+     "FT Result": {
+      "books": 11,
+      "probabilities": [
+       0.37105659342126285,
+       0.37050132728819696,
+       0.2584420792905403
+      ]
+     },
+     "Goals Over/Under": {
+      "books": 2,
+      "probabilities": [
+       0.786825251601098,
+       0.21317474839890208
+      ]
+     }
     }
    }
   },
@@ -14767,11 +17270,11 @@
    "model_prob": 0.625,
    "edge": -0.0417,
    "evidence": "Under 2.5 goals",
-   "status": "pending",
-   "result": null,
-   "settled_at": null,
-   "profit": null,
-   "note": null,
+   "status": "settled",
+   "result": "lost",
+   "settled_at": "2027-01-02T20:02:17+00:00",
+   "profit": -1.0,
+   "note": "FT 1-3",
    "role": "main",
    "stat_line": "There were under 2.5 goals in 4 of Club Africain's 6 away games.",
    "line_history": {
@@ -14782,7 +17285,15 @@
      "books": 1,
      "fair_price": 1.6
     },
-    "model_before_anchor": 0.5431679514764239
+    "model_before_anchor": 0.5431679514764239,
+    "settlement": {
+     "observed_at": "2027-01-02T20:02:35+00:00",
+     "quote": 1.5,
+     "books": 1,
+     "fair_price": 1.6
+    },
+    "quote_clv_pct": 0.0,
+    "fair_price_clv_pct": 0.0
    }
   }
  ]
