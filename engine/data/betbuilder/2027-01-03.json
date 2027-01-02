@@ -3,7 +3,7 @@
  "builders": [
   {
    "id": "t_8570521_bet_builder_builder",
-   "published_at": "2027-01-02T02:58:46+00:00",
+   "published_at": "2027-01-02T11:49:33+00:00",
    "match_id": 8570521,
    "season_id": 17199,
    "competition": "Spain La Liga",
@@ -64,7 +64,7 @@
   },
   {
    "id": "t_8558054_bet_builder_builder",
-   "published_at": "2027-01-02T02:58:33+00:00",
+   "published_at": "2027-01-02T11:49:10+00:00",
    "match_id": 8558054,
    "season_id": 17146,
    "competition": "England Premier League",
@@ -125,7 +125,7 @@
   },
   {
    "id": "t_8558376_bet_builder_builder",
-   "published_at": "2027-01-02T02:58:44+00:00",
+   "published_at": "2027-01-02T11:49:29+00:00",
    "match_id": 8558376,
    "season_id": 17148,
    "competition": "Scotland Premiership",
@@ -186,7 +186,7 @@
   },
   {
    "id": "t_8723410_bet_builder_builder",
-   "published_at": "2027-01-02T02:59:10+00:00",
+   "published_at": "2027-01-02T11:50:29+00:00",
    "match_id": 8723410,
    "season_id": 17555,
    "competition": "UAE Arabian Gulf League",
@@ -247,7 +247,7 @@
   },
   {
    "id": "t_8723382_bet_builder_builder",
-   "published_at": "2027-01-02T02:59:09+00:00",
+   "published_at": "2027-01-02T11:50:28+00:00",
    "match_id": 8723382,
    "season_id": 17555,
    "competition": "UAE Arabian Gulf League",
@@ -307,8 +307,69 @@
    "stat_line": "There were over 1.5 goals in 4 of Al Wahda's 6 home games. There were over 1.5 goals in 5 of Al Jazira's 6 away games."
   },
   {
+   "id": "t_8621274_bet_builder_builder",
+   "published_at": "2027-01-02T11:50:05+00:00",
+   "match_id": 8621274,
+   "season_id": 17427,
+   "competition": "Ghana Premier League",
+   "tier": 3,
+   "home": "Aduana Stars",
+   "away": "Debibi United",
+   "kickoff": "2027-01-03T15:00:00+00:00",
+   "kickoff_unix": 1798988400,
+   "market": "bet_builder",
+   "selection": [
+    {
+     "market": "1x2",
+     "selection": "home",
+     "line": null
+    },
+    {
+     "market": "btts",
+     "selection": "no",
+     "line": null
+    },
+    {
+     "market": "goals",
+     "selection": "under",
+     "line": 3.5
+    }
+   ],
+   "line": null,
+   "price": 2.86,
+   "model_prob": 0.3492,
+   "evidence": "Aduana Stars to win + Both teams to score: no + Under 3.5 goals",
+   "status": "pending",
+   "result": null,
+   "settled_at": null,
+   "profit": null,
+   "note": null,
+   "price_source": "model_fair",
+   "role": "builder",
+   "naive_prob": 0.2702,
+   "leg_detail": [
+    {
+     "label": "Aduana Stars to win",
+     "prob": 0.6305,
+     "adds": 0.9
+    },
+    {
+     "label": "Both teams to score: no",
+     "prob": 0.5672,
+     "adds": 0.6
+    },
+    {
+     "label": "Under 3.5 goals",
+     "prob": 0.7556,
+     "adds": 0.41
+    }
+   ],
+   "correlation_effect": 29.2,
+   "stat_line": "There were under 3.5 goals in 8 of Aduana Stars's 8 home games. There were under 3.5 goals in 8 of Debibi United's 8 away games."
+  },
+  {
    "id": "t_8548709_bet_builder_builder",
-   "published_at": "2027-01-02T02:58:36+00:00",
+   "published_at": "2027-01-02T11:49:14+00:00",
    "match_id": 8548709,
    "season_id": 17102,
    "competition": "France Ligue 1",
@@ -369,7 +430,7 @@
   },
   {
    "id": "t_8570449_bet_builder_builder",
-   "published_at": "2027-01-02T02:58:45+00:00",
+   "published_at": "2027-01-02T11:49:33+00:00",
    "match_id": 8570449,
    "season_id": 17199,
    "competition": "Spain La Liga",
@@ -430,7 +491,7 @@
   },
   {
    "id": "t_8584281_bet_builder_builder",
-   "published_at": "2027-01-02T02:58:54+00:00",
+   "published_at": "2027-01-02T11:49:50+00:00",
    "match_id": 8584281,
    "season_id": 17269,
    "competition": "Spain Segunda División",
@@ -491,7 +552,7 @@
   },
   {
    "id": "t_8570542_bet_builder_builder",
-   "published_at": "2027-01-02T02:58:46+00:00",
+   "published_at": "2027-01-02T11:49:34+00:00",
    "match_id": 8570542,
    "season_id": 17199,
    "competition": "Spain La Liga",
@@ -552,7 +613,7 @@
   },
   {
    "id": "t_8570459_bet_builder_builder",
-   "published_at": "2027-01-02T02:58:46+00:00",
+   "published_at": "2027-01-02T11:49:33+00:00",
    "match_id": 8570459,
    "season_id": 17199,
    "competition": "Spain La Liga",
@@ -613,7 +674,7 @@
   },
   {
    "id": "t_8548437_bet_builder_builder",
-   "published_at": "2027-01-02T02:58:35+00:00",
+   "published_at": "2027-01-02T11:49:13+00:00",
    "match_id": 8548437,
    "season_id": 17102,
    "competition": "France Ligue 1",
@@ -674,7 +735,7 @@
   },
   {
    "id": "t_8584280_bet_builder_builder",
-   "published_at": "2027-01-02T02:58:54+00:00",
+   "published_at": "2027-01-02T11:49:50+00:00",
    "match_id": 8584280,
    "season_id": 17269,
    "competition": "Spain Segunda División",
@@ -735,7 +796,7 @@
   },
   {
    "id": "t_8544999_bet_builder_builder",
-   "published_at": "2027-01-02T02:58:38+00:00",
+   "published_at": "2027-01-02T11:49:18+00:00",
    "match_id": 8544999,
    "season_id": 17084,
    "competition": "Italy Serie A",
@@ -796,7 +857,7 @@
   },
   {
    "id": "t_8573945_bet_builder_builder",
-   "published_at": "2027-01-02T02:59:05+00:00",
+   "published_at": "2027-01-02T11:50:19+00:00",
    "match_id": 8573945,
    "season_id": 17215,
    "competition": "Portugal LigaPro",
@@ -857,7 +918,7 @@
   },
   {
    "id": "t_8545003_bet_builder_builder",
-   "published_at": "2027-01-02T02:58:38+00:00",
+   "published_at": "2027-01-02T11:49:18+00:00",
    "match_id": 8545003,
    "season_id": 17084,
    "competition": "Italy Serie A",
@@ -918,7 +979,7 @@
   },
   {
    "id": "t_8545004_bet_builder_builder",
-   "published_at": "2027-01-02T02:58:38+00:00",
+   "published_at": "2027-01-02T11:49:19+00:00",
    "match_id": 8545004,
    "season_id": 17084,
    "competition": "Italy Serie A",
@@ -979,7 +1040,7 @@
   },
   {
    "id": "t_8695418_bet_builder_builder",
-   "published_at": "2027-01-02T02:59:12+00:00",
+   "published_at": "2027-01-02T11:50:33+00:00",
    "match_id": 8695418,
    "season_id": 17818,
    "competition": "Zambia Super League",
@@ -1017,7 +1078,7 @@
    "note": null,
    "price_source": "model_fair",
    "role": "builder",
-   "naive_prob": 0.3021,
+   "naive_prob": 0.302,
    "leg_detail": [
     {
      "label": "ZESCO United to win",
@@ -1040,7 +1101,7 @@
   },
   {
    "id": "t_8802846_bet_builder_builder",
-   "published_at": "2027-01-02T02:59:03+00:00",
+   "published_at": "2027-01-02T11:50:13+00:00",
    "match_id": 8802846,
    "season_id": 17890,
    "competition": "Morocco Botola Pro",
@@ -1101,7 +1162,7 @@
   },
   {
    "id": "t_8545002_bet_builder_builder",
-   "published_at": "2027-01-02T02:58:38+00:00",
+   "published_at": "2027-01-02T11:49:18+00:00",
    "match_id": 8545002,
    "season_id": 17084,
    "competition": "Italy Serie A",
@@ -1161,69 +1222,8 @@
    "stat_line": "There were under 3.5 goals in 7 of Parma's 8 home games. There were under 3.5 goals in 5 of Napoli's 8 away games."
   },
   {
-   "id": "t_8721886_bet_builder_builder",
-   "published_at": "2027-01-02T02:59:00+00:00",
-   "match_id": 8721886,
-   "season_id": 17964,
-   "competition": "India Super League",
-   "tier": 3,
-   "home": "Bengaluru",
-   "away": "Kerala Blasters",
-   "kickoff": "2027-01-03T14:00:00+00:00",
-   "kickoff_unix": 1798984800,
-   "market": "bet_builder",
-   "selection": [
-    {
-     "market": "1x2",
-     "selection": "home",
-     "line": null
-    },
-    {
-     "market": "btts",
-     "selection": "no",
-     "line": null
-    },
-    {
-     "market": "team_total",
-     "selection": "home_under",
-     "line": 2.5
-    }
-   ],
-   "line": null,
-   "price": 3.34,
-   "model_prob": 0.2992,
-   "evidence": "Bengaluru to win + Both teams to score: no + Bengaluru under 2.5 goals",
-   "status": "pending",
-   "result": null,
-   "settled_at": null,
-   "profit": null,
-   "note": null,
-   "price_source": "model_fair",
-   "role": "builder",
-   "naive_prob": 0.2856,
-   "leg_detail": [
-    {
-     "label": "Bengaluru to win",
-     "prob": 0.5672,
-     "adds": 1.45
-    },
-    {
-     "label": "Both teams to score: no",
-     "prob": 0.6184,
-     "adds": 0.75
-    },
-    {
-     "label": "Bengaluru under 2.5 goals",
-     "prob": 0.8144,
-     "adds": 0.78
-    }
-   ],
-   "correlation_effect": 4.7,
-   "stat_line": "Bengaluru won in 3 of their 5 home games."
-  },
-  {
    "id": "t_8544990_bet_builder_builder",
-   "published_at": "2027-01-02T02:58:38+00:00",
+   "published_at": "2027-01-02T11:49:17+00:00",
    "match_id": 8544990,
    "season_id": 17084,
    "competition": "Italy Serie A",
@@ -1284,7 +1284,7 @@
   },
   {
    "id": "t_8548559_bet_builder_builder",
-   "published_at": "2027-01-02T02:58:36+00:00",
+   "published_at": "2027-01-02T11:49:14+00:00",
    "match_id": 8548559,
    "season_id": 17102,
    "competition": "France Ligue 1",
@@ -1345,7 +1345,7 @@
   },
   {
    "id": "t_8584469_bet_builder_builder",
-   "published_at": "2027-01-02T02:58:54+00:00",
+   "published_at": "2027-01-02T11:49:51+00:00",
    "match_id": 8584469,
    "season_id": 17269,
    "competition": "Spain Segunda División",
@@ -1406,7 +1406,7 @@
   },
   {
    "id": "t_8740562_bet_builder_builder",
-   "published_at": "2027-01-02T02:59:01+00:00",
+   "published_at": "2027-01-02T11:50:09+00:00",
    "match_id": 8740562,
    "season_id": 17930,
    "competition": "Jamaica Jamaica National Premier League",
@@ -1453,7 +1453,7 @@
     },
     {
      "label": "Over 1.5 goals",
-     "prob": 0.8001,
+     "prob": 0.8,
      "adds": 0.72
     },
     {
@@ -1466,8 +1466,130 @@
    "stat_line": "There were over 1.5 goals in 5 of Racing United's 8 home games. There were over 1.5 goals in 5 of Tivoli Gardens's 6 away games."
   },
   {
+   "id": "t_8634910_bet_builder_builder",
+   "published_at": "2027-01-02T11:49:56+00:00",
+   "match_id": 8634910,
+   "season_id": 17519,
+   "competition": "Algeria Ligue 1",
+   "tier": 3,
+   "home": "USM Khenchela",
+   "away": "JS El Biar",
+   "kickoff": "2027-01-03T13:00:00+00:00",
+   "kickoff_unix": 1798981200,
+   "market": "bet_builder",
+   "selection": [
+    {
+     "market": "1x2",
+     "selection": "home",
+     "line": null
+    },
+    {
+     "market": "btts",
+     "selection": "no",
+     "line": null
+    },
+    {
+     "market": "team_total",
+     "selection": "home_under",
+     "line": 2.5
+    }
+   ],
+   "line": null,
+   "price": 3.57,
+   "model_prob": 0.28,
+   "evidence": "USM Khenchela to win + Both teams to score: no + USM Khenchela under 2.5 goals",
+   "status": "pending",
+   "result": null,
+   "settled_at": null,
+   "profit": null,
+   "note": null,
+   "price_source": "model_fair",
+   "role": "builder",
+   "naive_prob": 0.2666,
+   "leg_detail": [
+    {
+     "label": "USM Khenchela to win",
+     "prob": 0.4907,
+     "adds": 1.79
+    },
+    {
+     "label": "Both teams to score: no",
+     "prob": 0.6284,
+     "adds": 0.78
+    },
+    {
+     "label": "USM Khenchela under 2.5 goals",
+     "prob": 0.8645,
+     "adds": 0.69
+    }
+   ],
+   "correlation_effect": 5.0,
+   "stat_line": "At least one side failed to score in 4 of USM Khenchela's 7 home games. At least one side failed to score in 4 of JS El Biar's 6 away games."
+  },
+  {
+   "id": "t_8721886_bet_builder_builder",
+   "published_at": "2027-01-02T11:50:07+00:00",
+   "match_id": 8721886,
+   "season_id": 17964,
+   "competition": "India Super League",
+   "tier": 3,
+   "home": "Bengaluru",
+   "away": "Kerala Blasters",
+   "kickoff": "2027-01-03T14:00:00+00:00",
+   "kickoff_unix": 1798984800,
+   "market": "bet_builder",
+   "selection": [
+    {
+     "market": "1x2",
+     "selection": "home",
+     "line": null
+    },
+    {
+     "market": "btts",
+     "selection": "no",
+     "line": null
+    },
+    {
+     "market": "goals",
+     "selection": "under",
+     "line": 3.5
+    }
+   ],
+   "line": null,
+   "price": 3.59,
+   "model_prob": 0.2782,
+   "evidence": "Bengaluru to win + Both teams to score: no + Under 3.5 goals",
+   "status": "pending",
+   "result": null,
+   "settled_at": null,
+   "profit": null,
+   "note": null,
+   "price_source": "model_fair",
+   "role": "builder",
+   "naive_prob": 0.196,
+   "leg_detail": [
+    {
+     "label": "Bengaluru to win",
+     "prob": 0.5672,
+     "adds": 1.34
+    },
+    {
+     "label": "Both teams to score: no",
+     "prob": 0.4876,
+     "adds": 0.94
+    },
+    {
+     "label": "Under 3.5 goals",
+     "prob": 0.7088,
+     "adds": 0.47
+    }
+   ],
+   "correlation_effect": 41.9,
+   "stat_line": "Bengaluru won in 3 of their 5 home games."
+  },
+  {
    "id": "t_8723385_bet_builder_builder",
-   "published_at": "2027-01-02T02:59:10+00:00",
+   "published_at": "2027-01-02T11:50:29+00:00",
    "match_id": 8723385,
    "season_id": 17555,
    "competition": "UAE Arabian Gulf League",
@@ -1528,7 +1650,7 @@
   },
   {
    "id": "t_8574367_bet_builder_builder",
-   "published_at": "2027-01-02T02:58:41+00:00",
+   "published_at": "2027-01-02T11:49:24+00:00",
    "match_id": 8574367,
    "season_id": 17217,
    "competition": "Portugal Liga NOS",
@@ -1589,7 +1711,7 @@
   },
   {
    "id": "t_8736835_bet_builder_builder",
-   "published_at": "2027-01-02T02:58:57+00:00",
+   "published_at": "2027-01-02T11:49:59+00:00",
    "match_id": 8736835,
    "season_id": 18011,
    "competition": "Cameroon Elite One",
@@ -1627,7 +1749,7 @@
    "note": null,
    "price_source": "model_fair",
    "role": "builder",
-   "naive_prob": 0.1956,
+   "naive_prob": 0.1955,
    "leg_detail": [
     {
      "label": "Panthère to win",
@@ -1636,12 +1758,12 @@
     },
     {
      "label": "Both teams to score",
-     "prob": 0.6584,
+     "prob": 0.6583,
      "adds": 0.72
     },
     {
      "label": "Over 3.5 goals",
-     "prob": 0.4846,
+     "prob": 0.4845,
      "adds": 0.97
     }
    ],
@@ -1650,7 +1772,7 @@
   },
   {
    "id": "t_8558366_bet_builder_builder",
-   "published_at": "2027-01-02T02:58:44+00:00",
+   "published_at": "2027-01-02T11:49:29+00:00",
    "match_id": 8558366,
    "season_id": 17148,
    "competition": "Scotland Premiership",
@@ -1711,7 +1833,7 @@
   },
   {
    "id": "t_8628554_bet_builder_builder",
-   "published_at": "2027-01-02T02:59:08+00:00",
+   "published_at": "2027-01-02T11:50:25+00:00",
    "match_id": 8628554,
    "season_id": 17480,
    "competition": "Tunisia Ligue 1",
@@ -1740,7 +1862,7 @@
    ],
    "line": null,
    "price": 3.83,
-   "model_prob": 0.2612,
+   "model_prob": 0.2611,
    "evidence": "Hammam-Lif to win + Both teams to score: no + Hammam-Lif under 2.5 goals",
    "status": "pending",
    "result": null,
@@ -1749,7 +1871,7 @@
    "note": null,
    "price_source": "model_fair",
    "role": "builder",
-   "naive_prob": 0.2476,
+   "naive_prob": 0.2475,
    "leg_detail": [
     {
      "label": "Hammam-Lif to win",
@@ -1758,7 +1880,7 @@
     },
     {
      "label": "Both teams to score: no",
-     "prob": 0.6256,
+     "prob": 0.6255,
      "adds": 0.86
     },
     {
@@ -1772,7 +1894,7 @@
   },
   {
    "id": "t_8570311_bet_builder_builder",
-   "published_at": "2027-01-02T02:58:45+00:00",
+   "published_at": "2027-01-02T11:49:32+00:00",
    "match_id": 8570311,
    "season_id": 17199,
    "competition": "Spain La Liga",
@@ -1833,7 +1955,7 @@
   },
   {
    "id": "t_8718151_bet_builder_builder",
-   "published_at": "2027-01-02T02:58:59+00:00",
+   "published_at": "2027-01-02T11:50:01+00:00",
    "match_id": 8718151,
    "season_id": 17951,
    "competition": "Ethiopia Premier League",
@@ -1862,7 +1984,7 @@
    ],
    "line": null,
    "price": 3.99,
-   "model_prob": 0.2504,
+   "model_prob": 0.2503,
    "evidence": "Gamo Chencha to win + Both teams to score: no + Gamo Chencha under 2.5 goals",
    "status": "pending",
    "result": null,
@@ -1880,7 +2002,7 @@
     },
     {
      "label": "Both teams to score: no",
-     "prob": 0.679,
+     "prob": 0.6789,
      "adds": 0.78
     },
     {
@@ -1894,7 +2016,7 @@
   },
   {
    "id": "t_8740561_bet_builder_builder",
-   "published_at": "2027-01-02T02:59:01+00:00",
+   "published_at": "2027-01-02T11:50:09+00:00",
    "match_id": 8740561,
    "season_id": 17930,
    "competition": "Jamaica Jamaica National Premier League",
@@ -1922,8 +2044,8 @@
     }
    ],
    "line": null,
-   "price": 4.01,
-   "model_prob": 0.2491,
+   "price": 4.02,
+   "model_prob": 0.249,
    "evidence": "Waterhouse to win + Both teams to score: no + Waterhouse under 2.5 goals",
    "status": "pending",
    "result": null,
@@ -1932,7 +2054,7 @@
    "note": null,
    "price_source": "model_fair",
    "role": "builder",
-   "naive_prob": 0.2337,
+   "naive_prob": 0.2336,
    "leg_detail": [
     {
      "label": "Waterhouse to win",
@@ -1941,12 +2063,12 @@
     },
     {
      "label": "Both teams to score: no",
-     "prob": 0.5972,
-     "adds": 0.97
+     "prob": 0.5971,
+     "adds": 0.98
     },
     {
      "label": "Waterhouse under 2.5 goals",
-     "prob": 0.877,
+     "prob": 0.8769,
      "adds": 0.68
     }
    ],
@@ -1955,7 +2077,7 @@
   },
   {
    "id": "t_8718410_bet_builder_builder",
-   "published_at": "2027-01-02T02:58:59+00:00",
+   "published_at": "2027-01-02T11:50:03+00:00",
    "match_id": 8718410,
    "season_id": 17951,
    "competition": "Ethiopia Premier League",
@@ -1984,7 +2106,7 @@
    ],
    "line": null,
    "price": 4.03,
-   "model_prob": 0.2481,
+   "model_prob": 0.248,
    "evidence": "Negele Arsi Ketema to win + Over 1.5 goals + Ethiopian Medhin under 1.5 goals",
    "status": "pending",
    "result": null,
@@ -2002,7 +2124,7 @@
     },
     {
      "label": "Over 1.5 goals",
-     "prob": 0.7069,
+     "prob": 0.7068,
      "adds": 1.07
     },
     {
@@ -2016,7 +2138,7 @@
   },
   {
    "id": "t_8723379_bet_builder_builder",
-   "published_at": "2027-01-02T02:59:09+00:00",
+   "published_at": "2027-01-02T11:50:28+00:00",
    "match_id": 8723379,
    "season_id": 17555,
    "competition": "UAE Arabian Gulf League",
@@ -2077,7 +2199,7 @@
   },
   {
    "id": "t_8584276_bet_builder_builder",
-   "published_at": "2027-01-02T02:58:53+00:00",
+   "published_at": "2027-01-02T11:49:50+00:00",
    "match_id": 8584276,
    "season_id": 17269,
    "competition": "Spain Segunda División",
@@ -2138,7 +2260,7 @@
   },
   {
    "id": "t_8802851_bet_builder_builder",
-   "published_at": "2027-01-02T02:59:04+00:00",
+   "published_at": "2027-01-02T11:50:15+00:00",
    "match_id": 8802851,
    "season_id": 17890,
    "competition": "Morocco Botola Pro",
@@ -2199,7 +2321,7 @@
   },
   {
    "id": "t_8802852_bet_builder_builder",
-   "published_at": "2027-01-02T02:59:04+00:00",
+   "published_at": "2027-01-02T11:50:15+00:00",
    "match_id": 8802852,
    "season_id": 17890,
    "competition": "Morocco Botola Pro",
@@ -2260,7 +2382,7 @@
   },
   {
    "id": "t_8574402_bet_builder_builder",
-   "published_at": "2027-01-02T02:58:41+00:00",
+   "published_at": "2027-01-02T11:49:24+00:00",
    "match_id": 8574402,
    "season_id": 17217,
    "competition": "Portugal Liga NOS",
@@ -2321,7 +2443,7 @@
   },
   {
    "id": "t_8721877_bet_builder_builder",
-   "published_at": "2027-01-02T02:59:00+00:00",
+   "published_at": "2027-01-02T11:50:06+00:00",
    "match_id": 8721877,
    "season_id": 17964,
    "competition": "India Super League",
@@ -2382,7 +2504,7 @@
   },
   {
    "id": "t_8548548_bet_builder_builder",
-   "published_at": "2027-01-02T02:58:35+00:00",
+   "published_at": "2027-01-02T11:49:13+00:00",
    "match_id": 8548548,
    "season_id": 17102,
    "competition": "France Ligue 1",
@@ -2443,7 +2565,7 @@
   },
   {
    "id": "t_8584528_bet_builder_builder",
-   "published_at": "2027-01-02T02:58:54+00:00",
+   "published_at": "2027-01-02T11:49:51+00:00",
    "match_id": 8584528,
    "season_id": 17269,
    "competition": "Spain Segunda División",
@@ -2504,7 +2626,7 @@
   },
   {
    "id": "t_8558045_bet_builder_builder",
-   "published_at": "2027-01-02T02:58:33+00:00",
+   "published_at": "2027-01-02T11:49:10+00:00",
    "match_id": 8558045,
    "season_id": 17146,
    "competition": "England Premier League",
@@ -2565,7 +2687,7 @@
   },
   {
    "id": "t_8802849_bet_builder_builder",
-   "published_at": "2027-01-02T02:59:03+00:00",
+   "published_at": "2027-01-02T11:50:14+00:00",
    "match_id": 8802849,
    "season_id": 17890,
    "competition": "Morocco Botola Pro",
@@ -2626,7 +2748,7 @@
   },
   {
    "id": "t_8806013_bet_builder_builder",
-   "published_at": "2027-01-02T02:59:06+00:00",
+   "published_at": "2027-01-02T11:50:21+00:00",
    "match_id": 8806013,
    "season_id": 17879,
    "competition": "Senegal Premier League",
@@ -2687,7 +2809,7 @@
   },
   {
    "id": "t_8628588_bet_builder_builder",
-   "published_at": "2027-01-02T02:59:08+00:00",
+   "published_at": "2027-01-02T11:50:26+00:00",
    "match_id": 8628588,
    "season_id": 17480,
    "competition": "Tunisia Ligue 1",
@@ -2725,7 +2847,7 @@
    "note": null,
    "price_source": "model_fair",
    "role": "builder",
-   "naive_prob": 0.189,
+   "naive_prob": 0.1891,
    "leg_detail": [
     {
      "label": "CS Sfaxien to win",
@@ -2734,7 +2856,7 @@
     },
     {
      "label": "Both teams to score: no",
-     "prob": 0.5003,
+     "prob": 0.5004,
      "adds": 1.58
     },
     {
@@ -2748,7 +2870,7 @@
   },
   {
    "id": "t_8736791_bet_builder_builder",
-   "published_at": "2027-01-02T02:58:57+00:00",
+   "published_at": "2027-01-02T11:49:59+00:00",
    "match_id": 8736791,
    "season_id": 18011,
    "competition": "Cameroon Elite One",
@@ -2777,7 +2899,7 @@
    ],
    "line": null,
    "price": 5.11,
-   "model_prob": 0.1959,
+   "model_prob": 0.1958,
    "evidence": "Canon de Yaoundé to win + Both teams to score: no + Canon de Yaoundé under 2.5 goals",
    "status": "pending",
    "result": null,
@@ -2786,7 +2908,7 @@
    "note": null,
    "price_source": "model_fair",
    "role": "builder",
-   "naive_prob": 0.1835,
+   "naive_prob": 0.1834,
    "leg_detail": [
     {
      "label": "Canon de Yaoundé to win",
@@ -2795,7 +2917,7 @@
     },
     {
      "label": "Both teams to score: no",
-     "prob": 0.5368,
+     "prob": 0.5367,
      "adds": 1.48
     },
     {
@@ -2809,7 +2931,7 @@
   },
   {
    "id": "t_8628572_bet_builder_builder",
-   "published_at": "2027-01-02T02:59:08+00:00",
+   "published_at": "2027-01-02T11:50:25+00:00",
    "match_id": 8628572,
    "season_id": 17480,
    "competition": "Tunisia Ligue 1",
@@ -2856,7 +2978,7 @@
     },
     {
      "label": "Both teams to score: no",
-     "prob": 0.559,
+     "prob": 0.5589,
      "adds": 1.46
     },
     {
