@@ -1,5 +1,5 @@
 {
- "count": 119,
+ "count": 125,
  "leagues": [
   {
    "name": "England Championship",
@@ -130,6 +130,19 @@
     449
    ],
    "full_name": "UEFA Europa League"
+  },
+  {
+   "name": "Europe UEFA Super Cup",
+   "slug": "europe-uefa-super-cup",
+   "country": "Europe",
+   "tier": 1,
+   "current_season_id": 17071,
+   "current_season_year": 20262027,
+   "previous_season_id": 14800,
+   "category_ids": [
+    1021
+   ],
+   "full_name": "UEFA Super Cup"
   },
   {
    "name": "France Ligue 1",
@@ -333,6 +346,19 @@
    "full_name": "Scottish Cup"
   },
   {
+   "name": "Scotland Scottish League Cup",
+   "slug": "scotland-scottish-league-cup",
+   "country": "Scotland",
+   "tier": 1,
+   "current_season_id": 17063,
+   "current_season_year": 20262027,
+   "previous_season_id": 14801,
+   "category_ids": [
+    1100
+   ],
+   "full_name": "Scottish League Cup"
+  },
+  {
    "name": "Spain La Liga",
    "slug": "spain-la-liga",
    "country": "Spain",
@@ -424,6 +450,19 @@
    "full_name": "Danish Superliga"
   },
   {
+   "name": "England FA Women's Super League",
+   "slug": "england-fa-women-s-super-league",
+   "country": "England",
+   "tier": 2,
+   "current_season_id": 17475,
+   "current_season_year": 20262027,
+   "previous_season_id": 15478,
+   "category_ids": [
+    7247
+   ],
+   "full_name": "English Women's Super League"
+  },
+  {
    "name": "France Ligue 2",
    "slug": "france-ligue-2",
    "country": "France",
@@ -450,6 +489,19 @@
    "full_name": "German 2. Bundesliga"
   },
   {
+   "name": "Germany DFB Pokal",
+   "slug": "germany-dfb-pokal",
+   "country": "Germany",
+   "tier": 2,
+   "current_season_id": 17089,
+   "current_season_year": 20262027,
+   "previous_season_id": 15035,
+   "category_ids": [
+    369
+   ],
+   "full_name": "German DFB-Pokal"
+  },
+  {
    "name": "Greece Super League",
    "slug": "greece-super-league",
    "country": "Greece",
@@ -461,6 +513,19 @@
     599
    ],
    "full_name": "Greek Super League"
+  },
+  {
+   "name": "Italy Coppa Italia",
+   "slug": "italy-coppa-italia",
+   "country": "Italy",
+   "tier": 2,
+   "current_season_id": 17183,
+   "current_season_year": 20262027,
+   "previous_season_id": 15037,
+   "category_ids": [
+    364
+   ],
+   "full_name": "Italian Coppa Italia"
   },
   {
    "name": "Italy Serie B",
@@ -552,6 +617,19 @@
     7184
    ],
    "full_name": "Serbian SuperLiga"
+  },
+  {
+   "name": "Spain Copa del Rey",
+   "slug": "spain-copa-del-rey",
+   "country": "Spain",
+   "tier": 2,
+   "current_season_id": 17928,
+   "current_season_year": 20262027,
+   "previous_season_id": 16092,
+   "category_ids": [
+    361
+   ],
+   "full_name": "Spanish Copa del Rey"
   },
   {
    "name": "Spain Segunda División",
@@ -1835,6 +1913,23 @@
    "checkTeams": false
   },
   {
+   "name": "Scotland Scottish League Cup",
+   "categories": [
+    "scotland-league-cup",
+    "scotland-scottish-league-cup"
+   ],
+   "tier": 1,
+   "checkTeams": false
+  },
+  {
+   "name": "Europe UEFA Super Cup",
+   "categories": [
+    "uefa-super-cup"
+   ],
+   "tier": 1,
+   "checkTeams": false
+  },
+  {
    "name": "International UEFA Euro Championship",
    "categories": [
     "uefa-european-championship",
@@ -2081,6 +2176,30 @@
     "england-fa-womens-super-league",
     "england-wsl",
     "fa-wsl"
+   ],
+   "tier": 2,
+   "checkTeams": false
+  },
+  {
+   "name": "Spain Copa del Rey",
+   "categories": [
+    "spain-copa-del-rey"
+   ],
+   "tier": 2,
+   "checkTeams": false
+  },
+  {
+   "name": "Italy Coppa Italia",
+   "categories": [
+    "coppa-italia"
+   ],
+   "tier": 2,
+   "checkTeams": false
+  },
+  {
+   "name": "Germany DFB Pokal",
+   "categories": [
+    "germany-dfb-pokal"
    ],
    "tier": 2,
    "checkTeams": false

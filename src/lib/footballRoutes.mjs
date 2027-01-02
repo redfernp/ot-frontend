@@ -218,3 +218,21 @@ export function projectCategories(snapshot, plan) {
 export function categoryRedirects(plan) {
   return Object.fromEntries([plan.rename,...plan.reparent,...plan.merge,...plan.fix].filter(Boolean).map(m => [m.oldUrl,m.newUrl]));
 }
+
+// WordPress copy still links to categories we removed. Take them out of the
+// "pages include A, B, C." lists, drop a list left empty, and turn any other
+// such link into plain text.
+export function dropRemovedLinks(html, gone) {
+  const link = /<a\b[^>]*\bhref="([^"]*)"[^>]*>([\s\S]*?)<\/a>/gi;
+  const isGone = href => {
+    const path = href.replace(/^https?:\/\/[^/]+/i,"").replace(/[?#].*$/,"");
+    return path.startsWith("/football/") && gone.has(path.endsWith("/") ? path : path+"/");
+  };
+  if (![...html.matchAll(link)].some(m => isGone(m[1]))) return html;
+  const list = /(<h[23][^>]*>\s*Related football pages\s*<\/h[23]>\s*)?<p>([^<]*\binclude )((?:<a\b[^>]*>[^<]*<\/a>(?:, | and )?)+)\.<\/p>/gi;
+  return html.replace(list,(whole,heading,intro,items) => {
+    const links = [...items.matchAll(link)], kept = links.filter(m => !isGone(m[1])).map(m => m[0]);
+    if (kept.length === links.length) return whole;
+    return kept.length ? (heading ?? "")+"<p>"+intro+kept.join(", ")+".</p>" : "";
+  }).replace(link,(whole,href,text) => isGone(href) ? text : whole);
+}

@@ -7,6 +7,46 @@ const read = file => JSON.parse(fs.readFileSync(file,"utf8"));
 const archive = "engine/data/football-pairs.json";
 const plan = read("scripts/football-categories.json");
 export const moves = categoryRedirects(plan);
+export const removedPaths = read("scripts/removed-football-categories.json").paths;
+const removed = new Set(removedPaths);
+
+// Addresses that answer 410: the removed pages, plus older addresses whose
+// redirect would only have led to one of them.
+export function goneFootballPaths(redirectText) {
+  const gone = new Set(removedPaths);
+  const redirects = [...Object.entries(moves),
+    ...[...redirectText.matchAll(/^(\/football\/[^\s*]+)[ \t]+(\/football\/[^\s*]+\/)[ \t]+301(?=\s|$)/gm)].map(m => [m[1],m[2]])];
+  for (const [from,to] of redirects) if (removed.has(to)) gone.add(from.endsWith("/") ? from : from+"/");
+  return [...gone].sort();
+}
+
+// Drop those redirects, so nothing is sent on to a missing page.
+export function dropRemovedRedirects(text) {
+  return text.split("\n").filter(line => {
+    const [from,to,status] = line.trim().split(/\s+/);
+    return !(from?.startsWith("/football/") && status === "301" && (removed.has(to) || removed.has(from)));
+  }).join("\n");
+}
+
+// Run after pairing, which still uses the old categories.
+function dropRemoved(snapshot, registry) {
+  const root = snapshot.categories.find(c => c.uri === "/football/");
+  if (!root) return;
+  const ids = new Set(snapshot.categories.filter(c => removed.has(c.uri)).map(c => c.databaseId));
+  for (const league of registry.leagues) {
+    if (categoryIds(league,snapshot.categories).some(id => ids.has(id))) throw Error("Removed category is still covered: "+league.name);
+  }
+  const orphan = snapshot.categories.find(c => ids.has(c.parentId) && !ids.has(c.databaseId));
+  if (orphan) throw Error("Kept category has a removed parent: "+orphan.uri);
+  snapshot.categories = snapshot.categories.filter(c => !ids.has(c.databaseId));
+  const {id,databaseId,slug,name,uri} = root;
+  for (const post of snapshot.posts) {
+    const nodes = post.categories?.nodes;
+    if (!nodes?.some(c => ids.has(c.databaseId))) continue;
+    post.categories.nodes = nodes.filter(c => !ids.has(c.databaseId));
+    if (!post.categories.nodes.some(c => c.uri?.startsWith("/football/"))) post.categories.nodes.push({id,databaseId,slug,name,uri});
+  }
+}
 
 // Resolve against the actual static output. A reviewed move may be absent
 // from the snapshot, even when its new country archive has been built.
@@ -102,6 +142,7 @@ export function prepareFootball(snapshot, previous, data = "engine/data") {
     if (/^\/football\/[^/]+\/[^/]+\/$/.test(c.uri) && !populated.has(c.databaseId))
       c.seo = {...c.seo, noindex:true};
   }
+  dropRemoved(snapshot,registry);
   return result;
 }
 

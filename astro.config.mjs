@@ -1,5 +1,5 @@
 import { publicCopyCheck } from "./scripts/public-copy.mjs";
-import { resolveCategoryRedirects, moves, prepareFootball, priorPairs } from "./scripts/football-build.mjs";
+import { resolveCategoryRedirects, moves, prepareFootball, priorPairs, goneFootballPaths, dropRemovedRedirects } from "./scripts/football-build.mjs";
 import { oldTip } from "./src/lib/footballRoutes.mjs";
 let pairs = {};
 import { defineConfig, envField } from "astro/config";
@@ -80,6 +80,9 @@ const emptyTombstonesJson = JSON.stringify({
 });
 
 let tombstonesJson = emptyTombstonesJson;
+// slug -> address of each football league page this build keeps.
+const footballUris = new Map();
+let goneFootball = [];
 
 // Pages Functions count against the Workers request quota. The tombstone
 // function must not run for every static pageview, so each build replaces the
@@ -132,7 +135,17 @@ function buildTombstoneRoutesJson(rawTombstonesJson) {
     throw new Error(`Generated ${include.size} Function routes; Cloudflare permits 100.`);
   }
 
-  return JSON.stringify({ version: 1, include: [...include], exclude: [] }, null, 2);
+  // Football category URLs also run the Function, for the 410s. The pages
+  // readers use most skip it, so they never count against the quota.
+  include.add("/football/*");
+  const registry = JSON.parse(fs.readFileSync("engine/data/leagues.json", "utf8"));
+  const exclude = ["/football/", ...new Set(registry.tierRules.flatMap(rule => rule.categories).map(slug => footballUris.get(slug)).filter(Boolean))]
+    .slice(0, Math.max(0, MAX_FUNCTION_ROUTE_RULES - include.size - 5));
+  if (include.size + exclude.length > MAX_FUNCTION_ROUTE_RULES) {
+    throw new Error("Too many Function routes; Cloudflare permits 100.");
+  }
+
+  return JSON.stringify({ version: 1, include: [...include], exclude }, null, 2);
 }
 
 // (broken mojibake URI -> clean ASCII URI). paul365 stores some slugs with
@@ -249,6 +262,8 @@ const snapshotPrefetchForSitemap = {
         const snap = await res.json();
         const result = prepareFootball(snap,pairs);
         pairs = result.pairs;
+        for (const c of snap.categories) if (/^\/football\/[^/]+\/[^/]+\/$/.test(c.uri)) footballUris.set(c.slug,c.uri);
+        goneFootball = goneFootballPaths(fs.readFileSync("public/_redirects","utf8"));
         fs.writeFileSync(process.env.OT_PAIR_FILE,JSON.stringify(pairs));
         // Render the identical snapshot used for pairing and sitemap metadata.
         process.env.OT_SNAPSHOT_FILE = path.resolve(".astro/football-snapshot.json");
@@ -346,7 +361,7 @@ const snapshotPrefetchForSitemap = {
         // it, both sets work (verified on preview deployments, 19 December 2026).
         let next = lines.join("\n").replace(/^\n/, "") + "\n\n" + existing;
         if (process.env.OT_SNAPSHOT_FILE) {
-          next = resolveCategoryRedirects(outDir, next, logger);
+          next = resolveCategoryRedirects(outDir, dropRemovedRedirects(next), logger);
         }
         const count = next.split(/\r?\n/).filter(line => /^\s*\//.test(line) && !line.split(/\s+/)[0].includes("*")).length;
         if (count > 2000) throw Error("Too many static redirects: "+count);
@@ -421,6 +436,7 @@ const tombstonePrefetchForFunctions = {
         }
         await fs.writeFile(join(goneDir,"football-pairs.json"),JSON.stringify(pairs),"utf8");
         await fs.writeFile(tombstonesPath, tombstonesJson, "utf8");
+        await fs.writeFile(join(goneDir,"football-categories.json"),JSON.stringify({paths:goneFootball}),"utf8");
         const routesJson = buildTombstoneRoutesJson(tombstonesJson);
         await fs.writeFile(routesPath, routesJson, "utf8");
         logger?.info?.(`[tombstones] Wrote tombstone JSON to ${tombstonesPath}.`);
