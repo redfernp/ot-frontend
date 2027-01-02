@@ -12,6 +12,8 @@
 //
 // Set TISSUE_API_URL to point a local build at a local Hub (wrangler dev).
 
+import { readBackup, saveBackup, tidyBackups } from "./hubBackup";
+
 export type Runner = {
   rank: number;
   cloth: string | null;
@@ -50,16 +52,28 @@ const API = String(
 
 const cache = new Map<string, Promise<unknown>>();
 
-// A Hub outage must not take the whole site build down: log it and draw the
-// page without cards (the next hourly build fills them in).
+// Last good answers. Cloudflare Pages carries node_modules/.astro from build to
+// build when the project's build cache is on; without it there is nothing to fall back to.
+const BACKUP = process.env.TISSUE_HUB_BACKUP ?? (process.env.CF_PAGES ? "node_modules/.astro/hub-backup" : "");
+if (BACKUP) tidyBackups(BACKUP);
+
+// A Hub outage must not take the whole site build down: log it and use the last
+// good answer, or draw the page without cards (the next hourly build fills them in).
 function getJson<T>(path: string, fallback: T): Promise<T> {
   if (!cache.has(path)) {
     cache.set(path, (async () => {
       try {
         const res = await fetch(API + path, { headers: { "User-Agent": "ot-frontend build" } });
         if (!res.ok) throw new Error(`${res.status} ${res.statusText}`);
-        return await res.json();
+        const data = await res.json();
+        if (BACKUP) saveBackup(BACKUP, path, data);
+        return data;
       } catch (e) {
+        const backup = BACKUP ? readBackup(BACKUP, path, ukToday()) : null;
+        if (backup) {
+          console.warn(`[racing] ${API}${path} failed: ${(e as Error).message}. Using the copy from ${new Date(backup.savedAt).toISOString()}`);
+          return backup.data as T;
+        }
         console.warn(`[racing] ${API}${path} failed: ${(e as Error).message}`);
         return fallback;
       }
