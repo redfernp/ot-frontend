@@ -47,4 +47,11 @@ export const LATE_DAYS = {
 
 // Matches never to use in the daily email: postponed, moved, or not confirmed.
 // Keep old ids here, because the next day's email rebuilds the picks to report them.
-export const SKIP_MATCHES = [];
+export const SKIP_MATCHES = [
+  8567074, // Swindon Town v Crawley Town, 1 Jan 2027: off, snow
+];
+
+// A short note under the NAP for one day, e.g. a meeting still to be inspected.
+export const NAP_NOTES = {
+  "2027-01-02": "Ayr still waiting on its 10:00 inspection",
+};

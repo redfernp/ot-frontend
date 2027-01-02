@@ -26,6 +26,10 @@ type Figures = {
 
 export type LeagueCalendar = {
   last_season?: (Figures & { season: string }) | null;
+  // Set for national-team and continental competitions only.
+  season?: string;
+  finished?: boolean;
+  tipped?: boolean;
   clubs: number;
   matches_total: number;
   matches_played: number;
@@ -44,12 +48,15 @@ export type LeagueCalendar = {
 
 const calendars = (calendarFile as { updated: string | null; leagues: Record<string, LeagueCalendar> }).leagues;
 
-function leagueFor(categoryId: number) {
-  return registry.leagues.find(l => (l.category_ids as number[] | undefined)?.includes(categoryId));
+function leagueFor(categoryId: number, slug?: string) {
+  // One page can hold several editions (World Cup 2018, 2022, 2026): take the one with figures.
+  const found = registry.leagues.filter(l => (l.category_ids as number[] | undefined)?.includes(categoryId)
+    || (slug && l.category_uri?.endsWith(`/${slug}/`)));
+  return found.find(l => calendars[l.name]) ?? found[0];
 }
 
-export function leagueCalendar(categoryId: number): LeagueCalendar | null {
-  const league = leagueFor(categoryId);
+export function leagueCalendar(categoryId: number, slug?: string): LeagueCalendar | null {
+  const league = leagueFor(categoryId, slug);
   return (league && calendars[league.name]) || null;
 }
 
@@ -76,13 +83,14 @@ function pct(v: number | null) {
 // written with {{stats_season}} quotes last season's figures under their own label.
 const MIN_RESULTS = 20;
 
-function tokens(categoryId: number, namesStatsSeason: boolean) {
-  const league = leagueFor(categoryId);
+function tokens(categoryId: number, slug: string, namesStatsSeason: boolean) {
+  const league = leagueFor(categoryId, slug);
   const cal = league ? calendars[league.name] : null;
   if (!league || !cal) return null;
   const year = String(league.current_season_year ?? "");
-  const season = year.length === 8 ? `${year.slice(0, 4)}/${year.slice(6)}` : year;
-  const last = namesStatsSeason && cal.matches_played < MIN_RESULTS ? cal.last_season : null;
+  const season = cal.season ?? (year.length === 8 ? `${year.slice(0, 4)}/${year.slice(6)}` : year);
+  // A finished short tournament keeps its own figures, however few games it had.
+  const last = namesStatsSeason && !cal.finished && cal.matches_played < MIN_RESULTS ? cal.last_season : null;
   const fig: Figures = last ?? cal;
   return {
     season,
@@ -112,7 +120,7 @@ export async function leagueSeoText(slug: string | undefined, categoryId: number
   const file = files[`../league-seo/${slug}.md`];
   if (!file) return null;
   let html = await file.compiledContent();
-  const values = tokens(categoryId, /\{\{\s*stats_season\s*\}\}/.test(html));
+  const values = tokens(categoryId, slug, /\{\{\s*stats_season\s*\}\}/.test(html));
   const missing: string[] = [];
   html = html.replace(/\{\{\s*(\w+)\s*\}\}/g, (_, key: string) => {
     const value = values?.[key];

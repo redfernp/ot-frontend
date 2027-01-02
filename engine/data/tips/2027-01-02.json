@@ -13249,6 +13249,1505 @@
     },
     "model_before_anchor": 0.6670373176313444
    }
+  },
+  {
+   "id": "t_8586087_double_chance_1X",
+   "published_at": "2027-01-01T22:29:28+00:00",
+   "match_id": 8586087,
+   "season_id": 17279,
+   "competition": "England National League",
+   "tier": 1,
+   "home": "Tamworth",
+   "away": "Gateshead",
+   "kickoff": "2027-01-02T15:00:00+00:00",
+   "kickoff_unix": 1798902000,
+   "market": "double_chance",
+   "selection": "1X",
+   "line": null,
+   "price": 1.25,
+   "model_prob": 0.791,
+   "edge": -0.009,
+   "evidence": "Tamworth or draw",
+   "status": "pending",
+   "result": null,
+   "settled_at": null,
+   "profit": null,
+   "note": null,
+   "role": "banker",
+   "stat_line": null,
+   "line_history": {
+    "field": "odds_doublechance_1x",
+    "publication": {
+     "observed_at": "2027-01-01T22:29:28+00:00",
+     "quote": 1.25,
+     "books": 0
+    },
+    "model_before_anchor": 0.759268750202111
+   }
+  },
+  {
+   "id": "t_8586295_goals_3p5_under",
+   "published_at": "2027-01-01T22:29:29+00:00",
+   "match_id": 8586295,
+   "season_id": 17279,
+   "competition": "England National League",
+   "tier": 1,
+   "home": "Wealdstone",
+   "away": "Aldershot Town",
+   "kickoff": "2027-01-02T13:00:00+00:00",
+   "kickoff_unix": 1798894800,
+   "market": "goals",
+   "selection": "under",
+   "line": 3.5,
+   "price": 1.52,
+   "model_prob": 0.6461,
+   "edge": -0.0118,
+   "evidence": "Under 3.5 goals",
+   "status": "pending",
+   "result": null,
+   "settled_at": null,
+   "profit": null,
+   "note": null,
+   "role": "main",
+   "stat_line": "There were under 3.5 goals in 9 of Aldershot Town's 13 away games.",
+   "line_history": {
+    "field": "odds_ft_under35",
+    "publication": {
+     "observed_at": "2027-01-01T22:29:29+00:00",
+     "quote": 1.52,
+     "books": 4,
+     "fair_price": 1.5819265143992054
+    },
+    "model_before_anchor": 0.6963475617058323
+   }
+  },
+  {
+   "id": "t_8551384_goals_3p5_under",
+   "published_at": "2027-01-01T22:29:55+00:00",
+   "match_id": 8551384,
+   "season_id": 17117,
+   "competition": "France Ligue 2",
+   "tier": 2,
+   "home": "Rodez",
+   "away": "Red Star",
+   "kickoff": "2027-01-02T18:00:00+00:00",
+   "kickoff_unix": 1798912800,
+   "market": "goals",
+   "selection": "under",
+   "line": 3.5,
+   "price": 1.5,
+   "model_prob": 0.6422,
+   "edge": -0.0245,
+   "evidence": "Under 3.5 goals",
+   "status": "pending",
+   "result": null,
+   "settled_at": null,
+   "profit": null,
+   "note": null,
+   "role": "main",
+   "stat_line": "There were under 3.5 goals in 4 of Rodez's 7 home games. There were under 3.5 goals in 5 of Red Star's 8 away games.",
+   "line_history": {
+    "field": "odds_ft_under35",
+    "publication": {
+     "observed_at": "2027-01-01T22:29:55+00:00",
+     "quote": 1.5,
+     "books": 3,
+     "fair_price": 1.6193103448275865
+    },
+    "model_before_anchor": 0.6636635299517228
+   }
+  },
+  {
+   "id": "t_8736778_goals_2p5_over",
+   "published_at": "2027-01-01T22:30:11+00:00",
+   "match_id": 8736778,
+   "season_id": 18011,
+   "competition": "Cameroon Elite One",
+   "tier": 3,
+   "home": "Aigle Royal de Moungo",
+   "away": "Colombe",
+   "kickoff": "2027-01-02T14:30:00+00:00",
+   "kickoff_unix": 1798900200,
+   "market": "goals",
+   "selection": "over",
+   "line": 2.5,
+   "price": 1.53,
+   "model_prob": 0.6077,
+   "edge": -0.0459,
+   "evidence": "Over 2.5 goals",
+   "status": "pending",
+   "result": null,
+   "settled_at": null,
+   "profit": null,
+   "note": null,
+   "role": "main",
+   "stat_line": null,
+   "line_history": {
+    "field": "odds_ft_over25",
+    "publication": {
+     "observed_at": "2027-01-01T22:30:11+00:00",
+     "quote": 1.53,
+     "books": 1,
+     "fair_price": 1.6455696202531647
+    },
+    "model_before_anchor": 0.44980172178145295
+   }
+  },
+  {
+   "id": "t_8736778_bet_builder_builder",
+   "published_at": "2027-01-01T22:30:11+00:00",
+   "match_id": 8736778,
+   "season_id": 18011,
+   "competition": "Cameroon Elite One",
+   "tier": 3,
+   "home": "Aigle Royal de Moungo",
+   "away": "Colombe",
+   "kickoff": "2027-01-02T14:30:00+00:00",
+   "kickoff_unix": 1798900200,
+   "market": "bet_builder",
+   "selection": [
+    {
+     "market": "1x2",
+     "selection": "away",
+     "line": null
+    },
+    {
+     "market": "btts",
+     "selection": "no",
+     "line": null
+    },
+    {
+     "market": "goals",
+     "selection": "under",
+     "line": 3.5
+    }
+   ],
+   "line": null,
+   "price": 3.1,
+   "model_prob": 0.3222,
+   "edge": -0.0004,
+   "evidence": "Colombe to win + Both teams to score: no + Under 3.5 goals",
+   "status": "pending",
+   "result": null,
+   "settled_at": null,
+   "profit": null,
+   "note": null,
+   "price_source": "model_fair",
+   "role": "builder",
+   "naive_prob": 0.2364,
+   "leg_detail": [
+    {
+     "label": "Colombe to win",
+     "prob": 0.7379,
+     "adds": 0.67
+    },
+    {
+     "label": "Both teams to score: no",
+     "prob": 0.5203,
+     "adds": 0.69
+    },
+    {
+     "label": "Under 3.5 goals",
+     "prob": 0.6156,
+     "adds": 0.78
+    }
+   ],
+   "correlation_effect": 36.3,
+   "stat_line": "There were under 3.5 goals in 4 of Aigle Royal de Moungo's 5 home games. There were under 3.5 goals in 3 of Colombe's 4 away games.",
+   "line_history": {
+    "field": null,
+    "publication": {
+     "observed_at": "2027-01-01T22:30:11+00:00",
+     "quote": null,
+     "books": 0,
+     "FT Result": {
+      "books": 4,
+      "probabilities": [
+       0.0823276804707847,
+       0.17973518360205967,
+       0.7379371359271556
+      ]
+     },
+     "Goals Over/Under": {
+      "books": 1,
+      "probabilities": [
+       0.39230769230769225,
+       0.6076923076923076
+      ]
+     }
+    }
+   }
+  },
+  {
+   "id": "t_8736822_bet_builder_builder",
+   "published_at": "2027-01-01T22:30:11+00:00",
+   "match_id": 8736822,
+   "season_id": 18011,
+   "competition": "Cameroon Elite One",
+   "tier": 3,
+   "home": "Unisport Bafang",
+   "away": "Stade Renard",
+   "kickoff": "2027-01-02T18:00:00+00:00",
+   "kickoff_unix": 1798912800,
+   "market": "bet_builder",
+   "selection": [
+    {
+     "market": "1x2",
+     "selection": "home",
+     "line": null
+    },
+    {
+     "market": "btts",
+     "selection": "no",
+     "line": null
+    },
+    {
+     "market": "team_total",
+     "selection": "home_under",
+     "line": 2.5
+    }
+   ],
+   "line": null,
+   "price": 2.69,
+   "model_prob": 0.3711,
+   "edge": -0.0006,
+   "evidence": "Unisport Bafang to win + Both teams to score: no + Unisport Bafang under 2.5 goals",
+   "status": "pending",
+   "result": null,
+   "settled_at": null,
+   "profit": null,
+   "note": null,
+   "price_source": "model_fair",
+   "role": "builder",
+   "naive_prob": 0.3645,
+   "leg_detail": [
+    {
+     "label": "Unisport Bafang to win",
+     "prob": 0.6068,
+     "adds": 1.09
+    },
+    {
+     "label": "Both teams to score: no",
+     "prob": 0.7174,
+     "adds": 0.45
+    },
+    {
+     "label": "Unisport Bafang under 2.5 goals",
+     "prob": 0.8373,
+     "adds": 0.55
+    }
+   ],
+   "correlation_effect": 1.8,
+   "stat_line": "At least one side failed to score in 4 of Stade Renard's 6 away games.",
+   "line_history": {
+    "field": null,
+    "publication": {
+     "observed_at": "2027-01-01T22:30:11+00:00",
+     "quote": null,
+     "books": 0
+    }
+   }
+  },
+  {
+   "id": "t_8802850_goals_1p5_over",
+   "published_at": "2027-01-01T22:30:21+00:00",
+   "match_id": 8802850,
+   "season_id": 17890,
+   "competition": "Morocco Botola Pro",
+   "tier": 3,
+   "home": "Widad Témara",
+   "away": "Difaâ El Jadida",
+   "kickoff": "2027-01-02T18:00:00+00:00",
+   "kickoff_unix": 1798912800,
+   "market": "goals",
+   "selection": "over",
+   "line": 1.5,
+   "price": 1.5,
+   "model_prob": 0.6611,
+   "edge": -0.0056,
+   "evidence": "Over 1.5 goals",
+   "status": "pending",
+   "result": null,
+   "settled_at": null,
+   "profit": null,
+   "note": null,
+   "role": "main",
+   "stat_line": "There were over 1.5 goals in 4 of Difaâ El Jadida's 4 away games.",
+   "line_history": {
+    "field": "odds_ft_over15",
+    "publication": {
+     "observed_at": "2027-01-01T22:30:21+00:00",
+     "quote": 1.5,
+     "books": 2,
+     "fair_price": 1.5618860510805501
+    },
+    "model_before_anchor": 0.790838518675594
+   }
+  },
+  {
+   "id": "t_8806012_1x2_home",
+   "published_at": "2027-01-01T22:30:26+00:00",
+   "match_id": 8806012,
+   "season_id": 17879,
+   "competition": "Senegal Premier League",
+   "tier": 3,
+   "home": "Génération Foot",
+   "away": "Gorée",
+   "kickoff": "2027-01-02T16:00:00+00:00",
+   "kickoff_unix": 1798905600,
+   "market": "1x2",
+   "selection": "home",
+   "line": null,
+   "price": 2.22,
+   "model_prob": 0.4059,
+   "edge": -0.0446,
+   "evidence": "Génération Foot to win",
+   "status": "pending",
+   "result": null,
+   "settled_at": null,
+   "profit": null,
+   "note": null,
+   "role": "main",
+   "stat_line": "Génération Foot won in 3 of their 5 home games.",
+   "line_history": {
+    "field": "odds_ft_1",
+    "publication": {
+     "observed_at": "2027-01-01T22:30:26+00:00",
+     "quote": 2.22,
+     "books": 0
+    },
+    "model_before_anchor": 0.32810587157630733
+   }
+  },
+  {
+   "id": "t_8806012_bet_builder_builder",
+   "published_at": "2027-01-01T22:30:26+00:00",
+   "match_id": 8806012,
+   "season_id": 17879,
+   "competition": "Senegal Premier League",
+   "tier": 3,
+   "home": "Génération Foot",
+   "away": "Gorée",
+   "kickoff": "2027-01-02T16:00:00+00:00",
+   "kickoff_unix": 1798905600,
+   "market": "bet_builder",
+   "selection": [
+    {
+     "market": "1x2",
+     "selection": "home",
+     "line": null
+    },
+    {
+     "market": "btts",
+     "selection": "no",
+     "line": null
+    },
+    {
+     "market": "team_total",
+     "selection": "home_under",
+     "line": 2.5
+    }
+   ],
+   "line": null,
+   "price": 4.14,
+   "model_prob": 0.2417,
+   "edge": 0.0002,
+   "evidence": "Génération Foot to win + Both teams to score: no + Génération Foot under 2.5 goals",
+   "status": "pending",
+   "result": null,
+   "settled_at": null,
+   "profit": null,
+   "note": null,
+   "price_source": "model_fair",
+   "role": "builder",
+   "naive_prob": 0.2286,
+   "leg_detail": [
+    {
+     "label": "Génération Foot to win",
+     "prob": 0.4059,
+     "adds": 2.41
+    },
+    {
+     "label": "Both teams to score: no",
+     "prob": 0.6232,
+     "adds": 0.94
+    },
+    {
+     "label": "Génération Foot under 2.5 goals",
+     "prob": 0.9036,
+     "adds": 0.63
+    }
+   ],
+   "correlation_effect": 5.7,
+   "stat_line": "At least one side failed to score in 4 of Génération Foot's 5 home games. At least one side failed to score in 3 of Gorée's 5 away games.",
+   "line_history": {
+    "field": null,
+    "publication": {
+     "observed_at": "2027-01-01T22:30:26+00:00",
+     "quote": null,
+     "books": 0
+    }
+   }
+  },
+  {
+   "id": "t_8806018_1x2_draw",
+   "published_at": "2027-01-01T22:30:26+00:00",
+   "match_id": 8806018,
+   "season_id": 17879,
+   "competition": "Senegal Premier League",
+   "tier": 3,
+   "home": "Pikine",
+   "away": "Diambars de Saly",
+   "kickoff": "2027-01-02T16:30:00+00:00",
+   "kickoff_unix": 1798907400,
+   "market": "1x2",
+   "selection": "draw",
+   "line": null,
+   "price": 2.62,
+   "model_prob": 0.3458,
+   "edge": -0.0359,
+   "evidence": "Draw",
+   "status": "pending",
+   "result": null,
+   "settled_at": null,
+   "profit": null,
+   "note": null,
+   "role": "main",
+   "stat_line": "The teams finished level in 3 of Pikine's 5 home games. The teams finished level in 4 of Diambars de Saly's 6 away games.",
+   "line_history": {
+    "field": "odds_ft_x",
+    "publication": {
+     "observed_at": "2027-01-01T22:30:26+00:00",
+     "quote": 2.62,
+     "books": 1,
+     "fair_price": 2.8915343915343916
+    },
+    "model_before_anchor": 0.3570925352319242
+   }
+  },
+  {
+   "id": "t_8806018_bet_builder_builder",
+   "published_at": "2027-01-01T22:30:26+00:00",
+   "match_id": 8806018,
+   "season_id": 17879,
+   "competition": "Senegal Premier League",
+   "tier": 3,
+   "home": "Pikine",
+   "away": "Diambars de Saly",
+   "kickoff": "2027-01-02T16:30:00+00:00",
+   "kickoff_unix": 1798907400,
+   "market": "bet_builder",
+   "selection": [
+    {
+     "market": "1x2",
+     "selection": "home",
+     "line": null
+    },
+    {
+     "market": "btts",
+     "selection": "no",
+     "line": null
+    },
+    {
+     "market": "team_total",
+     "selection": "home_under",
+     "line": 2.5
+    }
+   ],
+   "line": null,
+   "price": 4.96,
+   "model_prob": 0.2016,
+   "edge": -0.0,
+   "evidence": "Pikine to win + Both teams to score: no + Pikine under 2.5 goals",
+   "status": "pending",
+   "result": null,
+   "settled_at": null,
+   "profit": null,
+   "note": null,
+   "price_source": "model_fair",
+   "role": "builder",
+   "naive_prob": 0.1906,
+   "leg_detail": [
+    {
+     "label": "Pikine to win",
+     "prob": 0.333,
+     "adds": 3.26
+    },
+    {
+     "label": "Both teams to score: no",
+     "prob": 0.6165,
+     "adds": 1.2
+    },
+    {
+     "label": "Pikine under 2.5 goals",
+     "prob": 0.9286,
+     "adds": 0.61
+    }
+   ],
+   "correlation_effect": 5.7,
+   "stat_line": "At least one side failed to score in 5 of Diambars de Saly's 6 away games.",
+   "line_history": {
+    "field": null,
+    "publication": {
+     "observed_at": "2027-01-01T22:30:26+00:00",
+     "quote": null,
+     "books": 0,
+     "FT Result": {
+      "books": 1,
+      "probabilities": [
+       0.33302836230558097,
+       0.3458371454711802,
+       0.3211344922232388
+      ]
+     },
+     "Goals Over/Under": {
+      "books": 1,
+      "probabilities": [
+       0.7096069868995633,
+       0.2903930131004367
+      ]
+     }
+    }
+   }
+  },
+  {
+   "id": "t_8558108_btts_no",
+   "published_at": "2027-01-02T02:58:34+00:00",
+   "match_id": 8558108,
+   "season_id": 17146,
+   "competition": "England Premier League",
+   "tier": 1,
+   "home": "Arsenal",
+   "away": "Ipswich Town",
+   "kickoff": "2027-01-02T15:00:00+00:00",
+   "kickoff_unix": 1798902000,
+   "market": "btts",
+   "selection": "no",
+   "line": null,
+   "price": 1.62,
+   "model_prob": 0.5697,
+   "edge": -0.0476,
+   "evidence": "Both teams to score: no",
+   "status": "pending",
+   "result": null,
+   "settled_at": null,
+   "profit": null,
+   "note": null,
+   "role": "main",
+   "stat_line": null,
+   "line_history": {
+    "field": "odds_btts_no",
+    "publication": {
+     "observed_at": "2027-01-02T02:58:34+00:00",
+     "quote": 1.62,
+     "books": 5,
+     "fair_price": 1.7461044912923922
+    },
+    "model_before_anchor": 0.5414058266295075
+   }
+  },
+  {
+   "id": "t_8545217_btts_yes",
+   "published_at": "2027-01-02T02:58:39+00:00",
+   "match_id": 8545217,
+   "season_id": 17084,
+   "competition": "Italy Serie A",
+   "tier": 1,
+   "home": "Roma",
+   "away": "Frosinone",
+   "kickoff": "2027-01-02T17:00:00+00:00",
+   "kickoff_unix": 1798909200,
+   "market": "btts",
+   "selection": "yes",
+   "line": null,
+   "price": 1.27,
+   "model_prob": 0.7255,
+   "edge": -0.0619,
+   "evidence": "Both teams to score",
+   "status": "pending",
+   "result": null,
+   "settled_at": null,
+   "profit": null,
+   "note": null,
+   "role": "banker",
+   "stat_line": "Both teams scored in 4 of Frosinone's 7 away games.",
+   "line_history": {
+    "field": "odds_btts_yes",
+    "publication": {
+     "observed_at": "2027-01-02T02:58:39+00:00",
+     "quote": 1.27,
+     "books": 5,
+     "fair_price": 1.3515624999999998
+    },
+    "model_before_anchor": 0.7155735870939839
+   }
+  },
+  {
+   "id": "t_8736822_goals_2p5_under",
+   "published_at": "2027-01-02T02:58:57+00:00",
+   "match_id": 8736822,
+   "season_id": 18011,
+   "competition": "Cameroon Elite One",
+   "tier": 3,
+   "home": "Unisport Bafang",
+   "away": "Stade Renard",
+   "kickoff": "2027-01-02T18:00:00+00:00",
+   "kickoff_unix": 1798912800,
+   "market": "goals",
+   "selection": "under",
+   "line": 2.5,
+   "price": 1.85,
+   "model_prob": 0.5132,
+   "edge": -0.0273,
+   "evidence": "Under 2.5 goals",
+   "status": "pending",
+   "result": null,
+   "settled_at": null,
+   "profit": null,
+   "note": null,
+   "role": "main",
+   "stat_line": null,
+   "line_history": {
+    "field": "odds_ft_under25",
+    "publication": {
+     "observed_at": "2027-01-02T02:58:57+00:00",
+     "quote": 1.85,
+     "books": 1,
+     "fair_price": 1.948717948717949
+    },
+    "model_before_anchor": 0.6997706454872621
+   }
+  },
+  {
+   "id": "t_8509289_1x2_home",
+   "published_at": "2027-01-02T02:59:02+00:00",
+   "match_id": 8509289,
+   "season_id": 16937,
+   "competition": "Malawi Super League",
+   "tier": 3,
+   "home": "Be Forward Wanderers",
+   "away": "CIVO United",
+   "kickoff": "2027-01-02T12:30:00+00:00",
+   "kickoff_unix": 1798893000,
+   "market": "1x2",
+   "selection": "home",
+   "line": null,
+   "price": 1.51,
+   "model_prob": 0.6031,
+   "edge": -0.0592,
+   "evidence": "Be Forward Wanderers to win",
+   "status": "pending",
+   "result": null,
+   "settled_at": null,
+   "profit": null,
+   "note": null,
+   "role": "main",
+   "stat_line": "Be Forward Wanderers won in 6 of their 11 home games. CIVO United lost in 7 of their 12 away games.",
+   "line_history": {
+    "field": "odds_ft_1",
+    "publication": {
+     "observed_at": "2027-01-02T02:59:02+00:00",
+     "quote": 1.51,
+     "books": 10,
+     "fair_price": 1.6580820568484314
+    },
+    "model_before_anchor": 0.4992884681280963
+   }
+  },
+  {
+   "id": "t_8628581_1x2_draw",
+   "published_at": "2027-01-02T02:59:08+00:00",
+   "match_id": 8628581,
+   "season_id": 17480,
+   "competition": "Tunisia Ligue 1",
+   "tier": 3,
+   "home": "Métlaoui",
+   "away": "Progrès Sakiet Eddaïer",
+   "kickoff": "2027-01-02T13:00:00+00:00",
+   "kickoff_unix": 1798894800,
+   "market": "1x2",
+   "selection": "draw",
+   "line": null,
+   "price": 2.52,
+   "model_prob": 0.3534,
+   "edge": -0.0434,
+   "evidence": "Draw",
+   "status": "pending",
+   "result": null,
+   "settled_at": null,
+   "profit": null,
+   "note": null,
+   "role": "main",
+   "stat_line": "The teams finished level in 4 of Progrès Sakiet Eddaïer's 6 away games.",
+   "line_history": {
+    "field": "odds_ft_x",
+    "publication": {
+     "observed_at": "2027-01-02T02:59:08+00:00",
+     "quote": 2.52,
+     "books": 13,
+     "fair_price": 2.8294056035611406
+    },
+    "model_before_anchor": 0.3600592041121483
+   }
+  },
+  {
+   "id": "t_8695311_1x2_away",
+   "published_at": "2027-01-02T02:59:11+00:00",
+   "match_id": 8695311,
+   "season_id": 17818,
+   "competition": "Zambia Super League",
+   "tier": 3,
+   "home": "Kabwe Warriors",
+   "away": "Green Eagles",
+   "kickoff": "2027-01-02T13:00:00+00:00",
+   "kickoff_unix": 1798894800,
+   "market": "1x2",
+   "selection": "away",
+   "line": null,
+   "price": 2.1,
+   "model_prob": 0.4291,
+   "edge": -0.0471,
+   "evidence": "Green Eagles to win",
+   "status": "pending",
+   "result": null,
+   "settled_at": null,
+   "profit": null,
+   "note": null,
+   "role": "main",
+   "stat_line": null,
+   "line_history": {
+    "field": "odds_ft_2",
+    "publication": {
+     "observed_at": "2027-01-02T02:59:11+00:00",
+     "quote": 2.1,
+     "books": 2,
+     "fair_price": 2.330192934101729
+    },
+    "model_before_anchor": 0.38447454733720804
+   }
+  },
+  {
+   "id": "t_8695311_bet_builder_builder",
+   "published_at": "2027-01-02T02:59:11+00:00",
+   "match_id": 8695311,
+   "season_id": 17818,
+   "competition": "Zambia Super League",
+   "tier": 3,
+   "home": "Kabwe Warriors",
+   "away": "Green Eagles",
+   "kickoff": "2027-01-02T13:00:00+00:00",
+   "kickoff_unix": 1798894800,
+   "market": "bet_builder",
+   "selection": [
+    {
+     "market": "1x2",
+     "selection": "away",
+     "line": null
+    },
+    {
+     "market": "btts",
+     "selection": "no",
+     "line": null
+    },
+    {
+     "market": "team_total",
+     "selection": "away_under",
+     "line": 2.5
+    }
+   ],
+   "line": null,
+   "price": 4.64,
+   "model_prob": 0.2154,
+   "edge": -0.0001,
+   "evidence": "Green Eagles to win + Both teams to score: no + Green Eagles under 2.5 goals",
+   "status": "pending",
+   "result": null,
+   "settled_at": null,
+   "profit": null,
+   "note": null,
+   "price_source": "model_fair",
+   "role": "builder",
+   "naive_prob": 0.202,
+   "leg_detail": [
+    {
+     "label": "Green Eagles to win",
+     "prob": 0.4291,
+     "adds": 2.62
+    },
+    {
+     "label": "Both teams to score: no",
+     "prob": 0.5461,
+     "adds": 1.3
+    },
+    {
+     "label": "Green Eagles under 2.5 goals",
+     "prob": 0.8621,
+     "adds": 0.9
+    }
+   ],
+   "correlation_effect": 6.6,
+   "stat_line": null,
+   "line_history": {
+    "field": null,
+    "publication": {
+     "observed_at": "2027-01-02T02:59:11+00:00",
+     "quote": null,
+     "books": 0,
+     "FT Result": {
+      "books": 2,
+      "probabilities": [
+       0.27729628594163314,
+       0.2935547001010775,
+       0.4291490139572894
+      ]
+     }
+    }
+   }
+  },
+  {
+   "id": "t_8695340_1x2_away",
+   "published_at": "2027-01-02T02:59:11+00:00",
+   "match_id": 8695340,
+   "season_id": 17818,
+   "competition": "Zambia Super League",
+   "tier": 3,
+   "home": "Mufulira Wanderers",
+   "away": "Green Buffaloes",
+   "kickoff": "2027-01-02T13:00:00+00:00",
+   "kickoff_unix": 1798894800,
+   "market": "1x2",
+   "selection": "away",
+   "line": null,
+   "price": 1.99,
+   "model_prob": 0.4521,
+   "edge": -0.0504,
+   "evidence": "Green Buffaloes to win",
+   "status": "pending",
+   "result": null,
+   "settled_at": null,
+   "profit": null,
+   "note": null,
+   "role": "main",
+   "stat_line": null,
+   "line_history": {
+    "field": "odds_ft_2",
+    "publication": {
+     "observed_at": "2027-01-02T02:59:11+00:00",
+     "quote": 1.99,
+     "books": 2,
+     "fair_price": 2.2118169848584595
+    },
+    "model_before_anchor": 0.3656719803230811
+   }
+  },
+  {
+   "id": "t_8695340_bet_builder_builder",
+   "published_at": "2027-01-02T02:59:11+00:00",
+   "match_id": 8695340,
+   "season_id": 17818,
+   "competition": "Zambia Super League",
+   "tier": 3,
+   "home": "Mufulira Wanderers",
+   "away": "Green Buffaloes",
+   "kickoff": "2027-01-02T13:00:00+00:00",
+   "kickoff_unix": 1798894800,
+   "market": "bet_builder",
+   "selection": [
+    {
+     "market": "1x2",
+     "selection": "away",
+     "line": null
+    },
+    {
+     "market": "btts",
+     "selection": "no",
+     "line": null
+    },
+    {
+     "market": "team_total",
+     "selection": "away_under",
+     "line": 2.5
+    }
+   ],
+   "line": null,
+   "price": 4.03,
+   "model_prob": 0.2482,
+   "edge": 0.0001,
+   "evidence": "Green Buffaloes to win + Both teams to score: no + Green Buffaloes under 2.5 goals",
+   "status": "pending",
+   "result": null,
+   "settled_at": null,
+   "profit": null,
+   "note": null,
+   "price_source": "model_fair",
+   "role": "builder",
+   "naive_prob": 0.2343,
+   "leg_detail": [
+    {
+     "label": "Green Buffaloes to win",
+     "prob": 0.4521,
+     "adds": 2.17
+    },
+    {
+     "label": "Both teams to score: no",
+     "prob": 0.5948,
+     "adds": 0.98
+    },
+    {
+     "label": "Green Buffaloes under 2.5 goals",
+     "prob": 0.8714,
+     "adds": 0.74
+    }
+   ],
+   "correlation_effect": 5.9,
+   "stat_line": null,
+   "line_history": {
+    "field": null,
+    "publication": {
+     "observed_at": "2027-01-02T02:59:11+00:00",
+     "quote": null,
+     "books": 0,
+     "FT Result": {
+      "books": 2,
+      "probabilities": [
+       0.24185827318500883,
+       0.30602475382592953,
+       0.45211697298906167
+      ]
+     }
+    }
+   }
+  },
+  {
+   "id": "t_8695390_1x2_home",
+   "published_at": "2027-01-02T02:59:12+00:00",
+   "match_id": 8695390,
+   "season_id": 17818,
+   "competition": "Zambia Super League",
+   "tier": 3,
+   "home": "Man Utd Zambia Academy",
+   "away": "Nchanga Rangers",
+   "kickoff": "2027-01-02T13:00:00+00:00",
+   "kickoff_unix": 1798894800,
+   "market": "1x2",
+   "selection": "home",
+   "line": null,
+   "price": 2.17,
+   "model_prob": 0.4151,
+   "edge": -0.0457,
+   "evidence": "Man Utd Zambia Academy to win",
+   "status": "pending",
+   "result": null,
+   "settled_at": null,
+   "profit": null,
+   "note": null,
+   "role": "main",
+   "stat_line": "Man Utd Zambia Academy won in 5 of their 6 home games. Nchanga Rangers lost in 4 of their 6 away games.",
+   "line_history": {
+    "field": "odds_ft_1",
+    "publication": {
+     "observed_at": "2027-01-02T02:59:12+00:00",
+     "quote": 2.17,
+     "books": 2,
+     "fair_price": 2.409317920937632
+    },
+    "model_before_anchor": 0.4045925130056741
+   }
+  },
+  {
+   "id": "t_8695390_bet_builder_builder",
+   "published_at": "2027-01-02T02:59:12+00:00",
+   "match_id": 8695390,
+   "season_id": 17818,
+   "competition": "Zambia Super League",
+   "tier": 3,
+   "home": "Man Utd Zambia Academy",
+   "away": "Nchanga Rangers",
+   "kickoff": "2027-01-02T13:00:00+00:00",
+   "kickoff_unix": 1798894800,
+   "market": "bet_builder",
+   "selection": [
+    {
+     "market": "1x2",
+     "selection": "home",
+     "line": null
+    },
+    {
+     "market": "btts",
+     "selection": "no",
+     "line": null
+    },
+    {
+     "market": "team_total",
+     "selection": "home_under",
+     "line": 2.5
+    }
+   ],
+   "line": null,
+   "price": 3.78,
+   "model_prob": 0.2642,
+   "edge": -0.0004,
+   "evidence": "Man Utd Zambia Academy to win + Both teams to score: no + Man Utd Zambia Academy under 2.5 goals",
+   "status": "pending",
+   "result": null,
+   "settled_at": null,
+   "profit": null,
+   "note": null,
+   "price_source": "model_fair",
+   "role": "builder",
+   "naive_prob": 0.251,
+   "leg_detail": [
+    {
+     "label": "Man Utd Zambia Academy to win",
+     "prob": 0.4151,
+     "adds": 2.17
+    },
+    {
+     "label": "Both teams to score: no",
+     "prob": 0.6624,
+     "adds": 0.76
+    },
+    {
+     "label": "Man Utd Zambia Academy under 2.5 goals",
+     "prob": 0.913,
+     "adds": 0.53
+    }
+   ],
+   "correlation_effect": 5.3,
+   "stat_line": "At least one side failed to score in 5 of Man Utd Zambia Academy's 6 home games. At least one side failed to score in 5 of Nchanga Rangers's 6 away games.",
+   "line_history": {
+    "field": null,
+    "publication": {
+     "observed_at": "2027-01-02T02:59:12+00:00",
+     "quote": null,
+     "books": 0,
+     "FT Result": {
+      "books": 2,
+      "probabilities": [
+       0.4150552284153645,
+       0.3545944274257248,
+       0.23035034415891076
+      ]
+     }
+    }
+   }
+  },
+  {
+   "id": "t_8565635_goals_2p5_over",
+   "published_at": "2027-01-02T11:48:59+00:00",
+   "match_id": 8565635,
+   "season_id": 17180,
+   "competition": "England EFL League One",
+   "tier": 1,
+   "home": "Stockport County",
+   "away": "Burton Albion",
+   "kickoff": "2027-01-02T15:00:00+00:00",
+   "kickoff_unix": 1798902000,
+   "market": "goals",
+   "selection": "over",
+   "line": 2.5,
+   "price": 1.57,
+   "model_prob": 0.6413,
+   "edge": 0.0044,
+   "evidence": "Over 2.5 goals",
+   "status": "pending",
+   "result": null,
+   "settled_at": null,
+   "profit": null,
+   "note": null,
+   "role": "main",
+   "stat_line": "There were over 2.5 goals in 7 of Stockport County's 11 home games. There were over 2.5 goals in 7 of Burton Albion's 11 away games.",
+   "line_history": {
+    "field": "odds_ft_over25",
+    "publication": {
+     "observed_at": "2027-01-02T11:48:59+00:00",
+     "quote": 1.57,
+     "books": 3,
+     "fair_price": 1.559278350515464
+    },
+    "model_before_anchor": 0.619327058086884
+   }
+  },
+  {
+   "id": "t_8586234_goals_2p5_over",
+   "published_at": "2027-01-02T11:49:05+00:00",
+   "match_id": 8586234,
+   "season_id": 17279,
+   "competition": "England National League",
+   "tier": 1,
+   "home": "Woking",
+   "away": "Scunthorpe United",
+   "kickoff": "2027-01-02T15:00:00+00:00",
+   "kickoff_unix": 1798902000,
+   "market": "goals",
+   "selection": "over",
+   "line": 2.5,
+   "price": 1.5,
+   "model_prob": 0.6335,
+   "edge": -0.0332,
+   "evidence": "Over 2.5 goals",
+   "status": "pending",
+   "result": null,
+   "settled_at": null,
+   "profit": null,
+   "note": null,
+   "role": "main",
+   "stat_line": "There were over 2.5 goals in 9 of Woking's 12 home games.",
+   "line_history": {
+    "field": "odds_ft_over25",
+    "publication": {
+     "observed_at": "2027-01-02T11:49:05+00:00",
+     "quote": 1.5,
+     "books": 5,
+     "fair_price": 1.5785319652722967
+    },
+    "model_before_anchor": 0.6932895450321569
+   }
+  },
+  {
+   "id": "t_8558040_goals_1p5_over",
+   "published_at": "2027-01-02T11:49:09+00:00",
+   "match_id": 8558040,
+   "season_id": 17146,
+   "competition": "England Premier League",
+   "tier": 1,
+   "home": "Sunderland",
+   "away": "Hull City",
+   "kickoff": "2027-01-02T15:00:00+00:00",
+   "kickoff_unix": 1798902000,
+   "market": "goals",
+   "selection": "over",
+   "line": 1.5,
+   "price": 1.5,
+   "model_prob": 0.6687,
+   "edge": 0.002,
+   "evidence": "Over 1.5 goals",
+   "status": "pending",
+   "result": null,
+   "settled_at": null,
+   "profit": null,
+   "note": null,
+   "role": "main",
+   "stat_line": "There were over 1.5 goals in 5 of Sunderland's 8 home games. There were over 1.5 goals in 5 of Hull City's 8 away games.",
+   "line_history": {
+    "field": "odds_ft_over15",
+    "publication": {
+     "observed_at": "2027-01-02T11:49:09+00:00",
+     "quote": 1.5,
+     "books": 3,
+     "fair_price": 1.5469336670838547
+    },
+    "model_before_anchor": 0.6631074076731145
+   }
+  },
+  {
+   "id": "t_8544994_goals_3p5_under",
+   "published_at": "2027-01-02T11:49:18+00:00",
+   "match_id": 8544994,
+   "season_id": 17084,
+   "competition": "Italy Serie A",
+   "tier": 1,
+   "home": "Fiorentina",
+   "away": "Lazio",
+   "kickoff": "2027-01-02T14:00:00+00:00",
+   "kickoff_unix": 1798898400,
+   "market": "goals",
+   "selection": "under",
+   "line": 3.5,
+   "price": 1.61,
+   "model_prob": 0.6281,
+   "edge": 0.007,
+   "evidence": "Under 3.5 goals",
+   "status": "pending",
+   "result": null,
+   "settled_at": null,
+   "profit": null,
+   "note": null,
+   "role": "main",
+   "stat_line": "There were under 3.5 goals in 6 of Lazio's 8 away games.",
+   "line_history": {
+    "field": "odds_ft_under35",
+    "publication": {
+     "observed_at": "2027-01-02T11:49:18+00:00",
+     "quote": 1.61,
+     "books": 1,
+     "fair_price": 1.625
+    },
+    "model_before_anchor": 0.5340012580304423
+   }
+  },
+  {
+   "id": "t_8574365_goals_3p5_under",
+   "published_at": "2027-01-02T11:49:24+00:00",
+   "match_id": 8574365,
+   "season_id": 17217,
+   "competition": "Portugal Liga NOS",
+   "tier": 1,
+   "home": "Sporting CP",
+   "away": "Santa Clara",
+   "kickoff": "2027-01-02T20:30:00+00:00",
+   "kickoff_unix": 1798921800,
+   "market": "goals",
+   "selection": "under",
+   "line": 3.5,
+   "price": 1.5,
+   "model_prob": 0.6596,
+   "edge": -0.0071,
+   "evidence": "Under 3.5 goals",
+   "status": "pending",
+   "result": null,
+   "settled_at": null,
+   "profit": null,
+   "note": null,
+   "role": "main",
+   "stat_line": "There were under 3.5 goals in 7 of Santa Clara's 7 away games.",
+   "line_history": {
+    "field": "odds_ft_under35",
+    "publication": {
+     "observed_at": "2027-01-02T11:49:24+00:00",
+     "quote": 1.5,
+     "books": 0
+    },
+    "model_before_anchor": 0.7219264813505191
+   }
+  },
+  {
+   "id": "t_8558165_btts_yes",
+   "published_at": "2027-01-02T11:49:44+00:00",
+   "match_id": 8558165,
+   "season_id": 17147,
+   "competition": "Scotland League One",
+   "tier": 2,
+   "home": "Montrose",
+   "away": "Cove Rangers",
+   "kickoff": "2027-01-02T15:00:00+00:00",
+   "kickoff_unix": 1798902000,
+   "market": "btts",
+   "selection": "yes",
+   "line": null,
+   "price": 1.58,
+   "model_prob": 0.6284,
+   "edge": -0.0045,
+   "evidence": "Both teams to score",
+   "status": "pending",
+   "result": null,
+   "settled_at": null,
+   "profit": null,
+   "note": null,
+   "role": "main",
+   "stat_line": null,
+   "line_history": {
+    "field": "odds_btts_yes",
+    "publication": {
+     "observed_at": "2027-01-02T11:49:44+00:00",
+     "quote": 1.58,
+     "books": 5,
+     "fair_price": 1.5816164817749603
+    },
+    "model_before_anchor": 0.5277382954656888
+   }
+  },
+  {
+   "id": "t_8584458_double_chance_1X",
+   "published_at": "2027-01-02T11:49:51+00:00",
+   "match_id": 8584458,
+   "season_id": 17269,
+   "competition": "Spain Segunda División",
+   "tier": 2,
+   "home": "Girona FC",
+   "away": "CE Sabadell FC",
+   "kickoff": "2027-01-02T15:15:00+00:00",
+   "kickoff_unix": 1798902900,
+   "market": "double_chance",
+   "selection": "1X",
+   "line": null,
+   "price": 1.26,
+   "model_prob": 0.7671,
+   "edge": -0.0266,
+   "evidence": "Girona FC or draw",
+   "status": "pending",
+   "result": null,
+   "settled_at": null,
+   "profit": null,
+   "note": null,
+   "role": "banker",
+   "stat_line": null,
+   "line_history": {
+    "field": "odds_doublechance_1x",
+    "publication": {
+     "observed_at": "2027-01-02T11:49:51+00:00",
+     "quote": 1.26,
+     "books": 0
+    },
+    "model_before_anchor": 0.8092924689908452
+   }
+  },
+  {
+   "id": "t_8718407_goals_1p5_under",
+   "published_at": "2027-01-02T11:50:02+00:00",
+   "match_id": 8718407,
+   "season_id": 17951,
+   "competition": "Ethiopia Premier League",
+   "tier": 3,
+   "home": "Fasil Ketema",
+   "away": "Mebrat Hayl",
+   "kickoff": "2027-01-02T13:00:00+00:00",
+   "kickoff_unix": 1798894800,
+   "market": "goals",
+   "selection": "under",
+   "line": 1.5,
+   "price": 1.75,
+   "model_prob": 0.5906,
+   "edge": 0.0192,
+   "evidence": "Under 1.5 goals",
+   "status": "pending",
+   "result": null,
+   "settled_at": null,
+   "profit": null,
+   "note": null,
+   "role": "main",
+   "stat_line": "There were under 1.5 goals in 3 of Mebrat Hayl's 4 away games.",
+   "line_history": {
+    "field": "odds_ft_under15",
+    "publication": {
+     "observed_at": "2027-01-02T11:50:02+00:00",
+     "quote": 1.75,
+     "books": 0
+    },
+    "model_before_anchor": 0.5601810251382423
+   }
+  },
+  {
+   "id": "t_8718407_bet_builder_builder",
+   "published_at": "2027-01-02T11:50:02+00:00",
+   "match_id": 8718407,
+   "season_id": 17951,
+   "competition": "Ethiopia Premier League",
+   "tier": 3,
+   "home": "Fasil Ketema",
+   "away": "Mebrat Hayl",
+   "kickoff": "2027-01-02T13:00:00+00:00",
+   "kickoff_unix": 1798894800,
+   "market": "bet_builder",
+   "selection": [
+    {
+     "market": "1x2",
+     "selection": "home",
+     "line": null
+    },
+    {
+     "market": "team_total",
+     "selection": "home_under",
+     "line": 2.5
+    }
+   ],
+   "line": null,
+   "price": 3.2,
+   "model_prob": 0.3125,
+   "edge": 0.0,
+   "evidence": "Fasil Ketema to win + Fasil Ketema under 2.5 goals",
+   "status": "pending",
+   "result": null,
+   "settled_at": null,
+   "profit": null,
+   "note": null,
+   "price_source": "model_fair",
+   "role": "builder",
+   "naive_prob": 0.3397,
+   "leg_detail": [
+    {
+     "label": "Fasil Ketema to win",
+     "prob": 0.3553,
+     "adds": 2.15
+    },
+    {
+     "label": "Fasil Ketema under 2.5 goals",
+     "prob": 0.9562,
+     "adds": 0.39
+    }
+   ],
+   "correlation_effect": -8.0,
+   "stat_line": null,
+   "line_history": {
+    "field": null,
+    "publication": {
+     "observed_at": "2027-01-02T11:50:02+00:00",
+     "quote": null,
+     "books": 0
+    }
+   }
+  },
+  {
+   "id": "t_8802853_goals_1p5_over",
+   "published_at": "2027-01-02T11:50:15+00:00",
+   "match_id": 8802853,
+   "season_id": 17890,
+   "competition": "Morocco Botola Pro",
+   "tier": 3,
+   "home": "CR Khemis Zemamra",
+   "away": "Moghreb Tétouan",
+   "kickoff": "2027-01-02T18:00:00+00:00",
+   "kickoff_unix": 1798912800,
+   "market": "goals",
+   "selection": "over",
+   "line": 1.5,
+   "price": 1.5,
+   "model_prob": 0.6531,
+   "edge": -0.0136,
+   "evidence": "Over 1.5 goals",
+   "status": "pending",
+   "result": null,
+   "settled_at": null,
+   "profit": null,
+   "note": null,
+   "role": "main",
+   "stat_line": "There were over 1.5 goals in 3 of CR Khemis Zemamra's 5 home games.",
+   "line_history": {
+    "field": "odds_ft_over15",
+    "publication": {
+     "observed_at": "2027-01-02T11:50:15+00:00",
+     "quote": 1.5,
+     "books": 4,
+     "fair_price": 1.5897693079237718
+    },
+    "model_before_anchor": 0.5619329267472584
+   }
+  },
+  {
+   "id": "t_8628598_goals_2p5_under",
+   "published_at": "2027-01-02T11:50:26+00:00",
+   "match_id": 8628598,
+   "season_id": 17480,
+   "competition": "Tunisia Ligue 1",
+   "tier": 3,
+   "home": "Olympique Béja",
+   "away": "Club Africain",
+   "kickoff": "2027-01-02T13:00:00+00:00",
+   "kickoff_unix": 1798894800,
+   "market": "goals",
+   "selection": "under",
+   "line": 2.5,
+   "price": 1.5,
+   "model_prob": 0.625,
+   "edge": -0.0417,
+   "evidence": "Under 2.5 goals",
+   "status": "pending",
+   "result": null,
+   "settled_at": null,
+   "profit": null,
+   "note": null,
+   "role": "main",
+   "stat_line": "There were under 2.5 goals in 4 of Club Africain's 6 away games.",
+   "line_history": {
+    "field": "odds_ft_under25",
+    "publication": {
+     "observed_at": "2027-01-02T11:50:26+00:00",
+     "quote": 1.5,
+     "books": 1,
+     "fair_price": 1.6
+    },
+    "model_before_anchor": 0.5431679514764239
+   }
   }
  ]
 }

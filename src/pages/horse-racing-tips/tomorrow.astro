@@ -19,7 +19,7 @@ const path = "/horse-racing-tips/tomorrow/";
 const canonical = `${publicSiteOrigin()}${path}`;
 const title = "Horse Racing Tips Tomorrow | Free Tips for Every Race";
 const description =
-  "Free horse racing tips for tomorrow: our tissue price for every runner in every UK and Irish race. Cards go up the evening before, and the Top Rated NAP follows on the morning.";
+  "Free horse racing tips for tomorrow: our tissue price for every runner in every UK and Irish race. Cards go up the evening before, and the NAP of the Day follows on the morning.";
 
 const day = await tomorrowDay();
 const runners = day.races.reduce((n, r) => n + r.cards.length, 0);
@@ -41,7 +41,7 @@ const faqs = [
     a: "Non-runners are announced on the morning of racing, and going reports can change overnight. Check the cards again on the day: a horse marked as a non-runner is out of the race, and the race may then have a different top rated.",
   },
   {
-    q: "What is the Top Rated NAP?",
+    q: "What is the NAP of the Day?",
     a: "Our NAP is our single best bet across every race on the card. We name it on the morning of racing, once most non-runners are known. No bet is a certainty, and the NAP can lose like any other horse.",
   },
   {

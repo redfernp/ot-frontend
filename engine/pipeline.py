@@ -20,6 +20,7 @@ Design notes, all of them consequences of the 2025/26 backtest:
 """
 import argparse
 import datetime
+import functools
 import json
 import os
 import sys
@@ -86,6 +87,12 @@ def label(market, selection, line, home, away):
 def load_leagues():
     with open(LEAGUES, encoding="utf-8") as fh:
         return [lg for lg in json.load(fh)["leagues"] if not lg.get("deferred")]
+
+
+def load_deferred():
+    """National-team and continental competitions: page figures only, no club model."""
+    with open(LEAGUES, encoding="utf-8") as fh:
+        return [lg for lg in json.load(fh)["leagues"] if lg.get("deferred")]
 
 
 def season_matches(sid):
@@ -462,12 +469,16 @@ def run(hours=48, only_season=None, dry_run=False, verbose=True):
     # games through the club model, builder, banker or player paths.
     national, national_tips = [], []
     if not only_season or not leagues:
-        for fixture, tip in international.scan(season_matches, now, only_season):
+        fetch = functools.cache(season_matches)  # the page figures below reuse these rows
+        for fixture, tip in international.scan(fetch, now, only_season):
             national.append(fixture)
             if tip:
                 national_tips.append(tip)
         if not dry_run:
             international.save(FIXTURES_DIR, national, national_tips, now, only_season)
+            if calendar:
+                chosen = footystats.get("league-list", chosen_leagues_only="true")["data"]
+                calendar.update(league_calendar.internationals(load_deferred(), chosen, stored_calendar, fetch, now))
     if verbose:
         print("national team previews: %d" % len(national))
         print("fixtures priced: %d, bankers: %d" % (len(published), n_bankers))

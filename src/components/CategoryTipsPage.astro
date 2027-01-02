@@ -259,5 +259,10 @@ const schemaNodes = [
   .seo-prose :global(tbody tr:nth-child(even)) { background: var(--ot-surface-2); }
   .seo-prose :global(tbody td:first-child) { color: var(--ot-text-2); width: 45%; }
   .seo-prose :global(tbody td:last-child) { color: var(--ot-text); font-weight: 600; }
+  /* Phones: wide tables scroll sideways instead of being cut off. */
+  @media (max-width: 640px) {
+    .seo-prose :global(table) { display: block; font-size: 0.88rem; overflow-x: auto; }
+    .seo-prose :global(th), .seo-prose :global(td) { padding: 0.5rem 0.55rem; }
+  }
 
 </style>
