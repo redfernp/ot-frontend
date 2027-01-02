@@ -31,7 +31,7 @@ import { matchSlug, statPackFixtures, type EngineTip } from "./engineTips";
 import { betfredPick } from "./betfredPick";
 import { LADDER, fracValue, racesOn, allNaps, napOn, courseName, raceAnchor, GOING, type Race, type Runner } from "./racing";
 import { emailShell, masthead, SITE, WELCOME_TERMS } from "../../newsletter/sequences.mjs";
-import SPECIAL_DAYS, { LATE_DAYS, SKIP_MATCHES } from "../../newsletter/special-days.js";
+import SPECIAL_DAYS, { LATE_DAYS, NAP_NOTES, SKIP_MATCHES } from "../../newsletter/special-days.js";
 import SENT_PICKS from "../../newsletter/sent-picks.js";
 import { pickCode, racingCode, sendfoxCampaigns, sentOn } from "../../newsletter/sent-from-sendfox.js";
 import registry from "../../engine/data/leagues.json" with { type: "json" };
@@ -151,7 +151,7 @@ export function footballPicks(day: string): FootballPicks {
   return { ...firstOf(picksFrom(three.filter((t) => AFRICAN_LEAGUES.has(t.competition))), picksFrom(three)), small: true };
 }
 
-/** Top Rated NAP of the day (locked in Tissue Hub, see napOn in racing.ts). */
+/** NAP of the Day (locked in Tissue Hub, see napOn in racing.ts). */
 export async function racingPick(day: string): Promise<RacingPick> {
   const late = lateDay(day);
   const nap = await napOn(day);
@@ -272,14 +272,15 @@ function builderBlock(t: Tip, small = false): string {
   ].join("\n"));
 }
 
-function racingBlock(pick: NonNullable<RacingPick>): string {
+function racingBlock(pick: NonNullable<RacingPick>, note?: string): string {
   const { race, runner } = pick;
   const href = `${door("racing", "/horse-racing-tips/", racingCode({ time: race.time, course: race.course, horse: runner.horse }))}#${raceAnchor(race)}`;
   const price = runner.tissueFrac ? `our price ${esc(runner.tissueFrac)}` : "";
   const chance = runner.chance != null ? `a ${Math.round(runner.chance)}% chance` : "";
-  return card("Top Rated NAP of the day", [
+  return card("NAP of the Day", [
     `<p style="margin:0 0 4px;font-size:19px;font-weight:800;">${esc(runner.horse)}</p>`,
     P(`${esc(race.time)} ${esc(courseName(race.course))}${race.going ? ` &middot; ${esc(GOING[race.going] ?? race.going)}` : ""}${price ? ` &middot; ${price}` : ""}`, SMALL),
+    note ? P(`<strong>(${esc(note)})</strong>`) : "",
     P(`Our best bet on today&rsquo;s cards${chance ? `: we give it ${chance} on form, connections and conditions` : ""}. <a href="${href}" style="${LINK}">See the race</a>`, "margin:0;"),
   ].join("\n"));
 }
@@ -346,7 +347,7 @@ async function emailedRacing(day: string, picks: SentPicks | null): Promise<Raci
   return { race, runner };
 }
 
-type Result = { line: string; won: boolean | null; score: string | null };
+type Result = { line: string; won: boolean | null; off?: boolean; score: string | null };
 
 /** The picks we emailed that day, or a rebuild from the tips file if none were
  *  recorded. A recorded tip that has gone missing stops the email being built. */
@@ -374,7 +375,7 @@ function results(day: string, racing: RacingPick, sent: SentPicks | null): Resul
     if (!t || seen.has(t.id)) return;
     seen.add(t.id);
     const settled = t.status === "settled" && (t.result === "won" || t.result === "lost");
-    out.push({ line: `${label}: ${betLine(t)}`, won: settled ? t.result === "won" : null, score: t.note?.replace(/^FT\s*/, "") ?? null });
+    out.push({ line: `${label}: ${betLine(t)}`, won: settled ? t.result === "won" : null, off: SKIP_MATCHES.includes(t.match_id), score: t.note?.replace(/^FT\s*/, "") ?? null });
   };
   add(lead ?? null, "Main game");
   add(banker, "Banker");
@@ -395,7 +396,7 @@ function results(day: string, racing: RacingPick, sent: SentPicks | null): Resul
 function resultsBlock(rows: Result[]): string {
   const list = rows.map((r) => {
     const tag = r.won == null
-      ? `<span style="color:#5a6478;font-weight:700;">Not settled</span>`
+      ? `<span style="color:#5a6478;font-weight:700;">${r.off ? "Postponed" : "Not settled"}</span>`
       : r.won
         ? `<span style="color:#1d7a46;font-weight:800;">Won</span>`
         : `<span style="color:#b3261e;font-weight:800;">Lost</span>`;
@@ -462,8 +463,8 @@ export async function dailyEmail(day: string, edition: "uk" | "intl"): Promise<D
     ? `Tonight's banker: ${banker.home} v ${banker.away}, ${ukTime(banker.kickoff_unix)}`
     : banker
     ? `Today's banker: ${betLine(banker)}`
-    : racing ? `Today's Top Rated NAP runs at ${racing.race.time} ${courseName(racing.race.course)}` : "Today's picks from OddsTips";
-  const extras = [acca.length ? "the acca" : "", builder ? "a bet builder" : "", racing && banker ? "our Top Rated NAP" : ""].filter(Boolean);
+    : racing ? `Today's NAP runs at ${racing.race.time} ${courseName(racing.race.course)}` : "Today's picks from OddsTips";
+  const extras = [acca.length ? "the acca" : "", builder ? "a bet builder" : "", racing && banker ? "our NAP of the Day" : ""].filter(Boolean);
   const plus = special ? special.preview : extras.length ? `Plus ${extras.join(", ").replace(/, ([^,]*)$/, " and $1")}.` : "";
   const preview = settled.length
     ? `Yesterday: ${won} of ${settled.length} won. ${plus}`.trim()
@@ -489,7 +490,7 @@ export async function dailyEmail(day: string, edition: "uk" | "intl"): Promise<D
     acca.length ? accaBlock(acca) : "",
     builder ? builderBlock(builder, small) : "",
     noFootball,
-    racing ? racingBlock(racing) : "",
+    racing ? racingBlock(racing, (NAP_NOTES as Record<string, string>)[day]) : "",
     popularBlock(),
     // Tips only: no bookmaker offers in the daily email, so readers see it as
     // information, not a sales email (Paul, 23 Dec 2026). offerBlock() is kept for

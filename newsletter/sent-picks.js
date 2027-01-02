@@ -81,4 +81,15 @@ export default {
     builder: "t_8558075_bet_builder_builder",
     racing: { time: "14:25", course: "Southwell", horse: "Hitched" },
   },
+  "2027-01-02": {
+    banker: "t_8570314_goals_4p5_under",
+    acca: [
+      "t_8558000_double_chance_12",
+      "t_8586087_double_chance_1X",
+      "t_8558006_double_chance_1X",
+      "t_8557775_1x2_home",
+    ],
+    builder: "t_8558000_bet_builder_builder",
+    racing: { time: "12:55", course: "Ayr", horse: "Harbour Island" },
+  },
 };

@@ -44,7 +44,7 @@ const footballPrice = pick ? `${frac(Number(pick.price))} (${pick.price})` : "";
 
   {races.map((r, i) => (
     <div class="bf-bet bf-race" data-race-date={r.date} data-race-off={r.firstOff} hidden={i > 0}>
-      <p class="bf-kind">{r.kind === "single" ? "Racing: Top Rated NAP" : "Racing: NAP double"}{r.tomorrow ? `, ${longDate(r.date)}` : ""}</p>
+      <p class="bf-kind">{r.kind === "single" ? "Racing: NAP of the Day" : "Racing: NAP double"}{r.tomorrow ? `, ${longDate(r.date)}` : ""}</p>
       {r.kind === "single" ? (
         <>
           <h3 class="bf-match">{r.legs[0].horse}</h3>
